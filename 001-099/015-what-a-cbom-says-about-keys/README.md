@@ -214,6 +214,8 @@ In the app of note 011 the trial writes one key for the RSA pair of use 3. It po
 
 The key entry at the call was sent to the project on 28 November 2026 as a feature request, [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918), with five small files and the output of the trial on them. The files behind that request are in `upstream/cdxgen/`.
 
+The gap behind that request is not specific to one tool: an inventory that records the algorithm and not the key behind it. On the same day it was proposed to the OWASP Quantum Security Project, as a change to entry QS04 (Incomplete Cryptographic Discovery and Inventory) of its Top 10 for Quantum Security Risks: [issue 66](https://github.com/OWASP/quantum-security-project/issues/66). The proposal asks for a record per key on the critical path, with a lifecycle state and an origin.
+
 A scanner that already writes key entries: the SonarQube plugin of note 013. Its CBOM of that note's probe (CycloneDX 1.6) has 39 entries of key material, each at the call that makes the key:
 
 - 36 are typed `secret-key`, key pairs included. The other three are a `public-key`, a `password` and a `salt`.
