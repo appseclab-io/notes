@@ -1,0 +1,63 @@
+== Versions
+Run on 28 Nov 2026, 15:28 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1
+
+== primitive
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-primitive.json primitive
+  18 cryptographic-asset, 15 npm in /app
+/out/cbom-primitive.json created successfully.
+source location, name, primitive (the field of the schema), cdx:crypto:primitive (the scanner's property), cdx:crypto:sourceType
+a-webcrypto-key-agreement.js:13:9	x25519	kdf	kdf, key-generation	js-ast:node:crypto.generateKeyPairSync, js-ast:webcrypto.deriveBits
+a-webcrypto-key-agreement.js:5:9	id-ecDH	kdf	kdf	js-ast:webcrypto.deriveBits, js-ast:webcrypto.deriveKey
+a-webcrypto-key-agreement.js:9:9	aes256-GCM	none	cipher, key-generation	js-ast:node:crypto.createCipheriv, js-ast:webcrypto.deriveKey:derived
+a-webcrypto-key-agreement.js:9:9	id-ecDH	kdf	kdf	js-ast:webcrypto.deriveBits, js-ast:webcrypto.deriveKey
+b-webcrypto-hkdf.js:5:9	hkdfWithSha256	kdf	kdf	js-ast:webcrypto.deriveBits
+b-webcrypto-hkdf.js:5:9	sha-256	hash	hash	js-ast:webcrypto.deriveBits:hash
+c-node-ecdh.js:5:15	id-ecDH	key-agree	key-agree	js-ast:node:crypto.createECDH
+d-jwt-hmac.js:5:9	hmacWithSHA256	signature	signature	js-ast:jsonwebtoken.sign:default
+d-jwt-hmac.js:9:9	hmacWithSHA384	signature	signature	js-ast:jsonwebtoken.sign
+e-jwt-signature.js:5:9	ecdsaWithSHA256	signature	signature	js-ast:jsonwebtoken.sign
+f-hmac.js:5:9	sha3-256	none	hmac	js-ast:node:crypto.createHmac
+g-ciphers.js:13:9	aes256-CBC	none	cipher	js-ast:node:crypto.createCipheriv
+g-ciphers.js:5:9	aes256-GCM	none	cipher, key-generation	js-ast:node:crypto.createCipheriv, js-ast:webcrypto.deriveKey:derived
+g-ciphers.js:9:9	chaCha20Poly1305	none	cipher	js-ast:node:crypto.createCipheriv
+h-key-pairs.js:10:12	ecPublicKey	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+h-key-pairs.js:5:16	x25519	kdf	kdf, key-generation	js-ast:node:crypto.generateKeyPairSync, js-ast:webcrypto.deriveBits
+h-key-pairs.js:6:17	ed25519	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+h-key-pairs.js:7:15	ml-kem-768	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+h-key-pairs.js:8:15	ml-dsa-65	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+h-key-pairs.js:9:13	rsa	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+i-sign-one-call.js:5:9	sha-512	signature	signature	js-ast:node:crypto.sign
+asset types: algorithm 18; with no primitive: 9 of 18; with cryptoFunctions: 0
+items of dependencies that name a cryptographic asset: 0
+schema check: schemaValid=true
+
+== key-origin
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-key-origin.json key-origin
+  15 npm, 5 cryptographic-asset in /app
+/out/cbom-key-origin.json created successfully.
+source location, name, primitive (the field of the schema), cdx:crypto:primitive (the scanner's property), cdx:crypto:sourceType
+generate.js:5:15	id-ecDH	key-agree	key-agree	js-ast:node:crypto.createECDH
+kem.js:4:14	ml-kem-768	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+load.js:8:15	id-ecDH	key-agree	key-agree	js-ast:node:crypto.createECDH
+one-call.js:4:14	x25519	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+sign.js:5:16	rsa	none	key-generation	js-ast:node:crypto.generateKeyPairSync
+sign.js:8:9	sha256WithRSAEncryption	signature	signature	js-ast:jsonwebtoken.sign
+asset types: algorithm 5; with no primitive: 3 of 5; with cryptoFunctions: 0
+items of dependencies that name a cryptographic asset: 0
+schema check: schemaValid=true
+$ load.js in the working file the scanner leaves (js-usages.slices.json)
+privateKey: defined by fs.readFileSync at line 5; then setPrivateKey at line 9
+ecdh: defined by crypto.createECDH at line 8; then setPrivateKey at line 9, computeSecret at line 10
+
+== key-origin, with the key entries of our trial (../../key-entries.mjs, not part of cdxgen)
+$ node key-entries.mjs key-origin cbom-key-origin.json cbom-key-origin-with-key-entries.json
+file	key made or loaded at	origin	origin at	names looked up	lifetime	points to	what the file does
+generate.js	generateKeys 6:2	generated	6:2	0	one call	id-ecDH (key-agree)	
+kem.js	generateKeyPairSync 4:14	generated	4:14	1	the process	ml-kem-768 (no primitive)	
+load.js	setPrivateKey 9:2	file	5:19	1	longer than the process	id-ecDH (key-agree)	
+one-call.js	generateKeyPairSync 4:14	generated	4:14	1	the process	x25519 (no primitive)	
+sign.js	generateKeyPairSync 5:16	generated	5:16	1	the process	rsa (no primitive) + sha256WithRSAEncryption (signature)	
+5 key entries added to the 20 components of the scanner; written to cbom-key-origin-with-key-entries.json
+schema check: schemaValid=true

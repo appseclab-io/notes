@@ -1,0 +1,142 @@
+[
+  {
+    "file": "01-ecdh-generate-per-call.js",
+    "use": "key agreement",
+    "origin": "generated",
+    "lifetime": "one call",
+    "what": "A new key pair inside the function, on every call"
+  },
+  {
+    "file": "02-ecdh-generate-at-load.js",
+    "use": "key agreement",
+    "origin": "generated",
+    "lifetime": "the process",
+    "what": "One key pair made when the module loads, used by every call"
+  },
+  {
+    "file": "03-ecdh-file.js",
+    "use": "key agreement",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "A private key read from disk when the module loads"
+  },
+  {
+    "file": "04-ecdh-file-inline.js",
+    "use": "key agreement",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "A private key read from disk inside the call that sets it"
+  },
+  {
+    "file": "05-ecdh-environment.js",
+    "use": "key agreement",
+    "origin": "environment",
+    "lifetime": "longer than the process",
+    "what": "A private key taken from an environment variable"
+  },
+  {
+    "file": "06-ecdh-in-the-source.js",
+    "use": "key agreement",
+    "origin": "source",
+    "lifetime": "longer than the process",
+    "what": "A private key written in the source. The value is made up for this file"
+  },
+  {
+    "file": "07-ecdh-argument.js",
+    "use": "key agreement",
+    "origin": "argument",
+    "lifetime": "not in the code",
+    "what": "A private key the caller passes in"
+  },
+  {
+    "file": "08-ecdh-other-file.js",
+    "use": "key agreement",
+    "origin": "file, read in another file of the app",
+    "lifetime": "longer than the process",
+    "what": "A private key that another file of the app reads from disk"
+  },
+  {
+    "file": "09-ecdh-function.js",
+    "use": "key agreement",
+    "origin": "file, read by a function of the same file",
+    "lifetime": "longer than the process",
+    "what": "A private key returned by a function of the same file, which reads it from disk"
+  },
+  {
+    "file": "10-ecdh-key-service.js",
+    "use": "key agreement",
+    "origin": "a service on the network",
+    "lifetime": "not in the code",
+    "what": "A private key fetched from a key service when the function runs"
+  },
+  {
+    "file": "11-keyobject-generate-per-call.js",
+    "use": "key agreement",
+    "origin": "generated",
+    "lifetime": "one call",
+    "what": "A new key pair object inside the function, on every call"
+  },
+  {
+    "file": "12-keyobject-file.js",
+    "use": "key agreement",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "A key object made from a PEM file when the module loads"
+  },
+  {
+    "file": "13-keyobject-argument.js",
+    "use": "key agreement",
+    "origin": "argument",
+    "lifetime": "not in the code",
+    "what": "Key objects the caller passes in"
+  },
+  {
+    "file": "14-x25519-generate-at-load.js",
+    "use": "key agreement",
+    "origin": "generated",
+    "lifetime": "the process",
+    "what": "One X25519 key pair made when the module loads, used by every call"
+  },
+  {
+    "file": "15-sign-generate-at-load.js",
+    "use": "signature",
+    "origin": "generated",
+    "lifetime": "the process",
+    "what": "A signing key pair made when the module loads: uses 3 and 6 of note 011"
+  },
+  {
+    "file": "16-sign-file.js",
+    "use": "signature",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "A signing key read from a PEM file when the module loads"
+  },
+  {
+    "file": "17-sign-environment.js",
+    "use": "signature",
+    "origin": "environment",
+    "lifetime": "longer than the process",
+    "what": "A signing key taken from an environment variable"
+  },
+  {
+    "file": "18-sign-node-file.js",
+    "use": "signature",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "Node's own signature, with a key object made from a PEM file"
+  },
+  {
+    "file": "19-webcrypto-generate-per-call.js",
+    "use": "key agreement",
+    "origin": "generated",
+    "lifetime": "one call",
+    "what": "WebCrypto: a new key pair inside the function, on every call"
+  },
+  {
+    "file": "20-webcrypto-file.js",
+    "use": "key agreement",
+    "origin": "file",
+    "lifetime": "longer than the process",
+    "what": "WebCrypto: a private key imported from a file when the function runs"
+  }
+]

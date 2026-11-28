@@ -1,0 +1,43 @@
+== Versions
+Run on 28 Nov 2026, 00:30 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+kernel 7.0.14-linuxkit, Node.js v26.12.1, Python 3.12.16
+
+== The four programs and the control, without tracing
+ephemeral here, ephemeral there, 5 sessions: 5 keys here, 5 keys there, 5 secrets
+ephemeral here, static there, 5 sessions: 5 keys here, 1 keys there, 5 secrets
+static here, ephemeral there, 5 sessions: 1 keys here, 5 keys there, 5 secrets
+static here, static there, 5 sessions: 1 keys here, 1 keys there, 1 secrets
+OpenSSL 3.5.9 29 Sep 2026 md5=9dd4e461268c8034f5c8564e155c67a6 sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881
+
+== The same five, traced
+$ tracebom --cmd "node /tmp/app/sessions.js ephemeral ephemeral /out/ran-ephemeral-ephemeral.txt" --write-paths /out --trace-crypto --crypto-probe-mode operations
+[cdxgen trace] detected safer-exec go binary: /opt/cdxgen/node_modules/.pnpm/@cdxgen+safer-exec-linux-arm64@1.3.0/node_modules/@cdxgen/safer-exec-linux-arm64/bin/safer-exec-rt
+safer-exec: trace-libraries: using precompiled helper -> /tmp/safer-exec-ld-audit/safer-exec-audit-1615480931/helper-2852546945.so
+SBOM written to /out/trace-ephemeral-ephemeral.json, 4 component(s)
+$ tracebom --cmd "node /tmp/app/sessions.js ephemeral static /out/ran-ephemeral-static.txt" --write-paths /out --trace-crypto --crypto-probe-mode operations
+[cdxgen trace] detected safer-exec go binary: /opt/cdxgen/node_modules/.pnpm/@cdxgen+safer-exec-linux-arm64@1.3.0/node_modules/@cdxgen/safer-exec-linux-arm64/bin/safer-exec-rt
+safer-exec: trace-libraries: using precompiled helper -> /tmp/safer-exec-ld-audit/safer-exec-audit-2021504748/helper-17455299.so
+SBOM written to /out/trace-ephemeral-static.json, 4 component(s)
+$ tracebom --cmd "node /tmp/app/sessions.js static ephemeral /out/ran-static-ephemeral.txt" --write-paths /out --trace-crypto --crypto-probe-mode operations
+[cdxgen trace] detected safer-exec go binary: /opt/cdxgen/node_modules/.pnpm/@cdxgen+safer-exec-linux-arm64@1.3.0/node_modules/@cdxgen/safer-exec-linux-arm64/bin/safer-exec-rt
+safer-exec: trace-libraries: using precompiled helper -> /tmp/safer-exec-ld-audit/safer-exec-audit-1003905536/helper-980389556.so
+SBOM written to /out/trace-static-ephemeral.json, 4 component(s)
+$ tracebom --cmd "node /tmp/app/sessions.js static static /out/ran-static-static.txt" --write-paths /out --trace-crypto --crypto-probe-mode operations
+[cdxgen trace] detected safer-exec go binary: /opt/cdxgen/node_modules/.pnpm/@cdxgen+safer-exec-linux-arm64@1.3.0/node_modules/@cdxgen/safer-exec-linux-arm64/bin/safer-exec-rt
+safer-exec: trace-libraries: using precompiled helper -> /tmp/safer-exec-ld-audit/safer-exec-audit-787463914/helper-2309901195.so
+SBOM written to /out/trace-static-static.json, 4 component(s)
+$ tracebom --cmd "python3 /tmp/app/control.py /out/ran-control-python.txt" --write-paths /out --trace-crypto --crypto-probe-mode operations
+[cdxgen trace] detected safer-exec go binary: /opt/cdxgen/node_modules/.pnpm/@cdxgen+safer-exec-linux-arm64@1.3.0/node_modules/@cdxgen/safer-exec-linux-arm64/bin/safer-exec-rt
+safer-exec: trace-libraries: using precompiled helper -> /tmp/safer-exec-ld-audit/safer-exec-audit-3623241139/helper-3626404299.so
+SBOM written to /out/trace-control-python.json, 4 component(s)
+
+== Probes compiled into the tracer
+uprobe/crypto_aes_dec uprobe/crypto_aes_enc uprobe/crypto_md5 uprobe/crypto_sha1 uprobe/crypto_sha224 uprobe/crypto_sha256 uprobe/crypto_sha384 uprobe/crypto_sha512 uprobe/format uprobe/gnutls_record_send uprobe/go_tls_conn_write uprobe/libc_read uprobe/SSL_CIPHER_get_bits uprobe/SSL_CIPHER_get_name uprobe/SSL_get_current_cipher uprobe/SSL_get_version uprobe/SSL_write uprobe/SSL_write_ex uretprobe/gnutls_cipher_suite_get_name uretprobe/libc_read uretprobe/SSL_CIPHER_get_bits uretprobe/SSL_CIPHER_get_name uretprobe/SSL_get_current_cipher uretprobe/SSL_get_version 
+
+== What each trace holds
+ephemeral-ephemeral: program reached its last line; 4 components (glibc, libatomic, libstdc++, libgcc), 0 cryptographic
+ephemeral-static: program reached its last line; 4 components (glibc, libatomic, libstdc++, libgcc), 0 cryptographic
+static-ephemeral: program reached its last line; 4 components (glibc, libatomic, libstdc++, libgcc), 0 cryptographic
+static-static: program reached its last line; 4 components (glibc, libatomic, libstdc++, libgcc), 0 cryptographic
+control-python: program reached its last line; 4 components (glibc, python3-libs, openssl-libs, zlib-ng-compat), 0 cryptographic

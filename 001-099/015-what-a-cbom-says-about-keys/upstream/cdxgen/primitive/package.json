@@ -1,0 +1,10 @@
+{
+  "name": "primitive-cases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cases for a report to cdxgen: what the primitive field says for nine kinds of call. Read by the scanner, never run",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "9.0.3"
+  }
+}

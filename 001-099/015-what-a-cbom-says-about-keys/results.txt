@@ -1,0 +1,332 @@
+
+== Versions
+Run on 28 Nov 2026, 15:26 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1
+Docker 29.9.3
+
+== 1. The app of note 011
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-app.json app
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+  16 npm, 6 cryptographic-asset in /app
+✔ Scanning 1 path  22 components  0.4s
+✔ Generating BOM  22 components  0.4s
+✔ Post-processing BOM  0.0s
+Creating reachables slice for /app. Please wait ...
+WARN: atom is limited to a 3.9 GiB heap, below the 7 GiB that slice computation is comfortable with. Slicing large projects may take a long time or run out of memory. Raise it with ATOM_MAX_HEAP (for example ATOM_MAX_HEAP=8g) on a host with more memory.
+Creating usages slice for /app. Please wait ...
+Callsites attribution: 9 records; 0 by purl, 2 by the ecosystem rule, 0 to the runtime, 7 unattributed.
+/out/cbom-app.json created successfully.
+✔ Validating BOM  valid (js)  0.0s
+$ entries of cbom-app.json: source location, name, type, primitive, the scanner's own label
+app.js:14:17	aes256-GCM	algorithm	no primitive	cipher
+app.js:19:16	rsa	algorithm	no primitive	key-generation
+app.js:23:15	id-ecDH	algorithm	key-agree	key-agree
+app.js:30:9	sha-1	algorithm	hash	hash
+app.js:35:9	sha256WithRSAEncryption	algorithm	signature	signature
+app.js:8:9	md5	algorithm	hash	hash
+asset types: algorithm 6; entries with no primitive: 2 of 6
+
+== 2. The 32 calls of note 011's probe
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-probe.json probe
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+  19 cryptographic-asset, 15 npm in /app
+✔ Scanning 1 path  34 components  0.4s
+✔ Generating BOM  34 components  0.4s
+✔ Post-processing BOM  0.0s
+Creating reachables slice for /app. Please wait ...
+WARN: atom is limited to a 3.9 GiB heap, below the 7 GiB that slice computation is comfortable with. Slicing large projects may take a long time or run out of memory. Raise it with ATOM_MAX_HEAP (for example ATOM_MAX_HEAP=8g) on a host with more memory.
+Creating usages slice for /app. Please wait ...
+Callsites attribution: 32 records; 0 by purl, 3 by the ecosystem rule, 0 to the runtime, 29 unattributed.
+/out/cbom-probe.json created successfully.
+✔ Validating BOM  valid (js)  0.0s
+$ entries of cbom-probe.json: source location, name, type, primitive, the scanner's own label
+probe.js:13:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:14:2	sha-512	algorithm	hash	hash
+probe.js:15:2	sha3-256	algorithm	hash	hash
+probe.js:18:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:20:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:21:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:22:2	scrypt	algorithm	kdf	kdf
+probe.js:24:2	aes256-GCM	algorithm	no primitive	cipher
+probe.js:25:2	aes256-GCM	algorithm	no primitive	cipher
+probe.js:26:2	aes256-GCM	algorithm	no primitive	cipher
+probe.js:27:2	aes256-CBC	algorithm	no primitive	cipher
+probe.js:28:2	chaCha20Poly1305	algorithm	no primitive	cipher
+probe.js:30:2	sha256WithRSAEncryption	algorithm	signature	signature
+probe.js:31:2	sha256WithRSAEncryption	algorithm	signature	signature
+probe.js:32:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:34:2	rsa	algorithm	no primitive	key-generation
+probe.js:35:2	ecPublicKey	algorithm	no primitive	key-generation
+probe.js:36:2	ed25519	algorithm	no primitive	key-generation
+probe.js:37:2	x25519	algorithm	no primitive	key-generation
+probe.js:38:2	ml-kem-768	algorithm	no primitive	key-generation
+probe.js:39:2	ml-dsa-65	algorithm	no primitive	key-generation
+probe.js:40:2	id-ecDH	algorithm	key-agree	key-agree
+probe.js:43:2	sha-256	algorithm	hash	hash, hmac, kdf, signature
+probe.js:45:2	ecPublicKey	algorithm	no primitive	key-generation
+probe.js:47:2	ecdsaWithSHA256	algorithm	signature	signature
+probe.js:48:2	hmacWithSHA256	algorithm	signature	signature
+probe.js:49:2	sha256WithRSAEncryption	algorithm	signature	signature
+probe.js:9:23	sha-384	algorithm	hash	hash
+asset types: algorithm 19; entries with no primitive: 10 of 19
+
+== 3. Twenty ways a private key gets its value
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-keys.json keys
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+  15 npm, 8 cryptographic-asset in /app
+✔ Scanning 1 path  23 components  0.4s
+✔ Generating BOM  23 components  0.4s
+✔ Post-processing BOM  0.0s
+Creating reachables slice for /app. Please wait ...
+WARN: atom is limited to a 3.9 GiB heap, below the 7 GiB that slice computation is comfortable with. Slicing large projects may take a long time or run out of memory. Raise it with ATOM_MAX_HEAP (for example ATOM_MAX_HEAP=8g) on a host with more memory.
+Creating usages slice for /app. Please wait ...
+Callsites attribution: 35 records; 0 by purl, 3 by the ecosystem rule, 0 to the runtime, 32 unattributed.
+/out/cbom-keys.json created successfully.
+✔ Validating BOM  valid (js)  0.0s
+$ entries of cbom-keys.json: source location, name, type, primitive, the scanner's own label
+01-ecdh-generate-per-call.js:5:15	id-ecDH	algorithm	key-agree	key-agree
+02-ecdh-generate-at-load.js:4:13	id-ecDH	algorithm	key-agree	key-agree
+03-ecdh-file.js:8:15	id-ecDH	algorithm	key-agree	key-agree
+04-ecdh-file-inline.js:6:15	id-ecDH	algorithm	key-agree	key-agree
+05-ecdh-environment.js:5:15	id-ecDH	algorithm	key-agree	key-agree
+06-ecdh-in-the-source.js:5:15	id-ecDH	algorithm	key-agree	key-agree
+07-ecdh-argument.js:5:15	id-ecDH	algorithm	key-agree	key-agree
+08-ecdh-other-file.js:6:15	id-ecDH	algorithm	key-agree	key-agree
+09-ecdh-function.js:10:15	id-ecDH	algorithm	key-agree	key-agree
+10-ecdh-key-service.js:7:15	id-ecDH	algorithm	key-agree	key-agree
+11-keyobject-generate-per-call.js:5:25	ecPublicKey	algorithm	no primitive	key-generation
+14-x25519-generate-at-load.js:4:14	x25519	algorithm	no primitive	key-generation
+15-sign-generate-at-load.js:5:16	rsa	algorithm	no primitive	key-generation
+15-sign-generate-at-load.js:8:9	sha256WithRSAEncryption	algorithm	signature	signature
+16-sign-file.js:8:9	sha256WithRSAEncryption	algorithm	signature	signature
+17-sign-environment.js:5:9	sha256WithRSAEncryption	algorithm	signature	signature
+18-sign-node-file.js:8:9	sha-256	algorithm	signature	signature
+19-webcrypto-generate-per-call.js:5:22	id-ecDH	algorithm	no primitive	key-generation, key-management
+19-webcrypto-generate-per-call.js:6:9	id-ecDH	algorithm	kdf	kdf
+20-webcrypto-file.js:7:27	id-ecDH	algorithm	no primitive	key-generation, key-management
+20-webcrypto-file.js:8:9	id-ecDH	algorithm	kdf	kdf
+asset types: algorithm 8; entries with no primitive: 4 of 8
+$ case 03 in the working file the scanner leaves (js-usages.slices.json)
+privateKey: defined by fs.readFileSync at line 5; then setPrivateKey at line 9
+ecdh: defined by crypto.createECDH at line 8; then setPrivateKey at line 9, computeSecret at line 10
+
+== 4. The same twenty with the image's cbom shortcut
+$ cbom --no-include-formulation --spec-version 1.7 -o cbom-keys-deep.json keys
+  15 npm, 8 cryptographic-asset in /app
+/out/cbom-keys-deep.json created successfully.
+asset types: algorithm 8
+
+== 5. The two clocks, read from the primitive field
+$ node clocks.mjs cases.json cbom-keys.json
+file	what the file does	on its clock	entries of the scanner
+01-ecdh-generate-per-call.js	key agreement	yes	id-ecDH (key-agree)
+02-ecdh-generate-at-load.js	key agreement	yes	id-ecDH (key-agree)
+03-ecdh-file.js	key agreement	yes	id-ecDH (key-agree)
+04-ecdh-file-inline.js	key agreement	yes	id-ecDH (key-agree)
+05-ecdh-environment.js	key agreement	yes	id-ecDH (key-agree)
+06-ecdh-in-the-source.js	key agreement	yes	id-ecDH (key-agree)
+07-ecdh-argument.js	key agreement	yes	id-ecDH (key-agree)
+08-ecdh-other-file.js	key agreement	yes	id-ecDH (key-agree)
+09-ecdh-function.js	key agreement	yes	id-ecDH (key-agree)
+10-ecdh-key-service.js	key agreement	yes	id-ecDH (key-agree)
+11-keyobject-generate-per-call.js	key agreement	no	ecPublicKey (no primitive)
+12-keyobject-file.js	key agreement	no	no entry
+13-keyobject-argument.js	key agreement	no	no entry
+14-x25519-generate-at-load.js	key agreement	no	x25519 (no primitive)
+15-sign-generate-at-load.js	signature	yes	rsa (no primitive), sha256WithRSAEncryption (signature)
+16-sign-file.js	signature	yes	sha256WithRSAEncryption (signature)
+17-sign-environment.js	signature	yes	sha256WithRSAEncryption (signature)
+18-sign-node-file.js	signature	yes	sha-256 (signature)
+19-webcrypto-generate-per-call.js	key agreement	no	id-ecDH (kdf), id-ecDH (no primitive)
+20-webcrypto-file.js	key agreement	no	id-ecDH (kdf), id-ecDH (no primitive)
+key agreement: 10 of 16 on its clock
+signature: 4 of 4 on its clock
+
+== 6. Our trial: one key entry per key, on the 20 cases
+$ node key-entries.mjs keys cbom-keys.json cbom-keys-with-key-entries.json cases.json
+file	key made or loaded at	origin	origin at	names looked up	lifetime	points to	what the file does
+01-ecdh-generate-per-call.js	generateKeys 6:2	generated	6:2	0	one call	id-ecDH (key-agree)	generated | one call
+02-ecdh-generate-at-load.js	generateKeys 5:0	generated	5:0	0	the process	id-ecDH (key-agree)	generated | the process
+03-ecdh-file.js	setPrivateKey 9:2	file	5:19	1	longer than the process	id-ecDH (key-agree)	file | longer than the process
+04-ecdh-file-inline.js	setPrivateKey 7:2	file	7:21	0	longer than the process	id-ecDH (key-agree)	file | longer than the process
+05-ecdh-environment.js	setPrivateKey 6:2	environment	6:21	0	longer than the process	id-ecDH (key-agree)	environment | longer than the process
+06-ecdh-in-the-source.js	setPrivateKey 6:2	source	6:21	0	longer than the process	id-ecDH (key-agree)	source | longer than the process
+07-ecdh-argument.js	setPrivateKey 6:2	argument	4:15	1	not in the code	id-ecDH (key-agree)	argument | not in the code
+08-ecdh-other-file.js	setPrivateKey 7:2	other-file	2:23	1	longer than the process	id-ecDH (key-agree)	file, read in another file of the app | longer than the process
+09-ecdh-function.js	setPrivateKey 11:2	file	6:9	1 (one is a function)	longer than the process	id-ecDH (key-agree)	file, read by a function of the same file | longer than the process
+10-ecdh-key-service.js	setPrivateKey 8:2	network	5:25	2	not in the code	id-ecDH (key-agree)	a service on the network | not in the code
+11-keyobject-generate-per-call.js	generateKeyPairSync 5:25	generated	5:25	1	one call	ecPublicKey (no primitive)	generated | one call
+12-keyobject-file.js	createPrivateKey 5:19	file	5:43	1	longer than the process	nothing	file | longer than the process
+13-keyobject-argument.js	diffieHellman 5:9	argument	4:15	1	not in the code	nothing	argument | not in the code
+14-x25519-generate-at-load.js	generateKeyPairSync 4:14	generated	4:14	1	the process	x25519 (no primitive)	generated | the process
+15-sign-generate-at-load.js	generateKeyPairSync 5:16	generated	5:16	1	the process	rsa (no primitive) + sha256WithRSAEncryption (signature)	generated | the process
+16-sign-file.js	sign 8:9	file	5:19	1	longer than the process	sha256WithRSAEncryption (signature)	file | longer than the process
+17-sign-environment.js	sign 5:9	environment	5:36	0	longer than the process	sha256WithRSAEncryption (signature)	environment | longer than the process
+18-sign-node-file.js	createPrivateKey 5:19	file	5:43	1	longer than the process	sha-256 (signature)	file | longer than the process
+19-webcrypto-generate-per-call.js	generateKey 5:22	generated	5:22	1	one call	id-ecDH (no primitive) + id-ecDH (kdf)	generated | one call
+20-webcrypto-file.js	importKey 7:27	file	6:14	2	longer than the process	id-ecDH (no primitive) + id-ecDH (kdf)	file | longer than the process
+20 key entries added to the 23 components of the scanner; written to cbom-keys-with-key-entries.json
+
+== 7. Our trial on the app of note 011, with the other side's key
+$ node key-entries.mjs /app cbom-app.json cbom-app-with-key-entries.json --peers
+file	key made or loaded at	origin	origin at	names looked up	lifetime	points to	what the file does
+app.js	generateKeys 24:2	generated	24:2	0	one call	id-ecDH (key-agree)	
+app.js	generateKeyPairSync 19:16	generated	19:16	1	the process	rsa (no primitive) + sha256WithRSAEncryption (signature)	
+
+file	agreement at	this side	other side	shape
+app.js	createECDH 23:15	generated, one call	argument, not in the code	ephemeral-unknown
+3 key entries added to the 22 components of the scanner; written to cbom-app-with-key-entries.json
+
+== 8. Four pairs of keys
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-pairs.json pairs
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+  1 cryptographic-asset in /app
+✔ Scanning 1 path  1 component  0.3s
+✔ Generating BOM  1 components  0.3s
+✔ Post-processing BOM  0.0s
+Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language.
+✔ Validating BOM  valid (js)  0.0s
+$ entries of cbom-pairs.json: source location, name, type, primitive, the scanner's own label
+ephemeral-static.js:8:15	id-ecDH	algorithm	key-agree	key-agree
+ephemeral-unknown.js:5:15	id-ecDH	algorithm	key-agree	key-agree
+static-static.js:9:15	id-ecDH	algorithm	key-agree	key-agree
+static-unknown.js:8:15	id-ecDH	algorithm	key-agree	key-agree
+asset types: algorithm 1; entries with no primitive: 0 of 1
+$ node key-entries.mjs pairs cbom-pairs.json cbom-pairs-with-key-entries.json --peers
+file	key made or loaded at	origin	origin at	names looked up	lifetime	points to	what the file does
+ephemeral-static.js	generateKeys 9:23	generated	9:23	0	one call	id-ecDH (key-agree)	
+ephemeral-unknown.js	generateKeys 6:2	generated	6:2	0	one call	id-ecDH (key-agree)	
+static-static.js	setPrivateKey 10:2	file	5:19	1	longer than the process	id-ecDH (key-agree)	
+static-unknown.js	setPrivateKey 9:2	file	5:19	1	longer than the process	id-ecDH (key-agree)	
+
+file	agreement at	this side	other side	shape
+ephemeral-static.js	createECDH 8:15	generated, one call	file, longer than the process	ephemeral-static
+ephemeral-unknown.js	createECDH 5:15	generated, one call	argument, not in the code	ephemeral-unknown
+static-static.js	createECDH 9:15	file, longer than the process	file, longer than the process	static-static
+static-unknown.js	createECDH 8:15	file, longer than the process	argument, not in the code	static-unknown
+8 key entries added to the 1 components of the scanner; written to cbom-pairs-with-key-entries.json
+
+== 9. Control: the origin written as a field of the key entry
+20 key entries added to the 23 components of the scanner; written to control-origin-as-field.json
+
+== 10. Schema check of every file
+cbom-app.json: schemaValid=true
+cbom-probe.json: schemaValid=true
+cbom-keys.json: schemaValid=true
+cbom-pairs.json: schemaValid=true
+cbom-keys-with-key-entries.json: schemaValid=true
+cbom-app-with-key-entries.json: schemaValid=true
+cbom-pairs-with-key-entries.json: schemaValid=true
+control-origin-as-field.json: schemaValid=false
+
+== 11. ECDH and ML-KEM, run and then scanned
+$ node migration/run.js
+file	messages	bytes sent	both sides agree	same secret next session	an outsider
+ecdh-ephemeral.js	2	130	yes	no	no long-lived key on either side: there is nobody to pass for
+mlkem-ephemeral.js	2	2294	yes	no	no long-lived key on either side: there is nobody to pass for
+ecdh-static-static.js	0	0	yes	yes	does not get the secret
+mlkem-static.js	1	1088	yes	no	shares a secret with Bob, who cannot tell the sender
+Node.js v26.12.1, OpenSSL 3.5.9
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-migration.json migration
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+  2 cryptographic-asset in /app
+✔ Scanning 1 path  2 components  0.3s
+✔ Generating BOM  2 components  0.3s
+✔ Post-processing BOM  0.0s
+Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language.
+✔ Validating BOM  valid (js)  0.0s
+$ entries of cbom-migration.json: source location, name, type, primitive, the scanner's own label
+ecdh-ephemeral.js:6:16	id-ecDH	algorithm	key-agree	key-agree
+ecdh-ephemeral.js:7:14	id-ecDH	algorithm	key-agree	key-agree
+ecdh-static-static.js:23:18	id-ecDH	algorithm	key-agree	key-agree
+ecdh-static-static.js:7:14	id-ecDH	algorithm	key-agree	key-agree
+ecdh-static-static.js:9:12	id-ecDH	algorithm	key-agree	key-agree
+mlkem-ephemeral.js:6:16	ml-kem-768	algorithm	no primitive	key-generation
+mlkem-static.js:6:12	ml-kem-768	algorithm	no primitive	key-generation
+asset types: algorithm 2; entries with no primitive: 1 of 2
+cbom-migration.json: schemaValid=true
+
+== 12. The key entries of a Java scanner: the plugin's file from note 013
+CycloneDX 1.6, 81 components: algorithm 40, protocol 2, related-crypto-material 39
+types of the key material: password 1, public-key 1, salt 1, secret-key 36
+fields filled: size + type in 9, type in 30
+links in dependencies, from the type of one entry to the type of the entry it depends on:
+  algorithm -> algorithm: 13
+  algorithm -> related-crypto-material: 3
+  protocol -> protocol: 1
+  related-crypto-material -> algorithm: 37
+  related-crypto-material -> related-crypto-material: 1
+  the scanned project -> algorithm: 2
+one of them, as written:
+{"name":"key","cryptoProperties":{"assetType":"related-crypto-material","relatedCryptoMaterialProperties":{"type":"secret-key","size":3072}},"occurrence":{"location":"Jca.java","line":219,"additionalContext":"java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"}}

@@ -1,0 +1,10 @@
+{
+  "name": "key-origin-probe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab for AppSecLab note 015: 20 ways a private key gets its value in Node.js, read by a CBOM generator and never run",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "9.0.3"
+  }
+}

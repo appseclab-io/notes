@@ -1,0 +1,10 @@
+{
+  "name": "key-origin-cases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cases for a report to cdxgen: five keys and the calls that use them. Read by the scanner, never run",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "9.0.3"
+  }
+}

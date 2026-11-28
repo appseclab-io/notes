@@ -20,6 +20,7 @@ Each folder has its own README with what it needs and the command to run it. The
 
 - Most labs run only on your own machine, against targets they create there. Two reach out, as their notes did: 004 loads the home page of 19 public sites once, and 007 makes a TLS handshake with each host you name. Point 007 only at hosts you own.
 - Some folders hold code or a dependency list that is vulnerable on purpose, because that is what the note measures. It is there to be read and scanned, not installed or deployed.
+- One lab, 015, has a step that starts a container with `--privileged`, running as root, so that a tracer can attach its probes. That step is a script of its own (`runtime/trace.sh`); the rest of the lab runs without it.
 
 ## Credits
 
