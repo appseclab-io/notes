@@ -13,7 +13,7 @@ What the lab of note 015 found in cdxgen 13.9.0 that is worth telling the projec
 | `cbom-primitive.json`, `cbom-key-origin.json` | The CBOMs cdxgen 13.9.0 wrote |
 | `cbom-key-origin-with-key-entries.json` | The second one with the key entries of `../../key-entries.mjs` added |
 | `issue-1-primitive.md` | The first report: the `primitive` field. Posted as [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917); the title and the body as posted |
-| `issue-2-key-entries.md` | The second report: a key entry at the call that generates or loads a key. A draft: the title and the body to paste |
+| `issue-2-key-entries.md` | The second report: a key entry at the call that generates or loads a key. Posted as [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918); the title and the body as posted |
 
 Nothing here is installed or started. The scanner reads the files.
 
@@ -49,12 +49,12 @@ The reports are written with that in mind. The first one separates a value that 
 
 ## Status
 
-Both reports were written on 28 November 2026.
+Both reports were written and posted on 28 November 2026.
 
-- The first was posted that day as [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917), with the text of `issue-1-primitive.md`.
-- The second is a draft, not posted. Posting is the founder's step, from his GitHub account.
+- The first is [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917), with the text of `issue-1-primitive.md`.
+- The second is [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918), with the text of `issue-2-key-entries.md`.
 - The project's guide sends bugs and feature requests to issues and asks that material use of AI be disclosed, with a level. Both texts end with an "AI use" section, level `ai-copilot`, as issue 4896 did. The repository accepts blank issues and has no bug template.
 - On 28 November 2026 the tracker had no issue on these points (searched: `deriveBits`, `HS256 primitive`, `hmacWithSHA256`, `cryptoFunctions`, `key-generation primitive`, `related-crypto-material`, `relatedCryptographicAssets`, `ephemeral static key`, `key origin CBOM`), and `lib/inventory/analyzer.js` on `master` was the same file as at tag v13.9.0.
 - Both have a "Write-up" section before "AI use", with the link to note 015, as issue 4896 had for note 011.
-- The second draft credits "a reader" for the idea. The name goes there when the reader agrees to be named.
+- The second report credits "a reader" for the idea. The name goes there, by an edit of the issue, when the reader agrees to be named.
 - Not in the reports: the traced runs of the lab. The control recorded nothing there either, so that result needs one more run to say what it shows.

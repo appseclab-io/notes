@@ -1,12 +1,12 @@
 <!--
-Draft, not posted. For https://github.com/cdxgen/cdxgen/issues/new (blank issue; the project's guide sends feature
-requests to issues).
+Posted on 28 Nov 2026 as https://github.com/cdxgen/cdxgen/issues/4918. The title and the body below the line are
+the issue as posted.
 Every entry quoted below comes from results.txt of this folder (scan of 28 Nov 2026, cdxgen 13.9.0). The count on
 twenty cases and the refused origin field come from ../../results.txt.
-Before posting: the second paragraph credits "a reader". Put the reader's name and link there once they agree
-to be named. The project credits ideas with a Helped-by line when it merges work that builds on them.
-Title and body below the line. The body ends with a "Write-up" section that links to note 015, as issue 4896 did
-for note 011 and issue 4917, the first report of this folder, does for this note.
+The second paragraph credits "a reader". The reader's name and link go there, by an edit of the issue, once they
+agree to be named. The project credits ideas with a Helped-by line when it merges work that builds on them.
+The body ends with a "Write-up" section that links to note 015, as issue 4896 did for note 011 and issue 4917, the
+first report of this folder, does for this note.
 -->
 
 **Title:** CBOM (JS): a key entry (`related-crypto-material`) at the call that generates or loads a key

@@ -24,7 +24,7 @@ Note 011 gave a CBOM generator, cdxgen, a Node.js app with eight uses of cryptog
 | `runtime/control.py` | The control of the trace: MD5 and SHA-256 through the OpenSSL library that Python loads |
 | `runtime/trace.sh`, `results-runtime.txt` | The traced runs, and our run of them |
 | `traces/` | The five files the tracer wrote, and five empty files, one per program that reached its last line |
-| `upstream/cdxgen/` | What is worth telling the project, reduced to 14 small files, their scan, and the two reports written from it: the first is [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917), the second a draft. Its own README says how to run it |
+| `upstream/cdxgen/` | What is worth telling the project, reduced to 14 small files, their scan, and the two reports written from it: [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917) and [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918). Its own README says how to run it |
 
 Nothing in `keys/` or `pairs/` is installed or started: the scanner reads the files, and paths such as `/etc/app/ecdh.key` exist nowhere. The files of `migration/` and `runtime/` do run, inside the container, with the network off.
 
@@ -211,6 +211,8 @@ Yes to both, with the origin as a property. The trial adds one entry per key, at
 The three files with these entries pass the 1.7 schema check of the image's validator (`schemaValid=true`). 18 of the 20 keys point to at least one entry of the scanner. The two that point to nothing are cases 12 and 13, where the scanner wrote no entry to point to.
 
 In the app of note 011 the trial writes one key for the RSA pair of use 3. It points to two entries: `rsa`, from the line that generates the pair, and `sha256WithRSAEncryption`, from the line of use 6 that signs with it. That is the link the scanner's file does not have.
+
+The key entry at the call was sent to the project on 28 November 2026 as a feature request, [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918), with five small files and the output of the trial on them. The files behind that request are in `upstream/cdxgen/`.
 
 A scanner that already writes key entries: the SonarQube plugin of note 013. Its CBOM of that note's probe (CycloneDX 1.6) has 39 entries of key material, each at the call that makes the key:
 
