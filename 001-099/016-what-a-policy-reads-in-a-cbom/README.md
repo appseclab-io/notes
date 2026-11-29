@@ -17,7 +17,7 @@ Note 015 gave a CBOM generator, cdxgen 13.9.0, small files that use cryptography
 | `inputs/manifest.tsv` | One line per entry: the call it comes from, its label, and the verdict that follows from its algorithm |
 | `tables.py` | Prints the tables of `results.txt` from the answers |
 | `frontend-local.mjs` | Runs the local check of the CBOMkit frontend under Node.js |
-| `upstream/cbomkit/` | What is CBOMkit's own in this test, reduced to eight small files, their run, and the two reports drafted from it. Its own README says how to run it |
+| `upstream/cbomkit/` | What is CBOMkit's own in this test, reduced to eight small files, their run, and the two reports written from it: [CBOMkit issue 387](https://github.com/cbomkit/cbomkit/issues/387) and [CBOMkit issue 388](https://github.com/cbomkit/cbomkit/issues/388). Its own README says how to run it |
 
 No file of CBOMkit is copied here. The policy and the frontend's check are read from a clone of the project, at two fixed commits: release 2.3.0 (`feace38c`, 9 September 2026) and `main` (`b1bef145`, 20 November 2026).
 
@@ -90,6 +90,8 @@ The check asks every component for its `cryptoProperties`, and a cdxgen CBOM als
 
 The other two checks read the files as written. The frontend's local check skips what is not a `cryptographic-asset` and gives every entry the level the backend gives it: 0 of 18 and 0 of 8 differ. With the policy on a policy server, the backend answers HTTP 200 for both files.
 
+The failure was reported to the project on 29 November 2026, as [CBOMkit issue 387](https://github.com/cbomkit/cbomkit/issues/387). The files behind that report are in `upstream/cbomkit/`.
+
 ### An entry with no `primitive`
 
 The backend's own check and the frontend say Unknown, with the message `The asset primitive was not set, which does not allow further categorization`. The sample policy says nothing: no rule produces a finding. Step 4 of `results.txt` shows why, on an RSA entry with an empty `algorithmProperties`:
@@ -114,6 +116,8 @@ For the whole file the two paths then part. One component per file, sent to the 
 
 The project's README describes the first row: a component that matches no rule gets no finding and is shown as unknown, and a CBOM with no finding is taken as quantum-safe. [Issue 342](https://github.com/cbomkit/cbomkit/issues/342) of the project asks to change that. The third row is issue 378 again, this time through the product.
 
+The missing finding was reported the same day, as [CBOMkit issue 388](https://github.com/cbomkit/cbomkit/issues/388). Its files are in `upstream/cbomkit/` too.
+
 ### Does the right label fix it?
 
 `inputs/twin/` holds the 18 entries whose label is empty or says something else, each with the `primitive` its algorithm has: `key-agree` for ECDH and X25519, `mac` for the HMACs, `pke` for the RSA pair, `signature` for the EC, Ed25519 and ML-DSA pairs, `kem` for ML-KEM, `ae` and `block-cipher` for the ciphers.
@@ -135,7 +139,7 @@ Read on 29 November 2026: the 386 issues and pull requests of `cbomkit/cbomkit`,
 - [Issue 380](https://github.com/cbomkit/cbomkit/issues/380), open: post-quantum names with a parameter set come out as quantum-vulnerable in the policy. A comment of 10 November 2026 adds the path through the list of OIDs. Pull request 382 is open.
 - [Issue 342](https://github.com/cbomkit/cbomkit/issues/342), open, with pull request 375: a result with no findings should not read as quantum-safe.
 - [Issue 260](https://github.com/cbomkit/cbomkit/issues/260), closed in August 2025: the same request failed with a `NullPointerException` when the CBOM had no list of components.
-- No issue on an entry whose `primitive` is missing or says something else, and none on a component without `cryptoProperties`.
+- Before our two reports, no issue on an entry whose `primitive` is missing or says something else, and none on a component without `cryptoProperties`.
 
 ## Limits
 

@@ -10,8 +10,8 @@ The rest of what the lab measured starts in the generator: an entry labelled `kd
 | --- | --- |
 | `inputs/` | Eight CBOMs of one or two components, written by hand in CycloneDX 1.6 |
 | `run.sh`, `results.txt` | The eight files given to the backend's own check, to the sample policy alone, to the backend with the sample policy, and to the frontend's local check; and our run |
-| `issue-1-component-without-crypto-properties.md` | The first report: the backend's own check answers HTTP 500 for a CBOM that has a component without `cryptoProperties`. A draft, not posted |
-| `issue-2-no-primitive-no-finding.md` | The second report: the sample policy gives no finding to an algorithm with no `primitive`, where the backend's own check says Unknown. A draft, not posted |
+| `issue-1-component-without-crypto-properties.md` | The first report: the backend's own check answers HTTP 500 for a CBOM that has a component without `cryptoProperties`. Posted as [CBOMkit issue 387](https://github.com/cbomkit/cbomkit/issues/387); the title and the body as posted |
+| `issue-2-no-primitive-no-finding.md` | The second report: the sample policy gives no finding to an algorithm with no `primitive`, where the backend's own check says Unknown. Posted as [CBOMkit issue 388](https://github.com/cbomkit/cbomkit/issues/388); the title and the body as posted |
 
 ## Run it
 
@@ -49,9 +49,12 @@ The reports are written with that in mind. The first names a failure no issue na
 
 ## Status
 
-Both reports are drafts of 29 November 2026. Nothing was posted.
+Both reports were written and posted on 29 November 2026.
+
+- The first is [CBOMkit issue 387](https://github.com/cbomkit/cbomkit/issues/387), with the text of `issue-1-component-without-crypto-properties.md`.
+- The second is [CBOMkit issue 388](https://github.com/cbomkit/cbomkit/issues/388), with the text of `issue-2-no-primitive-no-finding.md`.
 
 - The repository has no issue template and no rule on the use of AI. Both texts end with an "AI use" section, as the report to the same organization did ([sonar-cryptography issue 576](https://github.com/cbomkit/sonar-cryptography/issues/576)).
 - Neither is a security report: the first is an unhandled error that leaves the backend running and shows no detail, as issue 260 was; the second is the behaviour issue 342 discusses in public.
-- On 29 November 2026 the tracker had no issue on either point, and `main` was at b1bef14, where the files of the backend's own check are the same as at tag 2.3.0. A build of `main` was not run.
+- Before they were posted, the tracker had no issue on either point, and `main` was at b1bef14, where the files of the backend's own check are the same as at tag 2.3.0. A build of `main` was not run.
 - Both end with a link to this lab and one to note 016, published on 29 November 2026.

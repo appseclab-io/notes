@@ -1,6 +1,6 @@
 <!--
-Not posted. Draft of 29 Nov 2026, for https://github.com/cbomkit/cbomkit/issues (the repository has no issue
-template).
+Posted on 29 Nov 2026 (02:48 UTC) as https://github.com/cbomkit/cbomkit/issues/387 by the founder.
+The repository has no issue template.
 Every answer quoted below is in results.txt of this folder (run of 29 Nov 2026, UTC, on CBOMkit 2.3.0).
 The sources were read at tag 2.3.0 (feace38) and compared with main at b1bef14 on 29 Nov 2026 (UTC): between the
 two, no file under src/main/java/com/ibm/infrastructure/compliance differs. A build of main was not run.
@@ -9,7 +9,7 @@ NullPointerException, getAlgorithmProperties, cryptoProperties, "library compone
 issue 260 (closed), the same request failing on a null list of components; pull request 375 (open), which adds a
 null filter on these lines as part of a larger change.
 The body ends with a link to the lab and one to note 016, published on 29 Nov 2026.
-Title and body below the line.
+Title and body below the line, as posted.
 -->
 
 **Title:** Compliance check answers HTTP 500 for a CBOM that has a component without `cryptoProperties`

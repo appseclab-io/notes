@@ -1,6 +1,6 @@
 <!--
-Not posted. Draft of 29 Nov 2026, for https://github.com/cbomkit/cbomkit/issues (the repository has no issue
-template).
+Posted on 29 Nov 2026 (02:48 UTC) as https://github.com/cbomkit/cbomkit/issues/388 by the founder.
+The repository has no issue template.
 Every answer quoted below is in results.txt of this folder (run of 29 Nov 2026, UTC): the policy of tag
 2.3.0 (feace38) and of main at b1bef14 on Open Policy Agent 1.15.1, and the backend of release 2.3.0 with and
 without a policy server. The count of 13 in 26 is in ../../results.txt.
@@ -11,7 +11,7 @@ named in the body: issue 342 and pull request 375 (what an empty list of finding
 Pull request 375 adds is_algorithm(component) to the rule this report is about. Run by hand on 29 Nov 2026 with the
 policy of its head (4dff3af), rsa-no-primitive.json still gets []; that run is not in results.txt.
 The body ends with a link to the lab and one to note 016, published on 29 Nov 2026.
-Title and body below the line.
+Title and body below the line, as posted.
 -->
 
 **Title:** `quantum_safe.rego`: an algorithm with no `primitive` gets no finding, where the internal service says Unknown
