@@ -1,0 +1,27 @@
+cbom	n	name	primitive	oid	bom-ref	source	file	twin	right_primitive	right_verdict
+cbom-primitive	01	aes256-CBC		2.16.840.1.101.3.4.1.42	crypto/algorithm/aes256-CBC@2.16.840.1.101.3.4.1.42	node:crypto.createCipheriv	01-aes256-CBC-none	01-aes256-CBC-none--block-cipher	block-cipher	NA
+cbom-primitive	02	aes256-GCM		2.16.840.1.101.3.4.1.46	crypto/algorithm/aes256-GCM@2.16.840.1.101.3.4.1.46	node:crypto.createCipheriv; webcrypto.deriveKey:derived	02-aes256-GCM-none	02-aes256-GCM-none--ae	ae	NA
+cbom-primitive	03	chaCha20Poly1305		1.2.840.113549.1.9.16.3.18	crypto/algorithm/chaCha20Poly1305@1.2.840.113549.1.9.16.3.18	node:crypto.createCipheriv	03-chaCha20Poly1305-none	03-chaCha20Poly1305-none--ae	ae	NA
+cbom-primitive	04	ecPublicKey		1.2.840.10045.2.1	crypto/algorithm/ecPublicKey@1.2.840.10045.2.1-prime256v1	node:crypto.generateKeyPairSync	04-ecPublicKey-none	04-ecPublicKey-none--signature	signature	quantum-vulnerable
+cbom-primitive	05	ecdsaWithSHA256	signature	1.2.840.10045.4.3.2	crypto/algorithm/ecdsaWithSHA256@1.2.840.10045.4.3.2	jsonwebtoken.sign	05-ecdsaWithSHA256-signature		signature	quantum-vulnerable
+cbom-primitive	06	ed25519		1.3.101.112	crypto/algorithm/ed25519@1.3.101.112	node:crypto.generateKeyPairSync	06-ed25519-none	06-ed25519-none--signature	signature	quantum-vulnerable
+cbom-primitive	07	hkdfWithSha256	kdf	1.2.840.113549.1.9.16.3.28	crypto/algorithm/hkdfWithSha256@1.2.840.113549.1.9.16.3.28	webcrypto.deriveBits	07-hkdfWithSha256-kdf		kdf	NA
+cbom-primitive	08	hmacWithSHA256	signature	1.2.840.113549.2.9	crypto/algorithm/hmacWithSHA256@1.2.840.113549.2.9	jsonwebtoken.sign:default	08-hmacWithSHA256-signature	08-hmacWithSHA256-signature--mac	mac	NA
+cbom-primitive	09	hmacWithSHA384	signature	1.2.840.113549.2.10	crypto/algorithm/hmacWithSHA384@1.2.840.113549.2.10	jsonwebtoken.sign	09-hmacWithSHA384-signature	09-hmacWithSHA384-signature--mac	mac	NA
+cbom-primitive	10	id-ecDH	kdf	1.3.132.1.12	crypto/algorithm/id-ecDH@1.3.132.1.12	webcrypto.deriveBits; webcrypto.deriveKey	10-id-ecDH-kdf	10-id-ecDH-kdf--key-agree	key-agree	quantum-vulnerable
+cbom-primitive	11	id-ecDH	key-agree	1.3.132.1.12	crypto/algorithm/id-ecDH@1.3.132.1.12-prime256v1	node:crypto.createECDH	11-id-ecDH-key-agree		key-agree	quantum-vulnerable
+cbom-primitive	12	ml-dsa-65		2.16.840.1.101.3.4.3.18	crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18	node:crypto.generateKeyPairSync	12-ml-dsa-65-none	12-ml-dsa-65-none--signature	signature	quantum-safe
+cbom-primitive	13	ml-kem-768		2.16.840.1.101.3.4.4.2	crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2	node:crypto.generateKeyPairSync	13-ml-kem-768-none	13-ml-kem-768-none--kem	kem	quantum-safe
+cbom-primitive	14	rsa		2.5.8.1.1	crypto/algorithm/rsa@2.5.8.1.1-3072	node:crypto.generateKeyPairSync	14-rsa-none	14-rsa-none--pke	pke	quantum-vulnerable
+cbom-primitive	15	sha-256	hash	2.16.840.1.101.3.4.2.1	crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1	webcrypto.deriveBits:hash	15-sha-256-hash		hash	NA
+cbom-primitive	16	sha-512	signature	2.16.840.1.101.3.4.2.3	crypto/algorithm/sha-512@2.16.840.1.101.3.4.2.3	node:crypto.sign	16-sha-512-signature			depends on the key
+cbom-primitive	17	sha3-256		2.16.840.1.101.3.4.2.8	crypto/algorithm/sha3-256@2.16.840.1.101.3.4.2.8	node:crypto.createHmac	17-sha3-256-none	17-sha3-256-none--mac	mac	NA
+cbom-primitive	18	x25519	kdf	1.3.101.110	crypto/algorithm/x25519@1.3.101.110	node:crypto.generateKeyPairSync; webcrypto.deriveBits	18-x25519-kdf	18-x25519-kdf--key-agree	key-agree	quantum-vulnerable
+cbom-keys	01	ecPublicKey		1.2.840.10045.2.1	crypto/algorithm/ecPublicKey@1.2.840.10045.2.1-prime256v1	node:crypto.generateKeyPairSync	01-ecPublicKey-none	01-ecPublicKey-none--signature	signature	quantum-vulnerable
+cbom-keys	02	id-ecDH	kdf	1.3.132.1.12	crypto/algorithm/id-ecDH@1.3.132.1.12	webcrypto.deriveBits	02-id-ecDH-kdf	02-id-ecDH-kdf--key-agree	key-agree	quantum-vulnerable
+cbom-keys	03	id-ecDH		1.3.132.1.12	crypto/algorithm/id-ecDH@1.3.132.1.12-P-256	webcrypto.generateKey; webcrypto.importKey	03-id-ecDH-none	03-id-ecDH-none--key-agree	key-agree	quantum-vulnerable
+cbom-keys	04	id-ecDH	key-agree	1.3.132.1.12	crypto/algorithm/id-ecDH@1.3.132.1.12-prime256v1	node:crypto.createECDH	04-id-ecDH-key-agree		key-agree	quantum-vulnerable
+cbom-keys	05	rsa		2.5.8.1.1	crypto/algorithm/rsa@2.5.8.1.1-2048	node:crypto.generateKeyPairSync	05-rsa-none	05-rsa-none--pke	pke	quantum-vulnerable
+cbom-keys	06	sha-256	signature	2.16.840.1.101.3.4.2.1	crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1	node:crypto.sign	06-sha-256-signature			depends on the key
+cbom-keys	07	sha256WithRSAEncryption	signature	1.2.840.113549.1.1.11	crypto/algorithm/sha256WithRSAEncryption@1.2.840.113549.1.1.11	jsonwebtoken.sign	07-sha256WithRSAEncryption-signature		signature	quantum-vulnerable
+cbom-keys	08	x25519		1.3.101.110	crypto/algorithm/x25519@1.3.101.110	node:crypto.generateKeyPairSync	08-x25519-none	08-x25519-none--key-agree	key-agree	quantum-vulnerable

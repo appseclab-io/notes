@@ -1,0 +1,263 @@
+
+== Versions
+Run on 29 Nov 2026, 01:38 UTC
+CBOMkit release 2.3.0: commit feace38c0 of 2026-09-09
+CBOMkit main: commit b1bef1453 of 2026-11-20
+files of the compliance checks that differ between the two:
+  opa/quantum_safe.rego      |   2 +-
+  opa/quantum_safe_test.rego | 138 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+  2 files changed, 139 insertions(+), 1 deletion(-)
+image openpolicyagent/opa@sha256:c3e940a236811f34a9bdf1b98e1a441db7f1ef81151a0bb4a9706467a11c8cd9
+Open Policy Agent Version: 1.15.1 Rego Version: v1 
+image ghcr.io/cbomkit/cbomkit@sha256:20d37926b979d7c901d130fe8a4178c3f87601df4a69e66e366710f767f6b007
+image postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+Docker 29.9.3
+jq-1.8.2, Python 3.15.2, Node.js v22.23.4
+
+== 1. The two CBOMs of note 015, as cdxgen 13.9.0 wrote them
+cbom-primitive.json: CycloneDX 1.7, written by cdxgen 13.9.0
+cbom-keys.json: CycloneDX 1.7, written by cdxgen 13.9.0
+
+== 2. The small inputs
+$ python3 make-inputs.py ../015-what-a-cbom-says-about-keys/upstream/cdxgen/cbom-primitive.json ../015-what-a-cbom-says-about-keys/cbom-keys.json inputs
+written: crypto-only 2, min 26, twin 18, control 10, manifest.tsv with 26 entries
+cbom-primitive.json: 33 components (cryptographic-asset 18, library 15); primitive of the cryptographic ones: hash 1, kdf 3, key-agree 1, no primitive 9, signature 4
+cbom-keys.json: 23 components (cryptographic-asset 8, library 15); primitive of the cryptographic ones: kdf 1, key-agree 1, no primitive 4, signature 2
+
+== 3. The sample policy, opa/quantum_safe.rego, on Open Policy Agent
+$ opa test opa/ -v   (the project's own tests, policy of main)
+PASS: 4/4
+data.policies_test.test_aes_remains_na: PASS
+data.policies_test.test_ecdh_is_quantum_vulnerable: PASS
+data.policies_test.test_mlkem_is_quantum_safe: PASS
+data.policies_test.test_x25519_is_quantum_vulnerable: PASS
+$ opa eval -d opa/ -i <file> 'data' --format pretty   (once per file and per version of the policy)
+runs: 116, failed: 0, lines on stderr: 0
+
+cbom-primitive.json
+n	name	from	primitive	release 2.3.0	main	cut	what follows from the algorithm	main is
+01	aes256-CBC	node:crypto.createCipheriv	none	no finding	no finding	same	NA	no verdict
+02	aes256-GCM	node:crypto.createCipheriv; webcrypto.deriveKey:derived	none	no finding	no finding	same	NA	no verdict
+03	chaCha20Poly1305	node:crypto.createCipheriv	none	no finding	no finding	same	NA	no verdict
+04	ecPublicKey	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+05	ecdsaWithSHA256	jsonwebtoken.sign	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	quantum-vulnerable	right
+06	ed25519	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+07	hkdfWithSha256	webcrypto.deriveBits	kdf	symmetric_na: NA	symmetric_na: NA	same	NA	right
+08	hmacWithSHA256	jsonwebtoken.sign:default	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	NA	WRONG
+09	hmacWithSHA384	jsonwebtoken.sign	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	NA	WRONG
+10	id-ecDH	webcrypto.deriveBits; webcrypto.deriveKey	kdf	symmetric_na: NA	symmetric_na: NA	same	quantum-vulnerable	WRONG
+11	id-ecDH	node:crypto.createECDH	key-agree	symmetric_na: NA	asymmetric_quantum_safe: quantum-vulnerable	same	quantum-vulnerable	right
+12	ml-dsa-65	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-safe	no verdict
+13	ml-kem-768	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-safe	no verdict
+14	rsa	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+15	sha-256	webcrypto.deriveBits:hash	hash	symmetric_na: NA	symmetric_na: NA	same	NA	right
+16	sha-512	node:crypto.sign	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	depends on the key	undetermined
+17	sha3-256	node:crypto.createHmac	none	no finding	no finding	same	NA	no verdict
+18	x25519	node:crypto.generateKeyPairSync; webcrypto.deriveBits	kdf	symmetric_na: NA	symmetric_na: NA	same	quantum-vulnerable	WRONG
+release 2.3.0: 9 findings for 18 cryptographic entries, 0 for the other components; right 3, WRONG 5, no verdict 9, undetermined 1
+main: 9 findings for 18 cryptographic entries, 0 for the other components; right 4, WRONG 4, no verdict 9, undetermined 1
+
+cbom-keys.json
+n	name	from	primitive	release 2.3.0	main	cut	what follows from the algorithm	main is
+01	ecPublicKey	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+02	id-ecDH	webcrypto.deriveBits	kdf	symmetric_na: NA	symmetric_na: NA	same	quantum-vulnerable	WRONG
+03	id-ecDH	webcrypto.generateKey; webcrypto.importKey	none	no finding	no finding	same	quantum-vulnerable	no verdict
+04	id-ecDH	node:crypto.createECDH	key-agree	symmetric_na: NA	asymmetric_quantum_safe: quantum-vulnerable	same	quantum-vulnerable	right
+05	rsa	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+06	sha-256	node:crypto.sign	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	depends on the key	undetermined
+07	sha256WithRSAEncryption	jsonwebtoken.sign	signature	asymmetric_quantum_safe: quantum-vulnerable	asymmetric_quantum_safe: quantum-vulnerable	same	quantum-vulnerable	right
+08	x25519	node:crypto.generateKeyPairSync	none	no finding	no finding	same	quantum-vulnerable	no verdict
+release 2.3.0: 4 findings for 8 cryptographic entries, 0 for the other components; right 1, WRONG 2, no verdict 4, undetermined 1
+main: 4 findings for 8 cryptographic entries, 0 for the other components; right 2, WRONG 1, no verdict 4, undetermined 1
+
+== 4. Why an entry with no primitive gets no finding (policy of main, inputs/control/06-rsa-empty-algorithm-properties.json)
+data.policies.is_algorithm(input.components[0])  =>  true
+not data.policies.is_asymmetric(input.components[0])  =>  true
+{"value": input.components[0].cryptoProperties.algorithmProperties.primitive}  =>  undefined
+
+== 5. The backend of release 2.3.0 as the prod profile starts it: no policy server
+$ docker network create --internal lab016
+$ docker run -d --name lab016-database --network lab016 --network-alias db -e POSTGRES_DB=postgres -e POSTGRES_USER=cbomkit -e POSTGRES_PASSWORD=cbomkit --tmpfs /var/lib/postgresql/data postgres:16-alpine
+$ docker run -d --name lab016-backend --network lab016 -e CBOMKIT_DB_TYPE=postgresql -e CBOMKIT_DB_JDBC_URL=jdbc:postgresql://db:5432/postgres -e CBOMKIT_PORT=8081 -e CBOMKIT_DB_USERNAME=cbomkit -e CBOMKIT_DB_PASSWORD=cbomkit -e CBOMKIT_FRONTEND_URL_CORS=http://localhost:8001 -e CBOMKIT_OPA_API_BASE=http://opa:8181 ghcr.io/cbomkit/cbomkit:2.3.0
+what the backend logs when it starts:
+ WARN  [com.ibm.infrastructure.Configuration] (main) Failed to connect to external compliance service: Open Policy Agent 'http://opa:8181'
+ INFO  [com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService] (main) Using internal basic compliance service
+ INFO  [io.quarkus] (main) CBOMkit 2.3.0 on JVM (powered by Quarkus 3.38.2) started in 2.259s. Listening on: http://0.0.0.0:8081
+$ curl -H 'Content-Type: application/json' --data-binary @<file> 'http://localhost:8081/api/v1/compliance/check?policyIdentifier=quantum_safe'   (once per file, from inside the backend's container)
+control: 9 with HTTP 200
+control: 1 with HTTP 500
+crypto-only: 2 with HTTP 200
+full: 2 with HTTP 500
+min: 26 with HTTP 200
+twin: 18 with HTTP 200
+complianceServiceName in the answers with HTTP 200: Basic Backend Compliance Service
+NullPointerException in the backend's log: 3 times
+ Caused by: java.lang.NullPointerException: Cannot invoke "org.cyclonedx.model.component.crypto.CryptoProperties.getAlgorithmProperties()" because "cryptoProperties" is null
+ at com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService.evaluate(BasicQuantumSafeComplianceService.java:168)
+the body of an answer with HTTP 500 (inputs/control/05-library.json):
+ 500 - Internal Server Error
+ ---------------------------
+ Details:
+ 	Error id df0d74ca-6cdf-4eb4-bd44-03e8a292805b-1
+ Stack:
+
+cbom-primitive.json
+as cdxgen wrote it, 33 components: HTTP 500
+cryptographic components only, 18: HTTP 200, 18 findings, globalComplianceStatus false
+n	name	primitive	backend	cut	what follows from the algorithm	backend is
+01	aes256-CBC	none	Unknown	same	NA	unknown
+02	aes256-GCM	none	Unknown	same	NA	unknown
+03	chaCha20Poly1305	none	Unknown	same	NA	unknown
+04	ecPublicKey	none	Unknown	same	quantum-vulnerable	unknown
+05	ecdsaWithSHA256	signature	Not Quantum Safe	same	quantum-vulnerable	right
+06	ed25519	none	Unknown	same	quantum-vulnerable	unknown
+07	hkdfWithSha256	kdf	Not Applicable	same	NA	right
+08	hmacWithSHA256	signature	Not Quantum Safe	same	NA	WRONG
+09	hmacWithSHA384	signature	Not Quantum Safe	same	NA	WRONG
+10	id-ecDH	kdf	Not Applicable	same	quantum-vulnerable	WRONG
+11	id-ecDH	key-agree	Not Quantum Safe	same	quantum-vulnerable	right
+12	ml-dsa-65	none	Unknown	same	quantum-safe	unknown
+13	ml-kem-768	none	Unknown	same	quantum-safe	unknown
+14	rsa	none	Unknown	same	quantum-vulnerable	unknown
+15	sha-256	hash	Not Applicable	same	NA	right
+16	sha-512	signature	Not Quantum Safe	same	depends on the key	undetermined
+17	sha3-256	none	Unknown	same	NA	unknown
+18	x25519	kdf	Not Applicable	same	quantum-vulnerable	WRONG
+right 4, WRONG 4, unknown 9, undetermined 1
+
+cbom-keys.json
+as cdxgen wrote it, 23 components: HTTP 500
+cryptographic components only, 8: HTTP 200, 8 findings, globalComplianceStatus false
+n	name	primitive	backend	cut	what follows from the algorithm	backend is
+01	ecPublicKey	none	Unknown	same	quantum-vulnerable	unknown
+02	id-ecDH	kdf	Not Applicable	same	quantum-vulnerable	WRONG
+03	id-ecDH	none	Unknown	same	quantum-vulnerable	unknown
+04	id-ecDH	key-agree	Not Quantum Safe	same	quantum-vulnerable	right
+05	rsa	none	Unknown	same	quantum-vulnerable	unknown
+06	sha-256	signature	Not Quantum Safe	same	depends on the key	undetermined
+07	sha256WithRSAEncryption	signature	Not Quantum Safe	same	quantum-vulnerable	right
+08	x25519	none	Unknown	same	quantum-vulnerable	unknown
+right 2, WRONG 1, unknown 4, undetermined 1
+
+== 6. The same backend as the ext-compliance profile starts it: the policy of release 2.3.0 on a policy server
+$ docker run -d --name lab016-opa --network lab016 --network-alias opa -v <opa/ of release 2.3.0>:/policies:ro openpolicyagent/opa:1.15.1 run --addr=0.0.0.0:8181 --server /policies
+$ docker run -d --name lab016-backend --network lab016 -e CBOMKIT_DB_TYPE=postgresql -e CBOMKIT_DB_JDBC_URL=jdbc:postgresql://db:5432/postgres -e CBOMKIT_PORT=8081 -e CBOMKIT_DB_USERNAME=cbomkit -e CBOMKIT_DB_PASSWORD=cbomkit -e CBOMKIT_FRONTEND_URL_CORS=http://localhost:8001 -e CBOMKIT_OPA_API_BASE=http://opa:8181 ghcr.io/cbomkit/cbomkit:2.3.0
+what the backend logs when it starts:
+ INFO  [com.ibm.infrastructure.compliance.service.opa.OPAComplianceService] (main) Using external compliance service: Open Policy Agent http://opa:8181
+ INFO  [io.quarkus] (main) CBOMkit 2.3.0 on JVM (powered by Quarkus 3.38.2) started in 2.396s. Listening on: http://0.0.0.0:8081
+$ curl -H 'Content-Type: application/json' --data-binary @<file> 'http://localhost:8081/api/v1/compliance/check?policyIdentifier=quantum_safe'   (once per file, from inside the backend's container)
+control: 10 with HTTP 200
+crypto-only: 2 with HTTP 200
+full: 2 with HTTP 200
+min: 26 with HTTP 200
+twin: 18 with HTTP 200
+complianceServiceName in the answers with HTTP 200: Open Policy Agent Compliance Service
+NullPointerException in the backend's log: 0 times
+
+cbom-primitive.json
+as cdxgen wrote it, 33 components: HTTP 200, 9 findings, defaultComplianceLevel Unknown, globalComplianceStatus false
+n	name	primitive	backend with the policy	opa eval, same policy	what follows from the algorithm	the answer is
+01	aes256-CBC	none	no finding	no finding	NA	no verdict
+02	aes256-GCM	none	no finding	no finding	NA	no verdict
+03	chaCha20Poly1305	none	no finding	no finding	NA	no verdict
+04	ecPublicKey	none	no finding	no finding	quantum-vulnerable	no verdict
+05	ecdsaWithSHA256	signature	Not Quantum Safe	quantum-vulnerable	quantum-vulnerable	right
+06	ed25519	none	no finding	no finding	quantum-vulnerable	no verdict
+07	hkdfWithSha256	kdf	Not Applicable	NA	NA	right
+08	hmacWithSHA256	signature	Not Quantum Safe	quantum-vulnerable	NA	WRONG
+09	hmacWithSHA384	signature	Not Quantum Safe	quantum-vulnerable	NA	WRONG
+10	id-ecDH	kdf	Not Applicable	NA	quantum-vulnerable	WRONG
+11	id-ecDH	key-agree	Not Applicable	NA	quantum-vulnerable	WRONG
+12	ml-dsa-65	none	no finding	no finding	quantum-safe	no verdict
+13	ml-kem-768	none	no finding	no finding	quantum-safe	no verdict
+14	rsa	none	no finding	no finding	quantum-vulnerable	no verdict
+15	sha-256	hash	Not Applicable	NA	NA	right
+16	sha-512	signature	Not Quantum Safe	quantum-vulnerable	depends on the key	undetermined
+17	sha3-256	none	no finding	no finding	NA	no verdict
+18	x25519	kdf	Not Applicable	NA	quantum-vulnerable	WRONG
+right 3, WRONG 5, no verdict 9, undetermined 1
+
+cbom-keys.json
+as cdxgen wrote it, 23 components: HTTP 200, 4 findings, defaultComplianceLevel Unknown, globalComplianceStatus false
+n	name	primitive	backend with the policy	opa eval, same policy	what follows from the algorithm	the answer is
+01	ecPublicKey	none	no finding	no finding	quantum-vulnerable	no verdict
+02	id-ecDH	kdf	Not Applicable	NA	quantum-vulnerable	WRONG
+03	id-ecDH	none	no finding	no finding	quantum-vulnerable	no verdict
+04	id-ecDH	key-agree	Not Applicable	NA	quantum-vulnerable	WRONG
+05	rsa	none	no finding	no finding	quantum-vulnerable	no verdict
+06	sha-256	signature	Not Quantum Safe	quantum-vulnerable	depends on the key	undetermined
+07	sha256WithRSAEncryption	signature	Not Quantum Safe	quantum-vulnerable	quantum-vulnerable	right
+08	x25519	none	no finding	no finding	quantum-vulnerable	no verdict
+right 1, WRONG 2, no verdict 4, undetermined 1
+
+== 7. The local check of the frontend (frontend/src/helpers/compliance-local.js of release 2.3.0, under Node.js)
+$ node frontend-local.mjs compliance-local.mjs <the same files> <answers>
+58 files checked
+cbom-primitive.json as cdxgen wrote it: service 'Basic Local Compliance Service', 18 findings for 33 components, globalComplianceStatus false
+  levels: Not Applicable 4, Not Quantum Safe 5, Unknown 9
+  entries whose level differs from the backend's answer on the cryptographic components: 0 of 18
+cbom-keys.json as cdxgen wrote it: service 'Basic Local Compliance Service', 8 findings for 23 components, globalComplianceStatus false
+  levels: Not Applicable 1, Not Quantum Safe 3, Unknown 4
+  entries whose level differs from the backend's answer on the cryptographic components: 0 of 8
+
+== 8. Twins: the same entry, cut to the fields the checks read, with the primitive its algorithm has
+cbom	n	name	primitive written	primitive put	policy 2.3.0	policy main	backend	frontend	what follows from the algorithm
+cbom-primitive	01	aes256-CBC	none	block-cipher	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	02	aes256-GCM	none	ae	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	03	chaCha20Poly1305	none	ae	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	04	ecPublicKey	none	signature	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-primitive	06	ed25519	none	signature	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-primitive	08	hmacWithSHA256	signature	mac	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	09	hmacWithSHA384	signature	mac	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	10	id-ecDH	kdf	key-agree	NA	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-primitive	12	ml-dsa-65	none	signature	quantum-vulnerable	quantum-vulnerable	Quantum Safe	Quantum Safe	quantum-safe
+cbom-primitive	13	ml-kem-768	none	kem	quantum-vulnerable	quantum-vulnerable	Quantum Safe	Quantum Safe	quantum-safe
+cbom-primitive	14	rsa	none	pke	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-primitive	17	sha3-256	none	mac	NA	NA	Not Applicable	Not Applicable	NA
+cbom-primitive	18	x25519	kdf	key-agree	NA	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-keys	01	ecPublicKey	none	signature	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-keys	02	id-ecDH	kdf	key-agree	NA	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-keys	03	id-ecDH	none	key-agree	NA	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-keys	05	rsa	none	pke	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+cbom-keys	08	x25519	none	key-agree	NA	quantum-vulnerable	Not Quantum Safe	Not Quantum Safe	quantum-vulnerable
+right: policy 2.3.0 11 of 18, policy main 16 of 18, backend 18 of 18, frontend 18 of 18
+
+== 9. Controls: components written by hand, with no OID
+file	name	primitive	policy 2.3.0	policy main	backend	its globalComplianceStatus	backend with the policy	its globalComplianceStatus	frontend
+01-ecdh-key-agree.json	ECDH	key-agree	NA	quantum-vulnerable	Not Quantum Safe	false	Not Applicable	true	Not Quantum Safe
+02-rsa-pke.json	RSA	pke	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	false	Not Quantum Safe	false	Not Quantum Safe
+03-aes-block-cipher.json	AES-256	block-cipher	NA	NA	Not Applicable	true	Not Applicable	true	Not Applicable
+04-ml-kem-kem.json	ml-kem	kem	quantum-safe	quantum-safe	Quantum Safe	true	Quantum Safe	true	Quantum Safe
+05-library.json	jsonwebtoken	none	no finding	no finding	HTTP 500		no finding	true	no finding
+06-rsa-empty-algorithm-properties.json	RSA	none	no finding	no finding	Unknown	false	no finding	true	Unknown
+07-rsa-no-algorithm-properties.json	RSA	none	no finding	no finding	Unknown	false	no finding	true	Unknown
+08-ecdh-kdf.json	ECDH	kdf	NA	NA	Not Applicable	true	Not Applicable	true	Not Applicable
+09-hmac-sha256-signature.json	HMAC-SHA256	signature	quantum-vulnerable	quantum-vulnerable	Not Quantum Safe	false	Not Quantum Safe	false	Not Quantum Safe
+10-hmac-sha256-mac.json	HMAC-SHA256	mac	NA	NA	Not Applicable	true	Not Applicable	true	Not Applicable
+
+== 10. The smallest inputs, and what they get
+control/08-ecdh-kdf.json
+  input: [{"type":"cryptographic-asset","bom-ref":"control-ecdh-kdf","name":"ECDH","cryptoProperties":{"assetType":"algorithm","algorithmProperties":{"primitive":"kdf"}}}]
+  policy of main: findings [{"rule":"symmetric_na","result":"NA"}]
+  backend: HTTP 200, findings [{"level":"Not Applicable","message":"The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable"}], globalComplianceStatus true
+  backend with the policy of release 2.3.0: HTTP 200, findings [{"level":"Not Applicable","message":"Rule 'symmetric_na' fired on asset property 'algorithmProperties.primitive'='kdf'"}], globalComplianceStatus true
+min/cbom-primitive/10-id-ecDH-kdf.json
+  input: [{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/id-ecDH@1.3.132.1.12","name":"id-ecDH","cryptoProperties":{"assetType":"algorithm","oid":"1.3.132.1.12","algorithmProperties":{"primitive":"kdf"}}}]
+  policy of main: findings [{"rule":"symmetric_na","result":"NA"}]
+  backend: HTTP 200, findings [{"level":"Not Applicable","message":"The asset has a symmetric primitive, so the Quantum Safe categorization is not applicable"}], globalComplianceStatus true
+  backend with the policy of release 2.3.0: HTTP 200, findings [{"level":"Not Applicable","message":"Rule 'symmetric_na' fired on asset property 'algorithmProperties.primitive'='kdf'"}], globalComplianceStatus true
+min/cbom-primitive/08-hmacWithSHA256-signature.json
+  input: [{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/hmacWithSHA256@1.2.840.113549.2.9","name":"hmacWithSHA256","cryptoProperties":{"assetType":"algorithm","oid":"1.2.840.113549.2.9","algorithmProperties":{"primitive":"signature"}}}]
+  policy of main: findings [{"rule":"asymmetric_quantum_safe","result":"quantum-vulnerable"}]
+  backend: HTTP 200, findings [{"level":"Not Quantum Safe","message":"The asset has an asymmetric primitive and does not match with the Quantum Safe whitelists of OIDs and names"}], globalComplianceStatus false
+  backend with the policy of release 2.3.0: HTTP 200, findings [{"level":"Not Quantum Safe","message":"Rule 'asymmetric_quantum_safe' fired on asset property 'cryptoProperties.oid'='1.2.840.113549.2.9'"}], globalComplianceStatus false
+min/cbom-primitive/14-rsa-none.json
+  input: [{"type":"cryptographic-asset","bom-ref":"crypto/algorithm/rsa@2.5.8.1.1-3072","name":"rsa","cryptoProperties":{"assetType":"algorithm","oid":"2.5.8.1.1","algorithmProperties":{}}}]
+  policy of main: findings []
+  backend: HTTP 200, findings [{"level":"Unknown","message":"The asset primitive was not set, which does not allow further categorization"}], globalComplianceStatus false
+  backend with the policy of release 2.3.0: HTTP 200, findings [], globalComplianceStatus true
+control/05-library.json
+  input: [{"type":"library","bom-ref":"pkg:npm/jsonwebtoken@9.0.3","name":"jsonwebtoken","version":"9.0.3"}]
+  policy of main: findings []
+  backend: HTTP 500
+  backend with the policy of release 2.3.0: HTTP 200, findings [], globalComplianceStatus true

@@ -1,0 +1,12 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jsonwebtoken@9.0.3",
+      "name": "jsonwebtoken",
+      "version": "9.0.3"
+    }
+  ]
+}

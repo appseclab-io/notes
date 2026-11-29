@@ -1,0 +1,18 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@2.5.8.1.1-2048",
+      "name": "rsa",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.5.8.1.1",
+        "algorithmProperties": {
+          "primitive": "pke"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:071096c6-7542-4600-8610-a9fffe384a2e",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-11-28T15:27:16Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.9.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.9.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "name": "key-origin-probe",
+      "group": "",
+      "version": "1.0.0",
+      "description": "Lab for AppSecLab note 015: 20 ways a private key gets its value in Node.js, read by a CBOM generator and never run",
+      "purl": "pkg:npm/key-origin-probe@1.0.0",
+      "bom-ref": "pkg:npm/key-origin-probe@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "type": "application",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "01-ecdh-generate-per-call.js\\n02-ecdh-generate-at-load.js\\n03-ecdh-file.js\\n04-ecdh-file-inline.js\\n05-ecdh-environment.js\\n06-ecdh-in-the-source.js\\n07-ecdh-argument.js\\n08-ecdh-other-file.js\\n09-ecdh-function.js\\n10-ecdh-key-service.js\\n11-keyobject-generate-per-call.js\\n14-x25519-generate-at-load.js\\n15-sign-generate-at-load.js\\n16-sign-file.js\\n17-sign-environment.js\\n18-sign-node-file.js\\n19-webcrypto-generate-per-call.js\\n20-webcrypto-file.js\\npackage-lock.json"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "npm"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "ecPublicKey",
+      "bom-ref": "crypto/algorithm/ecPublicKey@1.2.840.10045.2.1-prime256v1",
+      "description": "ANSI x9.62 elliptic curve public key algorithm (RFC 5480)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "ellipticCurve": "x962/prime256v1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-generation"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "11-keyobject-generate-per-call.js:5:25"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.generateKeyPairSync"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "11-keyobject-generate-per-call.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "11-keyobject-generate-per-call.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "11-keyobject-generate-per-call.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "id-ecDH",
+      "bom-ref": "crypto/algorithm/id-ecDH@1.3.132.1.12",
+      "description": "Elliptic curve Diffie-Hellman key agreement (SEC 1, RFC 5480)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.132.1.12",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "algorithmFamily": "ECDH"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "kdf"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "19-webcrypto-generate-per-call.js:6:9"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "20-webcrypto-file.js:8:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:webcrypto.deriveBits"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "19-webcrypto-generate-per-call.js,20-webcrypto-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "19-webcrypto-generate-per-call.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "20-webcrypto-file.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "19-webcrypto-generate-per-call.js"
+          },
+          {
+            "location": "20-webcrypto-file.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "id-ecDH",
+      "bom-ref": "crypto/algorithm/id-ecDH@1.3.132.1.12-P-256",
+      "description": "Elliptic curve Diffie-Hellman key agreement (SEC 1, RFC 5480)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.132.1.12",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-generation"
+        },
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-management"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "19-webcrypto-generate-per-call.js:5:22"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "20-webcrypto-file.js:7:27"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:webcrypto.generateKey"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:webcrypto.importKey"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "19-webcrypto-generate-per-call.js,20-webcrypto-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "19-webcrypto-generate-per-call.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "20-webcrypto-file.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "19-webcrypto-generate-per-call.js"
+          },
+          {
+            "location": "20-webcrypto-file.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "id-ecDH",
+      "bom-ref": "crypto/algorithm/id-ecDH@1.3.132.1.12-prime256v1",
+      "description": "Elliptic curve Diffie-Hellman key agreement (SEC 1, RFC 5480)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.132.1.12",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "x962/prime256v1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-agree"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "01-ecdh-generate-per-call.js:5:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "02-ecdh-generate-at-load.js:4:13"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "03-ecdh-file.js:8:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "04-ecdh-file-inline.js:6:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "05-ecdh-environment.js:5:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "06-ecdh-in-the-source.js:5:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "07-ecdh-argument.js:5:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "08-ecdh-other-file.js:6:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "09-ecdh-function.js:10:15"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "10-ecdh-key-service.js:7:15"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.createECDH"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "01-ecdh-generate-per-call.js,02-ecdh-generate-at-load.js,03-ecdh-file.js,04-ecdh-file-inline.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "01-ecdh-generate-per-call.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "02-ecdh-generate-at-load.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "03-ecdh-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "04-ecdh-file-inline.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "05-ecdh-environment.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "06-ecdh-in-the-source.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "07-ecdh-argument.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "08-ecdh-other-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "09-ecdh-function.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "10-ecdh-key-service.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "01-ecdh-generate-per-call.js"
+          },
+          {
+            "location": "02-ecdh-generate-at-load.js"
+          },
+          {
+            "location": "03-ecdh-file.js"
+          },
+          {
+            "location": "04-ecdh-file-inline.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsa",
+      "bom-ref": "crypto/algorithm/rsa@2.5.8.1.1-2048",
+      "description": "X.500 algorithms.  Ambiguous, since no padding rules specified",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.5.8.1.1",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-generation"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "15-sign-generate-at-load.js:5:16"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.generateKeyPairSync"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "15-sign-generate-at-load.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "15-sign-generate-at-load.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "15-sign-generate-at-load.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha-256",
+      "bom-ref": "crypto/algorithm/sha-256@2.16.840.1.101.3.4.2.1",
+      "description": "NIST Algorithm",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.1",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "SHA-2"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "signature"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "18-sign-node-file.js:8:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.sign"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "18-sign-node-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "18-sign-node-file.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "18-sign-node-file.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "sha256WithRSAEncryption",
+      "bom-ref": "crypto/algorithm/sha256WithRSAEncryption@1.2.840.113549.1.1.11",
+      "description": "Secure Hash Algorithm 256 (SHA256) with Rivest, Shamir and Adleman (RSA) encryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "signature"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "15-sign-generate-at-load.js:8:9"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "16-sign-file.js:8:9"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "17-sign-environment.js:5:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:jsonwebtoken.sign"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "15-sign-generate-at-load.js,16-sign-file.js,17-sign-environment.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "15-sign-generate-at-load.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "16-sign-file.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "17-sign-environment.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "15-sign-generate-at-load.js"
+          },
+          {
+            "location": "16-sign-file.js"
+          },
+          {
+            "location": "17-sign-environment.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "x25519",
+      "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+      "description": "X25519 Diffie-Hellman key agreement (RFC 7748)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.101.110",
+        "algorithmProperties": {}
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "key-generation"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "14-x25519-generate-at-load.js:4:14"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.generateKeyPairSync"
+        },
+        {
+          "name": "cdx:evidence:occurrences:declaration",
+          "value": "14-x25519-generate-at-load.js"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "14-x25519-generate-at-load.js"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "14-x25519-generate-at-load.js"
+          }
+        ]
+      },
+      "tags": [
+        "cryptographic-asset"
+      ]
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/buffer-equal-constant-time@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/safe-buffer@5.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/ecdsa-sig-formatter@1.0.11",
+      "dependsOn": [
+        "pkg:npm/safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/jwa@2.0.1",
+      "dependsOn": [
+        "pkg:npm/buffer-equal-constant-time@1.0.1",
+        "pkg:npm/ecdsa-sig-formatter@1.0.11",
+        "pkg:npm/safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/jws@4.0.1",
+      "dependsOn": [
+        "pkg:npm/jwa@2.0.1",
+        "pkg:npm/safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lodash.includes@4.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.isboolean@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.isinteger@4.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.isnumber@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.isplainobject@4.0.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.isstring@4.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lodash.once@4.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/ms@2.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/semver@7.8.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/jsonwebtoken@9.0.3",
+      "dependsOn": [
+        "pkg:npm/jws@4.0.1",
+        "pkg:npm/lodash.includes@4.3.0",
+        "pkg:npm/lodash.isboolean@3.0.3",
+        "pkg:npm/lodash.isinteger@4.0.4",
+        "pkg:npm/lodash.isnumber@3.0.3",
+        "pkg:npm/lodash.isplainobject@4.0.6",
+        "pkg:npm/lodash.isstring@4.0.1",
+        "pkg:npm/lodash.once@4.1.1",
+        "pkg:npm/ms@2.1.3",
+        "pkg:npm/semver@7.8.6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/key-origin-probe@1.0.0",
+      "dependsOn": [
+        "pkg:npm/jsonwebtoken@9.0.3"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:npm/key-origin-probe@1.0.0"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.9.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.9.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-11-28T15:27:16Z",
+      "text": "This Cryptography Bill-of-Materials (CBOM) document was created on Saturday, November 28, 2026 with cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'key-origin-probe' with version '1.0.0'. There are 8 cryptographic assets listed under components in this CBOM. There are 23 components."
+    }
+  ],
+  "citations": [
+    {
+      "expressions": [
+        "$.components"
+      ],
+      "attributedTo": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+      "note": "Component inventory collected by cdxgen 13.9.0.",
+      "timestamp": "2026-11-28T15:27:09Z"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes256-CBC@2.16.840.1.101.3.4.1.42",
+      "name": "aes256-CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.1.42",
+        "algorithmProperties": {
+          "primitive": "block-cipher"
+        }
+      }
+    }
+  ]
+}
