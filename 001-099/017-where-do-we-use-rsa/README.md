@@ -1,12 +1,10 @@
 # Note 017: where do we use RSA
 
-Draft. The note is written and not published yet.
+Lab for the note [Where do we use RSA? 31 uses, 15 in the CBOM](https://www.appseclab.io/blog/017-where-do-we-use-rsa/).
 
 When a rumour says an algorithm is broken, the first question a team gets is where it uses that algorithm. A CBOM is the file meant to answer. This lab plants 31 uses of RSA in Node.js, runs each one, has a CBOM generator, cdxgen, write the CBOM, and reads it case by case for four things: is the use listed as RSA, with which key size, in which role, and with which key. Then it gives the CBOM to the three compliance checks of [CBOMkit](https://github.com/cbomkit/cbomkit) and reads which uses get a verdict.
 
 It does all of that twice: with the release, cdxgen 13.9.0, and with the source of a fix that was merged on the day of our run and is in no release yet.
-
-Whether the answer changes with the way the code is written is another lab: note 018 (`../018-rsa-written-2048-ways/`) takes eight uses and writes each one 256 ways.
 
 The role matters because RSA does two jobs. When it signs, a break lets someone forge from that day on, and a new key and a new algorithm end the exposure. When it hides a secret, by encrypting data or the key that encrypts the data, a break also opens what was recorded before it.
 

@@ -86,9 +86,9 @@ Also not in the report: the certificate check of case 11, the key loaded from a 
 
 ## Status
 
-Written on 29 November 2026, not posted. A second report, on the same calls written other ways, is in the lab of note 018.
+Written on 29 November 2026, not posted.
 
 - On that day, at 19:17 UTC, the tracker had no issue on these points (searched: `publicEncrypt`, `privateEncrypt`, `RSA_PKCS1_PSS_PADDING`, `X509Certificate`, `tls cipher suite`, `private key file algorithm`, `node-forge`, `crypto.sign padding`). `master` was still at `da62d8c`, and 13.9.0 was the latest release.
 - The project's guide sends bugs and feature requests to issues and asks that material use of AI be disclosed, with a level. The text ends with an "AI use" section, level `ai-copilot`, as issues 4896, 4917 and 4918 did.
-- It has a "Write-up" section before "AI use", with the link to note 017. The note was a draft on that day and the link answered 404.
+- It has a "Write-up" section before "AI use", with the link to note 017. The note was published later that day, after the text was written.
 - Outside code the text writes RSASSA-PKCS1-v1_5 and never "PKCS" followed by the number sign and 1: on GitHub that would link to issue 1 of the repository.

@@ -3,9 +3,8 @@ Draft, not posted. The title and the body below the line are the text to paste.
 Every entry quoted below comes from results.txt of this folder (run of 29 Nov 2026: the cdxgen source at commit
 da62d8c inside the image of 13.9.0), and the line numbers from lib/inventory/analyzer.js and
 lib/inventory/cbomutils.js at that commit.
-The body ends with a "Write-up" section that links to note 017, as the earlier reports did. The note is a draft:
-on 29 Nov 2026 the link answered 404. The section says "is published", so the note goes out first, or the section
-goes in by an edit of the issue.
+The body ends with a "Write-up" section that links to note 017, as the earlier reports did. The note was published
+on 29 Nov 2026, after this text was written.
 Outside code the signature scheme is written RSASSA-PKCS1-v1_5, never with the number sign: on GitHub a bare
 number sign followed by 1 links to issue 1 of the repository.
 -->
