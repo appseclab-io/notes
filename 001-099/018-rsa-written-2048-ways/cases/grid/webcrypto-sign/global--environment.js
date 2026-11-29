@@ -1,0 +1,6 @@
+// Sign with RSA through WebCrypto: RSA-PSS. The global crypto, with no import. The name from an environment variable, with a default.
+function run({ signingKey, data }) {
+  return crypto.subtle.sign({ name: process.env.SIGN_ALGORITHM || 'RSA-PSS', saltLength: 32 }, signingKey, data);
+}
+
+module.exports = { run };

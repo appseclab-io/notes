@@ -1,0 +1,14 @@
+const crypto = require('crypto');
+
+// Encrypt with RSA: OAEP and SHA-256. require('crypto'), without the node: prefix. The name in a field of the class.
+class Vault {
+  constructor() {
+    this.hash = 'sha256';
+  }
+
+  run({ publicKey, secret }) {
+    return crypto.publicEncrypt({ key: publicKey, oaepHash: this.hash }, secret);
+  }
+}
+
+module.exports = { run: (...args) => new Vault().run(...args) };

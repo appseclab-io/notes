@@ -1,0 +1,7 @@
+// Make an RSA key pair of 3,072 bits. ES module, await import inside the function. The options spread from defaults.
+const BASE = { modulusLength: 3072 };
+
+export async function run() {
+  const crypto = await import('node:crypto');
+  return crypto.generateKeyPairSync('rsa', { ...BASE });
+}

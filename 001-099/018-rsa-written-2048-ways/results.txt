@@ -1,0 +1,485 @@
+
+== Versions
+Run on 29 Nov 2026, 21:41 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+cdxgen source: commit da62d8c of 29 Nov 2026, Merge pull request #4922 from cdxgen/fix/issues-4917-4918-cbom-js
+libraries of cases/: jose 6.2.18, jsonwebtoken 9.0.3
+cases/built/ was made with TypeScript 6.0.3 and esbuild 0.28.2
+cases: 2156. In the grid: 2048. Around it: 91 more that use RSA, and 17 that name RSA without using it
+
+== 1. Every case, run once and checked with code of our own
+$ node oracle.mjs
+Node.js v26.12.1, OpenSSL 3.5.9
+grid                   2048 of 2048 ran and did what the case says
+more                   35 of 35 ran and did what the case says
+padding                14 of 14 ran and did what the case says
+interop                6 of 6 ran and did what the case says
+negative               17 of 17 ran and did what the case says
+built                  36 of 36 ran and did what the case says
+all 2156 cases passed
+
+== 2. The scans of cases/, with the libraries not installed, as a repository has it
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-stress-release.json cases   (cdxgen 13.9.0)
+cbom-stress-release.json: cryptographic entries by asset type: algorithm 13
+the scan took 42 seconds
+$ node bin/cdxgen.js --include-crypto --spec-version 1.7 -o cbom-stress-merged.json cases   (the source at da62d8c)
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+cbom-stress-merged.json: cryptographic entries by asset type: algorithm 13, related-crypto-material 457
+the scan took 48 seconds
+
+== 3. What each scan says of each case
+$ node read-matrix.mjs cbom-stress-release.json cbom-stress-merged.json 13.9.0 da62d8c
+== The grid: 8 uses, each with 16 ways to reach the function by 16 ways to write the name, 2048 files
+Each line is one way to reach the function. The first block of 16 is 13.9.0, the second is da62d8c, one letter per way to write.
+#  right: an entry of the file says RSA, with the scheme, the size and the digest of the case
++  partly: an entry says RSA, and the scheme, the size or the digest is another or is missing
+o  other: the file has entries, and none says RSA
+.  none: the file has no algorithm entry
+
+-- node:crypto, encrypt: publicEncrypt with OAEP and SHA-256
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      ................  #####+#+++++.+..  0 / 6
+require('crypto'), without the node: prefix             ................  #####+#+++++.+..  0 / 6
+The function taken by name from the module              ................  #####+#+++++.+..  0 / 6
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ................  0 / 0
+require inside the function                             ................  #####+#+++++.+..  0 / 6
+Inside a method of a class                              ................  #####+#+++++.+..  0 / 6
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               ................  #####+#+++++.+..  0 / 6
+ES module, the function imported by name                ................  #####+#+++++.+..  0 / 6
+ES module, namespace import                             ................  #####+#+++++.+..  0 / 6
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name, with types   ................  #####+#+++++.+..  0 / 6
+TypeScript, default import, with types                  ................  #####+#+++++.+..  0 / 6
+right, of 16, by way to write                           0000000000000000  aaaaa0a000000000  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The name in a constant of the file
+  c  The name in a constant inside the function
+  d  The name in a variable set on another line
+  e  The name in a property of an object of the file
+  f  The name from another file of the project
+  g  The name from an environment variable, with a default
+  h  The name in a parameter with a default value
+  i  One of two names, both RSA
+  j  The name in a template literal with a constant inside
+  k  The name as two strings joined with +
+  l  The name in a field of the class
+  m  The options under a name
+  n  The options spread from defaults
+  o  The options joined with Object.assign
+  p  The options returned by a function
+
+-- node:crypto, sign: createSign with RSA-SHA256
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      #####....#.#..#.  #####....#.#..#.  8 / 8
+require('crypto'), without the node: prefix             #####....#.#..#.  #####....#.#..#.  8 / 8
+The function taken by name from the module              #####....#.#..#.  #####....#.#..#.  8 / 8
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ................  0 / 0
+require inside the function                             #####....#.#..#.  #####....#.#..#.  8 / 8
+Inside a method of a class                              #####....#.#..#.  #####....#.#..#.  8 / 8
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               #####....#.#..#.  #####....#.#..#.  8 / 8
+ES module, the function imported by name                #####....#.#..#.  #####....#.#..#.  8 / 8
+ES module, namespace import                             #####....#.#..#.  #####....#.#..#.  8 / 8
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name, with types   #####....#.#..#.  #####....#.#..#.  8 / 8
+TypeScript, default import, with types                  #####....#.#..#.  #####....#.#..#.  8 / 8
+right, of 16, by way to write                           aaaaa0000a0a00a0  aaaaa0000a0a00a0  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The name in a constant of the file
+  c  The name in a constant inside the function
+  d  The name in a variable set on another line
+  e  The name in a property of an object of the file
+  f  The name in a property of a frozen object
+  g  The name as the first item of a list
+  h  The name from another file of the project
+  i  The name from a JSON file of the project
+  j  The name from an environment variable, with a default
+  k  The name in a parameter with a default value
+  l  One of two names, both RSA
+  m  The name in a template literal with a constant inside
+  n  The name as two strings joined with +
+  o  The name turned to lower case in the call
+  p  The name in a field of the class
+
+-- node:crypto, key pair: generateKeyPairSync with rsa and 3,072 bits
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      #####....#..#+++  #####....#..#+++  7 / 7
+require('crypto'), without the node: prefix             #####....#..#+++  #####....#..#+++  7 / 7
+The function taken by name from the module              #####....#..#+++  #####....#..#+++  7 / 7
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ................  0 / 0
+require inside the function                             #####....#..#+++  #####....#..#+++  7 / 7
+Inside a method of a class                              #####....#..#+++  #####....#..#+++  7 / 7
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               #####....#..#+++  #####....#..#+++  7 / 7
+ES module, the function imported by name                #####....#..#+++  #####....#..#+++  7 / 7
+ES module, namespace import                             #####....#..#+++  #####....#..#+++  7 / 7
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name, with types   #####....#..#+++  #####....#..#+++  7 / 7
+TypeScript, default import, with types                  #####....#..#+++  #####....#..#+++  7 / 7
+right, of 16, by way to write                           aaaaa0000a00a000  aaaaa0000a00a000  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The name in a constant of the file
+  c  The name in a constant inside the function
+  d  The name in a variable set on another line
+  e  The name in a property of an object of the file
+  f  The name in a property of a frozen object
+  g  The name as the first item of a list
+  h  The name from another file of the project
+  i  The name from a JSON file of the project
+  j  The name from an environment variable, with a default
+  k  The name in a parameter with a default value
+  l  One of two names, both RSA
+  m  The options under a name
+  n  The options spread from defaults
+  o  The options returned by a function
+  p  The size as a product
+
+-- WebCrypto, sign: subtle.sign with RSA-PSS
+                                                      abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: crypto.subtle of require('node:crypto')  ######...#...#..  ######...#...#..  8 / 8
+The global crypto, with no import                     ######...#...#..  ######...#...#..  8 / 8
+globalThis.crypto                                     ................  ######...#...#..  0 / 8
+subtle taken by name from the module                  ######...#...#..  ######...#...#..  8 / 8
+webcrypto taken by name from the module               ######...#...#..  ######...#...#..  8 / 8
+webcrypto taken by name from require('crypto')        ######...#...#..  ######...#...#..  8 / 8
+subtle taken from webcrypto of the module             ................  ................  0 / 0
+subtle taken by name from the global                  ................  ######...#...#..  0 / 8
+subtle of the global kept in a constant               ######...#...#..  ######...#...#..  8 / 8
+The global under another name                         ................  ######...#...#..  0 / 8
+subtle taken inside the function                      ................  ................  0 / 0
+Inside a method of a class                            ######...#...#..  ######...#...#..  8 / 8
+ES module, webcrypto imported by name                 ######...#...#..  ######...#...#..  8 / 8
+ES module, subtle imported by name                    ######...#...#..  ######...#...#..  8 / 8
+ES module, default import of the module               ######...#...#..  ######...#...#..  8 / 8
+TypeScript, the global, with types                    ######...#...#..  ######...#...#..  8 / 8
+right, of 16, by way to write                         bbbbbb000b000b00  eeeeee000e000e00  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The object in a constant of the file
+  c  The object under a name, inside the function
+  d  The name in a constant of the file
+  e  The name in a variable set on another line
+  f  The name in lower case
+  g  The object from another file of the project
+  h  The object spread from a base
+  i  The object returned by a function
+  j  The name from an environment variable, with a default
+  k  The object in a parameter with a default value
+  l  The object frozen, in a constant of the file
+  m  The object as the first item of a list
+  n  The object in a property of an object of the file
+  o  The object in a field of the class
+  p  The name as two strings joined with +
+
+-- WebCrypto, encrypt: subtle.encrypt with RSA-OAEP
+                                                      abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: crypto.subtle of require('node:crypto')  ######...#...#..  ######...#...#..  8 / 8
+The global crypto, with no import                     ######...#...#..  ######...#...#..  8 / 8
+globalThis.crypto                                     ................  ######...#...#..  0 / 8
+subtle taken by name from the module                  ######...#...#..  ######...#...#..  8 / 8
+webcrypto taken by name from the module               ######...#...#..  ######...#...#..  8 / 8
+webcrypto taken by name from require('crypto')        ######...#...#..  ######...#...#..  8 / 8
+subtle taken from webcrypto of the module             ................  ................  0 / 0
+subtle taken by name from the global                  ................  ######...#...#..  0 / 8
+subtle of the global kept in a constant               ######...#...#..  ######...#...#..  8 / 8
+The global under another name                         ................  ######...#...#..  0 / 8
+subtle taken inside the function                      ................  ................  0 / 0
+Inside a method of a class                            ######...#...#..  ######...#...#..  8 / 8
+ES module, webcrypto imported by name                 ######...#...#..  ######...#...#..  8 / 8
+ES module, subtle imported by name                    ######...#...#..  ######...#...#..  8 / 8
+ES module, default import of the module               ######...#...#..  ######...#...#..  8 / 8
+TypeScript, the global, with types                    ######...#...#..  ######...#...#..  8 / 8
+right, of 16, by way to write                         bbbbbb000b000b00  eeeeee000e000e00  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The object in a constant of the file
+  c  The object under a name, inside the function
+  d  The name in a constant of the file
+  e  The name in a variable set on another line
+  f  The name in lower case
+  g  The object from another file of the project
+  h  The object spread from a base
+  i  The object returned by a function
+  j  The name from an environment variable, with a default
+  k  The object in a parameter with a default value
+  l  The object frozen, in a constant of the file
+  m  The object as the first item of a list
+  n  The object in a property of an object of the file
+  o  The object in a field of the class
+  p  The name as two strings joined with +
+
+-- WebCrypto, key pair: subtle.generateKey with 3,072 bits
+                                                      abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: crypto.subtle of require('node:crypto')  ######...#...#.o  ######...#...#.o  8 / 8
+The global crypto, with no import                     ######...#...#.o  ######...#...#.o  8 / 8
+globalThis.crypto                                     ................  ######...#...#.o  0 / 8
+subtle taken by name from the module                  ######...#...#.o  ######...#...#.o  8 / 8
+webcrypto taken by name from the module               ######...#...#.o  ######...#...#.o  8 / 8
+webcrypto taken by name from require('crypto')        ######...#...#.o  ######...#...#.o  8 / 8
+subtle taken from webcrypto of the module             ................  ................  0 / 0
+subtle taken by name from the global                  ................  ######...#...#.o  0 / 8
+subtle of the global kept in a constant               ######...#...#.o  ######...#...#.o  8 / 8
+The global under another name                         ................  ######...#...#.o  0 / 8
+subtle taken inside the function                      ................  ................  0 / 0
+Inside a method of a class                            ######...#...#.o  ######...#...#.o  8 / 8
+ES module, webcrypto imported by name                 ######...#...#.o  ######...#...#.o  8 / 8
+ES module, subtle imported by name                    ######...#...#.o  ######...#...#.o  8 / 8
+ES module, default import of the module               ######...#...#.o  ######...#...#.o  8 / 8
+TypeScript, the global, with types                    ######...#...#.o  ######...#...#.o  8 / 8
+right, of 16, by way to write                         bbbbbb000b000b00  eeeeee000e000e00  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The object in a constant of the file
+  c  The object under a name, inside the function
+  d  The name in a constant of the file
+  e  The name in a variable set on another line
+  f  The name in lower case
+  g  The object from another file of the project
+  h  The object spread from a base
+  i  The object returned by a function
+  j  The name from an environment variable, with a default
+  k  The object in a parameter with a default value
+  l  The object frozen, in a constant of the file
+  m  The object as the first item of a list
+  n  The object in a property of an object of the file
+  o  The object in a field of the class
+  p  The name as two strings joined with +
+
+-- jsonwebtoken, sign: jwt.sign with RS256
+                                                            abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const jwt = require('jsonwebtoken')            ######..##.#....  ######..##.#....  9 / 9
+The function taken by name from the module                  ######..##.#....  ######..##.#....  9 / 9
+The module under another name                               ######..##.#....  ######..##.#....  9 / 9
+The function taken by name on a later line                  .##........#....  .##........#....  3 / 3
+The function as a property of the require call              ................  ................  0 / 0
+The function kept in a variable                             .##........#....  .##........#....  3 / 3
+The function reached with brackets                          ######..##.#....  ######..##.#....  9 / 9
+No name for the module: the require call used in place      ................  ................  0 / 0
+require inside the function                                 ######..##......  ######..##......  8 / 8
+Inside a method of a class                                  ######..##.#....  ######..##.#....  9 / 9
+The module re-exported by a file of the project             ................  ................  0 / 0
+ES module, default import                                   ######..##.#....  ######..##.#....  9 / 9
+ES module, default import, then the function taken by name  .##........#....  .##........#....  3 / 3
+ES module, await import inside the function                 ................  ................  0 / 0
+ES module, require made with createRequire                  ######..##.#....  ######..##.#....  9 / 9
+TypeScript, default import, with types                      ######..##.#....  ######..##.#....  9 / 9
+right, of 16, by way to write                               9cc99900990b0000  9cc99900990b0000  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The name in a constant of the file
+  c  The name in a constant inside the function
+  d  The name in a variable set on another line
+  e  The object under a name, inside the function
+  f  The object in a constant of the file
+  g  The name from another file of the project
+  h  The name from a JSON file of the project
+  i  The name from an environment variable, with a default
+  j  One of two names, both RSA
+  k  The object spread from a base
+  l  The name in a parameter with a default value
+  m  The name in a field of the class
+  n  The name in a property of a frozen object
+  o  The name as the first item of a list
+  p  The name in a template literal with a constant inside
+
+-- jose, encrypt: CompactEncrypt with RSA-OAEP-256
+                                                           abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: the class taken by name from require('jose')  oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+The class taken under another name                         oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+The library under a name                                   oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+The class taken by name on a later line                    oooooooooo.ooooo  ................  0 / 0
+The class as a property of the require call                oooooooooo.ooooo  ................  0 / 0
+The class kept in a variable                               oooooooooo.ooooo  ................  0 / 0
+require inside the function                                oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+Inside a method of a class                                 oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+The library re-exported by a file of the project           oooooooooo.ooooo  ................  0 / 0
+ES module, the class imported by name                      oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+ES module, the class imported under another name           oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+ES module, namespace import                                oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+ES module, await import inside the function                oooooooooo.ooooo  ................  0 / 0
+ES module, require made with createRequire                 oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+TypeScript, the class imported by name, with types         oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+TypeScript, namespace import, with types                   oooooooooo.ooooo  ######oo#o.ooooo  0 / 7
+right, of 16, by way to write                              0000000000000000  bbbbbb00b0000000  (g is 16)
+the ways to write:
+  a  The control: written in the call
+  b  The name in a constant of the file
+  c  The name in a constant inside the function
+  d  The name in a variable set on another line
+  e  The object under a name, inside the function
+  f  The object in a constant of the file
+  g  The name from another file of the project
+  h  The name from a JSON file of the project
+  i  The name from an environment variable, with a default
+  j  One of two names, both RSA
+  k  The object spread from a base
+  l  The name in a parameter with a default value
+  m  The name in a field of the class
+  n  The name in a property of a frozen object
+  o  The name as the first item of a list
+  p  The name in a template literal with a constant inside
+
+-- The grid by use
+use                                                                 files  13.9.0: right  partly  other  none  da62d8c: right  partly  other  none
+node:crypto, encrypt: publicEncrypt with OAEP and SHA-256           256    0              0       0      256   60              70      0      126
+node:crypto, sign: createSign with RSA-SHA256                       256    80             0       0      176   80              0       0      176
+node:crypto, key pair: generateKeyPairSync with rsa and 3,072 bits  256    70             30      0      156   70              30      0      156
+WebCrypto, sign: subtle.sign with RSA-PSS                           256    88             0       0      168   112             0       0      144
+WebCrypto, encrypt: subtle.encrypt with RSA-OAEP                    256    88             0       0      168   112             0       0      144
+WebCrypto, key pair: subtle.generateKey with 3,072 bits             256    88             0       11     157   112             0       14     130
+jsonwebtoken, sign: jwt.sign with RS256                             256    89             0       0      167   89              0       0      167
+jose, encrypt: CompactEncrypt with RSA-OAEP-256                     256    0              0       240    16    77              0       88     91
+all                                                                 2048   503            30      251    1264  712             100     102    1134
+
+-- The grid by its two control lines, da62d8c
+A file is expected right when its way to reach is read with the name written in the call, and its way to write is read with the control way to reach.
+files that are what the two control lines say: 2038 of 2048
+right, where one of the two control lines is not: 9
+  jsonwebtoken, sign: jwt.sign with RS256 | constant: by-name-later (right), kept (right), esm-default-by-name (right)
+  jsonwebtoken, sign: jwt.sign with RS256 | local-constant: by-name-later (right), kept (right), esm-default-by-name (right)
+  jsonwebtoken, sign: jwt.sign with RS256 | parameter-default: by-name-later (right), kept (right), esm-default-by-name (right)
+not right, where both control lines are: 1
+  jsonwebtoken, sign: jwt.sign with RS256 | parameter-default: inside (none)
+
+== Around the grid: 91 more files that use RSA
+Each cell: what 13.9.0 says / what da62d8c says. A dash: the row does not apply to that use.
+
+-- publicEncrypt, by how the padding is written (14 cases)
+row  how the code is written                      PKCS #1 v1.5   OAEP          no padding
+p01  The control: crypto.constants.NAME           none / right   none / right  none / partly
+p02  constants taken by name from the module      none / right   none / right  -
+p03  The constant taken by name                   none / right   none / right  -
+p04  The constant from require('node:constants')  none / right   none / right  -
+p05  The number                                   none / right   none / right  none / partly
+p06  The constant under a name                    none / partly  none / right  -
+
+-- What build tools do to a require, one thing at a time (6 cases)
+row  how the code is written                                                        sign
+i01  The control: the module in a variable, the call written plain                  right / right
+i02  The call as TypeScript and esbuild write an import by name: (0, module.fn)(…)  none / none
+i03  The module through __importStar, as TypeScript writes a namespace import       none / none
+i04  The module through __importDefault, as TypeScript writes a default import      none / none
+i05  The module through __toESM, as esbuild writes a namespace import               none / none
+i06  The module through _interopRequireDefault, as Babel writes a default import    none / none
+
+-- node:crypto, as two build tools write it (36 cases)
+row  how the code is written                                            encrypt       sign           key pair
+b01  TypeScript 6.0.3 to CommonJS, from the namespace import            none / none   none / none    none / none
+b02  TypeScript 6.0.3 to CommonJS, from the import by name              none / none   none / none    none / none
+b03  TypeScript 6.0.3 to CommonJS, from the default import              none / none   none / none    none / none
+b04  TypeScript 6.0.3 to ES modules, from the namespace import          none / right  right / right  right / right
+b05  TypeScript 6.0.3 to ES modules, from the import by name            none / right  right / right  right / right
+b06  TypeScript 6.0.3 to ES modules, from the default import            none / right  right / right  right / right
+b07  esbuild 0.28.2 bundle, from the ES module with a default import    none / none   none / none    none / none
+b08  esbuild 0.28.2 bundle, from the ES module with an import by name   none / none   none / none    none / none
+b09  esbuild 0.28.2 bundle, from the ES module with a namespace import  none / none   none / none    none / none
+b10  The bundle of b07, minified                                        none / none   none / none    none / none
+b11  The bundle of b08, minified                                        none / none   none / none    none / none
+b12  The bundle of b09, minified                                        none / none   none / none    none / none
+
+-- More ways, one at a time: what did not fit the 16 of the grid (35 cases)
+file                                         what the file does                                                                                       13.9.0  da62d8c
+more/encrypt--renamed.js                     Encrypt with RSA: OAEP and SHA-256. The function taken under another name                                none    right
+more/encrypt--module-renamed.js              Encrypt with RSA: OAEP and SHA-256. The module under another name                                        none    right
+more/encrypt--brackets.js                    Encrypt with RSA: OAEP and SHA-256. The function reached with brackets                                   none    right
+more/encrypt--builtin.js                     Encrypt with RSA: OAEP and SHA-256. process.getBuiltinModule('node:crypto')                              none    none
+more/encrypt--esm-renamed.mjs                Encrypt with RSA: OAEP and SHA-256. ES module, the function imported under another name                  none    right
+more/encrypt--esm-create-require.mjs         Encrypt with RSA: OAEP and SHA-256. ES module, require made with createRequire                           none    right
+more/encrypt--ts-namespace.ts                Encrypt with RSA: OAEP and SHA-256. TypeScript, namespace import, with types                             none    right
+more/sign--renamed.js                        Sign with RSA: PKCS #1 v1.5 and SHA-256. The function taken under another name                           right   right
+more/sign--module-renamed.js                 Sign with RSA: PKCS #1 v1.5 and SHA-256. The module under another name                                   right   right
+more/sign--brackets.js                       Sign with RSA: PKCS #1 v1.5 and SHA-256. The function reached with brackets                              right   right
+more/sign--builtin.js                        Sign with RSA: PKCS #1 v1.5 and SHA-256. process.getBuiltinModule('node:crypto')                         none    none
+more/sign--esm-renamed.mjs                   Sign with RSA: PKCS #1 v1.5 and SHA-256. ES module, the function imported under another name             right   right
+more/sign--esm-create-require.mjs            Sign with RSA: PKCS #1 v1.5 and SHA-256. ES module, require made with createRequire                      right   right
+more/sign--ts-namespace.ts                   Sign with RSA: PKCS #1 v1.5 and SHA-256. TypeScript, namespace import, with types                        right   right
+more/key-pair--renamed.js                    Make an RSA key pair of 3,072 bits. The function taken under another name                                right   right
+more/key-pair--module-renamed.js             Make an RSA key pair of 3,072 bits. The module under another name                                        right   right
+more/key-pair--brackets.js                   Make an RSA key pair of 3,072 bits. The function reached with brackets                                   right   right
+more/key-pair--builtin.js                    Make an RSA key pair of 3,072 bits. process.getBuiltinModule('node:crypto')                              none    none
+more/key-pair--esm-renamed.mjs               Make an RSA key pair of 3,072 bits. ES module, the function imported under another name                  right   right
+more/key-pair--esm-create-require.mjs        Make an RSA key pair of 3,072 bits. ES module, require made with createRequire                           right   right
+more/key-pair--ts-namespace.ts               Make an RSA key pair of 3,072 bits. TypeScript, namespace import, with types                             right   right
+more/sign--other-file-by-name.js             Sign with RSA: PKCS #1 v1.5 and SHA-256. The name from another file, taken by name                       none    none
+more/sign--environment-nullish.js            Sign with RSA: PKCS #1 v1.5 and SHA-256. The name from an environment variable, with a default after ??  right   right
+more/sign--template.js                       Sign with RSA: PKCS #1 v1.5 and SHA-256. The name in a template literal with nothing inside              right   right
+more/sign--other-spelling.js                 Sign with RSA: PKCS #1 v1.5 and SHA-256. Another spelling the runtime accepts                            right   right
+more/sign--standard-spelling.js              Sign with RSA: PKCS #1 v1.5 and SHA-256. The spelling of the standards                                   right   right
+more/key-pair--size-constant.js              Make an RSA key pair of 3,072 bits. The size in a constant of the file                                   right   right
+more/key-pair--size-hexadecimal.js           Make an RSA key pair of 3,072 bits. The size in hexadecimal                                              right   right
+more/key-pair--options-assign.js             Make an RSA key pair of 3,072 bits. The options joined with Object.assign                                partly  partly
+more/key-pair--class-field.js                Make an RSA key pair of 3,072 bits. The name in a field of the class                                     none    none
+more/webcrypto-encrypt--algorithm-string.js  Encrypt with RSA through WebCrypto: RSA-OAEP. The algorithm as a string                                  right   right
+more/webcrypto-key-pair--digest-object.js    Make an RSA key pair of 3,072 bits through WebCrypto. The digest written as an object                    right   right
+more/webcrypto-sign--one-of-two.js           Sign with RSA through WebCrypto: RSA-PSS. One of two names, both RSA                                     none    none
+more/key-pair--callback.js                   Make an RSA key pair of 3,072 bits. The asynchronous call, with a callback                               right   right
+more/key-pair--promisified.js                Make an RSA key pair of 3,072 bits. The asynchronous call, promisified                                   none    none
+
+-- Totals: every file that uses RSA
+group    files  13.9.0: right  partly  other  none  da62d8c: right  partly  other  none
+grid     2048   503            30      251    1264  712             100     102    1134
+more     35     21             1       0      13    27              1       0      7
+padding  14     0              0       0      14    11              3       0      0
+interop  6      1              0       0      5     1               0       0      5
+built    36     6              0       0      30    9               0       0      27
+all      2139   531            31      251    1326  760             104     102    1173
+
+== Code that names RSA and does not use it (17 cases)
+clean: no entry of the file says RSA.  RSA: an entry of the file says RSA
+file                                          what the file does                                                                                           13.9.0  da62d8c  entries of the file, da62d8c
+negative/n01-comment.js                       The name is in a comment. The code only hashes                                                               clean   clean    sha-256 (SHA-2)
+negative/n02-message.js                       The name is in the text of an error. Nothing is signed                                                       clean   clean    -
+negative/n03-refused-list.js                  The names are in a list of what the code refuses. The token it accepts is ES256                              clean   clean    ecdsaWithSHA256 (ECDSA)
+negative/n04-own-function.js                  A function of the project has the name of the API. No library is imported                                    clean   clean    -
+negative/n05-own-object.js                    An object of the project is named crypto. It is not the module                                               clean   clean    -
+negative/n06-ec-key.js                        createSign with a digest name, and an EC key made in the same function                                       clean   clean    ecPublicKey; sha-256 (SHA-2)
+negative/n07-hs256.js                         A token signed with HS256. RS256 is only in a comment                                                        clean   clean    hmacWithSHA256 (HMAC)
+negative/n08-code-in-a-string.js              A call with RSA is inside a string: an example shown to users                                                clean   clean    -
+negative/n09-labels.js                        The names are keys of a table of labels for a screen                                                         clean   clean    -
+negative/n10-ed25519.js                       A key pair and a signature with Ed25519                                                                      clean   clean    ed25519 (EdDSA)
+negative/n11-allow-list.js                    A list of accepted algorithms with no RSA in it. RS256 is in a comment                                       clean   clean    ecdsaWithSHA256 (ECDSA); ed25519 (EdDSA)
+negative/n12-old-name-in-a-variable.js        The name of a token algorithm sits in a variable, for a sentence. The token the code accepts is ES256        RSA     RSA      ecdsaWithSHA256 (ECDSA); sha256WithRSAEncryption (RSASSA-PKCS1)
+negative/n13-default-of-another-function.js   The name is the default of a parameter of a function that writes a sentence. The token is signed with HS256  RSA     RSA      hmacWithSHA256 (HMAC); sha256WithRSAEncryption (RSASSA-PKCS1)
+negative/n14-old-name-no-library.js           The variable of n12 in a file that imports no library                                                        clean   clean    -
+negative/n15-signature-name-in-a-variable.js  The name of a signature sits in a variable, for a record. The code only hashes                               clean   clean    sha-256 (SHA-2)
+negative/n16-refused-by-comparison.js         RS256 is refused by a comparison before the token is checked. The token the code accepts is ES256            RSA     RSA      ecdsaWithSHA256 (ECDSA); sha256WithRSAEncryption (RSASSA-PKCS1)
+negative/n17-token-name-beside-a-hash.js      The name of a token algorithm sits in a variable of a file that imports node:crypto. The code only hashes    RSA     RSA      sha-256 (SHA-2); sha256WithRSAEncryption (RSASSA-PKCS1)
+
+13.9.0: 13 of 17 clean.  da62d8c: 13 of 17 clean.
+
+verdicts.csv: 2156 lines, one per case
+
+== 4. Eight cases scanned alone with the source at da62d8c, to see that the size of the folder changes nothing
+grid/encrypt/control--literal.js alone: id-RSAES-OAEP, sha-256
+grid/encrypt/by-name--constant.js alone: id-RSAES-OAEP, sha-256
+grid/sign/kept--literal.js alone: no algorithm entry
+grid/sign/control--other-file.js alone: no algorithm entry
+grid/sign/esm-by-name--joined.mjs alone: no algorithm entry
+grid/token-encrypt/control--class-field.js alone: aes256-GCM
+padding/pkcs1-p06-under-a-name.js alone: id-RSAES-OAEP
+built/enc-b02-tsc-by-name.js alone: no algorithm entry
+
+== 5. A call whose name the scanner cannot read: what the debug output says of it
+$ CDXGEN_DEBUG_MODE=debug node bin/cdxgen.js --include-crypto --spec-version 1.7 <three cases of step 3 that have no entry>
+cryptographic entries in the CBOM: 0
+lines of the debug output that have "kept--literal.js": 0
+lines of the debug output that have "control--joined.js": 0
+lines of the debug output that have "control--parameter-default.js": 0
+lines of the debug output that have "createSign": 0
+lines of the debug output that have "generateKeyPairSync": 0
+lines of the debug output about a skipped or unresolved name: 0

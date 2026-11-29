@@ -1,0 +1,11 @@
+{
+  "name": "note-017-stress-cases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab for AppSecLab note 017: one use of RSA rewritten many ways, each one run, then read by a CBOM generator",
+  "license": "MIT",
+  "dependencies": {
+    "jose": "6.2.18",
+    "jsonwebtoken": "9.0.3"
+  }
+}

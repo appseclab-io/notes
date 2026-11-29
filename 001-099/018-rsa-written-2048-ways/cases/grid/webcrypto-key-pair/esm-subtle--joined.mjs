@@ -1,0 +1,6 @@
+import { subtle } from 'node:crypto';
+
+// Make an RSA key pair of 3,072 bits through WebCrypto. ES module, subtle imported by name. The name as two strings joined with +.
+export function run() {
+  return subtle.generateKey({ name: 'RSASSA-PKCS1' + '-v1_5', modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, false, ['sign', 'verify']);
+}

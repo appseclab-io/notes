@@ -1,0 +1,9 @@
+const { subtle } = globalThis.crypto;
+const { RSA_KEY } = require('./settings.js');
+
+// Make an RSA key pair of 3,072 bits through WebCrypto. subtle taken by name from the global. The object from another file of the project.
+function run() {
+  return subtle.generateKey(RSA_KEY, false, ['sign', 'verify']);
+}
+
+module.exports = { run };

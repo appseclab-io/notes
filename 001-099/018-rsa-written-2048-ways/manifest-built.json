@@ -1,0 +1,498 @@
+{
+ "tools": {
+  "typescript": "6.0.3",
+  "esbuild": "0.28.2"
+ },
+ "tables": [
+  {
+   "group": "built",
+   "title": "node:crypto, as two build tools write it",
+   "columns": [
+    [
+     "enc",
+     "encrypt"
+    ],
+    [
+     "sig",
+     "sign"
+    ],
+    [
+     "gen",
+     "key pair"
+    ]
+   ],
+   "rows": [
+    [
+     "b01",
+     "TypeScript 6.0.3 to CommonJS, from the namespace import"
+    ],
+    [
+     "b02",
+     "TypeScript 6.0.3 to CommonJS, from the import by name"
+    ],
+    [
+     "b03",
+     "TypeScript 6.0.3 to CommonJS, from the default import"
+    ],
+    [
+     "b04",
+     "TypeScript 6.0.3 to ES modules, from the namespace import"
+    ],
+    [
+     "b05",
+     "TypeScript 6.0.3 to ES modules, from the import by name"
+    ],
+    [
+     "b06",
+     "TypeScript 6.0.3 to ES modules, from the default import"
+    ],
+    [
+     "b07",
+     "esbuild 0.28.2 bundle, from the ES module with a default import"
+    ],
+    [
+     "b08",
+     "esbuild 0.28.2 bundle, from the ES module with an import by name"
+    ],
+    [
+     "b09",
+     "esbuild 0.28.2 bundle, from the ES module with a namespace import"
+    ],
+    [
+     "b10",
+     "The bundle of b07, minified"
+    ],
+    [
+     "b11",
+     "The bundle of b08, minified"
+    ],
+    [
+     "b12",
+     "The bundle of b09, minified"
+    ]
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "file": "built/enc-b01-tsc-namespace.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b01",
+   "from": "more/encrypt--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b02-tsc-by-name.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b02",
+   "from": "grid/encrypt/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b03-tsc-default.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b03",
+   "from": "grid/encrypt/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b04-tsc-esm-namespace.mjs",
+   "group": "built",
+   "op": "enc",
+   "row": "b04",
+   "from": "more/encrypt--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b05-tsc-esm-by-name.mjs",
+   "group": "built",
+   "op": "enc",
+   "row": "b05",
+   "from": "grid/encrypt/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b06-tsc-esm-default.mjs",
+   "group": "built",
+   "op": "enc",
+   "row": "b06",
+   "from": "grid/encrypt/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b07-esbuild-default.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b07",
+   "from": "grid/encrypt/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b08-esbuild-by-name.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b08",
+   "from": "grid/encrypt/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b09-esbuild-namespace.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b09",
+   "from": "grid/encrypt/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b10-esbuild-default-minified.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b10",
+   "from": "grid/encrypt/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b11-esbuild-by-name-minified.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b11",
+   "from": "grid/encrypt/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/enc-b12-esbuild-namespace-minified.js",
+   "group": "built",
+   "op": "enc",
+   "row": "b12",
+   "from": "grid/encrypt/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "oaep",
+    "digest": "sha-256"
+   }
+  },
+  {
+   "file": "built/sig-b01-tsc-namespace.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b01",
+   "from": "more/sign--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b02-tsc-by-name.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b02",
+   "from": "grid/sign/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b03-tsc-default.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b03",
+   "from": "grid/sign/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b04-tsc-esm-namespace.mjs",
+   "group": "built",
+   "op": "sig",
+   "row": "b04",
+   "from": "more/sign--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b05-tsc-esm-by-name.mjs",
+   "group": "built",
+   "op": "sig",
+   "row": "b05",
+   "from": "grid/sign/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b06-tsc-esm-default.mjs",
+   "group": "built",
+   "op": "sig",
+   "row": "b06",
+   "from": "grid/sign/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b07-esbuild-default.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b07",
+   "from": "grid/sign/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b08-esbuild-by-name.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b08",
+   "from": "grid/sign/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b09-esbuild-namespace.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b09",
+   "from": "grid/sign/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b10-esbuild-default-minified.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b10",
+   "from": "grid/sign/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b11-esbuild-by-name-minified.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b11",
+   "from": "grid/sign/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/sig-b12-esbuild-namespace-minified.js",
+   "group": "built",
+   "op": "sig",
+   "row": "b12",
+   "from": "grid/sign/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "pkcs1-sign"
+   }
+  },
+  {
+   "file": "built/gen-b01-tsc-namespace.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b01",
+   "from": "more/key-pair--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b02-tsc-by-name.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b02",
+   "from": "grid/key-pair/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b03-tsc-default.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b03",
+   "from": "grid/key-pair/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b04-tsc-esm-namespace.mjs",
+   "group": "built",
+   "op": "gen",
+   "row": "b04",
+   "from": "more/key-pair--ts-namespace.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b05-tsc-esm-by-name.mjs",
+   "group": "built",
+   "op": "gen",
+   "row": "b05",
+   "from": "grid/key-pair/ts-by-name--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b06-tsc-esm-default.mjs",
+   "group": "built",
+   "op": "gen",
+   "row": "b06",
+   "from": "grid/key-pair/ts-default--literal.ts",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b07-esbuild-default.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b07",
+   "from": "grid/key-pair/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b08-esbuild-by-name.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b08",
+   "from": "grid/key-pair/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b09-esbuild-namespace.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b09",
+   "from": "grid/key-pair/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b10-esbuild-default-minified.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b10",
+   "from": "grid/key-pair/esm-default--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b11-esbuild-by-name-minified.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b11",
+   "from": "grid/key-pair/esm-by-name--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  },
+  {
+   "file": "built/gen-b12-esbuild-namespace-minified.js",
+   "group": "built",
+   "op": "gen",
+   "row": "b12",
+   "from": "grid/key-pair/esm-namespace--literal.mjs",
+   "expect": {
+    "rsa": true,
+    "scheme": "keygen",
+    "bits": "3072"
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+Run on 30 Nov 2026, 02:46 UTC
+
+======== with the release
+
+== 1. negative/n16-refused-by-comparison.js alone
+  place: n16-refused-by-comparison.js:6:14
+  source type: js-ast:source-literal:jws-algorithm
+
+== 2. The same file beside grid/token-sign/control--literal.js, which signs a token with RS256
+  place: control--literal.js:5:9
+  place: n16-refused-by-comparison.js:6:14
+  source type: js-ast:jsonwebtoken.sign
+  source type: js-ast:source-literal:jws-algorithm
+
+== 3. In debug mode, grid/sign/control--literal.js (its call is read) and grid/sign/kept--literal.js (it is not)
+  cryptographic entries: sha256WithRSAEncryption at control--literal.js:5:9
+  lines of the debug output: 1122
+  lines that have "control--literal.js": 0
+  lines that have "kept--literal.js": 0
+  lines that have "createSign": 0
+
+======== with the merged
+
+== 1. negative/n16-refused-by-comparison.js alone
+  place: n16-refused-by-comparison.js:6:14
+  source type: js-ast:source-literal:jws-algorithm
+
+== 2. The same file beside grid/token-sign/control--literal.js, which signs a token with RS256
+  place: control--literal.js:5:9
+  place: n16-refused-by-comparison.js:6:14
+  source type: js-ast:jsonwebtoken.sign
+  source type: js-ast:source-literal:jws-algorithm
+
+== 3. In debug mode, grid/sign/control--literal.js (its call is read) and grid/sign/kept--literal.js (it is not)
+  cryptographic entries: sha256WithRSAEncryption at control--literal.js:5:9
+  lines of the debug output: 1147
+  lines that have "control--literal.js": 0
+  lines that have "kept--literal.js": 0
+  lines that have "createSign": 0
