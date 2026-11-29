@@ -1,0 +1,7 @@
+{
+  "name": "note-017-variants",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab for AppSecLab note 017: one call of node:crypto with RSA, written eight ways. Read by a scanner and never run",
+  "license": "MIT"
+}

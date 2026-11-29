@@ -1,0 +1,125 @@
+
+== Versions
+Run on 29 Nov 2026, 19:28 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+cdxgen source: commit da62d8c of 29 Nov 2026, Merge pull request #4922 from cdxgen/fix/issues-4917-4918-cbom-js
+
+== 1. What each call does, run once and checked with code of our own
+$ node check-calls.js
+-- encryption/
+a-options.js           opens as OAEP with SHA-256: yes
+b-key.js               opens as OAEP with SHA-1: yes
+b-key.js               does not open as OAEP with SHA-256: yes
+c-decrypt-key.js       opens what b sealed: yes
+d-options-name.js      opens as OAEP with SHA-256: yes
+e-own-key.js           opens as OAEP with SHA-1, with a new 3072-bit key: yes
+f-own-key-options.js   opens as OAEP with SHA-1, with a new 4096-bit key: yes
+g-no-padding.js        the same block gives the same output twice: yes
+g-no-padding.js        opens with no padding: yes
+g-no-padding.js        does not open as OAEP: yes
+a-options.js           for comparison, OAEP gives a different output each time: yes
+-- signature/
+a-private-encrypt.js   the output verifies as a PKCS #1 v1.5 signature with SHA-256: yes
+a-private-encrypt.js   equals what crypto.sign gives for the same data and key: yes
+b-public-decrypt.js    gives the block back from a signature made by crypto.sign: yes
+c-sign-own-key.js      verifies as PKCS #1 v1.5: yes
+c-sign-own-key.js      does not verify as PSS: yes
+d-sign-own-key-pss.js  verifies as PSS: yes
+d-sign-own-key-pss.js  does not verify as PKCS #1 v1.5: yes
+e-sign-own-pss-key.js  verifies with the key alone, of type rsa-pss: yes
+f-sign-pss.js          does not verify as PKCS #1 v1.5: yes
+g-verify-pss.js        verifies what f signed: yes
+h-sign-pkcs1.js        verifies as PKCS #1 v1.5: yes
+i-createsign-pss.js    verifies as PSS: yes
+i-createsign-pss.js    does not verify as PKCS #1 v1.5: yes
+j-sign-key.js          verifies as PKCS #1 v1.5 with an RSA key: yes
+j-sign-key.js          the same file signs with an EC key: yes
+-- the four calls with a key of another type
+publicEncrypt(key, data) refuses the 8 other key types (rsa-pss, ec (P-256), ec (SM2), ed25519, x25519, dsa, ml-kem-768, ml-dsa-65): yes
+privateDecrypt(key, data) refuses the 8 other key types (rsa-pss, ec (P-256), ec (SM2), ed25519, x25519, dsa, ml-kem-768, ml-dsa-65): yes
+privateEncrypt(key, data) refuses the 8 other key types (rsa-pss, ec (P-256), ec (SM2), ed25519, x25519, dsa, ml-kem-768, ml-dsa-65): yes
+publicDecrypt(key, data) refuses the 8 other key types (rsa-pss, ec (P-256), ec (SM2), ed25519, x25519, dsa, ml-kem-768, ml-dsa-65): yes
+-- the padding option of crypto.sign with an EC key
+sign('sha256', data, { key, padding: RSA_PKCS1_PSS_PADDING }) is accepted, and the result verifies as ECDSA: yes
+sign('sha256', data, { key, padding: RSA_PKCS1_PADDING }) is accepted, and the result verifies as ECDSA: yes
+-- every check passed
+
+== 2. The scans
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-encryption-release.json encryption   (cdxgen 13.9.0)
+$ node bin/cdxgen.js --include-crypto --spec-version 1.7 -o cbom-encryption-merged.json encryption   (the source at da62d8c)
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-signature-release.json signature   (cdxgen 13.9.0)
+$ node bin/cdxgen.js --include-crypto --spec-version 1.7 -o cbom-signature-merged.json signature   (the source at da62d8c)
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+
+== 3. encryption/: what each file gets
+file                  cdxgen 13.9.0       the source at da62d8c
+a-options.js          nothing             id-RSAES-OAEP [pke: encrypt]; sha-256 [hash]
+b-key.js              nothing             nothing
+c-decrypt-key.js      nothing             nothing
+d-options-name.js     nothing             nothing
+e-own-key.js          rsa [no primitive]  private-key; public-key; rsaEncryption [no primitive: keygen]
+f-own-key-options.js  rsa [no primitive]  id-RSAES-OAEP [pke: encrypt]; private-key; public-key; rsaEncryption [no primitive: keygen]
+g-no-padding.js       nothing             id-RSAES-OAEP [pke: encrypt]
+
+== 4. signature/: what each file gets
+file                   cdxgen 13.9.0                                   the source at da62d8c
+a-private-encrypt.js   nothing                                         nothing
+b-public-decrypt.js    nothing                                         nothing
+c-sign-own-key.js      rsa [no primitive]; sha-256 [signature]         private-key; public-key; rsaEncryption [no primitive: keygen]; sha-256 [hash]; sha256WithRSAEncryption [signature: sign]
+d-sign-own-key-pss.js  rsa [no primitive]; sha-256 [signature]         private-key; public-key; rsaEncryption [no primitive: keygen]; sha-256 [hash]; sha256WithRSAEncryption [signature: sign]
+e-sign-own-pss-key.js  rsassa-pss [no primitive]; sha-256 [signature]  private-key; public-key; rsassa-pss [signature: keygen, sign]; sha-256 [hash]
+f-sign-pss.js          sha-256 [signature]                             sha-256 [hash]
+g-verify-pss.js        sha-256 [signature]                             sha-256 [hash]
+h-sign-pkcs1.js        sha-256 [signature]                             sha-256 [hash]
+i-createsign-pss.js    sha256WithRSAEncryption [signature]             sha256WithRSAEncryption [signature: sign]
+j-sign-key.js          sha-256 [signature]                             sha-256 [hash]
+
+== 5. encryption/ with the source at da62d8c: every algorithm entry, by place in the code
+place in the code          entry          its primitive  its cryptoFunctions  its cdx:crypto:sourceType
+a-options.js:5:9           id-RSAES-OAEP  pke            encrypt              node:crypto.publicEncrypt
+a-options.js:5:9           sha-256        hash           none                 node:crypto.publicEncrypt:hash
+e-own-key.js:5:36          rsaEncryption  none           keygen               node:crypto.generateKeyPairSync
+f-own-key-options.js:5:36  rsaEncryption  none           keygen               node:crypto.generateKeyPairSync
+f-own-key-options.js:6:19  id-RSAES-OAEP  pke            encrypt              node:crypto.publicEncrypt
+g-no-padding.js:5:9        id-RSAES-OAEP  pke            encrypt              node:crypto.publicEncrypt
+
+key entry                              size  links to
+private-key@e-own-key.js:5:36          3072  rsaEncryption
+private-key@f-own-key-options.js:5:36  4096  rsaEncryption
+public-key@e-own-key.js:5:36           3072  rsaEncryption
+public-key@f-own-key-options.js:5:36   4096  rsaEncryption, id-RSAES-OAEP
+
+== 6. signature/ with the source at da62d8c: every algorithm entry, by place in the code
+place in the code           entry                    its primitive  its cryptoFunctions  its cdx:crypto:sourceType
+c-sign-own-key.js:5:36      rsaEncryption            none           keygen               node:crypto.generateKeyPairSync
+c-sign-own-key.js:6:22      sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+c-sign-own-key.js:6:22      sha256WithRSAEncryption  signature      sign                 node:crypto.createSign, node:crypto.sign
+d-sign-own-key-pss.js:5:36  rsaEncryption            none           keygen               node:crypto.generateKeyPairSync
+d-sign-own-key-pss.js:6:20  sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+d-sign-own-key-pss.js:6:20  sha256WithRSAEncryption  signature      sign                 node:crypto.createSign, node:crypto.sign
+e-sign-own-pss-key.js:5:36  rsassa-pss               signature      keygen, sign         node:crypto.generateKeyPairSync, node:crypto.sign
+e-sign-own-pss-key.js:6:22  rsassa-pss               signature      keygen, sign         node:crypto.generateKeyPairSync, node:crypto.sign
+e-sign-own-pss-key.js:6:22  sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+f-sign-pss.js:5:9           sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+g-verify-pss.js:5:9         sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+h-sign-pkcs1.js:5:9         sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+i-createsign-pss.js:5:9     sha256WithRSAEncryption  signature      sign                 node:crypto.createSign, node:crypto.sign
+j-sign-key.js:5:9           sha-256                  hash           none                 node:crypto.sign, node:crypto.verify
+
+key entry                               size  links to
+private-key@c-sign-own-key.js:5:36      2048  rsaEncryption, sha256WithRSAEncryption
+private-key@d-sign-own-key-pss.js:5:36  3072  rsaEncryption, sha256WithRSAEncryption
+private-key@e-sign-own-pss-key.js:5:36  4096  rsassa-pss
+public-key@c-sign-own-key.js:5:36       2048  rsaEncryption
+public-key@d-sign-own-key-pss.js:5:36   3072  rsaEncryption
+public-key@e-sign-own-pss-key.js:5:36   4096  rsassa-pss
+
+== 7. Schema check of the four files
+cbom-encryption-release.json: schemaValid=true
+cbom-encryption-merged.json: schemaValid=true
+cbom-signature-release.json: schemaValid=true
+cbom-signature-merged.json: schemaValid=true

@@ -1,0 +1,7 @@
+{
+  "name": "note-017-upstream-encryption",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab for AppSecLab note 017: calls of node:crypto with RSA, one per file, for a report to cdxgen",
+  "license": "MIT"
+}

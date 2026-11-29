@@ -1,0 +1,12 @@
+{
+  "name": "note-017-where-do-we-use-rsa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab for AppSecLab note 017: 31 uses of RSA in Node.js, each one run, then read by a CBOM generator",
+  "license": "MIT",
+  "dependencies": {
+    "jose": "6.2.18",
+    "jsonwebtoken": "9.0.3",
+    "node-forge": "1.4.4"
+  }
+}
