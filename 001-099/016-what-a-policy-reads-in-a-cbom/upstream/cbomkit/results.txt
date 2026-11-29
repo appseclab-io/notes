@@ -1,0 +1,84 @@
+
+== Versions
+Run on 29 Nov 2026, 02:02 UTC
+CBOMkit release 2.3.0: commit feace38c0 of 2026-09-09
+CBOMkit main: commit b1bef1453 of 2026-11-20
+image ghcr.io/cbomkit/cbomkit@sha256:20d37926b979d7c901d130fe8a4178c3f87601df4a69e66e366710f767f6b007
+image openpolicyagent/opa@sha256:c3e940a236811f34a9bdf1b98e1a441db7f1ef81151a0bb4a9706467a11c8cd9
+Open Policy Agent Version: 1.15.1 Rego Version: v1 
+image postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+Docker 29.9.3
+
+== 1. The backend's own check: release 2.3.0, no policy server (the prod profile)
+ WARN  [com.ibm.infrastructure.Configuration] (main) Failed to connect to external compliance service: Open Policy Agent 'http://opa:8181'
+ INFO  [com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService] (main) Using internal basic compliance service
+ INFO  [io.quarkus] (main) CBOMkit 2.3.0 on JVM (powered by Quarkus 3.38.2) started in 2.511s. Listening on: http://0.0.0.0:8081
+$ curl -H 'Content-Type: application/json' --data-binary @<file> 'http://localhost:8081/api/v1/compliance/check?policyIdentifier=quantum_safe'
+library.json	HTTP 500
+rsa-pke.json	HTTP 200	{"findings":[{"bomRef":"rsa","level":"Not Quantum Safe"}],"globalComplianceStatus":false}
+rsa-pke-and-library.json	HTTP 500
+asset-without-crypto-properties.json	HTTP 500
+rsa-no-primitive.json	HTTP 200	{"findings":[{"bomRef":"rsa","level":"Unknown"}],"globalComplianceStatus":false}
+rsa-no-algorithm-properties.json	HTTP 200	{"findings":[{"bomRef":"rsa","level":"Unknown"}],"globalComplianceStatus":false}
+aes-no-primitive.json	HTTP 200	{"findings":[{"bomRef":"aes","level":"Unknown"}],"globalComplianceStatus":false}
+aes-ae.json	HTTP 200	{"findings":[{"bomRef":"aes","level":"Not Applicable"}],"globalComplianceStatus":true}
+NullPointerException in the backend's log: 3 times
+ Caused by: java.lang.NullPointerException: Cannot invoke "org.cyclonedx.model.component.crypto.CryptoProperties.getAlgorithmProperties()" because "cryptoProperties" is null
+ at com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService.evaluate(BasicQuantumSafeComplianceService.java:168)
+the body of the answer to library.json:
+ 500 - Internal Server Error
+ ---------------------------
+ Details:
+ 	Error id <id>
+ Stack:
+the next request is answered: HTTP 200
+the command of the report, run in the folder of the files:
+$ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' --data-binary @library.json 'http://localhost:8081/api/v1/compliance/check?policyIdentifier=quantum_safe'
+500
+
+== 2. The sample policy alone, opa/quantum_safe.rego
+$ opa eval -d opa/ -i <file> 'data.policies.quantum_safe.findings' --format pretty
+release	library.json	[]
+release	rsa-pke.json	[{"bom-ref":"rsa","rule":"asymmetric_quantum_safe","result":"quantum-vulnerable"}]
+release	rsa-pke-and-library.json	[{"bom-ref":"rsa","rule":"asymmetric_quantum_safe","result":"quantum-vulnerable"}]
+release	asset-without-crypto-properties.json	[]
+release	rsa-no-primitive.json	[]
+release	rsa-no-algorithm-properties.json	[]
+release	aes-no-primitive.json	[]
+release	aes-ae.json	[{"bom-ref":"aes","rule":"symmetric_na","result":"NA"}]
+main	library.json	[]
+main	rsa-pke.json	[{"bom-ref":"rsa","rule":"asymmetric_quantum_safe","result":"quantum-vulnerable"}]
+main	rsa-pke-and-library.json	[{"bom-ref":"rsa","rule":"asymmetric_quantum_safe","result":"quantum-vulnerable"}]
+main	asset-without-crypto-properties.json	[]
+main	rsa-no-primitive.json	[]
+main	rsa-no-algorithm-properties.json	[]
+main	aes-no-primitive.json	[]
+main	aes-ae.json	[{"bom-ref":"aes","rule":"symmetric_na","result":"NA"}]
+
+== 3. Why rsa-no-primitive.json gets no finding (policy of main)
+data.policies.is_algorithm(input.components[0])  =>  true
+not data.policies.is_asymmetric(input.components[0])  =>  true
+{"value": input.components[0].cryptoProperties.algorithmProperties.primitive}  =>  undefined
+
+== 4. The same backend with the policy of release 2.3.0 on a policy server (the ext-compliance profile)
+ INFO  [com.ibm.infrastructure.compliance.service.opa.OPAComplianceService] (main) Using external compliance service: Open Policy Agent http://opa:8181
+ INFO  [io.quarkus] (main) CBOMkit 2.3.0 on JVM (powered by Quarkus 3.38.2) started in 2.466s. Listening on: http://0.0.0.0:8081
+$ curl -H 'Content-Type: application/json' --data-binary @<file> 'http://localhost:8081/api/v1/compliance/check?policyIdentifier=quantum_safe'
+library.json	HTTP 200	{"findings":[],"globalComplianceStatus":true}
+rsa-pke.json	HTTP 200	{"findings":[{"bomRef":"rsa","level":"Not Quantum Safe"}],"globalComplianceStatus":false}
+rsa-pke-and-library.json	HTTP 200	{"findings":[{"bomRef":"rsa","level":"Not Quantum Safe"}],"globalComplianceStatus":false}
+asset-without-crypto-properties.json	HTTP 200	{"findings":[],"globalComplianceStatus":true}
+rsa-no-primitive.json	HTTP 200	{"findings":[],"globalComplianceStatus":true}
+rsa-no-algorithm-properties.json	HTTP 200	{"findings":[],"globalComplianceStatus":true}
+aes-no-primitive.json	HTTP 200	{"findings":[],"globalComplianceStatus":true}
+aes-ae.json	HTTP 200	{"findings":[{"bomRef":"aes","level":"Not Applicable"}],"globalComplianceStatus":true}
+
+== 5. The frontend's local check (frontend/src/helpers/compliance-local.js of release 2.3.0, under Node.js)
+library.json	{"findings":[],"globalComplianceStatus":true}
+rsa-pke.json	{"findings":[{"bomRef":"rsa","level":"Not Quantum Safe"}],"globalComplianceStatus":false}
+rsa-pke-and-library.json	{"findings":[{"bomRef":"rsa","level":"Not Quantum Safe"}],"globalComplianceStatus":false}
+asset-without-crypto-properties.json	{"findings":[{"bomRef":"bare","level":"Unknown"}],"globalComplianceStatus":false}
+rsa-no-primitive.json	{"findings":[{"bomRef":"rsa","level":"Unknown"}],"globalComplianceStatus":false}
+rsa-no-algorithm-properties.json	{"findings":[{"bomRef":"rsa","level":"Unknown"}],"globalComplianceStatus":false}
+aes-no-primitive.json	{"findings":[{"bomRef":"aes","level":"Unknown"}],"globalComplianceStatus":false}
+aes-ae.json	{"findings":[{"bomRef":"aes","level":"Not Applicable"}],"globalComplianceStatus":true}

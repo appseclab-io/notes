@@ -17,6 +17,7 @@ Note 015 gave a CBOM generator, cdxgen 13.9.0, small files that use cryptography
 | `inputs/manifest.tsv` | One line per entry: the call it comes from, its label, and the verdict that follows from its algorithm |
 | `tables.py` | Prints the tables of `results.txt` from the answers |
 | `frontend-local.mjs` | Runs the local check of the CBOMkit frontend under Node.js |
+| `upstream/cbomkit/` | What is CBOMkit's own in this test, reduced to eight small files, their run, and the two reports drafted from it. Its own README says how to run it |
 
 No file of CBOMkit is copied here. The policy and the frontend's check are read from a clone of the project, at two fixed commits: release 2.3.0 (`feace38c`, 9 September 2026) and `main` (`b1bef145`, 20 November 2026).
 
