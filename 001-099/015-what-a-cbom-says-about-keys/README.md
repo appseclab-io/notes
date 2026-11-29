@@ -206,7 +206,7 @@ node cyclonedx-2.0/validate20.mjs /path/to/node_modules /path/to/specification -
 What these three places leave open:
 
 - In the behaviors, ephemeral is read from the trigger (a key generated on every call); no value names it.
-- None of the 320 example files of the 2.0 draft uses a `security:cryptography` behavior, so two tools may write the same fact in different ways.
+- None of the 319 example files of the 2.0 draft uses a `security:cryptography` behavior, so two tools may write the same fact in different ways.
 - The free text of `rotation.mechanism` is for a person: two tools will not write the same words.
 
 ### Does a key entry at the call give the link a target, and the origin a place?
