@@ -24,6 +24,7 @@ Note 011 gave a CBOM generator, cdxgen, a Node.js app with eight uses of cryptog
 | `runtime/control.py` | The control of the trace: MD5 and SHA-256 through the OpenSSL library that Python loads |
 | `runtime/trace.sh`, `results-runtime.txt` | The traced runs, and our run of them |
 | `traces/` | The five files the tracer wrote, and five empty files, one per program that reached its last line |
+| `cyclonedx-2.0/` | Added on 29 November 2026: the keys of cases 01 and 03 written in the CycloneDX 2.0 draft, three ways that tell them apart and a control, with the script that writes them, the validator and our run |
 | `upstream/cdxgen/` | What is worth telling the project, reduced to 14 small files, their scan, and the two reports written from it: [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917) and [cdxgen issue 4918](https://github.com/cdxgen/cdxgen/issues/4918). Its own README says how to run it |
 
 Nothing in `keys/` or `pairs/` is installed or started: the scanner reads the files, and paths such as `/etc/app/ecdh.key` exist nowhere. The files of `migration/` and `runtime/` do run, inside the container, with the network off.
@@ -176,6 +177,37 @@ It has two, and neither says what the key does there.
 Both name another entry. Neither says whether the key signs, is the one generated, or is only checked.
 
 On how long a key lives, the key entry has `state`, six values the schema takes from NIST SP 800-57 (`pre-activation`, `active`, `suspended`, `deactivated`, `compromised`, `destroyed`), and four dates. It has no word for ephemeral or static and no field for where the value comes from. The object is closed: `control-origin-as-field.json` writes `origin` inside the key entry, and the validator answers `must NOT have additional properties`.
+
+### What CycloneDX can say outside the key entry
+
+Added on 29 November 2026. We looked for a gap to report to the specification and found none: the key entry has no field for it, in 1.7 and in the 2.0 draft, but the standard has three other places.
+
+- **The name of the algorithm.** The registry of algorithm names, [`schema/cryptography-defs.json`](https://github.com/CycloneDX/specification/blob/1.7/schema/cryptography-defs.json#L197), has the pattern `ECDH[E][-{ellipticCurve}]` since the 1.7 tag, and the project reads that E as ephemeral ([issue 1147](https://github.com/CycloneDX/specification/issues/1147) of the specification). A producer that knows the key is made on every call can write `ECDHE-prime256v1` for case 01 and `ECDH-prime256v1` for case 03. cdxgen 13.9.0 writes `id-ecDH` for both. The E says nothing about where a value comes from.
+- **Behaviors, in the 2.0 draft.** A blueprint lists what the software does. The taxonomy has `security:cryptography:generatesKey`, `security:cryptography:retrievesKey`, `file:operations:readsFile` and `system:configuration:readsEnvironmentVariable`, and each instance has a trigger (`api-call`, `startup`), its actors and its targets.
+- **The rotation of the key, in the 2.0 draft.** `rotation.mechanism` is free text.
+
+`cyclonedx-2.0/` holds the two keys of cases 01 and 03 written each way, against the branch `2.0-dev` at commit af522c0 (27 November 2026). CycloneDX 2.0 was not released on that day: the latest release was 1.7.2.
+
+| File | What it says | The 2.0 draft schema |
+| --- | --- | --- |
+| `0-same-entry.json` | One algorithm entry and two key entries that differ in name and source location only | Valid |
+| `a-algorithm-name.json` | The key of case 01 points to `ECDHE-prime256v1`, the key of case 03 to `ECDH-prime256v1` | Valid |
+| `b-behaviors.json` | Case 01 generates its key on every call; case 03 reads a file at start-up and retrieves a stored key | Valid |
+| `c-rotation-mechanism.json` | The same, in the free text of `rotation.mechanism` | Valid |
+| `control-fields-on-the-key.json` | `ephemeral` and `origin` as fields of the key entry | Refused: `must NOT have additional properties` |
+
+`make-trial.py` writes the five files. `validate20.mjs` is built like the project's own test (Ajv 2020, every module added by its `$id`); as a control it judges the project's own examples, 319 of 319 as their file names say. `validation.txt` is our run. To repeat it, with a checkout of the specification and a `node_modules` folder that has `ajv` 8 and `ajv-formats`:
+
+```bash
+python3 cyclonedx-2.0/make-trial.py cyclonedx-2.0
+node cyclonedx-2.0/validate20.mjs /path/to/node_modules /path/to/specification --control cyclonedx-2.0/*.json
+```
+
+What these three places leave open:
+
+- In the behaviors, ephemeral is read from the trigger (a key generated on every call); no value names it.
+- None of the 320 example files of the 2.0 draft uses a `security:cryptography` behavior, so two tools may write the same fact in different ways.
+- The free text of `rotation.mechanism` is for a person: two tools will not write the same words.
 
 ### Does a key entry at the call give the link a target, and the origin a place?
 

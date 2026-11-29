@@ -1,0 +1,128 @@
+{
+  "$comment": "Route C. The rotation object of the key entry, as discussed in the review of pull request 947: free text in mechanism. A person can read it; two tools will not write the same words.",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:0f150000-0000-4000-8000-00000000000d",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "lab-015-keys",
+        "type": "application",
+        "name": "lab-015-keys"
+      },
+      "components": [
+        {
+          "type": "file",
+          "refId": "src-01",
+          "name": "keys/01-ecdh-generate-per-call.js"
+        },
+        {
+          "type": "file",
+          "refId": "src-03",
+          "name": "keys/03-ecdh-file.js"
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "alg-ecdh",
+          "name": "ECDH-prime256v1",
+          "cryptoProperties": {
+            "assetType": "algorithm",
+            "algorithmProperties": {
+              "primitive": "key-agree",
+              "algorithmFamily": "ECDH",
+              "ellipticCurve": "x962/prime256v1",
+              "cryptoFunctions": [
+                "keygen",
+                "keyagree"
+              ]
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/01-ecdh-generate-per-call.js",
+                "line": 5,
+                "symbol": "createECDH"
+              },
+              {
+                "location": "keys/03-ecdh-file.js",
+                "line": 8,
+                "symbol": "createECDH"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "key-01",
+          "name": "private key of keys/01",
+          "cryptoProperties": {
+            "assetType": "related-crypto-material",
+            "relatedCryptoMaterialProperties": {
+              "type": "private-key",
+              "keyUsage": [
+                "keyagree"
+              ],
+              "relatedCryptographicAssets": [
+                {
+                  "type": "algorithm",
+                  "ref": "alg-ecdh"
+                }
+              ],
+              "rotation": {
+                "automation": "automatic",
+                "mechanism": "ephemeral: a new key pair on every call"
+              }
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/01-ecdh-generate-per-call.js",
+                "line": 6,
+                "symbol": "generateKeys"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "key-03",
+          "name": "private key of keys/03",
+          "cryptoProperties": {
+            "assetType": "related-crypto-material",
+            "relatedCryptoMaterialProperties": {
+              "type": "private-key",
+              "keyUsage": [
+                "keyagree"
+              ],
+              "relatedCryptographicAssets": [
+                {
+                  "type": "algorithm",
+                  "ref": "alg-ecdh"
+                }
+              ],
+              "rotation": {
+                "automation": "manual",
+                "mechanism": "file on disk, /etc/app/ecdh.key"
+              },
+              "securedBy": {
+                "mechanism": "Software"
+              }
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/03-ecdh-file.js",
+                "line": 9,
+                "symbol": "setPrivateKey"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+CycloneDX/specification, branch 2.0-dev, commit af522c00512170a677885525b3c2796ce183ed0b (27 Nov 2026)
+run on 29 Nov 2026, 00:40 UTC, from the folder of the lab: node cyclonedx-2.0/validate20.mjs <node_modules with ajv 8 and ajv-formats> <checkout of the specification> --control cyclonedx-2.0/*.json
+
+ajv 8.18.0, schema: schema/2.0/cyclonedx-2.0.schema.json + modules
+control: 319 of 319 project examples judged as their file name says
+VALID    0-same-entry.json
+VALID    a-algorithm-name.json
+VALID    b-behaviors.json
+VALID    c-rotation-mechanism.json
+INVALID  control-fields-on-the-key.json
+  /inventories/0/components/3/cryptoProperties/relatedCryptoMaterialProperties must NOT have additional properties (ephemeral)
+  /inventories/0/components/3/cryptoProperties/relatedCryptoMaterialProperties must NOT have additional properties (origin)
+  /inventories/0/components/3 must have required property 'ref'
+  /inventories/0/components/3 must NOT have additional properties (type)
+  /inventories/0/components/3 must NOT have additional properties (refId)
+  /inventories/0/components/3 must NOT have additional properties (name)
+  /inventories/0/components/3 must NOT have additional properties (cryptoProperties)
+  /inventories/0/components/3 must NOT have additional properties (evidence)
+  /inventories/0/components/3 must have required property 'operator'
+  /inventories/0/components/3 must have required property 'components'
+  /inventories/0/components/3/type must be equal to constant
+  /inventories/0/components/3 must match exactly one schema in oneOf
+  /inventories/0/components/4/cryptoProperties/relatedCryptoMaterialProperties must NOT have additional properties (ephemeral)
+  /inventories/0/components/4/cryptoProperties/relatedCryptoMaterialProperties must NOT have additional properties (origin)
+  /inventories/0/components/4 must have required property 'ref'
+  /inventories/0/components/4 must NOT have additional properties (type)
+  /inventories/0/components/4 must NOT have additional properties (refId)
+  /inventories/0/components/4 must NOT have additional properties (name)
+  /inventories/0/components/4 must NOT have additional properties (cryptoProperties)
+  /inventories/0/components/4 must NOT have additional properties (evidence)
+  /inventories/0/components/4 must have required property 'operator'
+  /inventories/0/components/4 must have required property 'components'
+  /inventories/0/components/4/type must be equal to constant
+  /inventories/0/components/4 must match exactly one schema in oneOf
+exit code: 1

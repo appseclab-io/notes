@@ -1,0 +1,205 @@
+{
+  "$comment": "Route B. One algorithm entry, as in the baseline. A blueprint says what happens to each key: keys/01 generates its key on every call; keys/03 reads a file at start-up and retrieves a stored key.",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:0f150000-0000-4000-8000-00000000000b",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "lab-015-keys",
+        "type": "application",
+        "name": "lab-015-keys"
+      },
+      "components": [
+        {
+          "type": "file",
+          "refId": "src-01",
+          "name": "keys/01-ecdh-generate-per-call.js"
+        },
+        {
+          "type": "file",
+          "refId": "src-03",
+          "name": "keys/03-ecdh-file.js"
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "alg-ecdh",
+          "name": "ECDH-prime256v1",
+          "cryptoProperties": {
+            "assetType": "algorithm",
+            "algorithmProperties": {
+              "primitive": "key-agree",
+              "algorithmFamily": "ECDH",
+              "ellipticCurve": "x962/prime256v1",
+              "cryptoFunctions": [
+                "keygen",
+                "keyagree"
+              ]
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/01-ecdh-generate-per-call.js",
+                "line": 5,
+                "symbol": "createECDH"
+              },
+              {
+                "location": "keys/03-ecdh-file.js",
+                "line": 8,
+                "symbol": "createECDH"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "key-01",
+          "name": "private key of keys/01",
+          "cryptoProperties": {
+            "assetType": "related-crypto-material",
+            "relatedCryptoMaterialProperties": {
+              "type": "private-key",
+              "keyUsage": [
+                "keyagree"
+              ],
+              "relatedCryptographicAssets": [
+                {
+                  "type": "algorithm",
+                  "ref": "alg-ecdh"
+                }
+              ]
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/01-ecdh-generate-per-call.js",
+                "line": 6,
+                "symbol": "generateKeys"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "refId": "key-03",
+          "name": "private key of keys/03",
+          "cryptoProperties": {
+            "assetType": "related-crypto-material",
+            "relatedCryptoMaterialProperties": {
+              "type": "private-key",
+              "keyUsage": [
+                "keyagree"
+              ],
+              "relatedCryptographicAssets": [
+                {
+                  "type": "algorithm",
+                  "ref": "alg-ecdh"
+                }
+              ]
+            }
+          },
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "keys/03-ecdh-file.js",
+                "line": 9,
+                "symbol": "setPrivateKey"
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "refId": "keyfile-03",
+          "name": "/etc/app/ecdh.key",
+          "isExternal": true
+        }
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "refId": "bp-keys",
+      "name": "Where each private key gets its value",
+      "modelTypes": [
+        "behavioral"
+      ],
+      "behaviors": {
+        "instances": [
+          {
+            "refId": "bi-01-generate",
+            "behavior": "security:cryptography:generatesKey",
+            "acknowledgment": [
+              "observed"
+            ],
+            "trigger": "api-call",
+            "actors": [
+              "src-01"
+            ],
+            "targets": [
+              "key-01"
+            ]
+          },
+          {
+            "refId": "bi-03-read",
+            "behavior": "file:operations:readsFile",
+            "acknowledgment": [
+              "observed"
+            ],
+            "trigger": "startup",
+            "actors": [
+              "src-03"
+            ],
+            "targets": [
+              "keyfile-03"
+            ]
+          },
+          {
+            "refId": "bi-03-retrieve",
+            "behavior": "security:cryptography:retrievesKey",
+            "acknowledgment": [
+              "observed"
+            ],
+            "trigger": "startup",
+            "actors": [
+              "src-03"
+            ],
+            "targets": [
+              "key-03"
+            ]
+          }
+        ],
+        "graphs": [
+          {
+            "refId": "bg-key-03",
+            "name": "How the key of keys/03 gets its value",
+            "kind": "activity",
+            "subject": "key-03",
+            "acknowledgment": [
+              "observed"
+            ],
+            "ordering": "sequential",
+            "trigger": "startup",
+            "nodes": [
+              {
+                "refId": "bn-03-read",
+                "kind": "activity",
+                "ordinal": 1,
+                "ref": "bi-03-read"
+              },
+              {
+                "refId": "bn-03-retrieve",
+                "kind": "activity",
+                "ordinal": 2,
+                "ref": "bi-03-retrieve"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
