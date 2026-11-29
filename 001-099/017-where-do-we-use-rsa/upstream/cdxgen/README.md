@@ -13,7 +13,7 @@ What the lab of note 017 still shows after the fix cdxgen merged on 29 November 
 | `run.sh`, `results.txt` | The run of the calls, the four scans, and our run |
 | `cbom-encryption-release.json`, `cbom-signature-release.json` | The CBOMs cdxgen 13.9.0 wrote |
 | `cbom-encryption-merged.json`, `cbom-signature-merged.json` | The CBOMs the source at commit `da62d8c` wrote |
-| `issue-rsa-calls.md` | The report, on calls and paddings the scanner does not read: a title and a body to paste. A draft, not posted |
+| `issue-rsa-calls.md` | The report, on calls and paddings the scanner does not read. Posted as [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923); the title and the body as posted |
 
 No key is in the folder. `check-calls.js` makes the keys it needs and writes none to disk.
 
@@ -86,9 +86,9 @@ Also not in the report: the certificate check of case 11, the key loaded from a 
 
 ## Status
 
-Written on 29 November 2026, not posted.
+Written and posted on 29 November 2026: [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923), with the text of `issue-rsa-calls.md`.
 
-- On that day, at 19:17 UTC, the tracker had no issue on these points (searched: `publicEncrypt`, `privateEncrypt`, `RSA_PKCS1_PSS_PADDING`, `X509Certificate`, `tls cipher suite`, `private key file algorithm`, `node-forge`, `crypto.sign padding`). `master` was still at `da62d8c`, and 13.9.0 was the latest release.
+- On that day, at 19:17 UTC, the tracker had no issue on these points (searched: `publicEncrypt`, `privateEncrypt`, `RSA_PKCS1_PSS_PADDING`, `X509Certificate`, `tls cipher suite`, `private key file algorithm`, `node-forge`, `crypto.sign padding`). `master` was still at `da62d8c`, and 13.9.0 was the latest release. The same held at 22:22 UTC, five minutes before the report was posted.
 - The project's guide sends bugs and feature requests to issues and asks that material use of AI be disclosed, with a level. The text ends with an "AI use" section, level `ai-copilot`, as issues 4896, 4917 and 4918 did.
 - It has a "Write-up" section before "AI use", with the link to note 017. The note was published later that day, after the text was written.
 - Outside code the text writes RSASSA-PKCS1-v1_5 and never "PKCS" followed by the number sign and 1: on GitHub that would link to issue 1 of the repository.

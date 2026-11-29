@@ -17,7 +17,7 @@ The role matters because RSA does two jobs. When it signs, a break lets someone 
 | `make-fixtures.js` | Makes the keys and the certificate the cases read, in `uses/fixtures/`. The folder is ignored by git and every run makes new ones: no private key is in the repository |
 | `run-uses.js` | Runs every case once and checks its result with code of our own |
 | `variants/` | One call with RSA written eight ways. Read by the scanner and never run |
-| `upstream/cdxgen/` | What is still open after the merged fix, in 17 small files that run, and the report written from it for the project. A draft, not posted. It has its own README |
+| `upstream/cdxgen/` | What is still open after the merged fix, in 17 small files that run, and the report written from it for the project, posted as [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923). It has its own README |
 | `read-cbom.mjs` | Reads a CBOM case by case |
 | `verdicts.mjs` | Prints what the checks of CBOMkit answered, entry by entry and case by case |
 | `run.sh`, `results.txt` | Every step below, and our run |
@@ -233,7 +233,7 @@ The five answers (the sample policy at two commits, the backend's own check, the
 - CBOMkit's checks answer one question, quantum-safe or not. They have no verdict for "broken by a classical attack", and would say the same of ECDH. Same versions as in note 016: release 2.3.0 and `main` at `b1bef145`.
 - `uses/fixtures/` is made on every run, so the fingerprints, the serial number and the dates in the three CBOMs change from run to run. The counts do not depend on them.
 - The TLS handshakes are on the loopback address of one container, with a self-signed certificate, on one version of Node.js and OpenSSL. `getEphemeralKeyInfo()` is what says there is no ephemeral key; the lab does not decrypt a recorded session.
-- What is still open after the merged fix is written as a report to the project in `upstream/cdxgen/`, not posted on the day of the run: the key passed directly to `publicEncrypt` and `privateDecrypt`, `privateEncrypt` and `publicDecrypt`, and the `padding` option. On 29 November 2026 the project's tracker had no issue on these points. The TLS calls, the certificate check and the key files are not in the report: the first has a run-time tool we did not run, and the last is a documented choice.
+- What is still open after the merged fix went to the project on 29 November 2026 as [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923), with the text of `upstream/cdxgen/issue-rsa-calls.md`: the key passed directly to `publicEncrypt` and `privateDecrypt`, `privateEncrypt` and `publicDecrypt`, and the `padding` option. Before that the project's tracker had no issue on these points. The TLS calls, the certificate check and the key files are not in the report: the first has a run-time tool we did not run, and the last is a documented choice.
 - We ran on Apple silicon. `run.sh` deletes its working folder, `work/`, at the end.
 
 ## Credits

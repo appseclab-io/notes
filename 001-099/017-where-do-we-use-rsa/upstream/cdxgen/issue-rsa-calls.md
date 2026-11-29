@@ -1,5 +1,6 @@
 <!--
-Draft, not posted. The title and the body below the line are the text to paste.
+Posted on 29 Nov 2026 as https://github.com/cdxgen/cdxgen/issues/4923. The title and the body below the line are
+the issue as posted.
 Every entry quoted below comes from results.txt of this folder (run of 29 Nov 2026: the cdxgen source at commit
 da62d8c inside the image of 13.9.0), and the line numbers from lib/inventory/analyzer.js and
 lib/inventory/cbomutils.js at that commit.
