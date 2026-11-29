@@ -8,8 +8,7 @@ On 29 Nov 2026 the tracker had no issue on this (the 386 issues and pull request
 NullPointerException, getAlgorithmProperties, cryptoProperties, "library component", "compliance 500"). Neighbours:
 issue 260 (closed), the same request failing on a null list of components; pull request 375 (open), which adds a
 null filter on these lines as part of a larger change.
-The body ends with a link to the lab and one to note 016. Both answer 404 until the note is published: post after
-the note is out, or post without the last two sentences of "Reproduce" and add them by an edit.
+The body ends with a link to the lab and one to note 016, published on 29 Nov 2026.
 Title and body below the line.
 -->
 
@@ -45,7 +44,7 @@ The body of the answer is the page `500 - Internal Server Error` with an error i
 
 ```text
 Caused by: java.lang.NullPointerException: Cannot invoke "org.cyclonedx.model.component.crypto.CryptoProperties.getAlgorithmProperties()" because "cryptoProperties" is null
-	at com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService.evaluate(BasicQuantumSafeComplianceService.java:168)
+    at com.ibm.infrastructure.compliance.service.BasicQuantumSafeComplianceService.evaluate(BasicQuantumSafeComplianceService.java:168)
 ```
 
 Four files, each sent once:

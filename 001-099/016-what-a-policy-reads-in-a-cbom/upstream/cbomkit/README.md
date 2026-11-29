@@ -54,4 +54,4 @@ Both reports are drafts of 29 November 2026. Nothing was posted.
 - The repository has no issue template and no rule on the use of AI. Both texts end with an "AI use" section, as the report to the same organization did ([sonar-cryptography issue 576](https://github.com/cbomkit/sonar-cryptography/issues/576)).
 - Neither is a security report: the first is an unhandled error that leaves the backend running and shows no detail, as issue 260 was; the second is the behaviour issue 342 discusses in public.
 - On 29 November 2026 the tracker had no issue on either point, and `main` was at b1bef14, where the files of the backend's own check are the same as at tag 2.3.0. A build of `main` was not run.
-- Both end with a link to this lab and one to note 016. The two links answer 404 until the note is published.
+- Both end with a link to this lab and one to note 016, published on 29 November 2026.

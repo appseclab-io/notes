@@ -10,8 +10,7 @@ named in the body: issue 342 and pull request 375 (what an empty list of finding
 380 (the other difference between the policy and the internal service), issue 378 (closed).
 Pull request 375 adds is_algorithm(component) to the rule this report is about. Run by hand on 29 Nov 2026 with the
 policy of its head (4dff3af), rsa-no-primitive.json still gets []; that run is not in results.txt.
-The body ends with a link to the lab and one to note 016. Both answer 404 until the note is published: post after
-the note is out, or post without the last two sentences of "Reproduce" and add them by an edit.
+The body ends with a link to the lab and one to note 016, published on 29 Nov 2026.
 Title and body below the line.
 -->
 
@@ -94,7 +93,7 @@ docker run --rm --network none \
 
 It prints `[]`. Through the product, the same file sent to a backend started with a policy server comes back with `"findings":[]` and `"globalComplianceStatus":true`.
 
-The five files, the script that runs them three ways and its output are in the lab: https://github.com/appseclab-io/notes/tree/main/001-099/016-what-a-policy-reads-in-a-cbom/upstream/cbomkit
+The five files, the script that runs them and its output are in the lab: https://github.com/appseclab-io/notes/tree/main/001-099/016-what-a-policy-reads-in-a-cbom/upstream/cbomkit
 
 The full test, two CBOMs of cdxgen read by the three compliance checks of CBOMkit, is written up at https://www.appseclab.io/blog/016-what-a-policy-reads-in-a-cbom/
 

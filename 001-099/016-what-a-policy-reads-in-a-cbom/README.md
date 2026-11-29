@@ -1,6 +1,6 @@
 # Note 016: what a policy reads in a CBOM
 
-Lab for note 016 of the AppSecLab notes. The note is not published yet; this line gets its title and its link when it is.
+Lab for the note [What does a policy read in a CBOM? 26 entries, 6 right](https://www.appseclab.io/blog/016-what-a-policy-reads-in-a-cbom/).
 
 Note 015 gave a CBOM generator, cdxgen 13.9.0, small files that use cryptography and read the `primitive` field of what it wrote. A key agreement made through WebCrypto came out as `kdf`, a token authenticated with a shared secret came out as `signature`, and half the entries had no `primitive` at all. That went to the project as [cdxgen issue 4917](https://github.com/cdxgen/cdxgen/issues/4917). This lab asks what happens next: what does a tool that judges a CBOM do with those entries? It gives the two CBOMs of that lab to [CBOMkit](https://github.com/cbomkit/cbomkit), which checks a CBOM against a "quantum-safe" policy, and reads the verdict each entry gets. CBOMkit has three implementations of that check, and the lab runs all three.
 
