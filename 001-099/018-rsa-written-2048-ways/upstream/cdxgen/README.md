@@ -22,7 +22,7 @@ The rule of its section 6, the `StringLiteral` visitor, is not in the documentat
 
 Written on 29 November 2026, not posted.
 
-- On that day the tracker had no issue on these points, and `master` was still at `da62d8c`, with 13.9.0 the latest release. The searches are in the lab of note 017 (`../../../017-where-do-we-use-rsa/upstream/cdxgen/README.md`), which holds another report, on calls and paddings the scanner does not read.
-- The text ends with a "Write-up" section and an "AI use" section, level `ai-copilot`, as issues 4896, 4917 and 4918 did. The "Write-up" section links to note 018, a draft on that day. The report also says its files are in the lab of the note, which was not public either: it goes out after the note.
+- On that day the tracker had no issue on these points, and `master` was still at `da62d8c`, with 13.9.0 the latest release. The searches are in the lab of note 017 (`../../../017-where-do-we-use-rsa/upstream/cdxgen/README.md`), which holds another report, on calls and paddings the scanner does not read, posted on 29 November 2026 as [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923).
+- The text ends with a "Write-up" section and an "AI use" section, level `ai-copilot`, as issues 4896, 4917 and 4918 did. The "Write-up" section links to note 018, and the report says its files are in the lab of the note. Both were published on 30 November 2026, after the text was written.
 - "What would help" ends with an offer to send the cases as test fixtures. Whether to make that offer is decided before posting.
 - Outside code the text writes RSASSA-PKCS1-v1_5 and never "PKCS" followed by the number sign and 1: on GitHub that would link to issue 1 of the repository.

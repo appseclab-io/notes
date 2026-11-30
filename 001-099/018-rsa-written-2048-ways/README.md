@@ -1,6 +1,6 @@
 # Note 018: RSA written 2,048 ways
 
-Draft. The note is written and not published yet.
+Lab for the note [Does it matter how you write RSA? 2,048 files, 503 read](https://www.appseclab.io/blog/018-rsa-written-2048-ways/).
 
 Note 017 planted 31 uses of RSA in Node.js and asked whether a CBOM lists them. This lab asks a second question: **does the answer depend on how the code is written?**
 

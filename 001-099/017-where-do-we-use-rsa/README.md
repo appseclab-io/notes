@@ -6,6 +6,8 @@ When a rumour says an algorithm is broken, the first question a team gets is whe
 
 It does all of that twice: with the release, cdxgen 13.9.0, and with the source of a fix that was merged on the day of our run and is in no release yet.
 
+Whether the answer changes with the way the code is written is another lab: [note 018](https://www.appseclab.io/blog/018-rsa-written-2048-ways/) (`../018-rsa-written-2048-ways/`) takes eight uses and writes each one 256 ways.
+
 The role matters because RSA does two jobs. When it signs, a break lets someone forge from that day on, and a new key and a new algorithm end the exposure. When it hides a secret, by encrypting data or the key that encrypts the data, a break also opens what was recorded before it.
 
 ## What is in the folder

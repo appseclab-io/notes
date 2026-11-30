@@ -86,7 +86,7 @@ Also not in the report: the certificate check of case 11, the key loaded from a 
 
 ## Status
 
-Written and posted on 29 November 2026: [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923), with the text of `issue-rsa-calls.md`.
+Written and posted on 29 November 2026: [cdxgen issue 4923](https://github.com/cdxgen/cdxgen/issues/4923), with the text of `issue-rsa-calls.md`. A second report, on the same calls written other ways, is in the lab of note 018 (`../../../018-rsa-written-2048-ways/upstream/cdxgen/`), not posted.
 
 - On that day, at 19:17 UTC, the tracker had no issue on these points (searched: `publicEncrypt`, `privateEncrypt`, `RSA_PKCS1_PSS_PADDING`, `X509Certificate`, `tls cipher suite`, `private key file algorithm`, `node-forge`, `crypto.sign padding`). `master` was still at `da62d8c`, and 13.9.0 was the latest release. The same held at 22:22 UTC, five minutes before the report was posted.
 - The project's guide sends bugs and feature requests to issues and asks that material use of AI be disclosed, with a level. The text ends with an "AI use" section, level `ai-copilot`, as issues 4896, 4917 and 4918 did.

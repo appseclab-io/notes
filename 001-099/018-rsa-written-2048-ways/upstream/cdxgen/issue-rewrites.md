@@ -3,9 +3,9 @@ Draft, not posted. The title and the body below the line are the text to paste.
 Every count below comes from results.txt of this lab, two folders up (run of 29 Nov 2026: cdxgen 13.9.0, and the cdxgen
 source at commit da62d8c inside the image of 13.9.0). The line numbers are from lib/inventory/analyzer.js at
 that commit.
-The body says the cases are in the lab of the write-up and links to note 018 in "Write-up". Both are unpublished:
-on 29 Nov 2026 the note was a draft and the lab was not on the main branch of the notes repository. This
-report has 2,156 files behind it and prints 28 of them, so it should go out after the note and its lab.
+The body says the cases are in the lab of the write-up and links to note 018 in "Write-up". The note and its lab
+were published on 30 Nov 2026, after this text was written. This report has 2,156 files behind it and prints 28
+of them.
 The last paragraph of "What would help" offers the cases as test fixtures. That offer is the founder's to make.
 Outside code the signature scheme is written RSASSA-PKCS1-v1_5, never with the number sign.
 -->
