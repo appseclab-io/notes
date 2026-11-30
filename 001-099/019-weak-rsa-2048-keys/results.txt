@@ -1,0 +1,202 @@
+
+== Versions
+Run on 30 Nov 2026, 15:06 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+certificate plugin: trustinspector, from @cdxgen+cdxgen-plugins-bin-linux-arm64@4.4.0, built with go1.27.4
+Python 3.15.2, cryptography 50.0.2, OpenSSL 4.1.0 23 Oct 2026
+Docker 29.9.3
+jq-1.8.2
+
+== 1. The six public keys, new on every run, each as a file of its own and inside a certificate; each weak property checked on the values the key was built from
+$ python3 make-keys.py
+control     2048-bit modulus   public exponent    17 bits   none: as OpenSSL makes it
+close       2048-bit modulus   public exponent    17 bits   the two primes differ in their last 500 of 1,024 bits
+shared      2048-bit modulus   public exponent    17 bits   shared-a and shared-b have one prime in common
+small-d     2048-bit modulus   public exponent  2048 bits   private exponent of 500 bits, under n^(1/4)/3
+e3          2048-bit modulus   public exponent     2 bits   public exponent 3
+
+wrote 6 public keys and 6 certificates to uses/keys/, no private key
+
+== 2. Three weak properties open a key from its public key alone, and an exponent of 3 a secret sealed with no padding; a key as OpenSSL makes it stays shut
+(opens.py builds its own keys, one of each kind, in memory, and writes nothing)
+$ python3 opens.py
+1 primes too close                  2048 bits  Fermat, 1 step(s)                                 0.018 ms  OPENED
+2 two keys, one prime in common     2048 bits  one gcd of the two public keys                    0.008 ms  BOTH OPENED
+3 small private exponent            2048 bits  continued fraction, 304 tries                     1.255 ms  OPENED
+4 exponent 3, no padding            2048 bits  a cube root of the ciphertext, no key             0.133 ms  OPENED
+control: a key OpenSSL made         2048 bits  all four, Fermat 200,000 steps                  644.237 ms  shut
+
+== 3. Each use run once and checked with code of our own, and what Node.js reads from each key
+$ node run-uses.js
+use			sealed	modulus	public exponent
+seal-control.js     	256 B	2048	65537
+seal-close.js       	256 B	2048	65537
+seal-shared-a.js    	256 B	2048	65537
+seal-shared-b.js    	256 B	2048	65537
+seal-small-d.js     	256 B	2048	2048 bits
+seal-e3.js          	256 B	2048	3
+
+all 6 uses sealed a secret
+
+== 4. The scan with the release, cdxgen 13.9.0
+$ cdxgen --include-crypto --spec-version 1.7 -o cbom-release.json uses
+cbom-release.json: 18 entries, 18 of them cryptographic
+
+== 5. What the CBOM of the release records, key by key
+$ node read-cbom.mjs cbom-release.json
+A. The public key in a file of its own
+key	entry	type	size	link to an algorithm
+close	yes	public-key	-	-
+control	yes	public-key	-	-
+e3	yes	public-key	-	-
+shared-a	yes	public-key	-	-
+shared-b	yes	public-key	-	-
+small-d	yes	public-key	-	-
+
+B. The same public key inside a certificate
+key	certificate	keyStrength	decoded key	size	link to an algorithm
+close	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+control	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+e3	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+shared-a	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+shared-b	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+small-d	NONE	-	NONE	-	-
+
+different records, what names the key or file aside: key files 1 of 6, certificates 1 of 5, decoded keys 1 of 5
+what names each decoded key: a fingerprint, the SHA-256 of the key, 5 different of 5
+key entries that carry the key itself in "value": 0 of 11
+
+algorithm entry	OID	family	size	files it points to
+RSA	1.2.840.113549.1.1.1	-	-	0
+SHA256-RSA	1.2.840.113549.1.1.11	-	-	0
+
+in the whole file, as a number or a string of digits: 2048 (a size) 10 times; 3 and 65537 (the exponents of our keys) 0 times
+
+== 6. The fix merged after the release: the source of pull request 4922, run before any release has it
+cdxgen source: commit da62d8c of 29 Nov 2026, Merge pull request #4922 from cdxgen/fix/issues-4917-4918-cbom-js
+$ node bin/cdxgen.js --include-crypto --spec-version 1.7 -o cbom-merged.json uses   (that source, inside the image of 13.9.0, with its dependencies)
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+cbom-merged.json: 20 entries, 20 of them cryptographic
+
+== 7. What the CBOM of the merged fix records, key by key
+$ node read-cbom.mjs cbom-merged.json
+A. The public key in a file of its own
+key	entry	type	size	link to an algorithm
+close	yes	public-key	-	-
+control	yes	public-key	-	-
+e3	yes	public-key	-	-
+shared-a	yes	public-key	-	-
+shared-b	yes	public-key	-	-
+small-d	yes	public-key	-	-
+
+B. The same public key inside a certificate
+key	certificate	keyStrength	decoded key	size	link to an algorithm
+close	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+control	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+e3	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+shared-a	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+shared-b	yes	2048	RSA-2048	2048	crypto/algorithm/RSA@1.2.840.113549.1.1.1
+small-d	NONE	-	NONE	-	-
+
+different records, what names the key or file aside: key files 1 of 6, certificates 1 of 5, decoded keys 1 of 5
+what names each decoded key: a fingerprint, the SHA-256 of the key, 5 different of 5
+key entries that carry the key itself in "value": 0 of 11
+
+algorithm entry	OID	family	size	files it points to
+RSA	1.2.840.113549.1.1.1	-	-	0
+SHA256-RSA	1.2.840.113549.1.1.11	-	-	0
+id-RSAES-OAEP	1.2.840.113549.1.1.7	RSAES-OAEP	-	6
+sha-256	2.16.840.1.101.3.4.2.1	SHA-2	-	6
+
+in the whole file, as a number or a string of digits: 2048 (a size) 10 times; 3 and 65537 (the exponents of our keys) 0 times
+
+== 8. Twelve certificates, each with a fresh key and a public exponent of a chosen size
+$ python3 make-exponents.py
+e-0017.crt   public exponent   17 bits, private exponent 2047 bits
+e-0031.crt   public exponent   31 bits, private exponent 2048 bits
+e-0032.crt   public exponent   32 bits, private exponent 2044 bits
+e-0033.crt   public exponent   33 bits, private exponent 2047 bits
+e-0062.crt   public exponent   62 bits, private exponent 2046 bits
+e-0063.crt   public exponent   63 bits, private exponent 2048 bits
+e-0064.crt   public exponent   64 bits, private exponent 2048 bits
+e-0065.crt   public exponent   65 bits, private exponent 2047 bits
+e-0066.crt   public exponent   66 bits, private exponent 2046 bits
+e-0128.crt   public exponent  128 bits, private exponent 2046 bits
+e-0512.crt   public exponent  512 bits, private exponent 2048 bits
+e-2045.crt   public exponent 2045 bits, private exponent 2045 bits
+
+wrote 12 certificates to exponents/certs/, no private key
+
+with the release:
+cbom-exponents-release.json: 14 entries, 14 of them cryptographic
+  public exponent   17 bits: listed
+  public exponent   31 bits: listed
+  public exponent   32 bits: listed
+  public exponent   33 bits: listed
+  public exponent   62 bits: listed
+  public exponent   63 bits: listed
+  public exponent   64 bits: NOT LISTED
+  public exponent   65 bits: NOT LISTED
+  public exponent   66 bits: NOT LISTED
+  public exponent  128 bits: NOT LISTED
+  public exponent  512 bits: NOT LISTED
+  public exponent 2045 bits: NOT LISTED
+
+with the merged:
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+cbom-exponents-merged.json: 14 entries, 14 of them cryptographic
+  public exponent   17 bits: listed
+  public exponent   31 bits: listed
+  public exponent   32 bits: listed
+  public exponent   33 bits: listed
+  public exponent   62 bits: listed
+  public exponent   63 bits: listed
+  public exponent   64 bits: NOT LISTED
+  public exponent   65 bits: NOT LISTED
+  public exponent   66 bits: NOT LISTED
+  public exponent  128 bits: NOT LISTED
+  public exponent  512 bits: NOT LISTED
+  public exponent 2045 bits: NOT LISTED
+
+== 9. What the scan says about the certificates it leaves out: the release in debug mode
+$ CDXGEN_DEBUG_MODE=debug cdxgen --include-crypto --spec-version 1.7 exponents/certs
+activities in the summary: 235 completed 0 blocked 2 failed
+the search for key and certificate files: matched 12 path(s)
+the certificate plugin: execute trustinspector-cdxgen-linux-arm64 certs --stdin -> completed
+failed: dart read /app
+failed: c read /app
+lines of the output that name any of the twelve files, listed or not: 0 of 1134
+
+== 10. The JavaScript reader that ships in cdxgen, given the same twelve certificates
+(the file is the same in 13.9.0 and in the merged fix; this runs the one in the image)
+$ node js-parser.mjs /opt/cdxgen/lib/inventory/certificates.js exponents/certs
+file	classified as	record	key bits
+e-0017.crt	certificates	yes	2048
+e-0031.crt	certificates	yes	2048
+e-0032.crt	certificates	yes	2048
+e-0033.crt	certificates	yes	2048
+e-0062.crt	certificates	yes	2048
+e-0063.crt	certificates	yes	2048
+e-0064.crt	certificates	yes	2048
+e-0065.crt	certificates	yes	2048
+e-0066.crt	certificates	yes	2048
+e-0128.crt	certificates	yes	2048
+e-0512.crt	certificates	yes	2048
+e-2045.crt	certificates	yes	2048
+
+== 11. What CycloneDX 1.7 has room for, from the schema in the image
+$ node schema.mjs /opt/cdxgen/data/bom-1.7.schema.json
+fields of a key entry: type, id, state, algorithmRef, creationDate, activationDate, updateDate, expirationDate, value, size, format, securedBy, fingerprint, relatedCryptographicAssets
+size: The size of the cryptographic asset (in bits).
+value: The associated value of the cryptographic material.
+algorithmRef: [DEPRECATED] Use `@.relatedCryptographicAssets` instead.
+the word "exponent" anywhere in the schema: no
+
+== 12. Schema check of the files
+cbom-release.json: schemaValid=true
+cbom-exponents-release.json: schemaValid=true
+cbom-merged.json: schemaValid=true
+cbom-exponents-merged.json: schemaValid=true
