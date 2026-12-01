@@ -56,5 +56,5 @@ Both reports were written and posted on 28 November 2026.
 - The project's guide sends bugs and feature requests to issues and asks that material use of AI be disclosed, with a level. Both texts end with an "AI use" section, level `ai-copilot`, as issue 4896 did. The repository accepts blank issues and has no bug template.
 - On 28 November 2026 the tracker had no issue on these points (searched: `deriveBits`, `HS256 primitive`, `hmacWithSHA256`, `cryptoFunctions`, `key-generation primitive`, `related-crypto-material`, `relatedCryptographicAssets`, `ephemeral static key`, `key origin CBOM`), and `lib/inventory/analyzer.js` on `master` was the same file as at tag v13.9.0.
 - Both have a "Write-up" section before "AI use", with the link to note 015, as issue 4896 had for note 011.
-- The second report credits "a reader" for the idea. The name goes there, by an edit of the issue, when the reader agrees to be named.
+- The second report first credited "a reader" for the idea. The reader, Riaan Gouws, agreed to be named, and on 30 November 2026 the issue was edited to put their name and link there.
 - Not in the reports: the traced runs of the lab. The control recorded nothing there either, so that result needs one more run to say what it shows.

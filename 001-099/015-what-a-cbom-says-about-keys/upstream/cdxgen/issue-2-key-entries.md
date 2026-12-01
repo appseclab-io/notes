@@ -1,10 +1,10 @@
 <!--
 Posted on 28 Nov 2026 as https://github.com/cdxgen/cdxgen/issues/4918. The title and the body below the line are
-the issue as posted.
+the issue as posted, with the one edit of 30 Nov 2026 described below.
 Every entry quoted below comes from results.txt of this folder (scan of 28 Nov 2026, cdxgen 13.9.0). The count on
 twenty cases and the refused origin field come from ../../results.txt.
-The second paragraph credits "a reader". The reader's name and link go there, by an edit of the issue, once they
-agree to be named. The project credits ideas with a Helped-by line when it merges work that builds on them.
+The second paragraph first credited "a reader". The reader, Riaan Gouws, agreed to be named, and on 30 Nov 2026
+(19:19:52 UTC) the issue was edited to put their name and link in place of those two words. The project credits ideas with a Helped-by line when it merges work that builds on them.
 The body ends with a "Write-up" section that links to note 015, as issue 4896 did for note 011 and issue 4917, the
 first report of this folder, does for this note.
 -->
@@ -17,7 +17,7 @@ first report of this folder, does for this note.
 
 For JavaScript and TypeScript source: one `related-crypto-material` component per key, written at the call that generates or loads it, linked to the algorithm entries through `relatedCryptographicAssets`, and saying where the value of the key comes from.
 
-The idea is not mine. A reader proposed it in public comments on a post about #4896, as the smallest change that gives the link between a key and its algorithm a target, and the origin of a key a place. I tried it on the output of 13.9.0, and this is what I found.
+The idea is not mine. [Riaan Gouws](https://www.linkedin.com/in/riaangouws/) proposed it in public comments on a post about #4896, as the smallest change that gives the link between a key and its algorithm a target, and the origin of a key a place. I tried it on the output of 13.9.0, and this is what I found.
 
 ### What 13.9.0 writes
 

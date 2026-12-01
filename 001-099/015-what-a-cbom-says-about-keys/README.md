@@ -167,6 +167,8 @@ Two reasons can be read without guessing. The Node.js of the image carries its o
 
 The control did not settle the rest. `runtime/control.py` computes MD5 and SHA-256 through the OpenSSL library of the system, which the probes name. Its trace lists `openssl-libs` as loaded and still has no cryptographic entry. So we cannot tell "these probes do not fire in this container" from "no probe covers a key agreement": both would give the files we got.
 
+Added on 30 November 2026. For a key whose share crosses the network there is a way without a tracer, which Riaan Gouws pointed out after the note was published: in TLS 1.3 a packet capture answers it without probes, because the key shares travel in the clear, in the ClientHello and the ServerHello (Figure 1 of [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846)). Comparing the shares of different handshakes shows whether a key is reused. RFC 9846, published in July 2026, replaces RFC 8446 as the TLS 1.3 standard, and its section 4.3.8 adds a rule RFC 8446 did not have: "Clients and Servers MUST NOT reuse a key share for multiple connections." The same section tells a receiver to accept reuse anyway, because RFC 8446 permitted it, so a reused share never fails a handshake and shows only when shares are compared. This lab could not try it: the five agreements of `runtime/sessions.js` happen inside one process, with nothing on the wire. The check is now in the proposal to OWASP QS04 ([issue 66](https://github.com/OWASP/quantum-security-project/issues/66)), next to the key's scope.
+
 ### Does the schema have a place to link a key to an operation?
 
 It has two, and neither says what the key does there.
@@ -288,6 +290,6 @@ Scanned, the four files are two entries: `id-ecDH`, with `primitive` `key-agree`
 
 ## Credits
 
-The questions this lab answers came from a reader of note 011, in public comments on the post about its fix. The tests are ours; the questions are theirs.
+The questions this lab answers came from a reader of note 011, [Riaan Gouws](https://www.linkedin.com/in/riaangouws/), in public comments on the post about its fix, and so did the packet capture added on 30 November 2026. The tests are ours; the questions are theirs.
 
 [cdxgen](https://github.com/cdxgen/cdxgen) is an OWASP Foundation project, written by Prabhu Subramanian and its contributors, under the Apache 2.0 license; `tracebom` and the tracer it runs are part of it. The CBOM format is part of [OWASP CycloneDX](https://cyclonedx.org/capabilities/cbom/), published as ECMA-424. [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography), whose file from note 013 is read here, is part of the CBOMkit project and is written by its contributors, under the Apache 2.0 license. [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) is by Auth0, under the MIT license. [Babel](https://babeljs.io/), whose parser our trial uses, is by its contributors, under the MIT license. None of them is ours. The files of `keys/`, `pairs/`, `migration/` and `runtime/`, the scripts and the tables above are.
