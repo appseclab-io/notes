@@ -1,0 +1,1025 @@
+file,key,group,form,container,openssl,libressl,pyca,node,go_plugin,cdxgen_js,cbom_release,cbom_merged,cbom_noplugin,cbom_release_key,cbom_merged_key,cbom_noplugin_key
+k01-control/f1-der/c1-public-key.pub,k01-control,sound,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k01-control/f1-der/c2-certificate.crt,k01-control,sound,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f1-der/c3-certificate.der,k01-control,sound,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f1-der/c4-chain.pem,k01-control,sound,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f1-der/c5-bundle.p7b,k01-control,sound,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k01-control/f1-der/c6-trusted.pem,k01-control,sound,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k01-control/f1-der/c7-truststore.p12,k01-control,sound,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k01-control/f1-der/c8-secret.yaml,k01-control,sound,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f2-padded/c1-public-key.pub,k01-control,sound,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k01-control/f2-padded/c2-certificate.crt,k01-control,sound,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f2-padded/c3-certificate.der,k01-control,sound,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f2-padded/c4-chain.pem,k01-control,sound,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f2-padded/c5-bundle.p7b,k01-control,sound,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k01-control/f2-padded/c6-trusted.pem,k01-control,sound,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k01-control/f2-padded/c7-truststore.p12,k01-control,sound,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k01-control/f2-padded/c8-secret.yaml,k01-control,sound,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f3-unsigned/c1-public-key.pub,k01-control,sound,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k01-control/f3-unsigned/c2-certificate.crt,k01-control,sound,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f3-unsigned/c3-certificate.der,k01-control,sound,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f3-unsigned/c4-chain.pem,k01-control,sound,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f3-unsigned/c5-bundle.p7b,k01-control,sound,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k01-control/f3-unsigned/c6-trusted.pem,k01-control,sound,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k01-control/f3-unsigned/c7-truststore.p12,k01-control,sound,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k01-control/f3-unsigned/c8-secret.yaml,k01-control,sound,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f4-no-null/c1-public-key.pub,k01-control,sound,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k01-control/f4-no-null/c2-certificate.crt,k01-control,sound,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f4-no-null/c3-certificate.der,k01-control,sound,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f4-no-null/c4-chain.pem,k01-control,sound,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f4-no-null/c5-bundle.p7b,k01-control,sound,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k01-control/f4-no-null/c6-trusted.pem,k01-control,sound,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k01-control/f4-no-null/c7-truststore.p12,k01-control,sound,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k01-control/f4-no-null/c8-secret.yaml,k01-control,sound,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f5-pss/c1-public-key.pub,k01-control,sound,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k01-control/f5-pss/c2-certificate.crt,k01-control,sound,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k01-control/f5-pss/c3-certificate.der,k01-control,sound,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k01-control/f5-pss/c4-chain.pem,k01-control,sound,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k01-control/f5-pss/c5-bundle.p7b,k01-control,sound,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k01-control/f5-pss/c6-trusted.pem,k01-control,sound,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k01-control/f5-pss/c7-truststore.p12,k01-control,sound,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k01-control/f5-pss/c8-secret.yaml,k01-control,sound,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f6-trailing/c1-public-key.pub,k01-control,sound,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k01-control/f6-trailing/c2-certificate.crt,k01-control,sound,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f6-trailing/c3-certificate.der,k01-control,sound,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f6-trailing/c4-chain.pem,k01-control,sound,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f6-trailing/c5-bundle.p7b,k01-control,sound,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k01-control/f6-trailing/c6-trusted.pem,k01-control,sound,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k01-control/f6-trailing/c7-truststore.p12,k01-control,sound,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k01-control/f6-trailing/c8-secret.yaml,k01-control,sound,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f7-ber-length/c1-public-key.pub,k01-control,sound,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k01-control/f7-ber-length/c2-certificate.crt,k01-control,sound,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f7-ber-length/c3-certificate.der,k01-control,sound,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f7-ber-length/c4-chain.pem,k01-control,sound,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k01-control/f7-ber-length/c5-bundle.p7b,k01-control,sound,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k01-control/f7-ber-length/c6-trusted.pem,k01-control,sound,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k01-control/f7-ber-length/c7-truststore.p12,k01-control,sound,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k01-control/f7-ber-length/c8-secret.yaml,k01-control,sound,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k01-control/f8-unused-bits/c1-public-key.pub,k01-control,sound,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k01-control/f8-unused-bits/c2-certificate.crt,k01-control,sound,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k01-control/f8-unused-bits/c3-certificate.der,k01-control,sound,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k01-control/f8-unused-bits/c4-chain.pem,k01-control,sound,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k01-control/f8-unused-bits/c5-bundle.p7b,k01-control,sound,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k01-control/f8-unused-bits/c6-trusted.pem,k01-control,sound,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k01-control/f8-unused-bits/c7-truststore.p12,k01-control,sound,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k01-control/f8-unused-bits/c8-secret.yaml,k01-control,sound,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k02-e65bit/f1-der/c1-public-key.pub,k02-e65bit,sound,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k02-e65bit/f1-der/c2-certificate.crt,k02-e65bit,sound,f1-der,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f1-der/c3-certificate.der,k02-e65bit,sound,f1-der,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f1-der/c4-chain.pem,k02-e65bit,sound,f1-der,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f1-der/c5-bundle.p7b,k02-e65bit,sound,f1-der,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f1-der/c6-trusted.pem,k02-e65bit,sound,f1-der,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f1-der/c7-truststore.p12,k02-e65bit,sound,f1-der,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f1-der/c8-secret.yaml,k02-e65bit,sound,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f2-padded/c1-public-key.pub,k02-e65bit,sound,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k02-e65bit/f2-padded/c2-certificate.crt,k02-e65bit,sound,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f2-padded/c3-certificate.der,k02-e65bit,sound,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f2-padded/c4-chain.pem,k02-e65bit,sound,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f2-padded/c5-bundle.p7b,k02-e65bit,sound,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f2-padded/c6-trusted.pem,k02-e65bit,sound,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f2-padded/c7-truststore.p12,k02-e65bit,sound,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f2-padded/c8-secret.yaml,k02-e65bit,sound,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f3-unsigned/c1-public-key.pub,k02-e65bit,sound,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k02-e65bit/f3-unsigned/c2-certificate.crt,k02-e65bit,sound,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f3-unsigned/c3-certificate.der,k02-e65bit,sound,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f3-unsigned/c4-chain.pem,k02-e65bit,sound,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f3-unsigned/c5-bundle.p7b,k02-e65bit,sound,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f3-unsigned/c6-trusted.pem,k02-e65bit,sound,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f3-unsigned/c7-truststore.p12,k02-e65bit,sound,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f3-unsigned/c8-secret.yaml,k02-e65bit,sound,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f4-no-null/c1-public-key.pub,k02-e65bit,sound,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k02-e65bit/f4-no-null/c2-certificate.crt,k02-e65bit,sound,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f4-no-null/c3-certificate.der,k02-e65bit,sound,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f4-no-null/c4-chain.pem,k02-e65bit,sound,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f4-no-null/c5-bundle.p7b,k02-e65bit,sound,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f4-no-null/c6-trusted.pem,k02-e65bit,sound,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f4-no-null/c7-truststore.p12,k02-e65bit,sound,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f4-no-null/c8-secret.yaml,k02-e65bit,sound,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f5-pss/c1-public-key.pub,k02-e65bit,sound,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k02-e65bit/f5-pss/c2-certificate.crt,k02-e65bit,sound,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k02-e65bit/f5-pss/c3-certificate.der,k02-e65bit,sound,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k02-e65bit/f5-pss/c4-chain.pem,k02-e65bit,sound,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k02-e65bit/f5-pss/c5-bundle.p7b,k02-e65bit,sound,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k02-e65bit/f5-pss/c6-trusted.pem,k02-e65bit,sound,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k02-e65bit/f5-pss/c7-truststore.p12,k02-e65bit,sound,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k02-e65bit/f5-pss/c8-secret.yaml,k02-e65bit,sound,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f6-trailing/c1-public-key.pub,k02-e65bit,sound,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k02-e65bit/f6-trailing/c2-certificate.crt,k02-e65bit,sound,f6-trailing,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f6-trailing/c3-certificate.der,k02-e65bit,sound,f6-trailing,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f6-trailing/c4-chain.pem,k02-e65bit,sound,f6-trailing,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f6-trailing/c5-bundle.p7b,k02-e65bit,sound,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f6-trailing/c6-trusted.pem,k02-e65bit,sound,f6-trailing,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f6-trailing/c7-truststore.p12,k02-e65bit,sound,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f6-trailing/c8-secret.yaml,k02-e65bit,sound,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f7-ber-length/c1-public-key.pub,k02-e65bit,sound,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k02-e65bit/f7-ber-length/c2-certificate.crt,k02-e65bit,sound,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f7-ber-length/c3-certificate.der,k02-e65bit,sound,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f7-ber-length/c4-chain.pem,k02-e65bit,sound,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k02-e65bit/f7-ber-length/c5-bundle.p7b,k02-e65bit,sound,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f7-ber-length/c6-trusted.pem,k02-e65bit,sound,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k02-e65bit/f7-ber-length/c7-truststore.p12,k02-e65bit,sound,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f7-ber-length/c8-secret.yaml,k02-e65bit,sound,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k02-e65bit/f8-unused-bits/c1-public-key.pub,k02-e65bit,sound,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k02-e65bit/f8-unused-bits/c2-certificate.crt,k02-e65bit,sound,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k02-e65bit/f8-unused-bits/c3-certificate.der,k02-e65bit,sound,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k02-e65bit/f8-unused-bits/c4-chain.pem,k02-e65bit,sound,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k02-e65bit/f8-unused-bits/c5-bundle.p7b,k02-e65bit,sound,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k02-e65bit/f8-unused-bits/c6-trusted.pem,k02-e65bit,sound,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k02-e65bit/f8-unused-bits/c7-truststore.p12,k02-e65bit,sound,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k02-e65bit/f8-unused-bits/c8-secret.yaml,k02-e65bit,sound,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k03-e257bit/f1-der/c1-public-key.pub,k03-e257bit,sound,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k03-e257bit/f1-der/c2-certificate.crt,k03-e257bit,sound,f1-der,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f1-der/c3-certificate.der,k03-e257bit,sound,f1-der,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f1-der/c4-chain.pem,k03-e257bit,sound,f1-der,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f1-der/c5-bundle.p7b,k03-e257bit,sound,f1-der,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f1-der/c6-trusted.pem,k03-e257bit,sound,f1-der,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f1-der/c7-truststore.p12,k03-e257bit,sound,f1-der,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f1-der/c8-secret.yaml,k03-e257bit,sound,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f2-padded/c1-public-key.pub,k03-e257bit,sound,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k03-e257bit/f2-padded/c2-certificate.crt,k03-e257bit,sound,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f2-padded/c3-certificate.der,k03-e257bit,sound,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f2-padded/c4-chain.pem,k03-e257bit,sound,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f2-padded/c5-bundle.p7b,k03-e257bit,sound,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f2-padded/c6-trusted.pem,k03-e257bit,sound,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f2-padded/c7-truststore.p12,k03-e257bit,sound,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f2-padded/c8-secret.yaml,k03-e257bit,sound,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f3-unsigned/c1-public-key.pub,k03-e257bit,sound,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k03-e257bit/f3-unsigned/c2-certificate.crt,k03-e257bit,sound,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f3-unsigned/c3-certificate.der,k03-e257bit,sound,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f3-unsigned/c4-chain.pem,k03-e257bit,sound,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f3-unsigned/c5-bundle.p7b,k03-e257bit,sound,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f3-unsigned/c6-trusted.pem,k03-e257bit,sound,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f3-unsigned/c7-truststore.p12,k03-e257bit,sound,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f3-unsigned/c8-secret.yaml,k03-e257bit,sound,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f4-no-null/c1-public-key.pub,k03-e257bit,sound,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k03-e257bit/f4-no-null/c2-certificate.crt,k03-e257bit,sound,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f4-no-null/c3-certificate.der,k03-e257bit,sound,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f4-no-null/c4-chain.pem,k03-e257bit,sound,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f4-no-null/c5-bundle.p7b,k03-e257bit,sound,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f4-no-null/c6-trusted.pem,k03-e257bit,sound,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f4-no-null/c7-truststore.p12,k03-e257bit,sound,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f4-no-null/c8-secret.yaml,k03-e257bit,sound,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f5-pss/c1-public-key.pub,k03-e257bit,sound,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k03-e257bit/f5-pss/c2-certificate.crt,k03-e257bit,sound,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k03-e257bit/f5-pss/c3-certificate.der,k03-e257bit,sound,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k03-e257bit/f5-pss/c4-chain.pem,k03-e257bit,sound,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k03-e257bit/f5-pss/c5-bundle.p7b,k03-e257bit,sound,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k03-e257bit/f5-pss/c6-trusted.pem,k03-e257bit,sound,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k03-e257bit/f5-pss/c7-truststore.p12,k03-e257bit,sound,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k03-e257bit/f5-pss/c8-secret.yaml,k03-e257bit,sound,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f6-trailing/c1-public-key.pub,k03-e257bit,sound,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k03-e257bit/f6-trailing/c2-certificate.crt,k03-e257bit,sound,f6-trailing,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f6-trailing/c3-certificate.der,k03-e257bit,sound,f6-trailing,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f6-trailing/c4-chain.pem,k03-e257bit,sound,f6-trailing,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f6-trailing/c5-bundle.p7b,k03-e257bit,sound,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f6-trailing/c6-trusted.pem,k03-e257bit,sound,f6-trailing,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f6-trailing/c7-truststore.p12,k03-e257bit,sound,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f6-trailing/c8-secret.yaml,k03-e257bit,sound,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f7-ber-length/c1-public-key.pub,k03-e257bit,sound,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k03-e257bit/f7-ber-length/c2-certificate.crt,k03-e257bit,sound,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f7-ber-length/c3-certificate.der,k03-e257bit,sound,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f7-ber-length/c4-chain.pem,k03-e257bit,sound,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k03-e257bit/f7-ber-length/c5-bundle.p7b,k03-e257bit,sound,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f7-ber-length/c6-trusted.pem,k03-e257bit,sound,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k03-e257bit/f7-ber-length/c7-truststore.p12,k03-e257bit,sound,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f7-ber-length/c8-secret.yaml,k03-e257bit,sound,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k03-e257bit/f8-unused-bits/c1-public-key.pub,k03-e257bit,sound,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k03-e257bit/f8-unused-bits/c2-certificate.crt,k03-e257bit,sound,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k03-e257bit/f8-unused-bits/c3-certificate.der,k03-e257bit,sound,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k03-e257bit/f8-unused-bits/c4-chain.pem,k03-e257bit,sound,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k03-e257bit/f8-unused-bits/c5-bundle.p7b,k03-e257bit,sound,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k03-e257bit/f8-unused-bits/c6-trusted.pem,k03-e257bit,sound,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k03-e257bit/f8-unused-bits/c7-truststore.p12,k03-e257bit,sound,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k03-e257bit/f8-unused-bits/c8-secret.yaml,k03-e257bit,sound,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k04-three-primes/f1-der/c1-public-key.pub,k04-three-primes,sound,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k04-three-primes/f1-der/c2-certificate.crt,k04-three-primes,sound,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f1-der/c3-certificate.der,k04-three-primes,sound,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f1-der/c4-chain.pem,k04-three-primes,sound,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f1-der/c5-bundle.p7b,k04-three-primes,sound,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f1-der/c6-trusted.pem,k04-three-primes,sound,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f1-der/c7-truststore.p12,k04-three-primes,sound,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f1-der/c8-secret.yaml,k04-three-primes,sound,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f2-padded/c1-public-key.pub,k04-three-primes,sound,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k04-three-primes/f2-padded/c2-certificate.crt,k04-three-primes,sound,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f2-padded/c3-certificate.der,k04-three-primes,sound,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f2-padded/c4-chain.pem,k04-three-primes,sound,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f2-padded/c5-bundle.p7b,k04-three-primes,sound,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k04-three-primes/f2-padded/c6-trusted.pem,k04-three-primes,sound,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k04-three-primes/f2-padded/c7-truststore.p12,k04-three-primes,sound,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k04-three-primes/f2-padded/c8-secret.yaml,k04-three-primes,sound,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f3-unsigned/c1-public-key.pub,k04-three-primes,sound,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k04-three-primes/f3-unsigned/c2-certificate.crt,k04-three-primes,sound,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f3-unsigned/c3-certificate.der,k04-three-primes,sound,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f3-unsigned/c4-chain.pem,k04-three-primes,sound,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f3-unsigned/c5-bundle.p7b,k04-three-primes,sound,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k04-three-primes/f3-unsigned/c6-trusted.pem,k04-three-primes,sound,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k04-three-primes/f3-unsigned/c7-truststore.p12,k04-three-primes,sound,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k04-three-primes/f3-unsigned/c8-secret.yaml,k04-three-primes,sound,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f4-no-null/c1-public-key.pub,k04-three-primes,sound,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k04-three-primes/f4-no-null/c2-certificate.crt,k04-three-primes,sound,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f4-no-null/c3-certificate.der,k04-three-primes,sound,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f4-no-null/c4-chain.pem,k04-three-primes,sound,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f4-no-null/c5-bundle.p7b,k04-three-primes,sound,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k04-three-primes/f4-no-null/c6-trusted.pem,k04-three-primes,sound,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k04-three-primes/f4-no-null/c7-truststore.p12,k04-three-primes,sound,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k04-three-primes/f4-no-null/c8-secret.yaml,k04-three-primes,sound,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f5-pss/c1-public-key.pub,k04-three-primes,sound,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k04-three-primes/f5-pss/c2-certificate.crt,k04-three-primes,sound,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k04-three-primes/f5-pss/c3-certificate.der,k04-three-primes,sound,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k04-three-primes/f5-pss/c4-chain.pem,k04-three-primes,sound,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k04-three-primes/f5-pss/c5-bundle.p7b,k04-three-primes,sound,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k04-three-primes/f5-pss/c6-trusted.pem,k04-three-primes,sound,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k04-three-primes/f5-pss/c7-truststore.p12,k04-three-primes,sound,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k04-three-primes/f5-pss/c8-secret.yaml,k04-three-primes,sound,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f6-trailing/c1-public-key.pub,k04-three-primes,sound,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k04-three-primes/f6-trailing/c2-certificate.crt,k04-three-primes,sound,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f6-trailing/c3-certificate.der,k04-three-primes,sound,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f6-trailing/c4-chain.pem,k04-three-primes,sound,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f6-trailing/c5-bundle.p7b,k04-three-primes,sound,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f6-trailing/c6-trusted.pem,k04-three-primes,sound,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f6-trailing/c7-truststore.p12,k04-three-primes,sound,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k04-three-primes/f6-trailing/c8-secret.yaml,k04-three-primes,sound,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f7-ber-length/c1-public-key.pub,k04-three-primes,sound,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k04-three-primes/f7-ber-length/c2-certificate.crt,k04-three-primes,sound,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f7-ber-length/c3-certificate.der,k04-three-primes,sound,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f7-ber-length/c4-chain.pem,k04-three-primes,sound,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k04-three-primes/f7-ber-length/c5-bundle.p7b,k04-three-primes,sound,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k04-three-primes/f7-ber-length/c6-trusted.pem,k04-three-primes,sound,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k04-three-primes/f7-ber-length/c7-truststore.p12,k04-three-primes,sound,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k04-three-primes/f7-ber-length/c8-secret.yaml,k04-three-primes,sound,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k04-three-primes/f8-unused-bits/c1-public-key.pub,k04-three-primes,sound,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k04-three-primes/f8-unused-bits/c2-certificate.crt,k04-three-primes,sound,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k04-three-primes/f8-unused-bits/c3-certificate.der,k04-three-primes,sound,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k04-three-primes/f8-unused-bits/c4-chain.pem,k04-three-primes,sound,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k04-three-primes/f8-unused-bits/c5-bundle.p7b,k04-three-primes,sound,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k04-three-primes/f8-unused-bits/c6-trusted.pem,k04-three-primes,sound,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k04-three-primes/f8-unused-bits/c7-truststore.p12,k04-three-primes,sound,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k04-three-primes/f8-unused-bits/c8-secret.yaml,k04-three-primes,sound,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k05-rsa4096/f1-der/c1-public-key.pub,k05-rsa4096,sound,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f1-der/c2-certificate.crt,k05-rsa4096,sound,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f1-der/c3-certificate.der,k05-rsa4096,sound,f1-der,c3-certificate.der,same,same,same,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f1-der/c4-chain.pem,k05-rsa4096,sound,f1-der,c4-chain.pem,same,same,same,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f1-der/c5-bundle.p7b,k05-rsa4096,sound,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-4096,unknown,L,L,x,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f1-der/c6-trusted.pem,k05-rsa4096,sound,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-4096,keystore,L,L,U,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f1-der/c7-truststore.p12,k05-rsa4096,sound,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-4096,keystore,L,L,U,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f1-der/c8-secret.yaml,k05-rsa4096,sound,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f2-padded/c1-public-key.pub,k05-rsa4096,sound,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f2-padded/c2-certificate.crt,k05-rsa4096,sound,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f2-padded/c3-certificate.der,k05-rsa4096,sound,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f2-padded/c4-chain.pem,k05-rsa4096,sound,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f2-padded/c5-bundle.p7b,k05-rsa4096,sound,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k05-rsa4096/f2-padded/c6-trusted.pem,k05-rsa4096,sound,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k05-rsa4096/f2-padded/c7-truststore.p12,k05-rsa4096,sound,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k05-rsa4096/f2-padded/c8-secret.yaml,k05-rsa4096,sound,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f3-unsigned/c1-public-key.pub,k05-rsa4096,sound,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f3-unsigned/c2-certificate.crt,k05-rsa4096,sound,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f3-unsigned/c3-certificate.der,k05-rsa4096,sound,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f3-unsigned/c4-chain.pem,k05-rsa4096,sound,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f3-unsigned/c5-bundle.p7b,k05-rsa4096,sound,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k05-rsa4096/f3-unsigned/c6-trusted.pem,k05-rsa4096,sound,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k05-rsa4096/f3-unsigned/c7-truststore.p12,k05-rsa4096,sound,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k05-rsa4096/f3-unsigned/c8-secret.yaml,k05-rsa4096,sound,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f4-no-null/c1-public-key.pub,k05-rsa4096,sound,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f4-no-null/c2-certificate.crt,k05-rsa4096,sound,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f4-no-null/c3-certificate.der,k05-rsa4096,sound,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f4-no-null/c4-chain.pem,k05-rsa4096,sound,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f4-no-null/c5-bundle.p7b,k05-rsa4096,sound,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k05-rsa4096/f4-no-null/c6-trusted.pem,k05-rsa4096,sound,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k05-rsa4096/f4-no-null/c7-truststore.p12,k05-rsa4096,sound,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k05-rsa4096/f4-no-null/c8-secret.yaml,k05-rsa4096,sound,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f5-pss/c1-public-key.pub,k05-rsa4096,sound,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f5-pss/c2-certificate.crt,k05-rsa4096,sound,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-4096/4096
+k05-rsa4096/f5-pss/c3-certificate.der,k05-rsa4096,sound,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-4096/4096
+k05-rsa4096/f5-pss/c4-chain.pem,k05-rsa4096,sound,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-4096/4096
+k05-rsa4096/f5-pss/c5-bundle.p7b,k05-rsa4096,sound,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k05-rsa4096/f5-pss/c6-trusted.pem,k05-rsa4096,sound,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k05-rsa4096/f5-pss/c7-truststore.p12,k05-rsa4096,sound,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k05-rsa4096/f5-pss/c8-secret.yaml,k05-rsa4096,sound,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f6-trailing/c1-public-key.pub,k05-rsa4096,sound,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f6-trailing/c2-certificate.crt,k05-rsa4096,sound,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f6-trailing/c3-certificate.der,k05-rsa4096,sound,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f6-trailing/c4-chain.pem,k05-rsa4096,sound,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-4096,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f6-trailing/c5-bundle.p7b,k05-rsa4096,sound,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-4096,unknown,L,L,x,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f6-trailing/c6-trusted.pem,k05-rsa4096,sound,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-4096,keystore,L,L,U,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f6-trailing/c7-truststore.p12,k05-rsa4096,sound,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-4096,keystore,L,L,U,RSA-4096/4096,RSA-4096/4096,
+k05-rsa4096/f6-trailing/c8-secret.yaml,k05-rsa4096,sound,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f7-ber-length/c1-public-key.pub,k05-rsa4096,sound,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k05-rsa4096/f7-ber-length/c2-certificate.crt,k05-rsa4096,sound,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f7-ber-length/c3-certificate.der,k05-rsa4096,sound,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f7-ber-length/c4-chain.pem,k05-rsa4096,sound,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-4096/4096
+k05-rsa4096/f7-ber-length/c5-bundle.p7b,k05-rsa4096,sound,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k05-rsa4096/f7-ber-length/c6-trusted.pem,k05-rsa4096,sound,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k05-rsa4096/f7-ber-length/c7-truststore.p12,k05-rsa4096,sound,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k05-rsa4096/f7-ber-length/c8-secret.yaml,k05-rsa4096,sound,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-4096/4096,RSA-4096/4096,RSA-4096/4096
+k05-rsa4096/f8-unused-bits/c1-public-key.pub,k05-rsa4096,sound,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k05-rsa4096/f8-unused-bits/c2-certificate.crt,k05-rsa4096,sound,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k05-rsa4096/f8-unused-bits/c3-certificate.der,k05-rsa4096,sound,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k05-rsa4096/f8-unused-bits/c4-chain.pem,k05-rsa4096,sound,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k05-rsa4096/f8-unused-bits/c5-bundle.p7b,k05-rsa4096,sound,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k05-rsa4096/f8-unused-bits/c6-trusted.pem,k05-rsa4096,sound,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k05-rsa4096/f8-unused-bits/c7-truststore.p12,k05-rsa4096,sound,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k05-rsa4096/f8-unused-bits/c8-secret.yaml,k05-rsa4096,sound,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k06-e3/f1-der/c1-public-key.pub,k06-e3,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k06-e3/f1-der/c2-certificate.crt,k06-e3,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f1-der/c3-certificate.der,k06-e3,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f1-der/c4-chain.pem,k06-e3,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f1-der/c5-bundle.p7b,k06-e3,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f1-der/c6-trusted.pem,k06-e3,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f1-der/c7-truststore.p12,k06-e3,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f1-der/c8-secret.yaml,k06-e3,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f2-padded/c1-public-key.pub,k06-e3,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k06-e3/f2-padded/c2-certificate.crt,k06-e3,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f2-padded/c3-certificate.der,k06-e3,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f2-padded/c4-chain.pem,k06-e3,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f2-padded/c5-bundle.p7b,k06-e3,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k06-e3/f2-padded/c6-trusted.pem,k06-e3,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k06-e3/f2-padded/c7-truststore.p12,k06-e3,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k06-e3/f2-padded/c8-secret.yaml,k06-e3,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f3-unsigned/c1-public-key.pub,k06-e3,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k06-e3/f3-unsigned/c2-certificate.crt,k06-e3,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f3-unsigned/c3-certificate.der,k06-e3,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f3-unsigned/c4-chain.pem,k06-e3,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f3-unsigned/c5-bundle.p7b,k06-e3,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k06-e3/f3-unsigned/c6-trusted.pem,k06-e3,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k06-e3/f3-unsigned/c7-truststore.p12,k06-e3,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k06-e3/f3-unsigned/c8-secret.yaml,k06-e3,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f4-no-null/c1-public-key.pub,k06-e3,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k06-e3/f4-no-null/c2-certificate.crt,k06-e3,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f4-no-null/c3-certificate.der,k06-e3,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f4-no-null/c4-chain.pem,k06-e3,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f4-no-null/c5-bundle.p7b,k06-e3,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k06-e3/f4-no-null/c6-trusted.pem,k06-e3,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k06-e3/f4-no-null/c7-truststore.p12,k06-e3,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k06-e3/f4-no-null/c8-secret.yaml,k06-e3,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f5-pss/c1-public-key.pub,k06-e3,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k06-e3/f5-pss/c2-certificate.crt,k06-e3,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k06-e3/f5-pss/c3-certificate.der,k06-e3,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k06-e3/f5-pss/c4-chain.pem,k06-e3,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k06-e3/f5-pss/c5-bundle.p7b,k06-e3,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k06-e3/f5-pss/c6-trusted.pem,k06-e3,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k06-e3/f5-pss/c7-truststore.p12,k06-e3,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k06-e3/f5-pss/c8-secret.yaml,k06-e3,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f6-trailing/c1-public-key.pub,k06-e3,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k06-e3/f6-trailing/c2-certificate.crt,k06-e3,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f6-trailing/c3-certificate.der,k06-e3,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f6-trailing/c4-chain.pem,k06-e3,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f6-trailing/c5-bundle.p7b,k06-e3,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f6-trailing/c6-trusted.pem,k06-e3,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f6-trailing/c7-truststore.p12,k06-e3,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k06-e3/f6-trailing/c8-secret.yaml,k06-e3,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f7-ber-length/c1-public-key.pub,k06-e3,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k06-e3/f7-ber-length/c2-certificate.crt,k06-e3,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f7-ber-length/c3-certificate.der,k06-e3,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f7-ber-length/c4-chain.pem,k06-e3,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k06-e3/f7-ber-length/c5-bundle.p7b,k06-e3,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k06-e3/f7-ber-length/c6-trusted.pem,k06-e3,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k06-e3/f7-ber-length/c7-truststore.p12,k06-e3,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k06-e3/f7-ber-length/c8-secret.yaml,k06-e3,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k06-e3/f8-unused-bits/c1-public-key.pub,k06-e3,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k06-e3/f8-unused-bits/c2-certificate.crt,k06-e3,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k06-e3/f8-unused-bits/c3-certificate.der,k06-e3,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k06-e3/f8-unused-bits/c4-chain.pem,k06-e3,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k06-e3/f8-unused-bits/c5-bundle.p7b,k06-e3,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k06-e3/f8-unused-bits/c6-trusted.pem,k06-e3,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k06-e3/f8-unused-bits/c7-truststore.p12,k06-e3,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k06-e3/f8-unused-bits/c8-secret.yaml,k06-e3,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k07-rsa1024/f1-der/c1-public-key.pub,k07-rsa1024,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f1-der/c2-certificate.crt,k07-rsa1024,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f1-der/c3-certificate.der,k07-rsa1024,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f1-der/c4-chain.pem,k07-rsa1024,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f1-der/c5-bundle.p7b,k07-rsa1024,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-1024,unknown,L,L,x,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f1-der/c6-trusted.pem,k07-rsa1024,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-1024,keystore,L,L,U,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f1-der/c7-truststore.p12,k07-rsa1024,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-1024,keystore,L,L,U,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f1-der/c8-secret.yaml,k07-rsa1024,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f2-padded/c1-public-key.pub,k07-rsa1024,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f2-padded/c2-certificate.crt,k07-rsa1024,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f2-padded/c3-certificate.der,k07-rsa1024,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f2-padded/c4-chain.pem,k07-rsa1024,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f2-padded/c5-bundle.p7b,k07-rsa1024,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k07-rsa1024/f2-padded/c6-trusted.pem,k07-rsa1024,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k07-rsa1024/f2-padded/c7-truststore.p12,k07-rsa1024,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k07-rsa1024/f2-padded/c8-secret.yaml,k07-rsa1024,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f3-unsigned/c1-public-key.pub,k07-rsa1024,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f3-unsigned/c2-certificate.crt,k07-rsa1024,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f3-unsigned/c3-certificate.der,k07-rsa1024,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f3-unsigned/c4-chain.pem,k07-rsa1024,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f3-unsigned/c5-bundle.p7b,k07-rsa1024,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k07-rsa1024/f3-unsigned/c6-trusted.pem,k07-rsa1024,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k07-rsa1024/f3-unsigned/c7-truststore.p12,k07-rsa1024,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k07-rsa1024/f3-unsigned/c8-secret.yaml,k07-rsa1024,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f4-no-null/c1-public-key.pub,k07-rsa1024,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f4-no-null/c2-certificate.crt,k07-rsa1024,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f4-no-null/c3-certificate.der,k07-rsa1024,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f4-no-null/c4-chain.pem,k07-rsa1024,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f4-no-null/c5-bundle.p7b,k07-rsa1024,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k07-rsa1024/f4-no-null/c6-trusted.pem,k07-rsa1024,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k07-rsa1024/f4-no-null/c7-truststore.p12,k07-rsa1024,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k07-rsa1024/f4-no-null/c8-secret.yaml,k07-rsa1024,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f5-pss/c1-public-key.pub,k07-rsa1024,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f5-pss/c2-certificate.crt,k07-rsa1024,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-1024/1024
+k07-rsa1024/f5-pss/c3-certificate.der,k07-rsa1024,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-1024/1024
+k07-rsa1024/f5-pss/c4-chain.pem,k07-rsa1024,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-1024/1024
+k07-rsa1024/f5-pss/c5-bundle.p7b,k07-rsa1024,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k07-rsa1024/f5-pss/c6-trusted.pem,k07-rsa1024,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k07-rsa1024/f5-pss/c7-truststore.p12,k07-rsa1024,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k07-rsa1024/f5-pss/c8-secret.yaml,k07-rsa1024,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f6-trailing/c1-public-key.pub,k07-rsa1024,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f6-trailing/c2-certificate.crt,k07-rsa1024,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f6-trailing/c3-certificate.der,k07-rsa1024,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f6-trailing/c4-chain.pem,k07-rsa1024,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-1024,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f6-trailing/c5-bundle.p7b,k07-rsa1024,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-1024,unknown,L,L,x,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f6-trailing/c6-trusted.pem,k07-rsa1024,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-1024,keystore,L,L,U,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f6-trailing/c7-truststore.p12,k07-rsa1024,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-1024,keystore,L,L,U,RSA-1024/1024,RSA-1024/1024,
+k07-rsa1024/f6-trailing/c8-secret.yaml,k07-rsa1024,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f7-ber-length/c1-public-key.pub,k07-rsa1024,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k07-rsa1024/f7-ber-length/c2-certificate.crt,k07-rsa1024,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f7-ber-length/c3-certificate.der,k07-rsa1024,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f7-ber-length/c4-chain.pem,k07-rsa1024,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-1024/1024
+k07-rsa1024/f7-ber-length/c5-bundle.p7b,k07-rsa1024,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k07-rsa1024/f7-ber-length/c6-trusted.pem,k07-rsa1024,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k07-rsa1024/f7-ber-length/c7-truststore.p12,k07-rsa1024,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k07-rsa1024/f7-ber-length/c8-secret.yaml,k07-rsa1024,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-1024/1024,RSA-1024/1024,RSA-1024/1024
+k07-rsa1024/f8-unused-bits/c1-public-key.pub,k07-rsa1024,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k07-rsa1024/f8-unused-bits/c2-certificate.crt,k07-rsa1024,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k07-rsa1024/f8-unused-bits/c3-certificate.der,k07-rsa1024,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k07-rsa1024/f8-unused-bits/c4-chain.pem,k07-rsa1024,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k07-rsa1024/f8-unused-bits/c5-bundle.p7b,k07-rsa1024,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k07-rsa1024/f8-unused-bits/c6-trusted.pem,k07-rsa1024,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k07-rsa1024/f8-unused-bits/c7-truststore.p12,k07-rsa1024,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k07-rsa1024/f8-unused-bits/c8-secret.yaml,k07-rsa1024,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k08-close/f1-der/c1-public-key.pub,k08-close,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k08-close/f1-der/c2-certificate.crt,k08-close,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f1-der/c3-certificate.der,k08-close,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f1-der/c4-chain.pem,k08-close,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f1-der/c5-bundle.p7b,k08-close,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k08-close/f1-der/c6-trusted.pem,k08-close,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k08-close/f1-der/c7-truststore.p12,k08-close,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k08-close/f1-der/c8-secret.yaml,k08-close,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f2-padded/c1-public-key.pub,k08-close,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k08-close/f2-padded/c2-certificate.crt,k08-close,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f2-padded/c3-certificate.der,k08-close,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f2-padded/c4-chain.pem,k08-close,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f2-padded/c5-bundle.p7b,k08-close,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k08-close/f2-padded/c6-trusted.pem,k08-close,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k08-close/f2-padded/c7-truststore.p12,k08-close,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k08-close/f2-padded/c8-secret.yaml,k08-close,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f3-unsigned/c1-public-key.pub,k08-close,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k08-close/f3-unsigned/c2-certificate.crt,k08-close,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f3-unsigned/c3-certificate.der,k08-close,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f3-unsigned/c4-chain.pem,k08-close,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f3-unsigned/c5-bundle.p7b,k08-close,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k08-close/f3-unsigned/c6-trusted.pem,k08-close,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k08-close/f3-unsigned/c7-truststore.p12,k08-close,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k08-close/f3-unsigned/c8-secret.yaml,k08-close,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f4-no-null/c1-public-key.pub,k08-close,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k08-close/f4-no-null/c2-certificate.crt,k08-close,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f4-no-null/c3-certificate.der,k08-close,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f4-no-null/c4-chain.pem,k08-close,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f4-no-null/c5-bundle.p7b,k08-close,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k08-close/f4-no-null/c6-trusted.pem,k08-close,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k08-close/f4-no-null/c7-truststore.p12,k08-close,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k08-close/f4-no-null/c8-secret.yaml,k08-close,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f5-pss/c1-public-key.pub,k08-close,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k08-close/f5-pss/c2-certificate.crt,k08-close,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k08-close/f5-pss/c3-certificate.der,k08-close,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k08-close/f5-pss/c4-chain.pem,k08-close,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k08-close/f5-pss/c5-bundle.p7b,k08-close,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k08-close/f5-pss/c6-trusted.pem,k08-close,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k08-close/f5-pss/c7-truststore.p12,k08-close,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k08-close/f5-pss/c8-secret.yaml,k08-close,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f6-trailing/c1-public-key.pub,k08-close,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k08-close/f6-trailing/c2-certificate.crt,k08-close,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f6-trailing/c3-certificate.der,k08-close,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f6-trailing/c4-chain.pem,k08-close,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f6-trailing/c5-bundle.p7b,k08-close,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k08-close/f6-trailing/c6-trusted.pem,k08-close,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k08-close/f6-trailing/c7-truststore.p12,k08-close,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k08-close/f6-trailing/c8-secret.yaml,k08-close,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f7-ber-length/c1-public-key.pub,k08-close,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k08-close/f7-ber-length/c2-certificate.crt,k08-close,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f7-ber-length/c3-certificate.der,k08-close,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f7-ber-length/c4-chain.pem,k08-close,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k08-close/f7-ber-length/c5-bundle.p7b,k08-close,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k08-close/f7-ber-length/c6-trusted.pem,k08-close,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k08-close/f7-ber-length/c7-truststore.p12,k08-close,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k08-close/f7-ber-length/c8-secret.yaml,k08-close,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k08-close/f8-unused-bits/c1-public-key.pub,k08-close,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k08-close/f8-unused-bits/c2-certificate.crt,k08-close,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k08-close/f8-unused-bits/c3-certificate.der,k08-close,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k08-close/f8-unused-bits/c4-chain.pem,k08-close,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k08-close/f8-unused-bits/c5-bundle.p7b,k08-close,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k08-close/f8-unused-bits/c6-trusted.pem,k08-close,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k08-close/f8-unused-bits/c7-truststore.p12,k08-close,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k08-close/f8-unused-bits/c8-secret.yaml,k08-close,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k09-shared-a/f1-der/c1-public-key.pub,k09-shared-a,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k09-shared-a/f1-der/c2-certificate.crt,k09-shared-a,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f1-der/c3-certificate.der,k09-shared-a,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f1-der/c4-chain.pem,k09-shared-a,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f1-der/c5-bundle.p7b,k09-shared-a,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f1-der/c6-trusted.pem,k09-shared-a,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f1-der/c7-truststore.p12,k09-shared-a,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f1-der/c8-secret.yaml,k09-shared-a,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f2-padded/c1-public-key.pub,k09-shared-a,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k09-shared-a/f2-padded/c2-certificate.crt,k09-shared-a,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f2-padded/c3-certificate.der,k09-shared-a,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f2-padded/c4-chain.pem,k09-shared-a,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f2-padded/c5-bundle.p7b,k09-shared-a,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k09-shared-a/f2-padded/c6-trusted.pem,k09-shared-a,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k09-shared-a/f2-padded/c7-truststore.p12,k09-shared-a,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k09-shared-a/f2-padded/c8-secret.yaml,k09-shared-a,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f3-unsigned/c1-public-key.pub,k09-shared-a,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k09-shared-a/f3-unsigned/c2-certificate.crt,k09-shared-a,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f3-unsigned/c3-certificate.der,k09-shared-a,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f3-unsigned/c4-chain.pem,k09-shared-a,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f3-unsigned/c5-bundle.p7b,k09-shared-a,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k09-shared-a/f3-unsigned/c6-trusted.pem,k09-shared-a,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k09-shared-a/f3-unsigned/c7-truststore.p12,k09-shared-a,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k09-shared-a/f3-unsigned/c8-secret.yaml,k09-shared-a,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f4-no-null/c1-public-key.pub,k09-shared-a,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k09-shared-a/f4-no-null/c2-certificate.crt,k09-shared-a,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f4-no-null/c3-certificate.der,k09-shared-a,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f4-no-null/c4-chain.pem,k09-shared-a,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f4-no-null/c5-bundle.p7b,k09-shared-a,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k09-shared-a/f4-no-null/c6-trusted.pem,k09-shared-a,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k09-shared-a/f4-no-null/c7-truststore.p12,k09-shared-a,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k09-shared-a/f4-no-null/c8-secret.yaml,k09-shared-a,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f5-pss/c1-public-key.pub,k09-shared-a,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k09-shared-a/f5-pss/c2-certificate.crt,k09-shared-a,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k09-shared-a/f5-pss/c3-certificate.der,k09-shared-a,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k09-shared-a/f5-pss/c4-chain.pem,k09-shared-a,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k09-shared-a/f5-pss/c5-bundle.p7b,k09-shared-a,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k09-shared-a/f5-pss/c6-trusted.pem,k09-shared-a,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k09-shared-a/f5-pss/c7-truststore.p12,k09-shared-a,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k09-shared-a/f5-pss/c8-secret.yaml,k09-shared-a,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f6-trailing/c1-public-key.pub,k09-shared-a,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k09-shared-a/f6-trailing/c2-certificate.crt,k09-shared-a,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f6-trailing/c3-certificate.der,k09-shared-a,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f6-trailing/c4-chain.pem,k09-shared-a,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f6-trailing/c5-bundle.p7b,k09-shared-a,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f6-trailing/c6-trusted.pem,k09-shared-a,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f6-trailing/c7-truststore.p12,k09-shared-a,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k09-shared-a/f6-trailing/c8-secret.yaml,k09-shared-a,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f7-ber-length/c1-public-key.pub,k09-shared-a,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k09-shared-a/f7-ber-length/c2-certificate.crt,k09-shared-a,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f7-ber-length/c3-certificate.der,k09-shared-a,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f7-ber-length/c4-chain.pem,k09-shared-a,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k09-shared-a/f7-ber-length/c5-bundle.p7b,k09-shared-a,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k09-shared-a/f7-ber-length/c6-trusted.pem,k09-shared-a,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k09-shared-a/f7-ber-length/c7-truststore.p12,k09-shared-a,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k09-shared-a/f7-ber-length/c8-secret.yaml,k09-shared-a,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k09-shared-a/f8-unused-bits/c1-public-key.pub,k09-shared-a,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k09-shared-a/f8-unused-bits/c2-certificate.crt,k09-shared-a,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k09-shared-a/f8-unused-bits/c3-certificate.der,k09-shared-a,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k09-shared-a/f8-unused-bits/c4-chain.pem,k09-shared-a,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k09-shared-a/f8-unused-bits/c5-bundle.p7b,k09-shared-a,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k09-shared-a/f8-unused-bits/c6-trusted.pem,k09-shared-a,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k09-shared-a/f8-unused-bits/c7-truststore.p12,k09-shared-a,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k09-shared-a/f8-unused-bits/c8-secret.yaml,k09-shared-a,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k10-shared-b/f1-der/c1-public-key.pub,k10-shared-b,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k10-shared-b/f1-der/c2-certificate.crt,k10-shared-b,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f1-der/c3-certificate.der,k10-shared-b,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f1-der/c4-chain.pem,k10-shared-b,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f1-der/c5-bundle.p7b,k10-shared-b,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f1-der/c6-trusted.pem,k10-shared-b,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f1-der/c7-truststore.p12,k10-shared-b,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f1-der/c8-secret.yaml,k10-shared-b,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f2-padded/c1-public-key.pub,k10-shared-b,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k10-shared-b/f2-padded/c2-certificate.crt,k10-shared-b,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f2-padded/c3-certificate.der,k10-shared-b,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f2-padded/c4-chain.pem,k10-shared-b,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f2-padded/c5-bundle.p7b,k10-shared-b,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k10-shared-b/f2-padded/c6-trusted.pem,k10-shared-b,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k10-shared-b/f2-padded/c7-truststore.p12,k10-shared-b,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k10-shared-b/f2-padded/c8-secret.yaml,k10-shared-b,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f3-unsigned/c1-public-key.pub,k10-shared-b,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k10-shared-b/f3-unsigned/c2-certificate.crt,k10-shared-b,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f3-unsigned/c3-certificate.der,k10-shared-b,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f3-unsigned/c4-chain.pem,k10-shared-b,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f3-unsigned/c5-bundle.p7b,k10-shared-b,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k10-shared-b/f3-unsigned/c6-trusted.pem,k10-shared-b,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k10-shared-b/f3-unsigned/c7-truststore.p12,k10-shared-b,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k10-shared-b/f3-unsigned/c8-secret.yaml,k10-shared-b,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f4-no-null/c1-public-key.pub,k10-shared-b,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k10-shared-b/f4-no-null/c2-certificate.crt,k10-shared-b,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f4-no-null/c3-certificate.der,k10-shared-b,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f4-no-null/c4-chain.pem,k10-shared-b,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f4-no-null/c5-bundle.p7b,k10-shared-b,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k10-shared-b/f4-no-null/c6-trusted.pem,k10-shared-b,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k10-shared-b/f4-no-null/c7-truststore.p12,k10-shared-b,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k10-shared-b/f4-no-null/c8-secret.yaml,k10-shared-b,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f5-pss/c1-public-key.pub,k10-shared-b,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k10-shared-b/f5-pss/c2-certificate.crt,k10-shared-b,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k10-shared-b/f5-pss/c3-certificate.der,k10-shared-b,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k10-shared-b/f5-pss/c4-chain.pem,k10-shared-b,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k10-shared-b/f5-pss/c5-bundle.p7b,k10-shared-b,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k10-shared-b/f5-pss/c6-trusted.pem,k10-shared-b,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k10-shared-b/f5-pss/c7-truststore.p12,k10-shared-b,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k10-shared-b/f5-pss/c8-secret.yaml,k10-shared-b,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f6-trailing/c1-public-key.pub,k10-shared-b,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k10-shared-b/f6-trailing/c2-certificate.crt,k10-shared-b,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f6-trailing/c3-certificate.der,k10-shared-b,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f6-trailing/c4-chain.pem,k10-shared-b,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f6-trailing/c5-bundle.p7b,k10-shared-b,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f6-trailing/c6-trusted.pem,k10-shared-b,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f6-trailing/c7-truststore.p12,k10-shared-b,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k10-shared-b/f6-trailing/c8-secret.yaml,k10-shared-b,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f7-ber-length/c1-public-key.pub,k10-shared-b,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k10-shared-b/f7-ber-length/c2-certificate.crt,k10-shared-b,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f7-ber-length/c3-certificate.der,k10-shared-b,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f7-ber-length/c4-chain.pem,k10-shared-b,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k10-shared-b/f7-ber-length/c5-bundle.p7b,k10-shared-b,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k10-shared-b/f7-ber-length/c6-trusted.pem,k10-shared-b,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k10-shared-b/f7-ber-length/c7-truststore.p12,k10-shared-b,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k10-shared-b/f7-ber-length/c8-secret.yaml,k10-shared-b,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k10-shared-b/f8-unused-bits/c1-public-key.pub,k10-shared-b,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k10-shared-b/f8-unused-bits/c2-certificate.crt,k10-shared-b,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k10-shared-b/f8-unused-bits/c3-certificate.der,k10-shared-b,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k10-shared-b/f8-unused-bits/c4-chain.pem,k10-shared-b,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k10-shared-b/f8-unused-bits/c5-bundle.p7b,k10-shared-b,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k10-shared-b/f8-unused-bits/c6-trusted.pem,k10-shared-b,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k10-shared-b/f8-unused-bits/c7-truststore.p12,k10-shared-b,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k10-shared-b/f8-unused-bits/c8-secret.yaml,k10-shared-b,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k11-small-d/f1-der/c1-public-key.pub,k11-small-d,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k11-small-d/f1-der/c2-certificate.crt,k11-small-d,weak,f1-der,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f1-der/c3-certificate.der,k11-small-d,weak,f1-der,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f1-der/c4-chain.pem,k11-small-d,weak,f1-der,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f1-der/c5-bundle.p7b,k11-small-d,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f1-der/c6-trusted.pem,k11-small-d,weak,f1-der,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f1-der/c7-truststore.p12,k11-small-d,weak,f1-der,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f1-der/c8-secret.yaml,k11-small-d,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f2-padded/c1-public-key.pub,k11-small-d,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k11-small-d/f2-padded/c2-certificate.crt,k11-small-d,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f2-padded/c3-certificate.der,k11-small-d,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f2-padded/c4-chain.pem,k11-small-d,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f2-padded/c5-bundle.p7b,k11-small-d,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f2-padded/c6-trusted.pem,k11-small-d,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f2-padded/c7-truststore.p12,k11-small-d,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f2-padded/c8-secret.yaml,k11-small-d,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f3-unsigned/c1-public-key.pub,k11-small-d,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k11-small-d/f3-unsigned/c2-certificate.crt,k11-small-d,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f3-unsigned/c3-certificate.der,k11-small-d,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f3-unsigned/c4-chain.pem,k11-small-d,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f3-unsigned/c5-bundle.p7b,k11-small-d,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f3-unsigned/c6-trusted.pem,k11-small-d,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f3-unsigned/c7-truststore.p12,k11-small-d,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f3-unsigned/c8-secret.yaml,k11-small-d,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f4-no-null/c1-public-key.pub,k11-small-d,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k11-small-d/f4-no-null/c2-certificate.crt,k11-small-d,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f4-no-null/c3-certificate.der,k11-small-d,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f4-no-null/c4-chain.pem,k11-small-d,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f4-no-null/c5-bundle.p7b,k11-small-d,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f4-no-null/c6-trusted.pem,k11-small-d,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f4-no-null/c7-truststore.p12,k11-small-d,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f4-no-null/c8-secret.yaml,k11-small-d,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f5-pss/c1-public-key.pub,k11-small-d,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k11-small-d/f5-pss/c2-certificate.crt,k11-small-d,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k11-small-d/f5-pss/c3-certificate.der,k11-small-d,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k11-small-d/f5-pss/c4-chain.pem,k11-small-d,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k11-small-d/f5-pss/c5-bundle.p7b,k11-small-d,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k11-small-d/f5-pss/c6-trusted.pem,k11-small-d,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k11-small-d/f5-pss/c7-truststore.p12,k11-small-d,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k11-small-d/f5-pss/c8-secret.yaml,k11-small-d,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f6-trailing/c1-public-key.pub,k11-small-d,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k11-small-d/f6-trailing/c2-certificate.crt,k11-small-d,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f6-trailing/c3-certificate.der,k11-small-d,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f6-trailing/c4-chain.pem,k11-small-d,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f6-trailing/c5-bundle.p7b,k11-small-d,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f6-trailing/c6-trusted.pem,k11-small-d,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f6-trailing/c7-truststore.p12,k11-small-d,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f6-trailing/c8-secret.yaml,k11-small-d,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f7-ber-length/c1-public-key.pub,k11-small-d,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k11-small-d/f7-ber-length/c2-certificate.crt,k11-small-d,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f7-ber-length/c3-certificate.der,k11-small-d,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f7-ber-length/c4-chain.pem,k11-small-d,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k11-small-d/f7-ber-length/c5-bundle.p7b,k11-small-d,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f7-ber-length/c6-trusted.pem,k11-small-d,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k11-small-d/f7-ber-length/c7-truststore.p12,k11-small-d,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f7-ber-length/c8-secret.yaml,k11-small-d,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k11-small-d/f8-unused-bits/c1-public-key.pub,k11-small-d,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k11-small-d/f8-unused-bits/c2-certificate.crt,k11-small-d,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k11-small-d/f8-unused-bits/c3-certificate.der,k11-small-d,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k11-small-d/f8-unused-bits/c4-chain.pem,k11-small-d,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k11-small-d/f8-unused-bits/c5-bundle.p7b,k11-small-d,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k11-small-d/f8-unused-bits/c6-trusted.pem,k11-small-d,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k11-small-d/f8-unused-bits/c7-truststore.p12,k11-small-d,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k11-small-d/f8-unused-bits/c8-secret.yaml,k11-small-d,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k12-square/f1-der/c1-public-key.pub,k12-square,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k12-square/f1-der/c2-certificate.crt,k12-square,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f1-der/c3-certificate.der,k12-square,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f1-der/c4-chain.pem,k12-square,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f1-der/c5-bundle.p7b,k12-square,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k12-square/f1-der/c6-trusted.pem,k12-square,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k12-square/f1-der/c7-truststore.p12,k12-square,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k12-square/f1-der/c8-secret.yaml,k12-square,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f2-padded/c1-public-key.pub,k12-square,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k12-square/f2-padded/c2-certificate.crt,k12-square,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f2-padded/c3-certificate.der,k12-square,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f2-padded/c4-chain.pem,k12-square,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f2-padded/c5-bundle.p7b,k12-square,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k12-square/f2-padded/c6-trusted.pem,k12-square,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k12-square/f2-padded/c7-truststore.p12,k12-square,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k12-square/f2-padded/c8-secret.yaml,k12-square,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f3-unsigned/c1-public-key.pub,k12-square,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k12-square/f3-unsigned/c2-certificate.crt,k12-square,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f3-unsigned/c3-certificate.der,k12-square,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f3-unsigned/c4-chain.pem,k12-square,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f3-unsigned/c5-bundle.p7b,k12-square,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k12-square/f3-unsigned/c6-trusted.pem,k12-square,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k12-square/f3-unsigned/c7-truststore.p12,k12-square,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k12-square/f3-unsigned/c8-secret.yaml,k12-square,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f4-no-null/c1-public-key.pub,k12-square,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k12-square/f4-no-null/c2-certificate.crt,k12-square,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f4-no-null/c3-certificate.der,k12-square,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f4-no-null/c4-chain.pem,k12-square,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f4-no-null/c5-bundle.p7b,k12-square,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k12-square/f4-no-null/c6-trusted.pem,k12-square,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k12-square/f4-no-null/c7-truststore.p12,k12-square,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k12-square/f4-no-null/c8-secret.yaml,k12-square,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f5-pss/c1-public-key.pub,k12-square,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k12-square/f5-pss/c2-certificate.crt,k12-square,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k12-square/f5-pss/c3-certificate.der,k12-square,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k12-square/f5-pss/c4-chain.pem,k12-square,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k12-square/f5-pss/c5-bundle.p7b,k12-square,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k12-square/f5-pss/c6-trusted.pem,k12-square,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k12-square/f5-pss/c7-truststore.p12,k12-square,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k12-square/f5-pss/c8-secret.yaml,k12-square,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f6-trailing/c1-public-key.pub,k12-square,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k12-square/f6-trailing/c2-certificate.crt,k12-square,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f6-trailing/c3-certificate.der,k12-square,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f6-trailing/c4-chain.pem,k12-square,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f6-trailing/c5-bundle.p7b,k12-square,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k12-square/f6-trailing/c6-trusted.pem,k12-square,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k12-square/f6-trailing/c7-truststore.p12,k12-square,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k12-square/f6-trailing/c8-secret.yaml,k12-square,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f7-ber-length/c1-public-key.pub,k12-square,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k12-square/f7-ber-length/c2-certificate.crt,k12-square,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f7-ber-length/c3-certificate.der,k12-square,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f7-ber-length/c4-chain.pem,k12-square,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k12-square/f7-ber-length/c5-bundle.p7b,k12-square,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k12-square/f7-ber-length/c6-trusted.pem,k12-square,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k12-square/f7-ber-length/c7-truststore.p12,k12-square,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k12-square/f7-ber-length/c8-secret.yaml,k12-square,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k12-square/f8-unused-bits/c1-public-key.pub,k12-square,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k12-square/f8-unused-bits/c2-certificate.crt,k12-square,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k12-square/f8-unused-bits/c3-certificate.der,k12-square,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k12-square/f8-unused-bits/c4-chain.pem,k12-square,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k12-square/f8-unused-bits/c5-bundle.p7b,k12-square,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k12-square/f8-unused-bits/c6-trusted.pem,k12-square,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k12-square/f8-unused-bits/c7-truststore.p12,k12-square,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k12-square/f8-unused-bits/c8-secret.yaml,k12-square,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k13-prime/f1-der/c1-public-key.pub,k13-prime,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k13-prime/f1-der/c2-certificate.crt,k13-prime,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f1-der/c3-certificate.der,k13-prime,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f1-der/c4-chain.pem,k13-prime,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f1-der/c5-bundle.p7b,k13-prime,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f1-der/c6-trusted.pem,k13-prime,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f1-der/c7-truststore.p12,k13-prime,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f1-der/c8-secret.yaml,k13-prime,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f2-padded/c1-public-key.pub,k13-prime,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k13-prime/f2-padded/c2-certificate.crt,k13-prime,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f2-padded/c3-certificate.der,k13-prime,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f2-padded/c4-chain.pem,k13-prime,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f2-padded/c5-bundle.p7b,k13-prime,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k13-prime/f2-padded/c6-trusted.pem,k13-prime,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k13-prime/f2-padded/c7-truststore.p12,k13-prime,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k13-prime/f2-padded/c8-secret.yaml,k13-prime,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f3-unsigned/c1-public-key.pub,k13-prime,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k13-prime/f3-unsigned/c2-certificate.crt,k13-prime,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f3-unsigned/c3-certificate.der,k13-prime,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f3-unsigned/c4-chain.pem,k13-prime,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f3-unsigned/c5-bundle.p7b,k13-prime,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k13-prime/f3-unsigned/c6-trusted.pem,k13-prime,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k13-prime/f3-unsigned/c7-truststore.p12,k13-prime,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k13-prime/f3-unsigned/c8-secret.yaml,k13-prime,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f4-no-null/c1-public-key.pub,k13-prime,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k13-prime/f4-no-null/c2-certificate.crt,k13-prime,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f4-no-null/c3-certificate.der,k13-prime,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f4-no-null/c4-chain.pem,k13-prime,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f4-no-null/c5-bundle.p7b,k13-prime,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k13-prime/f4-no-null/c6-trusted.pem,k13-prime,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k13-prime/f4-no-null/c7-truststore.p12,k13-prime,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k13-prime/f4-no-null/c8-secret.yaml,k13-prime,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f5-pss/c1-public-key.pub,k13-prime,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k13-prime/f5-pss/c2-certificate.crt,k13-prime,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k13-prime/f5-pss/c3-certificate.der,k13-prime,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k13-prime/f5-pss/c4-chain.pem,k13-prime,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k13-prime/f5-pss/c5-bundle.p7b,k13-prime,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k13-prime/f5-pss/c6-trusted.pem,k13-prime,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k13-prime/f5-pss/c7-truststore.p12,k13-prime,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k13-prime/f5-pss/c8-secret.yaml,k13-prime,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f6-trailing/c1-public-key.pub,k13-prime,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k13-prime/f6-trailing/c2-certificate.crt,k13-prime,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f6-trailing/c3-certificate.der,k13-prime,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f6-trailing/c4-chain.pem,k13-prime,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f6-trailing/c5-bundle.p7b,k13-prime,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f6-trailing/c6-trusted.pem,k13-prime,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f6-trailing/c7-truststore.p12,k13-prime,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k13-prime/f6-trailing/c8-secret.yaml,k13-prime,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f7-ber-length/c1-public-key.pub,k13-prime,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k13-prime/f7-ber-length/c2-certificate.crt,k13-prime,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f7-ber-length/c3-certificate.der,k13-prime,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f7-ber-length/c4-chain.pem,k13-prime,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k13-prime/f7-ber-length/c5-bundle.p7b,k13-prime,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k13-prime/f7-ber-length/c6-trusted.pem,k13-prime,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k13-prime/f7-ber-length/c7-truststore.p12,k13-prime,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k13-prime/f7-ber-length/c8-secret.yaml,k13-prime,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k13-prime/f8-unused-bits/c1-public-key.pub,k13-prime,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k13-prime/f8-unused-bits/c2-certificate.crt,k13-prime,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k13-prime/f8-unused-bits/c3-certificate.der,k13-prime,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k13-prime/f8-unused-bits/c4-chain.pem,k13-prime,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k13-prime/f8-unused-bits/c5-bundle.p7b,k13-prime,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k13-prime/f8-unused-bits/c6-trusted.pem,k13-prime,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k13-prime/f8-unused-bits/c7-truststore.p12,k13-prime,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k13-prime/f8-unused-bits/c8-secret.yaml,k13-prime,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k14-roca/f1-der/c1-public-key.pub,k14-roca,weak,f1-der,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k14-roca/f1-der/c2-certificate.crt,k14-roca,weak,f1-der,c2-certificate.crt,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f1-der/c3-certificate.der,k14-roca,weak,f1-der,c3-certificate.der,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f1-der/c4-chain.pem,k14-roca,weak,f1-der,c4-chain.pem,same,same,same,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f1-der/c5-bundle.p7b,k14-roca,weak,f1-der,c5-bundle.p7b,same,same,same,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f1-der/c6-trusted.pem,k14-roca,weak,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f1-der/c7-truststore.p12,k14-roca,weak,f1-der,c7-truststore.p12,same,same,same,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f1-der/c8-secret.yaml,k14-roca,weak,f1-der,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f2-padded/c1-public-key.pub,k14-roca,weak,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k14-roca/f2-padded/c2-certificate.crt,k14-roca,weak,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f2-padded/c3-certificate.der,k14-roca,weak,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f2-padded/c4-chain.pem,k14-roca,weak,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f2-padded/c5-bundle.p7b,k14-roca,weak,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k14-roca/f2-padded/c6-trusted.pem,k14-roca,weak,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k14-roca/f2-padded/c7-truststore.p12,k14-roca,weak,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k14-roca/f2-padded/c8-secret.yaml,k14-roca,weak,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f3-unsigned/c1-public-key.pub,k14-roca,weak,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k14-roca/f3-unsigned/c2-certificate.crt,k14-roca,weak,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f3-unsigned/c3-certificate.der,k14-roca,weak,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f3-unsigned/c4-chain.pem,k14-roca,weak,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f3-unsigned/c5-bundle.p7b,k14-roca,weak,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k14-roca/f3-unsigned/c6-trusted.pem,k14-roca,weak,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k14-roca/f3-unsigned/c7-truststore.p12,k14-roca,weak,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k14-roca/f3-unsigned/c8-secret.yaml,k14-roca,weak,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f4-no-null/c1-public-key.pub,k14-roca,weak,f4-no-null,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k14-roca/f4-no-null/c2-certificate.crt,k14-roca,weak,f4-no-null,c2-certificate.crt,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f4-no-null/c3-certificate.der,k14-roca,weak,f4-no-null,c3-certificate.der,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f4-no-null/c4-chain.pem,k14-roca,weak,f4-no-null,c4-chain.pem,same,same,same,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f4-no-null/c5-bundle.p7b,k14-roca,weak,f4-no-null,c5-bundle.p7b,same,same,same,no reader,dropped,unknown,x,x,x,,,
+k14-roca/f4-no-null/c6-trusted.pem,k14-roca,weak,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k14-roca/f4-no-null/c7-truststore.p12,k14-roca,weak,f4-no-null,c7-truststore.p12,same,same,same,no reader,dropped,keystore,U,U,U,,,
+k14-roca/f4-no-null/c8-secret.yaml,k14-roca,weak,f4-no-null,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f5-pss/c1-public-key.pub,k14-roca,weak,f5-pss,c1-public-key.pub,same,same,same,same,no report,public-key,P,P,P,,,
+k14-roca/f5-pss/c2-certificate.crt,k14-roca,weak,f5-pss,c2-certificate.crt,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k14-roca/f5-pss/c3-certificate.der,k14-roca,weak,f5-pss,c3-certificate.der,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k14-roca/f5-pss/c4-chain.pem,k14-roca,weak,f5-pss,c4-chain.pem,same,same,same,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k14-roca/f5-pss/c5-bundle.p7b,k14-roca,weak,f5-pss,c5-bundle.p7b,same,same,same,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k14-roca/f5-pss/c6-trusted.pem,k14-roca,weak,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k14-roca/f5-pss/c7-truststore.p12,k14-roca,weak,f5-pss,c7-truststore.p12,same,same,same,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k14-roca/f5-pss/c8-secret.yaml,k14-roca,weak,f5-pss,c8-secret.yaml,same,same,same,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f6-trailing/c1-public-key.pub,k14-roca,weak,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k14-roca/f6-trailing/c2-certificate.crt,k14-roca,weak,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f6-trailing/c3-certificate.der,k14-roca,weak,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f6-trailing/c4-chain.pem,k14-roca,weak,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f6-trailing/c5-bundle.p7b,k14-roca,weak,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f6-trailing/c6-trusted.pem,k14-roca,weak,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f6-trailing/c7-truststore.p12,k14-roca,weak,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k14-roca/f6-trailing/c8-secret.yaml,k14-roca,weak,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f7-ber-length/c1-public-key.pub,k14-roca,weak,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k14-roca/f7-ber-length/c2-certificate.crt,k14-roca,weak,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f7-ber-length/c3-certificate.der,k14-roca,weak,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f7-ber-length/c4-chain.pem,k14-roca,weak,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k14-roca/f7-ber-length/c5-bundle.p7b,k14-roca,weak,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k14-roca/f7-ber-length/c6-trusted.pem,k14-roca,weak,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k14-roca/f7-ber-length/c7-truststore.p12,k14-roca,weak,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k14-roca/f7-ber-length/c8-secret.yaml,k14-roca,weak,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k14-roca/f8-unused-bits/c1-public-key.pub,k14-roca,weak,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k14-roca/f8-unused-bits/c2-certificate.crt,k14-roca,weak,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k14-roca/f8-unused-bits/c3-certificate.der,k14-roca,weak,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k14-roca/f8-unused-bits/c4-chain.pem,k14-roca,weak,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k14-roca/f8-unused-bits/c5-bundle.p7b,k14-roca,weak,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k14-roca/f8-unused-bits/c6-trusted.pem,k14-roca,weak,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k14-roca/f8-unused-bits/c7-truststore.p12,k14-roca,weak,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k14-roca/f8-unused-bits/c8-secret.yaml,k14-roca,weak,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k15-e1/f1-der/c1-public-key.pub,k15-e1,unusable,f1-der,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f1-der/c2-certificate.crt,k15-e1,unusable,f1-der,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f1-der/c3-certificate.der,k15-e1,unusable,f1-der,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f1-der/c4-chain.pem,k15-e1,unusable,f1-der,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f1-der/c5-bundle.p7b,k15-e1,unusable,f1-der,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f1-der/c6-trusted.pem,k15-e1,unusable,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f1-der/c7-truststore.p12,k15-e1,unusable,f1-der,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f1-der/c8-secret.yaml,k15-e1,unusable,f1-der,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f2-padded/c1-public-key.pub,k15-e1,unusable,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f2-padded/c2-certificate.crt,k15-e1,unusable,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f2-padded/c3-certificate.der,k15-e1,unusable,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f2-padded/c4-chain.pem,k15-e1,unusable,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f2-padded/c5-bundle.p7b,k15-e1,unusable,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k15-e1/f2-padded/c6-trusted.pem,k15-e1,unusable,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k15-e1/f2-padded/c7-truststore.p12,k15-e1,unusable,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k15-e1/f2-padded/c8-secret.yaml,k15-e1,unusable,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f3-unsigned/c1-public-key.pub,k15-e1,unusable,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f3-unsigned/c2-certificate.crt,k15-e1,unusable,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f3-unsigned/c3-certificate.der,k15-e1,unusable,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f3-unsigned/c4-chain.pem,k15-e1,unusable,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f3-unsigned/c5-bundle.p7b,k15-e1,unusable,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k15-e1/f3-unsigned/c6-trusted.pem,k15-e1,unusable,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k15-e1/f3-unsigned/c7-truststore.p12,k15-e1,unusable,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k15-e1/f3-unsigned/c8-secret.yaml,k15-e1,unusable,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f4-no-null/c1-public-key.pub,k15-e1,unusable,f4-no-null,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f4-no-null/c2-certificate.crt,k15-e1,unusable,f4-no-null,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f4-no-null/c3-certificate.der,k15-e1,unusable,f4-no-null,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f4-no-null/c4-chain.pem,k15-e1,unusable,f4-no-null,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f4-no-null/c5-bundle.p7b,k15-e1,unusable,f4-no-null,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k15-e1/f4-no-null/c6-trusted.pem,k15-e1,unusable,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k15-e1/f4-no-null/c7-truststore.p12,k15-e1,unusable,f4-no-null,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k15-e1/f4-no-null/c8-secret.yaml,k15-e1,unusable,f4-no-null,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f5-pss/c1-public-key.pub,k15-e1,unusable,f5-pss,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f5-pss/c2-certificate.crt,k15-e1,unusable,f5-pss,c2-certificate.crt,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k15-e1/f5-pss/c3-certificate.der,k15-e1,unusable,f5-pss,c3-certificate.der,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k15-e1/f5-pss/c4-chain.pem,k15-e1,unusable,f5-pss,c4-chain.pem,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k15-e1/f5-pss/c5-bundle.p7b,k15-e1,unusable,f5-pss,c5-bundle.p7b,same,same,cert-only,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k15-e1/f5-pss/c6-trusted.pem,k15-e1,unusable,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k15-e1/f5-pss/c7-truststore.p12,k15-e1,unusable,f5-pss,c7-truststore.p12,same,same,cert-only,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k15-e1/f5-pss/c8-secret.yaml,k15-e1,unusable,f5-pss,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f6-trailing/c1-public-key.pub,k15-e1,unusable,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f6-trailing/c2-certificate.crt,k15-e1,unusable,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f6-trailing/c3-certificate.der,k15-e1,unusable,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f6-trailing/c4-chain.pem,k15-e1,unusable,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f6-trailing/c5-bundle.p7b,k15-e1,unusable,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f6-trailing/c6-trusted.pem,k15-e1,unusable,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f6-trailing/c7-truststore.p12,k15-e1,unusable,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k15-e1/f6-trailing/c8-secret.yaml,k15-e1,unusable,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f7-ber-length/c1-public-key.pub,k15-e1,unusable,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k15-e1/f7-ber-length/c2-certificate.crt,k15-e1,unusable,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f7-ber-length/c3-certificate.der,k15-e1,unusable,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f7-ber-length/c4-chain.pem,k15-e1,unusable,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k15-e1/f7-ber-length/c5-bundle.p7b,k15-e1,unusable,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k15-e1/f7-ber-length/c6-trusted.pem,k15-e1,unusable,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k15-e1/f7-ber-length/c7-truststore.p12,k15-e1,unusable,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k15-e1/f7-ber-length/c8-secret.yaml,k15-e1,unusable,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k15-e1/f8-unused-bits/c1-public-key.pub,k15-e1,unusable,f8-unused-bits,c1-public-key.pub,other,other,refused,other,no report,public-key,P,P,P,,,
+k15-e1/f8-unused-bits/c2-certificate.crt,k15-e1,unusable,f8-unused-bits,c2-certificate.crt,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k15-e1/f8-unused-bits/c3-certificate.der,k15-e1,unusable,f8-unused-bits,c3-certificate.der,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k15-e1/f8-unused-bits/c4-chain.pem,k15-e1,unusable,f8-unused-bits,c4-chain.pem,other,other,refused,other,dropped,listed,x,x,L,,,RSA/-
+k15-e1/f8-unused-bits/c5-bundle.p7b,k15-e1,unusable,f8-unused-bits,c5-bundle.p7b,other,other,refused,no reader,dropped,unknown,x,x,x,,,
+k15-e1/f8-unused-bits/c6-trusted.pem,k15-e1,unusable,f8-unused-bits,c6-trusted.pem,other,other,no reader,other,dropped,keystore,x,x,U,,,
+k15-e1/f8-unused-bits/c7-truststore.p12,k15-e1,unusable,f8-unused-bits,c7-truststore.p12,other,other,refused,no reader,dropped,keystore,U,U,U,,,
+k15-e1/f8-unused-bits/c8-secret.yaml,k15-e1,unusable,f8-unused-bits,c8-secret.yaml,other,other,refused,other,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-
+k16-e65536/f1-der/c1-public-key.pub,k16-e65536,unusable,f1-der,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f1-der/c2-certificate.crt,k16-e65536,unusable,f1-der,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f1-der/c3-certificate.der,k16-e65536,unusable,f1-der,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f1-der/c4-chain.pem,k16-e65536,unusable,f1-der,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f1-der/c5-bundle.p7b,k16-e65536,unusable,f1-der,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f1-der/c6-trusted.pem,k16-e65536,unusable,f1-der,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f1-der/c7-truststore.p12,k16-e65536,unusable,f1-der,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f1-der/c8-secret.yaml,k16-e65536,unusable,f1-der,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f2-padded/c1-public-key.pub,k16-e65536,unusable,f2-padded,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f2-padded/c2-certificate.crt,k16-e65536,unusable,f2-padded,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f2-padded/c3-certificate.der,k16-e65536,unusable,f2-padded,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f2-padded/c4-chain.pem,k16-e65536,unusable,f2-padded,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f2-padded/c5-bundle.p7b,k16-e65536,unusable,f2-padded,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k16-e65536/f2-padded/c6-trusted.pem,k16-e65536,unusable,f2-padded,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k16-e65536/f2-padded/c7-truststore.p12,k16-e65536,unusable,f2-padded,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k16-e65536/f2-padded/c8-secret.yaml,k16-e65536,unusable,f2-padded,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f3-unsigned/c1-public-key.pub,k16-e65536,unusable,f3-unsigned,c1-public-key.pub,refused,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f3-unsigned/c2-certificate.crt,k16-e65536,unusable,f3-unsigned,c2-certificate.crt,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f3-unsigned/c3-certificate.der,k16-e65536,unusable,f3-unsigned,c3-certificate.der,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f3-unsigned/c4-chain.pem,k16-e65536,unusable,f3-unsigned,c4-chain.pem,cert-only,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f3-unsigned/c5-bundle.p7b,k16-e65536,unusable,f3-unsigned,c5-bundle.p7b,cert-only,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k16-e65536/f3-unsigned/c6-trusted.pem,k16-e65536,unusable,f3-unsigned,c6-trusted.pem,cert-only,same,no reader,same,dropped,keystore,x,x,U,,,
+k16-e65536/f3-unsigned/c7-truststore.p12,k16-e65536,unusable,f3-unsigned,c7-truststore.p12,cert-only,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k16-e65536/f3-unsigned/c8-secret.yaml,k16-e65536,unusable,f3-unsigned,c8-secret.yaml,cert-only,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f4-no-null/c1-public-key.pub,k16-e65536,unusable,f4-no-null,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f4-no-null/c2-certificate.crt,k16-e65536,unusable,f4-no-null,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f4-no-null/c3-certificate.der,k16-e65536,unusable,f4-no-null,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f4-no-null/c4-chain.pem,k16-e65536,unusable,f4-no-null,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f4-no-null/c5-bundle.p7b,k16-e65536,unusable,f4-no-null,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k16-e65536/f4-no-null/c6-trusted.pem,k16-e65536,unusable,f4-no-null,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k16-e65536/f4-no-null/c7-truststore.p12,k16-e65536,unusable,f4-no-null,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k16-e65536/f4-no-null/c8-secret.yaml,k16-e65536,unusable,f4-no-null,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f5-pss/c1-public-key.pub,k16-e65536,unusable,f5-pss,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f5-pss/c2-certificate.crt,k16-e65536,unusable,f5-pss,c2-certificate.crt,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k16-e65536/f5-pss/c3-certificate.der,k16-e65536,unusable,f5-pss,c3-certificate.der,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k16-e65536/f5-pss/c4-chain.pem,k16-e65536,unusable,f5-pss,c4-chain.pem,same,same,cert-only,same,listed 1.2.840.113549.1.1.10,listed,L,L,L,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,RSA-2048/2048
+k16-e65536/f5-pss/c5-bundle.p7b,k16-e65536,unusable,f5-pss,c5-bundle.p7b,same,same,cert-only,no reader,listed 1.2.840.113549.1.1.10,unknown,L,L,x,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k16-e65536/f5-pss/c6-trusted.pem,k16-e65536,unusable,f5-pss,c6-trusted.pem,same,same,no reader,same,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k16-e65536/f5-pss/c7-truststore.p12,k16-e65536,unusable,f5-pss,c7-truststore.p12,same,same,cert-only,no reader,listed 1.2.840.113549.1.1.10,keystore,L,L,U,1.2.840.113549.1.1.10/-,1.2.840.113549.1.1.10/-,
+k16-e65536/f5-pss/c8-secret.yaml,k16-e65536,unusable,f5-pss,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f6-trailing/c1-public-key.pub,k16-e65536,unusable,f6-trailing,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f6-trailing/c2-certificate.crt,k16-e65536,unusable,f6-trailing,c2-certificate.crt,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f6-trailing/c3-certificate.der,k16-e65536,unusable,f6-trailing,c3-certificate.der,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f6-trailing/c4-chain.pem,k16-e65536,unusable,f6-trailing,c4-chain.pem,same,same,cert-only,same,listed RSA-2048,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f6-trailing/c5-bundle.p7b,k16-e65536,unusable,f6-trailing,c5-bundle.p7b,same,same,cert-only,no reader,listed RSA-2048,unknown,L,L,x,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f6-trailing/c6-trusted.pem,k16-e65536,unusable,f6-trailing,c6-trusted.pem,same,same,no reader,same,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f6-trailing/c7-truststore.p12,k16-e65536,unusable,f6-trailing,c7-truststore.p12,same,same,cert-only,no reader,listed RSA-2048,keystore,L,L,U,RSA-2048/2048,RSA-2048/2048,
+k16-e65536/f6-trailing/c8-secret.yaml,k16-e65536,unusable,f6-trailing,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f7-ber-length/c1-public-key.pub,k16-e65536,unusable,f7-ber-length,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f7-ber-length/c2-certificate.crt,k16-e65536,unusable,f7-ber-length,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f7-ber-length/c3-certificate.der,k16-e65536,unusable,f7-ber-length,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f7-ber-length/c4-chain.pem,k16-e65536,unusable,f7-ber-length,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA-2048/2048
+k16-e65536/f7-ber-length/c5-bundle.p7b,k16-e65536,unusable,f7-ber-length,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k16-e65536/f7-ber-length/c6-trusted.pem,k16-e65536,unusable,f7-ber-length,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k16-e65536/f7-ber-length/c7-truststore.p12,k16-e65536,unusable,f7-ber-length,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k16-e65536/f7-ber-length/c8-secret.yaml,k16-e65536,unusable,f7-ber-length,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA-2048/2048,RSA-2048/2048,RSA-2048/2048
+k16-e65536/f8-unused-bits/c1-public-key.pub,k16-e65536,unusable,f8-unused-bits,c1-public-key.pub,same,same,refused,same,no report,public-key,P,P,P,,,
+k16-e65536/f8-unused-bits/c2-certificate.crt,k16-e65536,unusable,f8-unused-bits,c2-certificate.crt,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA/-
+k16-e65536/f8-unused-bits/c3-certificate.der,k16-e65536,unusable,f8-unused-bits,c3-certificate.der,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA/-
+k16-e65536/f8-unused-bits/c4-chain.pem,k16-e65536,unusable,f8-unused-bits,c4-chain.pem,same,same,cert-only,same,dropped,listed,x,x,L,,,RSA/-
+k16-e65536/f8-unused-bits/c5-bundle.p7b,k16-e65536,unusable,f8-unused-bits,c5-bundle.p7b,same,same,cert-only,no reader,dropped,unknown,x,x,x,,,
+k16-e65536/f8-unused-bits/c6-trusted.pem,k16-e65536,unusable,f8-unused-bits,c6-trusted.pem,same,same,no reader,same,dropped,keystore,x,x,U,,,
+k16-e65536/f8-unused-bits/c7-truststore.p12,k16-e65536,unusable,f8-unused-bits,c7-truststore.p12,same,same,cert-only,no reader,dropped,keystore,U,U,U,,,
+k16-e65536/f8-unused-bits/c8-secret.yaml,k16-e65536,unusable,f8-unused-bits,c8-secret.yaml,same,same,cert-only,same,not given,listed,L,L,L,RSA/-,RSA/-,RSA/-

@@ -1,0 +1,424 @@
+
+== Versions
+Run on 01 Dec 2026, 02:03 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+certificate plugin: trustinspector, from @cdxgen+cdxgen-plugins-bin-linux-arm64@4.4.0, built with go1.27.4
+OpenSSL 4.1.0 23 Oct 2026 at /opt/homebrew/bin/openssl; LibreSSL 3.3.6 at /usr/bin/openssl
+Python 3.15.2, cryptography 50.0.2, OpenSSL 4.1.0 23 Oct 2026
+badkeys 0.0.22
+Docker 29.9.3
+jq-1.8.2
+
+== 1. Sixteen public keys, new on every run, each written eight ways into eight files
+$ python3 make-grid.py
+key               group      modulus  exponent   what it is
+k01-control       sound     2048 bits   17 bits   as OpenSSL makes it: e = 65,537
+k02-e65bit        sound     2048 bits   65 bits   public exponent 2^64 + 1 (65 bits), inside SP 800-56B's 2^256
+k03-e257bit       sound     2048 bits  257 bits   public exponent 2^256 + 1 (257 bits), just past SP 800-56B's 2^256
+k04-three-primes  sound     2048 bits   17 bits   three primes of 682 or 683 bits, as RFC 8017 allows
+k05-rsa4096       sound     4096 bits   17 bits   4,096 bits, as OpenSSL makes it
+k06-e3            weak      2048 bits    2 bits   public exponent 3, as OpenSSL makes it when asked
+k07-rsa1024       weak      1024 bits   17 bits   1,024 bits, as OpenSSL makes it
+k08-close         weak      2048 bits   17 bits   primes that differ by a 500-bit number
+k09-shared-a      weak      2048 bits   17 bits   one prime in common with k10
+k10-shared-b      weak      2048 bits   17 bits   one prime in common with k09
+k11-small-d       weak      2048 bits 2045 bits   private exponent of 500 bits, under n^(1/4)/3
+k12-square        weak      2048 bits   17 bits   the modulus is the square of one prime
+k13-prime         weak      2048 bits   17 bits   the modulus is a prime
+k14-roca          weak      2048 bits   17 bits   primes of the form k * M + (65537^a mod M), as in ROCA
+k15-e1            unusable  2048 bits    1 bits   public exponent 1
+k16-e65536        unusable  2048 bits   17 bits   public exponent 65,536 (even: no private exponent exists)
+
+wrote 1024 files to grid/ (16 keys x 8 forms x 8 containers), 64 to extra/more/, 4 to extra/negative/, 18 to extra/written/, 3 to extra/jks/; no private key
+the certificate of k01-control, checked against its issuer: OK
+
+== 2. Which keys factor from the public key alone, and the eight forms read back from the bytes
+$ python3 proofs.py
+1. Each key from its public key file alone, the same attempts to factor it on all sixteen
+key               result               how                                                      factors                                             time
+k01-control       shut                 no attempt finds a factor                                not factored                                     2732 ms
+k02-e65bit        shut                 no attempt finds a factor                                not factored                                     2650 ms
+k03-e257bit       shut                 no attempt finds a factor                                not factored                                     2658 ms
+k04-three-primes  shut                 no attempt finds a factor                                not factored                                     2922 ms
+k05-rsa4096       shut                 no attempt finds a factor                                not factored                                    10158 ms
+k06-e3            OPEN, NO PADDING     a cube root opens a secret sealed with no padding        not factored                                     2737 ms
+k07-rsa1024       shut                 no attempt finds a factor                                not factored                                      907 ms
+k08-close         FACTORED, OPENED     Fermat's method, 1 step(s)                               1024 x 1024 bits, both prime, product = n         448 ms
+k09-shared-a      FACTORED, OPENED     one gcd with the public key of k10-shared-b              1024 x 1024 bits, both prime, product = n        1069 ms
+k10-shared-b      FACTORED, OPENED     one gcd with the public key of k09-shared-a              1024 x 1024 bits, both prime, product = n        1061 ms
+k11-small-d       FACTORED, OPENED     Wiener's continued fraction, 294 tries                   1024 x 1024 bits, both prime, product = n        1070 ms
+k12-square        FACTORED, OPENED     Fermat's method, 1 step(s)                               one prime of 1024 bits, squared = n               443 ms
+k13-prime         PRIME, OPENED        the modulus is prime: phi(n) = n - 1                     none: the modulus is a prime of 2048 bits        2637 ms
+k14-roca          FLAGGED              ROCA's fingerprint matches; factoring it is not attempted not factored                                     2687 ms
+k15-e1            OPEN                 sealing with e = 1 returns the block itself              not factored                                     2653 ms
+k16-e65536        NO PRIVATE EXPONENT  e is even: no inverse modulo phi(n); see in-use.py       not factored                                     2617 ms
+(attempts on every key, in this order: primality of the modulus, Fermat's method up to 200,000 steps, a gcd with each of the other fifteen moduli, Wiener's attack, trial division by every prime under 1,000,000, Pollard's p - 1 with every prime power up to 100,000; then a cube root when e = 3, and ROCA's fingerprint. FACTORED: the factors found are prime and multiply back to the modulus. PRIME: the modulus has no factors to find. OPENED: the private exponent they give opens a secret sealed with the public key. No factor is printed or written.)
+
+2. The eight forms, read back from the bytes of k01-control's PUBLIC KEY file
+  f1-der          yes  DER, as every library writes it
+  f2-padded       yes  the modulus with one zero byte too many in front (not minimal)
+  f3-unsigned     yes  the modulus with no sign byte, so it reads as a negative number
+  f4-no-null      yes  rsaEncryption with its NULL parameters left out
+  f5-pss          yes  the RSASSA-PSS identifier instead of rsaEncryption, with no parameters
+  f6-trailing     yes  two bytes left over after the key, inside the BIT STRING
+  f7-ber-length   yes  the length of the key's SEQUENCE with one octet more than it needs, a leading zero (BER)
+  f8-unused-bits  yes  a BIT STRING that says its last bit is unused
+
+== 3. What six readers take from each of the 1,024 files
+$ python3 readers.py   (OpenSSL 4.1, LibreSSL, pyca/cryptography, on this Mac)
+1024 files, each read by OpenSSL, LibreSSL and pyca/cryptography
+18 ordinary ways to write a certificate, each read by OpenSSL and LibreSSL
+$ node readers-node.mjs   (Node.js and its OpenSSL, inside the image)
+1024 files
+$ trustinspector-cdxgen certs --stdin   (the Go plugin cdxgen gives certificate files to, inside the image, with the same file list a scan gives it)
+129 materials
+$ node js-reader.mjs /opt/cdxgen/lib/inventory/certificates.js   (cdxgen's own JavaScript reader, inside the image)
+1024 files
+
+== 4. badkeys on the keys, every check but the blocklist; what it recovers is checked in memory and not written
+$ python3 badkeys-run.py $BADKEYS
+public key files: 128 in one call, exit code 0, 128 answers
+certificates: 128, one call each, 28 of them end in a Python traceback
+moduli alone: 16 in one call, exit code 0, 16 answers
+a batch of two certificates, k15-e1/f1-der/c2-certificate.crt then k01-control/f1-der/c2-certificate.crt: exit code 1, 0 answers
+
+== 5. The scans: each kind of file alone (128 files each), then the other 89 files
+with the release, cdxgen 13.9.0:
+cbom-release-c1.json: 128 entries
+cbom-release-c2.json: 87 entries
+cbom-release-c3.json: 87 entries
+cbom-release-c4.json: 89 entries
+cbom-release-c5.json: 89 entries
+cbom-release-c6.json: 129 entries
+cbom-release-c7.json: 217 entries
+cbom-release-c8.json: 259 entries
+cbom-extra-release.json: 30 entries
+with the master:
+cbom-merged-c1.json: 128 entries
+cbom-merged-c2.json: 87 entries
+cbom-merged-c3.json: 87 entries
+cbom-merged-c4.json: 89 entries
+cbom-merged-c5.json: 89 entries
+cbom-merged-c6.json: 129 entries
+cbom-merged-c7.json: 217 entries
+cbom-merged-c8.json: 259 entries
+cbom-extra-merged.json: 30 entries
+Every dependency of the source is in the image.
+The image has cdxgen 13.9.0; the source is 13.9.0.
+with the release and its certificate plugin not available (TRUSTINSPECTOR_CMD names no file):
+cbom-noplugin-c1.json: 128 entries
+cbom-noplugin-c2.json: 259 entries
+cbom-noplugin-c3.json: 259 entries
+cbom-noplugin-c4.json: 261 entries
+cbom-noplugin-c5.json: 0 entries
+cbom-noplugin-c6.json: 128 entries
+cbom-noplugin-c7.json: 128 entries
+cbom-noplugin-c8.json: 259 entries
+cbom-extra-noplugin.json: 27 entries
+lines of the last scan's output that name the plugin: 0
+master: commit bf8361d of 30 Nov 2026, Merge pull request #4926 from cdxgen/fix/issue-4923-js-rsa-cbom
+
+== 6. What each reader and each CBOM says, file by file
+$ python3 read-grid.py
+
+A. Files whose key a reader takes as written, by form (the Go plugin and cdxgen's JS reader: the certificate is listed)
+form            OpenSSL 4.1  LibreSSL    pyca  Node.js  Go plugin  cdxgen JS
+f1-der              128/128   128/128  98/112    96/96      78/96     64/112
+f2-padded           128/128   128/128   0/112    96/96       0/96     64/112
+f3-unsigned           0/128   128/128   0/112    96/96       0/96     64/112
+f4-no-null          128/128   128/128  98/112    96/96       0/96     64/112
+f5-pss              128/128   128/128  98/112    96/96      96/96     64/112
+f6-trailing         128/128   128/128   0/112    96/96      78/96     64/112
+f7-ber-length       128/128   128/128   0/112    96/96       0/96     64/112
+f8-unused-bits        8/128     8/128   0/112     6/96       0/96     64/112
+   files each reader is given: OpenSSL, LibreSSL: all eight kinds; pyca: not TRUSTED CERTIFICATE (c6), which it has no loader for; Node.js: not PKCS #7 or PKCS #12 (c5, c7), same; Go plugin: the six certificate files a scan gives it (c2-c7); cdxgen JS: c2-c8
+
+B. Every file a reader did not take as written, by reader and form
+  OpenSSL 4.1 f3-unsigned     112 cert-only, 16 refused
+  OpenSSL 4.1 f8-unused-bits  120 other
+  LibreSSL    f8-unused-bits  120 other
+  pyca        f1-der          12 cert-only, 2 refused
+  pyca        f2-padded       96 cert-only, 16 refused
+  pyca        f3-unsigned     96 cert-only, 16 refused
+  pyca        f4-no-null      12 cert-only, 2 refused
+  pyca        f5-pss          12 cert-only, 2 refused
+  pyca        f6-trailing     96 cert-only, 16 refused
+  pyca        f7-ber-length   96 cert-only, 16 refused
+  pyca        f8-unused-bits  6 cert-only, 106 refused
+  Node.js     f8-unused-bits  90 other
+  Go plugin   f1-der          18 dropped
+  Go plugin   f2-padded       96 dropped
+  Go plugin   f3-unsigned     96 dropped
+  Go plugin   f4-no-null      96 dropped
+  Go plugin   f6-trailing     18 dropped
+  Go plugin   f7-ber-length   96 dropped
+  Go plugin   f8-unused-bits  96 dropped
+  cdxgen JS   f1-der          32 keystore, 16 unknown
+  cdxgen JS   f2-padded       32 keystore, 16 unknown
+  cdxgen JS   f3-unsigned     32 keystore, 16 unknown
+  cdxgen JS   f4-no-null      32 keystore, 16 unknown
+  cdxgen JS   f5-pss          32 keystore, 16 unknown
+  cdxgen JS   f6-trailing     32 keystore, 16 unknown
+  cdxgen JS   f7-ber-length   32 keystore, 16 unknown
+  cdxgen JS   f8-unused-bits  32 keystore, 16 unknown
+   OpenSSL 4.1 read another key in 120 files: in 120 of them the same modulus, and the exponent we wrote with its last bit set to 0 (65,537 read as 65,536; 3 as 2; 1 as 0)
+   LibreSSL read another key in 120 files: in 120 of them the same modulus, and the exponent we wrote with its last bit set to 0 (65,537 read as 65,536; 3 as 2; 1 as 0)
+   what pyca/cryptography says when it refuses:
+      463  Could not deserialize key data. The data may be in an incorrect format, it may be encrypte
+       90  error parsing asn1 value: ParseError { kind: InvalidValue, location: ["Certificate::tbs_ce
+       21  e must be >= 3 and < n.
+       21  e must be odd.
+        7  Invalid key
+
+C. Files whose key a reader takes as written, by key
+key                  group  OpenSSL 4.1  LibreSSL   pyca  Node.js  Go plugin  cdxgen JS
+k01-control          sound        48/64     56/64  21/56    42/48      18/48      32/56
+k02-e65bit           sound        48/64     56/64  21/56    42/48       6/48      32/56
+k03-e257bit          sound        48/64     56/64  21/56    42/48       6/48      32/56
+k04-three-primes     sound        48/64     56/64  21/56    42/48      18/48      32/56
+k05-rsa4096          sound        48/64     56/64  21/56    42/48      18/48      32/56
+k06-e3                weak        48/64     56/64  21/56    42/48      18/48      32/56
+k07-rsa1024           weak        48/64     56/64  21/56    42/48      18/48      32/56
+k08-close             weak        48/64     56/64  21/56    42/48      18/48      32/56
+k09-shared-a          weak        48/64     56/64  21/56    42/48      18/48      32/56
+k10-shared-b          weak        48/64     56/64  21/56    42/48      18/48      32/56
+k11-small-d           weak        48/64     56/64  21/56    42/48       6/48      32/56
+k12-square            weak        48/64     56/64  21/56    42/48      18/48      32/56
+k13-prime             weak        48/64     56/64  21/56    42/48      18/48      32/56
+k14-roca              weak        48/64     56/64  21/56    42/48      18/48      32/56
+k15-e1            unusable        48/64     56/64   0/56    42/48      18/48      32/56
+k16-e65536        unusable        56/64     64/64   0/56    48/48      18/48      32/56
+
+D. The CBOM of the release, each kind of file scanned alone: keys listed of 16, by form (c1: a public key entry; c2-c8: the certificate)
+file                f1  f2  f3  f4  f5  f6  f7  f8      all
+c1-public-key.pub   16  16  16  16  16  16  16  16  128/128
+c2-certificate.crt  13   0   0   0  16  13   0   0   42/128
+c3-certificate.der  13   0   0   0  16  13   0   0   42/128
+c4-chain.pem        13   0   0   0  16  13   0   0   42/128
+c5-bundle.p7b       13   0   0   0  16  13   0   0   42/128
+c6-trusted.pem      13   0   0   0  16  13   0   0   42/128
+c7-truststore.p12   13   0   0   0  16  13   0   0   42/128
+c8-secret.yaml      16  16  16  16  16  16  16  16  128/128
+
+E. The CBOM of the release, by key: certificates listed from the six files the Go plugin reads (c2-c7, 8 forms), from the Kubernetes secret (c8), and public key entries (c1)
+key                  group  c2-c7   c8   c1
+k01-control          sound  18/48  8/8  8/8
+k02-e65bit           sound   6/48  8/8  8/8
+k03-e257bit          sound   6/48  8/8  8/8
+k04-three-primes     sound  18/48  8/8  8/8
+k05-rsa4096          sound  18/48  8/8  8/8
+k06-e3                weak  18/48  8/8  8/8
+k07-rsa1024           weak  18/48  8/8  8/8
+k08-close             weak  18/48  8/8  8/8
+k09-shared-a          weak  18/48  8/8  8/8
+k10-shared-b          weak  18/48  8/8  8/8
+k11-small-d           weak   6/48  8/8  8/8
+k12-square            weak  18/48  8/8  8/8
+k13-prime             weak  18/48  8/8  8/8
+k14-roca              weak  18/48  8/8  8/8
+k15-e1            unusable  18/48  8/8  8/8
+k16-e65536        unusable  18/48  8/8  8/8
+   sound     66/240 of the files c2-c7 listed (28%); written as DER (f1): 18/30
+   weak      150/432 of the files c2-c7 listed (35%); written as DER (f1): 48/54
+   unusable  36/96 of the files c2-c7 listed (38%); written as DER (f1): 12/12
+
+F. The CBOM of the release: files with two certificates (ours and its issuer's) whose certificate of ours is not listed
+file               ours not listed  issuer listed from it  only a keystore entry, marked keystoreReadable false  issuer listed when ours is
+c4-chain.pem                    86                     86                                                     0                       42/42
+c5-bundle.p7b                   86                     86                                                     0                       42/42
+c7-truststore.p12               86                      0                                                    86                       42/42
+
+K. The CBOM of the release: the name/size of the key entry of k01-control, k05-rsa4096, k07-rsa1024, by form, from the .crt (the Go plugin) and from the Kubernetes secret (cdxgen's JS reader)
+form                                                c2 .crt                                    c8 secret
+f1-der          RSA-1024/1024, RSA-2048/2048, RSA-4096/4096  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f2-padded                                        not listed  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f3-unsigned                                      not listed  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f4-no-null                                       not listed  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f5-pss                              1.2.840.113549.1.1.10/-  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f6-trailing     RSA-1024/1024, RSA-2048/2048, RSA-4096/4096  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f7-ber-length                                    not listed  RSA-1024/1024, RSA-2048/2048, RSA-4096/4096
+f8-unused-bits                                   not listed                                        RSA/-
+
+L. The CBOM of the release: what the key entry of each key's DER certificate says, names and fingerprints aside (from the Kubernetes secret, where all sixteen are listed): 3 different entries
+   RSA-2048, size 2048, format SPKI: k01-control, k02-e65bit, k03-e257bit, k04-three-primes, k06-e3, k08-close, k09-shared-a, k10-shared-b, k11-small-d, k12-square, k13-prime, k14-roca, k15-e1, k16-e65536
+   RSA-4096, size 4096, format SPKI: k05-rsa4096
+   RSA-1024, size 1024, format SPKI: k07-rsa1024
+
+M. The CBOM of the release: one key written eight ways, and the fingerprints its key entries carry (the SHA-256 of the key as written)
+file                forms listed, per key  different fingerprints, per key  keys with one fingerprint per form listed
+c2-certificate.crt                 1 to 3                           1 to 3                                      16/16
+c3-certificate.der                 1 to 3                           1 to 3                                      16/16
+c4-chain.pem                       1 to 3                           1 to 3                                      16/16
+c5-bundle.p7b                      1 to 3                           1 to 3                                      16/16
+c6-trusted.pem                     1 to 3                           1 to 3                                      16/16
+c7-truststore.p12                  1 to 3                           1 to 3                                      16/16
+c8-secret.yaml                     8 to 8                           8 to 8                                      16/16
+
+G. Files on which the release and the master disagree: 0 of 1024
+
+N. The CBOM of the release when its certificate plugin is not available, each kind of file scanned alone: keys listed of 16, by form
+file                f1  f2  f3  f4  f5  f6  f7  f8      all
+c1-public-key.pub   16  16  16  16  16  16  16  16  128/128
+c2-certificate.crt  16  16  16  16  16  16  16  16  128/128
+c3-certificate.der  16  16  16  16  16  16  16  16  128/128
+c4-chain.pem        16  16  16  16  16  16  16  16  128/128
+c5-bundle.p7b        0   0   0   0   0   0   0   0    0/128
+c6-trusted.pem       0   0   0   0   0   0   0   0    0/128
+c7-truststore.p12    0   0   0   0   0   0   0   0    0/128
+c8-secret.yaml      16  16  16  16  16  16  16  16  128/128
+
+   and what each file gets
+file                entries in the CBOM                        of the 128 files
+c1-public-key.pub                   128                  128 a public key entry
+c2-certificate.crt                  259                     128 the certificate
+c3-certificate.der                  259                     128 the certificate
+c4-chain.pem                        261                     128 the certificate
+c5-bundle.p7b                         0                             128 nothing
+c6-trusted.pem                      128  128 a keystore entry marked unreadable
+c7-truststore.p12                   128  128 a keystore entry marked unreadable
+c8-secret.yaml                      259                     128 the certificate
+   certificates listed without the plugin and not with it: 258; with it and not without it: 126
+
+H. The release's CBOMs, all eight: what in them could check a key later (32-hex pieces of the modulus; badkeys' blocklist id, the first 15 bytes of the SHA-256 of the modulus; the SHA-256 of the key's SPKI as DER writes it)
+key               modulus pieces  blocklist id  SPKI SHA-256
+k01-control                 0/16            no           yes
+k02-e65bit                  0/16            no           yes
+k03-e257bit                 0/16            no           yes
+k04-three-primes            0/16            no           yes
+k05-rsa4096                 0/32            no           yes
+k06-e3                      0/16            no           yes
+k07-rsa1024                  0/8            no           yes
+k08-close                   0/16            no           yes
+k09-shared-a                0/16            no           yes
+k10-shared-b                0/16            no           yes
+k11-small-d                 0/16            no           yes
+k12-square                  0/16            no           yes
+k13-prime                   0/16            no           yes
+k14-roca                    0/16            no           yes
+k15-e1                      0/16            no           yes
+k16-e65536                  0/16            no           yes
+   key entries with a "value": 0
+
+I. badkeys on each key's PUBLIC KEY file written as DER, what it recovered (checked here, not kept), and badkeys on the modulus alone
+key                  group                                   the key                                       recovered        the modulus alone
+k01-control          sound                                   nothing                                               -                  nothing
+k02-e65bit           sound          rsawarnings (exponent_not_65537)                                               -                  nothing
+k03-e257bit          sound          rsawarnings (exponent_not_65537)                                               -                  nothing
+k04-three-primes     sound                                   nothing                                               -                  nothing
+k05-rsa4096          sound                                   nothing                                               -                  nothing
+k06-e3                weak                  rsawarnings (exponent_3)                                               -                  nothing
+k07-rsa1024           weak                   rsawarnings (too_small)                                               -  rsawarnings (too_small)
+k08-close             weak                                    fermat  the factors: they multiply back to the modulus                   fermat
+k09-shared-a          weak                                   nothing                                               -                  nothing
+k10-shared-b          weak                                   nothing                                               -                  nothing
+k11-small-d           weak  rsawarnings (exponent_not_65537), smalld  the private exponent: it opens a sealed secret                  nothing
+k12-square            weak                           fermat (square)  the factors: they multiply back to the modulus          fermat (square)
+k13-prime             weak                                   nothing                                               -                  nothing
+k14-roca              weak                                      roca                                               -                     roca
+k15-e1            unusable      cannot read: e must be >= 3 and < n.                                               -                  nothing
+k16-e65536        unusable               cannot read: e must be odd.                                               -                  nothing
+
+   badkeys by form, of 16 keys: on the PUBLIC KEY file (c1), then on the certificate (c2). The four keys it can flag as broken are k08, k11, k12 and k14
+form            c1 reads  c1 flags  c1 cannot read  c1 crash  c2 reads  c2 flags  c2 cannot read  c2 crash
+f1-der                14         4               2         0        14         4               0         2
+f2-padded              0         0              16         0        14         4               0         2
+f3-unsigned            0         0              16         0         0         0              16         0
+f4-no-null            14         4               2         0        14         4               0         2
+f5-pss                14         4               2         0        14         4               0         2
+f6-trailing            0         0              16         0        14         4               0         2
+f7-ber-length          0         0              16         0        14         4               0         2
+f8-unused-bits         0         0              16         0         0         0               0        16
+   crash, 20 certificates: ValueError: e must be odd.
+   crash, 8 certificates: ValueError: e must be >= 3 and < n.
+   one call with two certificates, k15-e1/f1-der/c2-certificate.crt then k01-control/f1-der/c2-certificate.crt: exit code 1, 0 answers; the second file is never checked
+
+J. The files outside the grid
+  the release, the 64 other ways to write a key:
+    more/*/m1-rsa-public-key.pem  16 of 16: nothing
+    more/*/m2-spki.der            16 of 16: nothing
+    more/*/m3-openssh.pub         16 of 16: nothing
+    more/*/m4-jwk.json            16 of 16: nothing
+  the release, the four files that are not RSA keys:
+    negative/n1-garbage.pub       a public key entry
+    negative/n2-ec-p256.crt       certificate 'lab 020 n2 P-256', key ECDSA-P256
+    negative/n3-ml-dsa-65.crt     certificate 'lab 020 n3 ML-DSA-65', key ML-DSA-65
+    negative/n4-random.der        nothing
+  the release without its plugin, the 64 other ways to write a key:
+    more/*/m1-rsa-public-key.pem  16 of 16: nothing
+    more/*/m2-spki.der            16 of 16: nothing
+    more/*/m3-openssh.pub         16 of 16: nothing
+    more/*/m4-jwk.json            16 of 16: nothing
+  the release without its plugin, the four files that are not RSA keys:
+    negative/n1-garbage.pub       a public key entry
+    negative/n2-ec-p256.crt       certificate 'lab 020 n2 P-256', key ECDSA-P256
+    negative/n3-ml-dsa-65.crt     certificate 'lab 020 n3 ML-DSA-65', key ML-DSA-65
+    negative/n4-random.der        nothing
+  the master says the same as the release for 89 of 89 of these files
+
+   one sound certificate written eighteen ordinary ways
+file                       OpenSSL 4.1  LibreSSL  the release  the release without its plugin
+w01-standard.crt                 reads     reads       listed                          listed
+w02-crlf.crt                     reads     reads       listed                          listed
+w03-one-line.crt                 reads     reads       listed                          listed
+w04-76-columns.crt               reads     reads       listed                          listed
+w05-text-before.crt              reads     reads       listed                          listed
+w06-no-final-newline.crt         reads     reads       listed                          listed
+w07-utf8-bom.crt                 reads   refuses       listed                          listed
+w08-trailing-spaces.crt          reads     reads       listed                          listed
+w09-blank-line.crt               reads     reads       listed                          listed
+w10-indented.crt               refuses   refuses   not listed                          listed
+w11-old-label.crt                reads     reads       listed                      not listed
+w12-der-in-crt.crt               reads     reads       listed                          listed
+w13-der.cer                      reads     reads       listed                          listed
+w14-pem-in-der.der               reads     reads       listed                          listed
+w15-der-trailing-byte.der        reads     reads       listed                          listed
+w16-cr-only.crt                refuses   refuses   not listed                      not listed
+w17-utf16.crt                  refuses   refuses   not listed                      not listed
+w18-base64-no-armor.cer        refuses   refuses   not listed                      not listed
+   the release lists what OpenSSL 4.1 reads, and only that, in 18 of 18
+   the release without its plugin lists what OpenSSL 4.1 reads, and only that, in 16 of 18
+   three Java truststores (JKS), each with one certificate of ours and the issuer's:
+    jks/j1-control.jks                 the release                     a keystore entry, certificate 'lab 020 issuer', certificate 'lab 020 j1-control', key RSA-2048
+    jks/j1-control.jks                 the release without its plugin  a keystore entry marked unreadable
+    jks/j2-no-null.jks                 the release                     a keystore entry, certificate 'lab 020 issuer', key RSA-2048
+    jks/j2-no-null.jks                 the release without its plugin  a keystore entry marked unreadable
+    jks/j3-no-null-issuer-first.jks    the release                     a keystore entry, certificate 'lab 020 issuer', key RSA-2048
+    jks/j3-no-null-issuer-first.jks    the release without its plugin  a keystore entry marked unreadable
+
+verdicts.csv: 1024 rows
+
+== 7. A key read differently, in use: who can open what a library seals with it
+$ python3 in-use.py ghcr.io/cdxgen/cdxgen:v13.9.0-arm64
+1. One key of ours, its public key written five ways; each library seals one secret with each file (OAEP)
+public key file             library      seals  sealed with  the owner's private exponent  no key      the factors
+a  e = 65,537, DER          OpenSSL 4.1  yes    e = 65,537   OPENS                         does not    OPEN: root 1 of 1
+a  e = 65,537, DER          LibreSSL     yes    e = 65,537   OPENS                         does not    OPEN: root 1 of 1
+a  e = 65,537, DER          Node.js      yes    e = 65,537   OPENS                         does not    OPEN: root 1 of 1
+b  e = 65,537, unused bit   OpenSSL 4.1  yes    e = 65,536   does not open                 does not    OPEN: root 3 of 8
+b  e = 65,537, unused bit   LibreSSL     yes    e = 65,536   does not open                 does not    OPEN: root 3 of 8
+b  e = 65,537, unused bit   Node.js      yes    e = 65,536   does not open                 does not    OPEN: root 1 of 8
+c  e = 3, unused bit        OpenSSL 4.1  yes    e = 2        does not open                 does not    OPEN: root 2 of 4
+c  e = 3, unused bit        LibreSSL     yes    e = 2        does not open                 does not    OPEN: root 1 of 4
+c  e = 3, unused bit        Node.js      yes    e = 2        does not open                 does not    OPEN: root 1 of 4
+d  e = 65,536, DER          OpenSSL 4.1  yes    e = 65,536   none exists                   does not    OPEN: root 1 of 8
+d  e = 65,536, DER          LibreSSL     yes    e = 65,536   none exists                   does not    OPEN: root 2 of 8
+d  e = 65,536, DER          Node.js      yes    e = 65,536   none exists                   does not    OPEN: root 8 of 8
+e  e = 1, DER               OpenSSL 4.1  yes    e = 1        OPENS                         OPENS       OPEN: root 1 of 1
+e  e = 1, DER               LibreSSL     yes    e = 1        OPENS                         OPENS       OPEN: root 1 of 1
+e  e = 1, DER               Node.js      yes    e = 1        OPENS                         OPENS       OPEN: root 1 of 1
+(sealed with: the exponent whose roots, taken with the factors, give back the secret. The owner's private exponent is the one made for the exponent written in the file; for 65,536 none exists.)
+
+2. The other way round: the roots of a random block under the exponent 65,536 give a factor of the modulus
+a random number r, sealed as r^65536: 8 roots; of them, 6 give p or q by one gcd with r (the others are r and n - r, or differ from them the same way modulo both primes)
+p - 1 = 2^2 x odd, q - 1 = 2^1 x odd: the number of roots is the product of these two powers of 2 (this script only keeps a key where each is 2^2 at most)
+
+== 8. What the scan says about the files it leaves out: the release in debug mode, on the 128 .crt files
+$ CDXGEN_DEBUG_MODE=debug cdxgen --include-crypto --spec-version 1.7 <the .crt files>
+.crt files: 128, their certificate listed: 42, not listed: 86
+lines of the output: 1134
+  files named in it, of those not listed: 0; of those listed: 0
+  activities in the summary: 235 completed 0 blocked 2 failed
+
+== 9. Schema check of the CBOMs
+schemaValid=true for 27 of 27 files

@@ -1,0 +1,86 @@
+
+== Versions
+Run on 01 Dec 2026, 02:44 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1
+certificate plugin: trustinspector, from @cdxgen+cdxgen-plugins-bin-linux-arm64@4.4.0, built with go1.27.4
+OpenSSL 4.1.0 23 Oct 2026 
+master: commit bf8361d of 30 Nov 2026, Merge pull request #4926 from cdxgen/fix/issue-4923-js-rsa-cbom
+
+== 1. The files: seven folders, each scanned alone
+a-good/good.crt                 one certificate, exponent 65,537
+b-exponent/refused.crt          one certificate, exponent 2^64 + 1
+c-no-null/no-null.crt           one certificate, rsaEncryption with no NULL parameters (fixtures/no-null.crt)
+d-chain/chain.pem               d-refused (exponent 2^64 + 1), then d-good
+e-p7b/bundle.p7b                e-refused and e-good in a PKCS #7 bundle
+f-p12/truststore.p12            f-refused and f-good in a PKCS #12 truststore, password changeit
+g-p12-control/truststore.p12    g-good-1 and g-good-2 in a PKCS #12 truststore
+
+== 2. Each certificate is valid: openssl verify, each as its own issuer, and what openssl prints of the two keys
+cases/a-good/good.crt            OK
+cases/b-exponent/refused.crt     OK
+cases/c-no-null/no-null.crt      OK
+tmp/d-refused.crt                OK
+tmp/e-refused.crt                OK
+tmp/f-refused.crt                OK
+b-exponent/refused.crt, as openssl x509 -text prints it: Exponent:01:00:00:00:00:00:00:00:01   (2^64 + 1)
+c-no-null/no-null.crt, the key's algorithm identifier and what follows it:
+    138:d=4  hl=2 l=   9 prim: OBJECT            :rsaEncryption
+    149:d=3  hl=4 l= 271 prim: BIT STRING        
+a-good/good.crt, the same two lines:
+    126:d=4  hl=2 l=   9 prim: OBJECT            :rsaEncryption
+    137:d=4  hl=2 l=   0 prim: NULL              
+
+== 3. What each CBOM lists
+a-good         13.9.0                        a-good
+               master                        a-good
+               13.9.0, plugin not available  a-good
+b-exponent     13.9.0                        nothing
+               master                        nothing
+               13.9.0, plugin not available  b-refused-exponent
+c-no-null      13.9.0                        nothing
+               master                        nothing
+               13.9.0, plugin not available  no NULL parameters
+d-chain        13.9.0                        d-good
+               master                        d-good
+               13.9.0, plugin not available  d-good, d-refused
+e-p7b          13.9.0                        e-good
+               master                        e-good
+               13.9.0, plugin not available  nothing
+f-p12          13.9.0                        keystore entry, keystoreReadable=false
+               master                        keystore entry, keystoreReadable=false
+               13.9.0, plugin not available  keystore entry, keystoreReadable=false
+g-p12-control  13.9.0                        g-good-1, g-good-2, keystore entry
+               master                        g-good-1, g-good-2, keystore entry
+               13.9.0, plugin not available  keystore entry, keystoreReadable=false
+
+== 4. What the scan says about it: 13.9.0 in debug mode, on the two single certificates it leaves out
+certificates in its CBOM: 0
+lines of output: 1130; lines that name either file: 0
+activities in the summary: 235 completed 0 blocked 2 failed
+the certificate plugin: execute trustinspector-cdxgen-linux-arm64 certs --stdin -> completed
+failed: dart read /app
+failed: c read /app
+
+== 5. cdxgen's own reader on the same files: classifyCryptoFile of lib/inventory/certificates.js, in the image
+a-good/good.crt                certificates: CN=a-good
+b-exponent/refused.crt         certificates: CN=b-refused-exponent
+c-no-null/no-null.crt          certificates: CN=no NULL parameters
+d-chain/chain.pem              certificates: CN=d-refused, CN=d-good
+e-p7b/bundle.p7b               unknown
+f-p12/truststore.p12           keystore PKCS12
+g-p12-control/truststore.p12   keystore PKCS12
+
+== 6. The reproduction of the report, run as printed, in an empty folder
+(only what the jq commands print is kept: the certificates with the plugin, the property of truststore.p12, then
+ the certificates without the plugin)
+good
+[{"name":"cdx:crypto:keystoreReadable","value":"false"}]
+good
+refused
+
+== 7. Schema check of the CBOMs, and how many components the two empty ones have
+schemaValid=true for 21 of 21 files
+13.9.0, b-exponent: 0 components
+13.9.0, c-no-null: 0 components
+13.9.0 with the plugin not available, e-p7b: 0 components
