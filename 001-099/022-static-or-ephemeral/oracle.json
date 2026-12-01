@@ -1,0 +1,3259 @@
+{
+  "operations": 8,
+  "cases": {
+    "aes/generated/dropped-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/module-variable-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/returned-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/map-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/closure-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/other-module-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/generated/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/generated/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/generated/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/module/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/module/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/lazy/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/lazy/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/dropped-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/module-variable-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/returned-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/map-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/closure-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/other-module-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fresh/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fresh/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/derived-fixed/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/derived-fixed/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/unwrapped/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/unwrapped/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/unwrapped/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/file/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/file/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "data-key.bin"
+          ]
+        }
+      ]
+    },
+    "aes/environment/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/environment/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/environment/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "DATA_KEY"
+          ]
+        }
+      ]
+    },
+    "aes/parameter/dropped-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/dropped-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/dropped-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/dropped-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/dropped-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/module-variable-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/module-variable-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/module-variable-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/module-variable-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/module-variable-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/returned-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/returned-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/returned-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/returned-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/returned-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/map-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/map-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/map-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/map-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/map-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/closure-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/closure-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/closure-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/closure-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/closure-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/other-module-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "aes/parameter/other-module-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/other-module-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "aes/parameter/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "aes/parameter/other-module-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "aes/parameter/other-module-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/dropped-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/module-variable-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/returned-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/map-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/closure-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/other-module-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/generated/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/generated/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/generated/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/module/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/module/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/lazy/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/lazy/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/dropped-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/module-variable-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/returned-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/map-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/closure-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/other-module-each": {
+      "truth": "ephemeral",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fresh/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fresh/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/derived-fixed/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/derived-fixed/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/unwrapped/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/unwrapped/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/unwrapped/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/file/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/file/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "agreement-key.p8"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/dropped-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/dropped-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/dropped-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/module-variable-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/module-variable-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/module-variable-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/returned-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/returned-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/returned-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/map-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/map-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/map-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/closure-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/closure-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/closure-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/other-module-each": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/other-module-each.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/environment/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/environment/other-module-once.mjs",
+          "caller": "none",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": [
+            "AGREEMENT_KEY"
+          ]
+        }
+      ]
+    },
+    "x25519/parameter/dropped-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/dropped-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/dropped-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/dropped-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/dropped-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/dropped-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/module-variable-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/module-variable-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/module-variable-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/module-variable-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/module-variable-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/module-variable-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/returned-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/returned-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/returned-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/returned-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/returned-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/returned-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/map-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/map-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/map-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/map-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/map-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/map-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/closure-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/closure-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/closure-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/closure-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/closure-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/closure-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/other-module-each": {
+      "truth": "caller decides",
+      "runs": [
+        {
+          "file": "x25519/parameter/other-module-each.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 8,
+          "mostUsesOfOneKey": 1,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/other-module-each.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    },
+    "x25519/parameter/other-module-once": {
+      "truth": "static",
+      "runs": [
+        {
+          "file": "x25519/parameter/other-module-once.mjs",
+          "caller": "fresh",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        },
+        {
+          "file": "x25519/parameter/other-module-once.mjs",
+          "caller": "fixed",
+          "operations": 8,
+          "distinct": 1,
+          "mostUsesOfOneKey": 8,
+          "storedValues": []
+        }
+      ]
+    }
+  },
+  "controls": {
+    "aes-script-loop": {
+      "measured": "ephemeral",
+      "expect": "ephemeral",
+      "run": {
+        "file": "controls/aes-script-loop.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 8,
+        "mostUsesOfOneKey": 1,
+        "storedValues": []
+      }
+    },
+    "aes-script-once": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/aes-script-once.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "x25519-script-loop": {
+      "measured": "ephemeral",
+      "expect": "ephemeral",
+      "run": {
+        "file": "controls/x25519-script-loop.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 8,
+        "mostUsesOfOneKey": 1,
+        "storedValues": []
+      }
+    },
+    "x25519-script-once": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/x25519-script-once.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "aes-lazy-if": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/aes-lazy-if.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "aes-lazy-if-promise": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/aes-lazy-if-promise.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "aes-lazy-or-assign": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/aes-lazy-or-assign.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "x25519-lazy-if": {
+      "measured": "static",
+      "expect": "static",
+      "run": {
+        "file": "controls/x25519-lazy-if.mjs",
+        "caller": "none",
+        "operations": 8,
+        "distinct": 1,
+        "mostUsesOfOneKey": 8,
+        "storedValues": []
+      }
+    },
+    "no-key": {
+      "measured": "no operation",
+      "expect": "no operation",
+      "run": {
+        "file": "controls/no-key.mjs",
+        "caller": "none",
+        "operations": 0,
+        "distinct": 0,
+        "mostUsesOfOneKey": 0,
+        "storedValues": []
+      }
+    }
+  }
+}

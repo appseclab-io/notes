@@ -1,0 +1,25 @@
+import { readFileSync } from 'node:fs';
+import { keep, agreeWithKept } from '../../lib/vault-x25519.mjs';
+
+const master = await crypto.subtle.importKey('raw', readFileSync('fixtures/master.bin'), 'HKDF', false, ['deriveBits']);
+const info = new TextEncoder().encode('data protection');
+
+const PKCS8_X25519 = Uint8Array.from([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x6e, 0x04, 0x22, 0x04, 0x20]);
+
+function pkcs8(bits) {
+  const der = new Uint8Array(48);
+  der.set(PKCS8_X25519);
+  der.set(new Uint8Array(bits), 16);
+  return der;
+}
+
+async function store() {
+  keep(await crypto.subtle.importKey('pkcs8', pkcs8(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: crypto.getRandomValues(new Uint8Array(16)), info }, master, 256)), { name: 'X25519' }, true, ['deriveBits']));
+}
+
+export async function main(messages) {
+  for (const peer of messages) {
+    await store();
+    await agreeWithKept(peer);
+  }
+}

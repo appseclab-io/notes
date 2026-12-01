@@ -1,0 +1,15 @@
+async function seal(key, message) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, message);
+}
+
+async function sendAll(messages) {
+  const key = await crypto.subtle.importKey('raw', Buffer.from(process.env.DATA_KEY, 'base64'), { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']);
+  for (const message of messages) {
+    await seal(key, message);
+  }
+}
+
+export async function main(messages) {
+  await sendAll(messages);
+}
