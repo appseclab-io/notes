@@ -3,6 +3,7 @@ async function agree(key, peer) {
 }
 
 const keys = new Map();
+let sent = 0;
 
 async function keyFor(name, keyBytes) {
   if (!keys.has(name)) {
@@ -12,7 +13,8 @@ async function keyFor(name, keyBytes) {
 }
 
 export async function main(messages, supply) {
-  for (const [index, peer] of messages.entries()) {
-    await agree(await keyFor(`peer-${index}`, supply()), peer);
+  for (const peer of messages) {
+    sent += 1;
+    await agree(await keyFor(`peer-${sent}`, supply()), peer);
   }
 }

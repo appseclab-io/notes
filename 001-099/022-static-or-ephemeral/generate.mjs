@@ -1,13 +1,14 @@
 // Writes the grid: every way a key gets its value (9) x what happens to it
 // after (6) x how often the code that makes or fetches it runs (2) x two kinds
 // of key (an AES-256-GCM data key and an X25519 key-agreement private key),
-// 216 files in cases/, plus the shared modules in cases/lib/, five controls in
+// 216 files in cases/, plus the shared modules in cases/lib/, the controls in
 // cases/controls/ and manifest.json, one record per file.
 //
-// Every file is an application: it makes its key, does something with it,
-// and exports main(messages[, supply]), which performs one operation per
-// message (an encryption, or a key agreement with one peer). What each
-// operation used is measured by oracle.mjs, not read from this script.
+// Every file makes its key, does something with it, and exports
+// main(messages[, supply]), which performs one operation per message (an
+// encryption, or a key agreement with one peer). Who calls main, and with how
+// many messages at a time, is outside the file: oracle.mjs calls it both ways.
+// What each operation used is measured there, not read from this script.
 //
 // Run it from this folder: node generate.mjs
 import { createHash } from 'node:crypto';
@@ -24,7 +25,7 @@ const CASES = join(HERE, 'cases');
 const ORIGINS = [
   { id: 'generated', label: 'Generated in a function', input: 'fresh' },
   { id: 'module', label: 'Generated when the module loads', input: 'once' },
-  { id: 'lazy', label: 'Generated on first use, then kept (memoized)', input: 'once' },
+  { id: 'lazy', label: 'Generated on first use, then kept (memoized as a promise)', input: 'once' },
   { id: 'derived-fresh', label: 'Derived (HKDF) with a new random salt', input: 'fresh' },
   { id: 'derived-fixed', label: 'Derived (HKDF) with a fixed salt', input: 'stored' },
   { id: 'unwrapped', label: 'Unwrapped (AES-KW) from a file', input: 'stored' },
@@ -43,10 +44,12 @@ const FLOWS = [
   { id: 'other-module', label: 'Handed to another module' },
 ];
 
-// How often the code that makes or fetches the key runs.
+// How often the code that makes or fetches the key runs: once for each
+// operation, or once for each call of main, whatever number of messages that
+// call brings.
 const CADENCES = [
   { id: 'each', label: 'Once per operation' },
-  { id: 'once', label: 'Once per run' },
+  { id: 'once', label: 'Once per call of main' },
 ];
 
 const KINDS = {
@@ -244,13 +247,14 @@ function flowBody(kind, flow, cadence, make, p) {
         '',
       ];
       if (cadence === 'each') {
+        // One entry per message. The name counts messages in the module, not
+        // in the call, so it does not repeat when main is called again.
         return [
-          ...head,
-          ...main([
-            `  for (const [index, ${v}] of messages.entries()) {`,
-            `    await ${use(`await keyFor(\`${v}-\${index}\`${argAfter})`)};`,
-            '  }',
-          ]),
+          'const keys = new Map();',
+          'let sent = 0;',
+          '',
+          ...head.slice(2),
+          ...main(loop(['sent += 1;', `await ${use(`await keyFor(\`${v}-\${sent}\`${argAfter})`)};`])),
         ];
       }
       return [...head, ...main(loop([`await ${use(`await keyFor('tenant'${argAfter})`)};`]))];
@@ -368,6 +372,24 @@ function useInFunction(flow, cadence) {
   return 'leaves';
 }
 
+// Where the key is once the operation that used it is over: gone with its
+// local variable, handed back (returned to a caller or captured by a function
+// the caller holds, so it goes when the caller lets go), or retained in
+// something that outlives the call (a module variable, a Map, another module).
+function afterUse(flow) {
+  if (flow === 'dropped') {
+    return 'dropped';
+  }
+  return flow === 'returned' || flow === 'closure' ? 'handed back' : 'retained';
+}
+
+// "Stored or returned", for the caveat of the discussion: every flow but
+// "dropped", and the two origins whose key lives in a module binding whatever
+// the flow does (made when the module loads, or memoized).
+function storedOrReturned(origin, flow) {
+  return flow !== 'dropped' || origin === 'module' || origin === 'lazy';
+}
+
 const LIB = {
   'vault-aes.mjs': [
     'let kept;',
@@ -406,8 +428,13 @@ const LIB = {
 
 // Outside the grid. Two placements a scope label reads as module, with
 // opposite lifetimes, written as scripts (the loop at the top level of the
-// file); the lazy key of the grid memoized three other ways; and a file with
-// no key at all.
+// file); the lazy key of the grid memoized three other ways; two files that
+// check the oracle itself (a key replaced every four operations, and the same
+// bytes imported as a new key object for every operation); and a file with no
+// key at all. expectAtOnce is what a control gives when the eight calls of
+// main are made at once, where that differs: a memo that awaits between its
+// check and its assignment makes one key per call that arrives before the
+// first key does.
 const CONTROLS = [
   {
     id: 'aes-script-loop',
@@ -474,6 +501,7 @@ const CONTROLS = [
     kind: 'aes',
     label: 'Lazy key, memoized with if (!cached) cached = await ...',
     expect: 'static',
+    expectAtOnce: 'ephemeral',
     lines: [
       'let cached;',
       '',
@@ -522,6 +550,7 @@ const CONTROLS = [
     kind: 'aes',
     label: 'Lazy key, memoized with cached ||= await ...',
     expect: 'static',
+    expectAtOnce: 'ephemeral',
     lines: [
       'let cached;',
       '',
@@ -544,6 +573,7 @@ const CONTROLS = [
     kind: 'x25519',
     label: 'Lazy key pair, memoized with if (!cached) cached = (await ...).privateKey',
     expect: 'static',
+    expectAtOnce: 'ephemeral',
     lines: [
       'let cached;',
       '',
@@ -559,6 +589,51 @@ const CONTROLS = [
       'export async function main(messages) {',
       '  for (const peer of messages) {',
       '    await agree(await lazyKey(), peer);',
+      '  }',
+      '}',
+    ],
+  },
+  {
+    id: 'aes-rotate-every-4',
+    kind: 'aes',
+    label: 'Oracle check: a new key every four operations',
+    expect: '2 keys for 8 operations',
+    expectAtOnce: 'ephemeral',
+    lines: [
+      'let current;',
+      'let uses = 0;',
+      '',
+      ...KINDS.aes.opDefinition,
+      '',
+      'async function send(message) {',
+      '  if (uses % 4 === 0) {',
+      "    current = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);",
+      '  }',
+      '  uses += 1;',
+      '  return seal(current, message);',
+      '}',
+      '',
+      'export async function main(messages) {',
+      '  for (const message of messages) {',
+      '    await send(message);',
+      '  }',
+      '}',
+    ],
+  },
+  {
+    id: 'aes-same-bytes-new-object',
+    kind: 'aes',
+    label: 'Oracle check: the same bytes imported as a new key object for every operation',
+    expect: 'static',
+    lines: [
+      'const bytes = crypto.getRandomValues(new Uint8Array(32));',
+      '',
+      ...KINDS.aes.opDefinition,
+      '',
+      'export async function main(messages) {',
+      '  for (const message of messages) {',
+      "    const key = await crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']);",
+      '    await seal(key, message);',
       '  }',
       '}',
     ],
@@ -601,6 +676,8 @@ for (const [kind, k] of Object.entries(KINDS)) {
           siteCall: written.siteCall,
           input: origin.input,
           useInFunction: useInFunction(flow.id, cadence.id),
+          afterUse: afterUse(flow.id),
+          storedOrReturned: storedOrReturned(origin.id, flow.id),
         });
       }
     }
@@ -615,13 +692,14 @@ for (const control of CONTROLS) {
   const file = `controls/${control.id}.mjs`;
   const text = `${control.lines.join('\n')}\n`;
   writeFileSync(join(CASES, file), text);
-  const index = control.lines.findIndex((line) => /generateKey/.test(line));
+  const index = control.lines.findIndex((line) => /generateKey|importKey/.test(line));
   manifest.controls.push({
     id: control.id,
     file,
     kind: control.kind,
     label: control.label,
     expect: control.expect,
+    ...(control.expectAtOnce ? { expectAtOnce: control.expectAtOnce } : {}),
     siteLine: index >= 0 ? index + 1 : null,
   });
 }

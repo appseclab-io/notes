@@ -10,7 +10,10 @@
 //    DER below, since the image has no openssl command), and a relay that
 //    copies the bytes both ways and keeps the first record of each side.
 // 2. Eight handshakes by the Node.js client through the relay: the key
-//    shares of every ClientHello and ServerHello, compared.
+//    shares of every ClientHello and ServerHello, compared. A hybrid share
+//    is two shares in one (X25519MLKEM768: the ML-KEM part, then 32 bytes of
+//    X25519), so its parts are compared one by one: a server's ML-KEM part
+//    is a new ciphertext every time, and would hide a repeated X25519 part.
 // 3. The ClientHello of the first handshake sent again, straight to the
 //    server, twice, with a new random each time and the same key share: a
 //    client that reuses its share. What the server answers.
@@ -64,6 +67,15 @@ const GROUPS = new Map([
   [0x0201, 'MLKEM768'],
 ]);
 const groupName = (id) => GROUPS.get(id) || `0x${id.toString(16).padStart(4, '0')}`;
+// The parts of a share, by name. X25519MLKEM768 puts the ML-KEM part first
+// and the X25519 part in the last 32 bytes, from the client and the server.
+const partsOf = (share) =>
+  share.group === 0x11ec
+    ? [
+        ['ML-KEM part', share.key.subarray(0, share.key.length - 32)],
+        ['X25519 part', share.key.subarray(share.key.length - 32)],
+      ]
+    : [['whole share', share.key]];
 const HRR_RANDOM = createHash('sha256').update('HelloRetryRequest').digest();
 const fingerprint = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
@@ -165,31 +177,36 @@ for (let index = 0; index < HANDSHAKES; index++) {
 await new Promise((resolve) => setTimeout(resolve, 100));
 
 console.log(`TLS 1.3 on 127.0.0.1, Node.js ${process.version}, OpenSSL ${process.versions.openssl}`);
-const clientShares = new Map();
-const serverShares = [];
+// seen[side][group][part] is the list of fingerprints of that part.
+const seen = { client: new Map(), server: new Map() };
+const keep = (side, share) => {
+  const group = seen[side].get(share.group) || new Map();
+  for (const [part, bytes] of partsOf(share)) {
+    group.set(part, [...(group.get(part) || []), fingerprint(bytes)]);
+  }
+  seen[side].set(share.group, group);
+};
 for (const { fromClient, fromServer } of captured) {
   for (const share of readHello(fromClient.record).shares) {
-    const list = clientShares.get(share.group) || [];
-    list.push(fingerprint(share.key));
-    clientShares.set(share.group, list);
+    keep('client', share);
   }
-  const hello = readHello(fromServer.record);
-  for (const share of hello.shares) {
-    serverShares.push({ group: share.group, key: fingerprint(share.key) });
+  for (const share of readHello(fromServer.record).shares) {
+    keep('server', share);
   }
 }
 console.log(`${captured.length} handshakes by the Node.js client, through a relay that keeps the first record of each side`);
-for (const [group, list] of clientShares) {
-  console.log(`  client key share ${groupName(group)} (${list.length} offered): ${new Set(list).size} distinct`);
+for (const side of ['client', 'server']) {
+  for (const [group, parts] of seen[side]) {
+    const sent = [...parts.values()][0].length;
+    const text = [...parts].map(([part, list]) => `${part} ${new Set(list).size} distinct`).join(', ');
+    console.log(`  ${side} key share ${groupName(group)} (${sent} ${side === 'client' ? 'offered' : 'sent'}): ${text}`);
+  }
 }
-const serverGroups = [...new Set(serverShares.map((s) => groupName(s.group)))].join(', ');
-console.log(`  server key share ${serverGroups} (${serverShares.length} sent): ${new Set(serverShares.map((s) => s.key)).size} distinct`);
 
 // The first ClientHello again, straight to the server, with a new random.
 const original = captured[0].fromClient.record;
 const reusedShares = readHello(original).shares.map((s) => groupName(s.group));
 console.log(`the ClientHello of handshake 1 sent again ${REPLAYS} times, a new random each time, the same key shares (${reusedShares.join(', ')}):`);
-const seenServerShares = new Set(serverShares.map((s) => s.key));
 for (let replay = 1; replay <= REPLAYS; replay++) {
   const hello = Buffer.from(original);
   randomBytes(32).copy(hello, readHello(hello).randomAt);
@@ -212,14 +229,15 @@ for (let replay = 1; replay <= REPLAYS; replay++) {
   } else if (answer[0] === 0x16 && answer[5] === 2) {
     const hello2 = readHello(answer);
     const share = hello2.shares[0];
-    const fresh = share && !seenServerShares.has(fingerprint(share.key));
+    let text = '';
     if (share) {
-      seenServerShares.add(fingerprint(share.key));
+      const before = seen.server.get(share.group) || new Map();
+      text = `, server key share ${groupName(share.group)}: ${partsOf(share)
+        .map(([part, bytes]) => `${part} ${(before.get(part) || []).includes(fingerprint(bytes)) ? 'seen before' : 'not seen before'}`)
+        .join(', ')}`;
+      keep('server', share);
     }
-    console.log(
-      `  replay ${replay}: ${hello2.hrr ? 'HelloRetryRequest' : 'ServerHello'}` +
-        (share ? `, server key share ${groupName(share.group)}, ${fresh ? 'not seen before' : 'seen before'}` : ''),
-    );
+    console.log(`  replay ${replay}: ${hello2.hrr ? 'HelloRetryRequest' : 'ServerHello'}${text}`);
   } else {
     console.log(`  replay ${replay}: record type ${answer[0]}`);
   }

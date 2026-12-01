@@ -5,44 +5,61 @@ image ghcr.io/cdxgen/cdxgen:v13.9.0-arm64
 cdxgen source: da62d8ccc6765a4a9ba16ed25313689506b00397 (merge of pull request 4922), 2547b2e7403fa3f5d970b8d6d65c1b18f50b086f (master)
 
 == the grid: 9 ways a key gets its value x 6 things done with it x 2 cadences x 2 kinds of key
-216 cases, 9 controls, 3 shared modules
-sha256 of the files and manifest.json: ff4ea9f24cc1f125842c3e52c387332b9d07c601c88bbb5dd46667905b0180e1
+216 cases, 11 controls, 3 shared modules
+sha256 of the files and manifest.json: 03f85f7454c78f20726b8129329df010c2b24c518aac9025f3e564aa4b4fed29
 
 == the stored values some files read (new random values, git-ignored)
 fixtures written: master.bin, kek.bin, data-key.bin, data-key.wrapped, agreement-key.p8, agreement-key.wrapped, env.json
 
 == the oracle: every file run, the keys its operations used, counted
-files run: 216 (240 runs, 240 with 8 operations and no error)
-measured lifetime: ephemeral 24, static 180, caller decides 12
+files run: 216 (720 runs, 720 with 8 operations and no error)
+measured lifetime, over every run of a file: ephemeral 24, caller decides 48, static 144
+what decides, where the caller does: calls 24, bytes 10, calls and bytes 14
+
+one way of calling at a time (the files with caller bytes count as "caller decides" when the two callers differ)
+  main called once with the eight messages: ephemeral 24, static 180, caller decides 12
+  main called eight times with one message, one call after the other: ephemeral 44, static 150, caller decides 22
+  main called eight times with one message, all at once: ephemeral 48, static 150, caller decides 18
 
 by origin and cadence (both kinds; a cell is 12 files: 6 flows x 2 kinds)
-  origin          cadence each                       cadence once                      
-  generated       ephemeral 12                       static 12                         
-  module          static 12                          static 12                         
-  lazy            static 12                          static 12                         
-  derived-fresh   ephemeral 12                       static 12                         
-  derived-fixed   static 12                          static 12                         
-  unwrapped       static 12                          static 12                         
-  file            static 12                          static 12                         
-  environment     static 12                          static 12                         
-  parameter       caller decides 12                  static 12                         
+  origin          cadence each                                 cadence once                                
+  generated       ephemeral 12                                 caller decides 12                           
+  module          static 12                                    static 12                                   
+  lazy            static 12                                    static 12                                   
+  derived-fresh   ephemeral 12                                 caller decides 12                           
+  derived-fixed   static 12                                    static 12                                   
+  unwrapped       static 12                                    static 12                                   
+  file            static 12                                    static 12                                   
+  environment     static 12                                    static 12                                   
+  parameter       caller decides 12                            caller decides 12                           
+
+files where the caller decides, by what is done with the key and cadence
+  dropped         each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
+  module-variable each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
+  returned        each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
+  map             each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
+  closure         each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
+  other-module    each: 2 (parameter 2); once: 6 (generated 2, derived-fresh 2, parameter 2)
 
 files whose lifetime differs between the two kinds of key: none
-files that read a stored key and used exactly that key: 72 of 72
-files whose key bytes come from the caller: 24; fresh caller / fixed caller:
-  cadence each: ephemeral / static 12
-  cadence once: static / static 12
+files that read a stored key and used exactly that key in every run: 72 of 72
 
-controls
-  aes-script-loop      measured ephemeral      expected ephemeral
-  aes-script-once      measured static         expected static
-  x25519-script-loop   measured ephemeral      expected ephemeral
-  x25519-script-once   measured static         expected static
-  aes-lazy-if          measured static         expected static
-  aes-lazy-if-promise  measured static         expected static
-  aes-lazy-or-assign   measured static         expected static
-  x25519-lazy-if       measured static         expected static
-  no-key               measured no operation   expected no operation
+controls: measured with the calls one after the other, then with the calls at once (expected in brackets)
+  aes-script-loop             ephemeral [ephemeral]                                at once: ephemeral [ephemeral]
+  aes-script-once             static [static]                                      at once: static [static]
+  x25519-script-loop          ephemeral [ephemeral]                                at once: ephemeral [ephemeral]
+  x25519-script-once          static [static]                                      at once: static [static]
+  aes-lazy-if                 static [static]                                      at once: ephemeral [ephemeral]
+  aes-lazy-if-promise         static [static]                                      at once: static [static]
+  aes-lazy-or-assign          static [static]                                      at once: ephemeral [ephemeral]
+  x25519-lazy-if              static [static]                                      at once: ephemeral [ephemeral]
+  aes-rotate-every-4          2 keys for 8 operations [2 keys for 8 operations]    at once: ephemeral [ephemeral]
+  aes-same-bytes-new-object   static [static]                                      at once: static [static]
+  no-key                      no operation [no operation]                          at once: no operation [no operation]
+
+== the oracle checked: a second one that compares outputs and never exports a key
+runs checked: 738 (216 files and 6 controls)
+distinct outputs equal to the distinct keys of oracle.json: 738 of 738
 
 == scans
 13.9.0 exit 0
@@ -50,14 +67,15 @@ da62d8c exit 0
 2547b2e exit 0
 cryptographic entries by asset type:
   cbom-13.9.0.json: algorithm 4
-  cbom-da62d8c.json: algorithm 4, related-crypto-material 265
-  cbom-2547b2e.json: algorithm 4, related-crypto-material 265
+  cbom-da62d8c.json: algorithm 4, related-crypto-material 267
+  cbom-2547b2e.json: algorithm 4, related-crypto-material 267
 
-== scores: the CBOM of master, compared with the other two
-CBOM: cbom-2547b2e.json, 265 key entries in all
+== readings: the CBOM of master, compared with the other two
+CBOM: cbom-2547b2e.json, 267 key entries in all
 grid files with a key entry at the line of the making call: 216 of 216 (more than one entry of that material there: 0)
-same keyScope and keyOrigin in cbom-da62d8c.json: 216 of 216 (265 key entries in all)
+same keyScope and keyOrigin in cbom-da62d8c.json: 216 of 216 (267 key entries in all)
 same keyScope and keyOrigin in cbom-13.9.0.json: 0 of 216 (0 key entries in all)
+measured (oracle.json): ephemeral 24, caller decides 48, static 144
 
 what the scanner wrote, by how the key gets its value (24 files each)
   generated       scope call, origin generated: 20; scope module, origin generated: 4
@@ -78,88 +96,106 @@ what the scanner wrote, by what happens to the key after (36 files each)
   closure         scope call, origin generated: 8; scope module, origin generated: 4; scope call, origin derived: 4; scope call, origin unwrapped: 4; scope call, origin file: 4; scope call, origin environment: 4; scope call, origin unknown: 8
   other-module    scope call, origin generated: 8; scope module, origin generated: 4; scope call, origin derived: 4; scope call, origin unwrapped: 4; scope call, origin file: 4; scope call, origin environment: 4; scope call, origin unknown: 8
 
-M1  keyScope as lifetime (module -> static, call -> ephemeral, unknown -> unknown)
+M1   keyScope read as a lifetime (module -> static, call -> ephemeral); a baseline, not what the scanner claims
   measured \ answered   ephemeral     static    unknown   no entry   files
   ephemeral                    20          4          0          0      24
-  static                      134         46          0          0     180
-  caller decides               10          2          0          0      12
-  right 66, wrong 150, unknown where the code decides 0, no entry 0 (of 216)
+  static                      104         40          0          0     144
+  caller decides               40          8          0          0      48
+  the 168 files the file decides: right 60, wrong 108, unknown 0
+  the 48 files the caller decides: unknown 0, a definite value 48
 
-M2  M1, and a key that is stored or returned is static
+M2s  M1, and a key that is stored or returned is static (a rule on the grid's facts, not a tool)
   measured \ answered   ephemeral     static    unknown   no entry   files
   ephemeral                     4         20          0          0      24
-  static                       26        154          0          0     180
-  caller decides                2         10          0          0      12
-  right 158, wrong 58, unknown where the code decides 0, no entry 0 (of 216)
+  static                       16        128          0          0     144
+  caller decides                8         40          0          0      48
+  the 168 files the file decides: right 132, wrong 36, unknown 0
+  the 48 files the caller decides: unknown 0, a definite value 48
 
-M3  honest: a lifetime only where the source proves it
+M2u  M1, and a key that is stored or returned is unknown (a rule on the grid's facts, not a tool)
+  measured \ answered   ephemeral     static    unknown   no entry   files
+  ephemeral                     4          4         16          0      24
+  static                       16         40         88          0     144
+  caller decides                8          8         32          0      48
+  the 168 files the file decides: right 44, wrong 20, unknown 104
+  the 48 files the caller decides: unknown 32, a definite value 16
+
+M3   only what holds without the callers of the code that makes the key (a rule on the grid's facts, not a tool)
   measured \ answered   ephemeral     static    unknown   no entry   files
   ephemeral                     4          0         20          0      24
-  static                        0        150         30          0     180
-  caller decides                0          0         12          0      12
-  right 166, wrong 0, unknown where the code decides 50, no entry 0 (of 216)
+  static                        0        144          0          0     144
+  caller decides                0          0         48          0      48
+  the 168 files the file decides: right 148, wrong 0, unknown 20
+  the 48 files the caller decides: unknown 48, a definite value 0
+  the clause taken out of M3 (a key that stays in its function and serves a loop is static): 6 files, measured caller decides 6
 
-M4  honest with the scanner's properties only (origin file/environment/literal -> static)
+M4   the scanner's properties only: keyOrigin file, environment or literal -> static, else unknown
   measured \ answered   ephemeral     static    unknown   no entry   files
   ephemeral                     0          0         24          0      24
-  static                        0         48        132          0     180
-  caller decides                0          0         12          0      12
-  right 60, wrong 0, unknown where the code decides 156, no entry 0 (of 216)
+  static                        0         48         96          0     144
+  caller decides                0          0         48          0      48
+  the 168 files the file decides: right 48, wrong 0, unknown 120
+  the 48 files the caller decides: unknown 48, a definite value 0
 
-right / wrong / unknown, by part of the grid (made fresh: generated, derived-fresh; made once: module, lazy;
-stored: derived-fixed, unwrapped, file, environment; from the caller: parameter)
-  mapping                        all (216)       made fresh (48)        made once (48)           stored (96)  from the caller (24)
-  M1                          66 / 150 / 0           24 / 24 / 0           24 / 24 / 0           16 / 80 / 0            2 / 22 / 0
-  M2                          158 / 58 / 0           24 / 24 / 0            44 / 4 / 0           80 / 16 / 0           10 / 14 / 0
-  M3                          166 / 0 / 50            8 / 0 / 40            48 / 0 / 0            96 / 0 / 0           14 / 0 / 10
-  M4                          60 / 0 / 156            0 / 0 / 48            0 / 0 / 48           48 / 0 / 48           12 / 0 / 12
-  M1, origin first           106 / 110 / 0           24 / 24 / 0           24 / 24 / 0           56 / 40 / 0            2 / 22 / 0
-  M2, origin first            166 / 50 / 0           24 / 24 / 0            44 / 4 / 0            88 / 8 / 0           10 / 14 / 0
+by part of the grid, by what the making call gives (made fresh: generated, derived-fresh; made once: module, lazy;
+stored: derived-fixed, unwrapped, file, environment; caller bytes: parameter).
+each cell: right / wrong / unknown where the file decides, then unknown / definite where the caller decides
+  reading                            all (216)          made fresh (48)           made once (48)              stored (96)        caller bytes (24)
+  M1                      60 / 108 / 0, 0 / 48       20 / 4 / 0, 0 / 24       24 / 24 / 0, 0 / 0       16 / 80 / 0, 0 / 0        0 / 0 / 0, 0 / 24
+  M2s                     132 / 36 / 0, 0 / 48       4 / 20 / 0, 0 / 24        48 / 0 / 0, 0 / 0       80 / 16 / 0, 0 / 0        0 / 0 / 0, 0 / 24
+  M2u                   44 / 20 / 104, 32 / 16       4 / 4 / 16, 16 / 8       24 / 0 / 24, 0 / 0      16 / 16 / 64, 0 / 0        0 / 0 / 0, 16 / 8
+  M3                      148 / 0 / 20, 48 / 0       4 / 0 / 20, 24 / 0        48 / 0 / 0, 0 / 0        96 / 0 / 0, 0 / 0        0 / 0 / 0, 24 / 0
+  M4                      48 / 0 / 120, 48 / 0       0 / 0 / 24, 24 / 0        0 / 0 / 48, 0 / 0       48 / 0 / 48, 0 / 0        0 / 0 / 0, 24 / 0
+  M1, origin first        100 / 68 / 0, 0 / 48       20 / 4 / 0, 0 / 24       24 / 24 / 0, 0 / 0       56 / 40 / 0, 0 / 0        0 / 0 / 0, 0 / 24
+  M2s, origin first       140 / 28 / 0, 0 / 48       4 / 20 / 0, 0 / 24        48 / 0 / 0, 0 / 0        88 / 8 / 0, 0 / 0        0 / 0 / 0, 0 / 24
+  M2u, origin first      84 / 12 / 72, 32 / 16       4 / 4 / 16, 16 / 8       24 / 0 / 24, 0 / 0       56 / 8 / 32, 0 / 0        0 / 0 / 0, 16 / 8
 
-wrong answers by how the key gets its value and cadence (each cell: 12 files, 6 flows x 2 kinds)
-  origin             M1 each   M1 once   M2 each   M2 once   M3 each   M3 once   M4 each   M4 once
-  generated                2        10        10         2         0         0         0         0
-  module                   0         0         0         0         0         0         0         0
-  lazy                    12        12         2         2         0         0         0         0
-  derived-fresh            2        10        10         2         0         0         0         0
-  derived-fixed           10        10         2         2         0         0         0         0
-  unwrapped               10        10         2         2         0         0         0         0
-  file                    10        10         2         2         0         0         0         0
-  environment             10        10         2         2         0         0         0         0
-  parameter               12        10        12         2         0         0         0         0
+pairs of files that differ in one thing
+  a fresh key made once per operation, and its twin made once per call of main: 24 pairs
+    the same keyScope and keyOrigin: 24
+    measured lifetimes differ, with main called once with the eight messages: 24
+    measured lifetimes differ, with main called eight times with one message, one call after the other: 4
+    measured lifetimes differ, with main called eight times with one message, all at once: 0
+  HKDF with a new salt, and its twin with a fixed salt: 24 pairs
+    the same keyScope and keyOrigin: 24
+    measured lifetimes differ: 24
 
-wrong answers by what happens to the key after and cadence (each cell: 18 files, 9 origins x 2 kinds)
-  flow               M1 each   M1 once   M2 each   M2 once   M3 each   M3 once   M4 each   M4 once
-  dropped                 12        16        12        16         0         0         0         0
-  module-variable          8         2         6         0         0         0         0         0
-  returned                12        16         6         0         0         0         0         0
-  map                     12        16         6         0         0         0         0         0
-  closure                 12        16         6         0         0         0         0         0
-  other-module            12        16         6         0         0         0         0         0
+keys made fresh, once per operation, and then stored or returned
+  files: 20; measured: ephemeral 20
+  where the key is after its one operation: retained (module-variable) 4, handed back (returned) 4, retained (map) 4, handed back (closure) 4, retained (other-module) 4
+  of the 24 files measured ephemeral: dropped 4, retained 12, handed back 8
 
-M3 unknown, by how the key gets its value and what happens after (both kinds and cadences)
-  generated       20 files (flows: module-variable, returned, map, closure, other-module); measured: ephemeral 10, static 10
-  derived-fresh   20 files (flows: module-variable, returned, map, closure, other-module); measured: ephemeral 10, static 10
-  parameter       22 files (flows: dropped, module-variable, returned, map, closure, other-module); measured: caller decides 12, static 10
+keys made fresh, once per call of main
+  files: 24; one key per call in every run (one key when a call brings the eight messages, eight keys otherwise): 20
+keys made from new bytes of the caller on every call, and kept where the next call overwrites them
+  files where eight calls in turn used eight keys and eight calls at once used one: 6 (module-variable 2, other-module 4)
+
+M3 unknown, by how the key gets its value and what happens after
+  generated       22 files (flows: dropped, module-variable, returned, map, closure, other-module); measured: caller decides 12, ephemeral 10
+  derived-fresh   22 files (flows: dropped, module-variable, returned, map, closure, other-module); measured: caller decides 12, ephemeral 10
+  parameter       24 files (flows: dropped, module-variable, returned, map, closure, other-module); measured: caller decides 24
+  all: 68 files; measured: caller decides 48, ephemeral 20
 
 controls (outside the grid)
-  aes-script-loop     measured ephemeral    scope module, origin generated; M1 says static (wrong)
-  aes-script-once     measured static       scope module, origin generated; M1 says static (right)
-  x25519-script-loop  measured ephemeral    scope module, origin generated; M1 says static (wrong)
-  x25519-script-once  measured static       scope module, origin generated; M1 says static (right)
-  aes-lazy-if         measured static       scope module, origin generated; M1 says static (right)
-  aes-lazy-if-promise measured static       scope module, origin generated; M1 says static (right)
-  aes-lazy-or-assign  measured static       scope call, origin generated; M1 says ephemeral (wrong)
-  x25519-lazy-if      measured static       scope module, origin generated; M1 says static (right)
-  no-key              measured no operation key entries in the file: 0
+  aes-script-loop            measured ephemeral                                     scope module, origin generated; M1 says static (wrong)
+  aes-script-once            measured static                                        scope module, origin generated; M1 says static (right)
+  x25519-script-loop         measured ephemeral                                     scope module, origin generated; M1 says static (wrong)
+  x25519-script-once         measured static                                        scope module, origin generated; M1 says static (right)
+  aes-lazy-if                measured static; at once ephemeral                     scope module, origin generated; M1 says static (the caller decides)
+  aes-lazy-if-promise        measured static                                        scope module, origin generated; M1 says static (right)
+  aes-lazy-or-assign         measured static; at once ephemeral                     scope call, origin generated; M1 says ephemeral (the caller decides)
+  x25519-lazy-if             measured static; at once ephemeral                     scope module, origin generated; M1 says static (the caller decides)
+  aes-rotate-every-4         measured 2 keys for 8 operations; at once ephemeral    scope module, origin generated; M1 says static (the caller decides)
+  aes-same-bytes-new-object  measured static                                        scope call, origin unknown; M1 says ephemeral (wrong)
+  no-key                     measured no operation                                  key entries in the file: 0
 
 == TLS 1.3 key shares on the loopback interface
 TLS 1.3 on 127.0.0.1, Node.js v26.12.1, OpenSSL 3.5.9
 8 handshakes by the Node.js client, through a relay that keeps the first record of each side
-  client key share X25519MLKEM768 (8 offered): 8 distinct
-  client key share X25519 (8 offered): 8 distinct
-  server key share X25519MLKEM768 (8 sent): 8 distinct
+  client key share X25519MLKEM768 (8 offered): ML-KEM part 8 distinct, X25519 part 8 distinct
+  client key share X25519 (8 offered): whole share 8 distinct
+  server key share X25519MLKEM768 (8 sent): ML-KEM part 8 distinct, X25519 part 8 distinct
 the ClientHello of handshake 1 sent again 2 times, a new random each time, the same key shares (X25519MLKEM768, X25519):
-  replay 1: ServerHello, server key share X25519MLKEM768, not seen before
-  replay 2: ServerHello, server key share X25519MLKEM768, not seen before
+  replay 1: ServerHello, server key share X25519MLKEM768: ML-KEM part not seen before, X25519 part not seen before
+  replay 2: ServerHello, server key share X25519MLKEM768: ML-KEM part not seen before, X25519 part not seen before
 the replays stop after the ServerHello: the relay does not hold the private key of the client share

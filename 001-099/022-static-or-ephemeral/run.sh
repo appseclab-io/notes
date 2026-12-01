@@ -1,11 +1,12 @@
 #!/bin/sh
-# Writes the grid, runs every file and measures which key each operation
-# used, scans the files with cdxgen 13.9.0 and with the cdxgen source at two
-# commits (the merge of pull request 4922, which added key entries, and
-# master on the day of the run; neither is in a release), scores what the
-# CBOMs say about each key against what was measured, and runs the TLS case.
-# Every container runs with the network off; the scanned folder is mounted
-# read-only.
+# Writes the grid, runs every file (with its main called both ways) and
+# measures which key each operation used, checks that measure with a second
+# oracle that never exports a key, scans the files with cdxgen 13.9.0 and with
+# the cdxgen source at two commits (the merge of pull request 4922, which
+# added key entries, and master on the day of the run; neither is in a
+# release), compares what the CBOMs say about each key with what was
+# measured, and runs the TLS case. Every container runs with the network off;
+# the scanned folder is mounted read-only.
 #
 # Run it from this folder:
 #   sh run.sh /path/to/cdxgen > results.txt 2>&1
@@ -57,6 +58,9 @@ node_in_image make-fixtures.mjs || exit 1
 step "the oracle: every file run, the keys its operations used, counted"
 node_in_image oracle.mjs || exit 1
 
+step "the oracle checked: a second one that compares outputs and never exports a key"
+node_in_image cross-check.mjs || exit 1
+
 step "scans"
 rm -rf "$WORK" "$HERE/cboms"
 mkdir -p "$WORK" "$HERE/cboms"
@@ -78,7 +82,7 @@ for cbom in "$HERE"/cboms/cbom-13.9.0.json "$HERE"/cboms/cbom-da62d8c.json "$HER
   counts "$cbom"
 done
 
-step "scores: the CBOM of master, compared with the other two"
+step "readings: the CBOM of master, compared with the other two"
 node_in_image score.mjs cboms/cbom-2547b2e.json cboms/cbom-da62d8c.json cboms/cbom-13.9.0.json || exit 1
 
 step "TLS 1.3 key shares on the loopback interface"

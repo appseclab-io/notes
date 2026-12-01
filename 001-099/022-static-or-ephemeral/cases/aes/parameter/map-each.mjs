@@ -4,6 +4,7 @@ async function seal(key, message) {
 }
 
 const keys = new Map();
+let sent = 0;
 
 async function keyFor(name, keyBytes) {
   if (!keys.has(name)) {
@@ -13,7 +14,8 @@ async function keyFor(name, keyBytes) {
 }
 
 export async function main(messages, supply) {
-  for (const [index, message] of messages.entries()) {
-    await seal(await keyFor(`message-${index}`, supply()), message);
+  for (const message of messages) {
+    sent += 1;
+    await seal(await keyFor(`message-${sent}`, supply()), message);
   }
 }

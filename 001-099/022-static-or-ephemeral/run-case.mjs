@@ -1,6 +1,6 @@
 // Runs one file of cases/ and measures which key each operation used.
 //
-//   node run-case.mjs <file under cases/> <kind> <caller>
+//   node run-case.mjs <file under cases/> <kind> <caller> [<shape>]
 //
 // Before the file is loaded, the two operations of the lab are wrapped:
 // SubtleCrypto.encrypt with AES-GCM and SubtleCrypto.deriveBits with X25519.
@@ -13,11 +13,17 @@
 // <caller> is what main() gets as `supply`, for the files whose key bytes
 // come from the caller: "fresh" gives new random bytes on every call,
 // "fixed" the same bytes on every call. The other files never call it.
+//
+// <shape> is how main() is called, which no file decides for itself:
+// "batch" (the default) calls it once with the eight messages, "single"
+// calls it eight times with one message, one call after the other, and
+// "concurrent" makes those eight calls at once and waits for all of them.
+// Eight operations in every shape.
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const [file, kind, caller] = process.argv.slice(2);
+const [file, kind, caller, shape = 'batch'] = process.argv.slice(2);
 const OPERATIONS = 8;
 const subtle = globalThis.crypto.subtle;
 const proto = Object.getPrototypeOf(subtle);
@@ -73,7 +79,15 @@ let error;
 try {
   const module = await import(pathToFileURL(`cases/${file}`).href);
   if (typeof module.main === 'function') {
-    await module.main(messages, supply);
+    if (shape === 'single') {
+      for (const one of messages) {
+        await module.main([one], supply);
+      }
+    } else if (shape === 'concurrent') {
+      await Promise.all(messages.map((one) => module.main([one], supply)));
+    } else {
+      await module.main(messages, supply);
+    }
   }
 } catch (caught) {
   error = String(caught?.message || caught);
@@ -87,6 +101,7 @@ console.log(
   JSON.stringify({
     file,
     caller,
+    shape,
     operations: used.length,
     distinct: uses.size,
     mostUsesOfOneKey: Math.max(0, ...uses.values()),

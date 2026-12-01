@@ -1,217 +1,217 @@
-file,kind,origin,flow,cadence,measured,measured_fresh_caller,measured_fixed_caller,keyScope,keyOrigin,M1,M2,M3,M4
-aes/generated/dropped-each.mjs,aes,generated,dropped,each,ephemeral,,,call,generated,ephemeral,ephemeral,ephemeral,unknown
-aes/generated/dropped-once.mjs,aes,generated,dropped,once,static,,,call,generated,ephemeral,ephemeral,static,unknown
-aes/generated/module-variable-each.mjs,aes,generated,module-variable,each,ephemeral,,,module,generated,static,static,unknown,unknown
-aes/generated/module-variable-once.mjs,aes,generated,module-variable,once,static,,,module,generated,static,static,unknown,unknown
-aes/generated/returned-each.mjs,aes,generated,returned,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/returned-once.mjs,aes,generated,returned,once,static,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/map-each.mjs,aes,generated,map,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/map-once.mjs,aes,generated,map,once,static,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/closure-each.mjs,aes,generated,closure,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/closure-once.mjs,aes,generated,closure,once,static,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/other-module-each.mjs,aes,generated,other-module,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-aes/generated/other-module-once.mjs,aes,generated,other-module,once,static,,,call,generated,ephemeral,static,unknown,unknown
-aes/module/dropped-each.mjs,aes,module,dropped,each,static,,,module,generated,static,static,static,unknown
-aes/module/dropped-once.mjs,aes,module,dropped,once,static,,,module,generated,static,static,static,unknown
-aes/module/module-variable-each.mjs,aes,module,module-variable,each,static,,,module,generated,static,static,static,unknown
-aes/module/module-variable-once.mjs,aes,module,module-variable,once,static,,,module,generated,static,static,static,unknown
-aes/module/returned-each.mjs,aes,module,returned,each,static,,,module,generated,static,static,static,unknown
-aes/module/returned-once.mjs,aes,module,returned,once,static,,,module,generated,static,static,static,unknown
-aes/module/map-each.mjs,aes,module,map,each,static,,,module,generated,static,static,static,unknown
-aes/module/map-once.mjs,aes,module,map,once,static,,,module,generated,static,static,static,unknown
-aes/module/closure-each.mjs,aes,module,closure,each,static,,,module,generated,static,static,static,unknown
-aes/module/closure-once.mjs,aes,module,closure,once,static,,,module,generated,static,static,static,unknown
-aes/module/other-module-each.mjs,aes,module,other-module,each,static,,,module,generated,static,static,static,unknown
-aes/module/other-module-once.mjs,aes,module,other-module,once,static,,,module,generated,static,static,static,unknown
-aes/lazy/dropped-each.mjs,aes,lazy,dropped,each,static,,,call,generated,ephemeral,ephemeral,static,unknown
-aes/lazy/dropped-once.mjs,aes,lazy,dropped,once,static,,,call,generated,ephemeral,ephemeral,static,unknown
-aes/lazy/module-variable-each.mjs,aes,lazy,module-variable,each,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/module-variable-once.mjs,aes,lazy,module-variable,once,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/returned-each.mjs,aes,lazy,returned,each,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/returned-once.mjs,aes,lazy,returned,once,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/map-each.mjs,aes,lazy,map,each,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/map-once.mjs,aes,lazy,map,once,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/closure-each.mjs,aes,lazy,closure,each,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/closure-once.mjs,aes,lazy,closure,once,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/other-module-each.mjs,aes,lazy,other-module,each,static,,,call,generated,ephemeral,static,static,unknown
-aes/lazy/other-module-once.mjs,aes,lazy,other-module,once,static,,,call,generated,ephemeral,static,static,unknown
-aes/derived-fresh/dropped-each.mjs,aes,derived-fresh,dropped,each,ephemeral,,,call,derived,ephemeral,ephemeral,ephemeral,unknown
-aes/derived-fresh/dropped-once.mjs,aes,derived-fresh,dropped,once,static,,,call,derived,ephemeral,ephemeral,static,unknown
-aes/derived-fresh/module-variable-each.mjs,aes,derived-fresh,module-variable,each,ephemeral,,,module,derived,static,static,unknown,unknown
-aes/derived-fresh/module-variable-once.mjs,aes,derived-fresh,module-variable,once,static,,,module,derived,static,static,unknown,unknown
-aes/derived-fresh/returned-each.mjs,aes,derived-fresh,returned,each,ephemeral,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/returned-once.mjs,aes,derived-fresh,returned,once,static,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/map-each.mjs,aes,derived-fresh,map,each,ephemeral,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/map-once.mjs,aes,derived-fresh,map,once,static,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/closure-each.mjs,aes,derived-fresh,closure,each,ephemeral,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/closure-once.mjs,aes,derived-fresh,closure,once,static,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/other-module-each.mjs,aes,derived-fresh,other-module,each,ephemeral,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fresh/other-module-once.mjs,aes,derived-fresh,other-module,once,static,,,call,derived,ephemeral,static,unknown,unknown
-aes/derived-fixed/dropped-each.mjs,aes,derived-fixed,dropped,each,static,,,call,derived,ephemeral,ephemeral,static,unknown
-aes/derived-fixed/dropped-once.mjs,aes,derived-fixed,dropped,once,static,,,call,derived,ephemeral,ephemeral,static,unknown
-aes/derived-fixed/module-variable-each.mjs,aes,derived-fixed,module-variable,each,static,,,module,derived,static,static,static,unknown
-aes/derived-fixed/module-variable-once.mjs,aes,derived-fixed,module-variable,once,static,,,module,derived,static,static,static,unknown
-aes/derived-fixed/returned-each.mjs,aes,derived-fixed,returned,each,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/returned-once.mjs,aes,derived-fixed,returned,once,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/map-each.mjs,aes,derived-fixed,map,each,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/map-once.mjs,aes,derived-fixed,map,once,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/closure-each.mjs,aes,derived-fixed,closure,each,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/closure-once.mjs,aes,derived-fixed,closure,once,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/other-module-each.mjs,aes,derived-fixed,other-module,each,static,,,call,derived,ephemeral,static,static,unknown
-aes/derived-fixed/other-module-once.mjs,aes,derived-fixed,other-module,once,static,,,call,derived,ephemeral,static,static,unknown
-aes/unwrapped/dropped-each.mjs,aes,unwrapped,dropped,each,static,,,call,unwrapped,ephemeral,ephemeral,static,unknown
-aes/unwrapped/dropped-once.mjs,aes,unwrapped,dropped,once,static,,,call,unwrapped,ephemeral,ephemeral,static,unknown
-aes/unwrapped/module-variable-each.mjs,aes,unwrapped,module-variable,each,static,,,module,unwrapped,static,static,static,unknown
-aes/unwrapped/module-variable-once.mjs,aes,unwrapped,module-variable,once,static,,,module,unwrapped,static,static,static,unknown
-aes/unwrapped/returned-each.mjs,aes,unwrapped,returned,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/returned-once.mjs,aes,unwrapped,returned,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/map-each.mjs,aes,unwrapped,map,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/map-once.mjs,aes,unwrapped,map,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/closure-each.mjs,aes,unwrapped,closure,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/closure-once.mjs,aes,unwrapped,closure,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/other-module-each.mjs,aes,unwrapped,other-module,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/unwrapped/other-module-once.mjs,aes,unwrapped,other-module,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-aes/file/dropped-each.mjs,aes,file,dropped,each,static,,,call,file,ephemeral,ephemeral,static,static
-aes/file/dropped-once.mjs,aes,file,dropped,once,static,,,call,file,ephemeral,ephemeral,static,static
-aes/file/module-variable-each.mjs,aes,file,module-variable,each,static,,,module,file,static,static,static,static
-aes/file/module-variable-once.mjs,aes,file,module-variable,once,static,,,module,file,static,static,static,static
-aes/file/returned-each.mjs,aes,file,returned,each,static,,,call,file,ephemeral,static,static,static
-aes/file/returned-once.mjs,aes,file,returned,once,static,,,call,file,ephemeral,static,static,static
-aes/file/map-each.mjs,aes,file,map,each,static,,,call,file,ephemeral,static,static,static
-aes/file/map-once.mjs,aes,file,map,once,static,,,call,file,ephemeral,static,static,static
-aes/file/closure-each.mjs,aes,file,closure,each,static,,,call,file,ephemeral,static,static,static
-aes/file/closure-once.mjs,aes,file,closure,once,static,,,call,file,ephemeral,static,static,static
-aes/file/other-module-each.mjs,aes,file,other-module,each,static,,,call,file,ephemeral,static,static,static
-aes/file/other-module-once.mjs,aes,file,other-module,once,static,,,call,file,ephemeral,static,static,static
-aes/environment/dropped-each.mjs,aes,environment,dropped,each,static,,,call,environment,ephemeral,ephemeral,static,static
-aes/environment/dropped-once.mjs,aes,environment,dropped,once,static,,,call,environment,ephemeral,ephemeral,static,static
-aes/environment/module-variable-each.mjs,aes,environment,module-variable,each,static,,,module,environment,static,static,static,static
-aes/environment/module-variable-once.mjs,aes,environment,module-variable,once,static,,,module,environment,static,static,static,static
-aes/environment/returned-each.mjs,aes,environment,returned,each,static,,,call,environment,ephemeral,static,static,static
-aes/environment/returned-once.mjs,aes,environment,returned,once,static,,,call,environment,ephemeral,static,static,static
-aes/environment/map-each.mjs,aes,environment,map,each,static,,,call,environment,ephemeral,static,static,static
-aes/environment/map-once.mjs,aes,environment,map,once,static,,,call,environment,ephemeral,static,static,static
-aes/environment/closure-each.mjs,aes,environment,closure,each,static,,,call,environment,ephemeral,static,static,static
-aes/environment/closure-once.mjs,aes,environment,closure,once,static,,,call,environment,ephemeral,static,static,static
-aes/environment/other-module-each.mjs,aes,environment,other-module,each,static,,,call,environment,ephemeral,static,static,static
-aes/environment/other-module-once.mjs,aes,environment,other-module,once,static,,,call,environment,ephemeral,static,static,static
-aes/parameter/dropped-each.mjs,aes,parameter,dropped,each,caller decides,ephemeral,static,call,unknown,ephemeral,ephemeral,unknown,unknown
-aes/parameter/dropped-once.mjs,aes,parameter,dropped,once,static,static,static,call,unknown,ephemeral,ephemeral,static,unknown
-aes/parameter/module-variable-each.mjs,aes,parameter,module-variable,each,caller decides,ephemeral,static,module,unknown,static,static,unknown,unknown
-aes/parameter/module-variable-once.mjs,aes,parameter,module-variable,once,static,static,static,module,unknown,static,static,unknown,unknown
-aes/parameter/returned-each.mjs,aes,parameter,returned,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/returned-once.mjs,aes,parameter,returned,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/map-each.mjs,aes,parameter,map,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/map-once.mjs,aes,parameter,map,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/closure-each.mjs,aes,parameter,closure,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/closure-once.mjs,aes,parameter,closure,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/other-module-each.mjs,aes,parameter,other-module,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-aes/parameter/other-module-once.mjs,aes,parameter,other-module,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/generated/dropped-each.mjs,x25519,generated,dropped,each,ephemeral,,,call,generated,ephemeral,ephemeral,ephemeral,unknown
-x25519/generated/dropped-once.mjs,x25519,generated,dropped,once,static,,,call,generated,ephemeral,ephemeral,static,unknown
-x25519/generated/module-variable-each.mjs,x25519,generated,module-variable,each,ephemeral,,,module,generated,static,static,unknown,unknown
-x25519/generated/module-variable-once.mjs,x25519,generated,module-variable,once,static,,,module,generated,static,static,unknown,unknown
-x25519/generated/returned-each.mjs,x25519,generated,returned,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/returned-once.mjs,x25519,generated,returned,once,static,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/map-each.mjs,x25519,generated,map,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/map-once.mjs,x25519,generated,map,once,static,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/closure-each.mjs,x25519,generated,closure,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/closure-once.mjs,x25519,generated,closure,once,static,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/other-module-each.mjs,x25519,generated,other-module,each,ephemeral,,,call,generated,ephemeral,static,unknown,unknown
-x25519/generated/other-module-once.mjs,x25519,generated,other-module,once,static,,,call,generated,ephemeral,static,unknown,unknown
-x25519/module/dropped-each.mjs,x25519,module,dropped,each,static,,,module,generated,static,static,static,unknown
-x25519/module/dropped-once.mjs,x25519,module,dropped,once,static,,,module,generated,static,static,static,unknown
-x25519/module/module-variable-each.mjs,x25519,module,module-variable,each,static,,,module,generated,static,static,static,unknown
-x25519/module/module-variable-once.mjs,x25519,module,module-variable,once,static,,,module,generated,static,static,static,unknown
-x25519/module/returned-each.mjs,x25519,module,returned,each,static,,,module,generated,static,static,static,unknown
-x25519/module/returned-once.mjs,x25519,module,returned,once,static,,,module,generated,static,static,static,unknown
-x25519/module/map-each.mjs,x25519,module,map,each,static,,,module,generated,static,static,static,unknown
-x25519/module/map-once.mjs,x25519,module,map,once,static,,,module,generated,static,static,static,unknown
-x25519/module/closure-each.mjs,x25519,module,closure,each,static,,,module,generated,static,static,static,unknown
-x25519/module/closure-once.mjs,x25519,module,closure,once,static,,,module,generated,static,static,static,unknown
-x25519/module/other-module-each.mjs,x25519,module,other-module,each,static,,,module,generated,static,static,static,unknown
-x25519/module/other-module-once.mjs,x25519,module,other-module,once,static,,,module,generated,static,static,static,unknown
-x25519/lazy/dropped-each.mjs,x25519,lazy,dropped,each,static,,,call,generated,ephemeral,ephemeral,static,unknown
-x25519/lazy/dropped-once.mjs,x25519,lazy,dropped,once,static,,,call,generated,ephemeral,ephemeral,static,unknown
-x25519/lazy/module-variable-each.mjs,x25519,lazy,module-variable,each,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/module-variable-once.mjs,x25519,lazy,module-variable,once,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/returned-each.mjs,x25519,lazy,returned,each,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/returned-once.mjs,x25519,lazy,returned,once,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/map-each.mjs,x25519,lazy,map,each,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/map-once.mjs,x25519,lazy,map,once,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/closure-each.mjs,x25519,lazy,closure,each,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/closure-once.mjs,x25519,lazy,closure,once,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/other-module-each.mjs,x25519,lazy,other-module,each,static,,,call,generated,ephemeral,static,static,unknown
-x25519/lazy/other-module-once.mjs,x25519,lazy,other-module,once,static,,,call,generated,ephemeral,static,static,unknown
-x25519/derived-fresh/dropped-each.mjs,x25519,derived-fresh,dropped,each,ephemeral,,,call,unknown,ephemeral,ephemeral,ephemeral,unknown
-x25519/derived-fresh/dropped-once.mjs,x25519,derived-fresh,dropped,once,static,,,call,unknown,ephemeral,ephemeral,static,unknown
-x25519/derived-fresh/module-variable-each.mjs,x25519,derived-fresh,module-variable,each,ephemeral,,,module,unknown,static,static,unknown,unknown
-x25519/derived-fresh/module-variable-once.mjs,x25519,derived-fresh,module-variable,once,static,,,module,unknown,static,static,unknown,unknown
-x25519/derived-fresh/returned-each.mjs,x25519,derived-fresh,returned,each,ephemeral,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/returned-once.mjs,x25519,derived-fresh,returned,once,static,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/map-each.mjs,x25519,derived-fresh,map,each,ephemeral,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/map-once.mjs,x25519,derived-fresh,map,once,static,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/closure-each.mjs,x25519,derived-fresh,closure,each,ephemeral,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/closure-once.mjs,x25519,derived-fresh,closure,once,static,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/other-module-each.mjs,x25519,derived-fresh,other-module,each,ephemeral,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fresh/other-module-once.mjs,x25519,derived-fresh,other-module,once,static,,,call,unknown,ephemeral,static,unknown,unknown
-x25519/derived-fixed/dropped-each.mjs,x25519,derived-fixed,dropped,each,static,,,call,unknown,ephemeral,ephemeral,static,unknown
-x25519/derived-fixed/dropped-once.mjs,x25519,derived-fixed,dropped,once,static,,,call,unknown,ephemeral,ephemeral,static,unknown
-x25519/derived-fixed/module-variable-each.mjs,x25519,derived-fixed,module-variable,each,static,,,module,unknown,static,static,static,unknown
-x25519/derived-fixed/module-variable-once.mjs,x25519,derived-fixed,module-variable,once,static,,,module,unknown,static,static,static,unknown
-x25519/derived-fixed/returned-each.mjs,x25519,derived-fixed,returned,each,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/returned-once.mjs,x25519,derived-fixed,returned,once,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/map-each.mjs,x25519,derived-fixed,map,each,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/map-once.mjs,x25519,derived-fixed,map,once,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/closure-each.mjs,x25519,derived-fixed,closure,each,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/closure-once.mjs,x25519,derived-fixed,closure,once,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/other-module-each.mjs,x25519,derived-fixed,other-module,each,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/derived-fixed/other-module-once.mjs,x25519,derived-fixed,other-module,once,static,,,call,unknown,ephemeral,static,static,unknown
-x25519/unwrapped/dropped-each.mjs,x25519,unwrapped,dropped,each,static,,,call,unwrapped,ephemeral,ephemeral,static,unknown
-x25519/unwrapped/dropped-once.mjs,x25519,unwrapped,dropped,once,static,,,call,unwrapped,ephemeral,ephemeral,static,unknown
-x25519/unwrapped/module-variable-each.mjs,x25519,unwrapped,module-variable,each,static,,,module,unwrapped,static,static,static,unknown
-x25519/unwrapped/module-variable-once.mjs,x25519,unwrapped,module-variable,once,static,,,module,unwrapped,static,static,static,unknown
-x25519/unwrapped/returned-each.mjs,x25519,unwrapped,returned,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/returned-once.mjs,x25519,unwrapped,returned,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/map-each.mjs,x25519,unwrapped,map,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/map-once.mjs,x25519,unwrapped,map,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/closure-each.mjs,x25519,unwrapped,closure,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/closure-once.mjs,x25519,unwrapped,closure,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/other-module-each.mjs,x25519,unwrapped,other-module,each,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/unwrapped/other-module-once.mjs,x25519,unwrapped,other-module,once,static,,,call,unwrapped,ephemeral,static,static,unknown
-x25519/file/dropped-each.mjs,x25519,file,dropped,each,static,,,call,file,ephemeral,ephemeral,static,static
-x25519/file/dropped-once.mjs,x25519,file,dropped,once,static,,,call,file,ephemeral,ephemeral,static,static
-x25519/file/module-variable-each.mjs,x25519,file,module-variable,each,static,,,module,file,static,static,static,static
-x25519/file/module-variable-once.mjs,x25519,file,module-variable,once,static,,,module,file,static,static,static,static
-x25519/file/returned-each.mjs,x25519,file,returned,each,static,,,call,file,ephemeral,static,static,static
-x25519/file/returned-once.mjs,x25519,file,returned,once,static,,,call,file,ephemeral,static,static,static
-x25519/file/map-each.mjs,x25519,file,map,each,static,,,call,file,ephemeral,static,static,static
-x25519/file/map-once.mjs,x25519,file,map,once,static,,,call,file,ephemeral,static,static,static
-x25519/file/closure-each.mjs,x25519,file,closure,each,static,,,call,file,ephemeral,static,static,static
-x25519/file/closure-once.mjs,x25519,file,closure,once,static,,,call,file,ephemeral,static,static,static
-x25519/file/other-module-each.mjs,x25519,file,other-module,each,static,,,call,file,ephemeral,static,static,static
-x25519/file/other-module-once.mjs,x25519,file,other-module,once,static,,,call,file,ephemeral,static,static,static
-x25519/environment/dropped-each.mjs,x25519,environment,dropped,each,static,,,call,environment,ephemeral,ephemeral,static,static
-x25519/environment/dropped-once.mjs,x25519,environment,dropped,once,static,,,call,environment,ephemeral,ephemeral,static,static
-x25519/environment/module-variable-each.mjs,x25519,environment,module-variable,each,static,,,module,environment,static,static,static,static
-x25519/environment/module-variable-once.mjs,x25519,environment,module-variable,once,static,,,module,environment,static,static,static,static
-x25519/environment/returned-each.mjs,x25519,environment,returned,each,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/returned-once.mjs,x25519,environment,returned,once,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/map-each.mjs,x25519,environment,map,each,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/map-once.mjs,x25519,environment,map,once,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/closure-each.mjs,x25519,environment,closure,each,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/closure-once.mjs,x25519,environment,closure,once,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/other-module-each.mjs,x25519,environment,other-module,each,static,,,call,environment,ephemeral,static,static,static
-x25519/environment/other-module-once.mjs,x25519,environment,other-module,once,static,,,call,environment,ephemeral,static,static,static
-x25519/parameter/dropped-each.mjs,x25519,parameter,dropped,each,caller decides,ephemeral,static,call,unknown,ephemeral,ephemeral,unknown,unknown
-x25519/parameter/dropped-once.mjs,x25519,parameter,dropped,once,static,static,static,call,unknown,ephemeral,ephemeral,static,unknown
-x25519/parameter/module-variable-each.mjs,x25519,parameter,module-variable,each,caller decides,ephemeral,static,module,unknown,static,static,unknown,unknown
-x25519/parameter/module-variable-once.mjs,x25519,parameter,module-variable,once,static,static,static,module,unknown,static,static,unknown,unknown
-x25519/parameter/returned-each.mjs,x25519,parameter,returned,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/returned-once.mjs,x25519,parameter,returned,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/map-each.mjs,x25519,parameter,map,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/map-once.mjs,x25519,parameter,map,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/closure-each.mjs,x25519,parameter,closure,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/closure-once.mjs,x25519,parameter,closure,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/other-module-each.mjs,x25519,parameter,other-module,each,caller decides,ephemeral,static,call,unknown,ephemeral,static,unknown,unknown
-x25519/parameter/other-module-once.mjs,x25519,parameter,other-module,once,static,static,static,call,unknown,ephemeral,static,unknown,unknown
+file,kind,origin,flow,cadence,measured,decided_by,batch,single,concurrent,keyScope,keyOrigin,M1,M2s,M2u,M3,M4
+aes/generated/dropped-each.mjs,aes,generated,dropped,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,ephemeral,ephemeral,ephemeral,unknown
+aes/generated/dropped-once.mjs,aes,generated,dropped,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,ephemeral,ephemeral,unknown,unknown
+aes/generated/module-variable-each.mjs,aes,generated,module-variable,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,module,generated,static,static,static,unknown,unknown
+aes/generated/module-variable-once.mjs,aes,generated,module-variable,once,caller decides,calls,static,ephemeral,ephemeral,module,generated,static,static,static,unknown,unknown
+aes/generated/returned-each.mjs,aes,generated,returned,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/returned-once.mjs,aes,generated,returned,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/map-each.mjs,aes,generated,map,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/map-once.mjs,aes,generated,map,once,caller decides,calls,static,static,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/closure-each.mjs,aes,generated,closure,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/closure-once.mjs,aes,generated,closure,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/other-module-each.mjs,aes,generated,other-module,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/generated/other-module-once.mjs,aes,generated,other-module,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+aes/module/dropped-each.mjs,aes,module,dropped,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/dropped-once.mjs,aes,module,dropped,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/module-variable-each.mjs,aes,module,module-variable,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/module-variable-once.mjs,aes,module,module-variable,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/returned-each.mjs,aes,module,returned,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/returned-once.mjs,aes,module,returned,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/map-each.mjs,aes,module,map,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/map-once.mjs,aes,module,map,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/closure-each.mjs,aes,module,closure,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/closure-once.mjs,aes,module,closure,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/other-module-each.mjs,aes,module,other-module,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/module/other-module-once.mjs,aes,module,other-module,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+aes/lazy/dropped-each.mjs,aes,lazy,dropped,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/dropped-once.mjs,aes,lazy,dropped,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/module-variable-each.mjs,aes,lazy,module-variable,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/module-variable-once.mjs,aes,lazy,module-variable,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/returned-each.mjs,aes,lazy,returned,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/returned-once.mjs,aes,lazy,returned,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/map-each.mjs,aes,lazy,map,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/map-once.mjs,aes,lazy,map,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/closure-each.mjs,aes,lazy,closure,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/closure-once.mjs,aes,lazy,closure,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/other-module-each.mjs,aes,lazy,other-module,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/lazy/other-module-once.mjs,aes,lazy,other-module,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+aes/derived-fresh/dropped-each.mjs,aes,derived-fresh,dropped,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,derived,ephemeral,ephemeral,ephemeral,ephemeral,unknown
+aes/derived-fresh/dropped-once.mjs,aes,derived-fresh,dropped,once,caller decides,calls,static,ephemeral,ephemeral,call,derived,ephemeral,ephemeral,ephemeral,unknown,unknown
+aes/derived-fresh/module-variable-each.mjs,aes,derived-fresh,module-variable,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,module,derived,static,static,static,unknown,unknown
+aes/derived-fresh/module-variable-once.mjs,aes,derived-fresh,module-variable,once,caller decides,calls,static,ephemeral,ephemeral,module,derived,static,static,static,unknown,unknown
+aes/derived-fresh/returned-each.mjs,aes,derived-fresh,returned,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/returned-once.mjs,aes,derived-fresh,returned,once,caller decides,calls,static,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/map-each.mjs,aes,derived-fresh,map,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/map-once.mjs,aes,derived-fresh,map,once,caller decides,calls,static,static,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/closure-each.mjs,aes,derived-fresh,closure,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/closure-once.mjs,aes,derived-fresh,closure,once,caller decides,calls,static,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/other-module-each.mjs,aes,derived-fresh,other-module,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fresh/other-module-once.mjs,aes,derived-fresh,other-module,once,caller decides,calls,static,ephemeral,ephemeral,call,derived,ephemeral,static,unknown,unknown,unknown
+aes/derived-fixed/dropped-each.mjs,aes,derived-fixed,dropped,each,static,the file,static,static,static,call,derived,ephemeral,ephemeral,ephemeral,static,unknown
+aes/derived-fixed/dropped-once.mjs,aes,derived-fixed,dropped,once,static,the file,static,static,static,call,derived,ephemeral,ephemeral,ephemeral,static,unknown
+aes/derived-fixed/module-variable-each.mjs,aes,derived-fixed,module-variable,each,static,the file,static,static,static,module,derived,static,static,static,static,unknown
+aes/derived-fixed/module-variable-once.mjs,aes,derived-fixed,module-variable,once,static,the file,static,static,static,module,derived,static,static,static,static,unknown
+aes/derived-fixed/returned-each.mjs,aes,derived-fixed,returned,each,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/returned-once.mjs,aes,derived-fixed,returned,once,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/map-each.mjs,aes,derived-fixed,map,each,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/map-once.mjs,aes,derived-fixed,map,once,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/closure-each.mjs,aes,derived-fixed,closure,each,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/closure-once.mjs,aes,derived-fixed,closure,once,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/other-module-each.mjs,aes,derived-fixed,other-module,each,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/derived-fixed/other-module-once.mjs,aes,derived-fixed,other-module,once,static,the file,static,static,static,call,derived,ephemeral,static,unknown,static,unknown
+aes/unwrapped/dropped-each.mjs,aes,unwrapped,dropped,each,static,the file,static,static,static,call,unwrapped,ephemeral,ephemeral,ephemeral,static,unknown
+aes/unwrapped/dropped-once.mjs,aes,unwrapped,dropped,once,static,the file,static,static,static,call,unwrapped,ephemeral,ephemeral,ephemeral,static,unknown
+aes/unwrapped/module-variable-each.mjs,aes,unwrapped,module-variable,each,static,the file,static,static,static,module,unwrapped,static,static,static,static,unknown
+aes/unwrapped/module-variable-once.mjs,aes,unwrapped,module-variable,once,static,the file,static,static,static,module,unwrapped,static,static,static,static,unknown
+aes/unwrapped/returned-each.mjs,aes,unwrapped,returned,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/returned-once.mjs,aes,unwrapped,returned,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/map-each.mjs,aes,unwrapped,map,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/map-once.mjs,aes,unwrapped,map,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/closure-each.mjs,aes,unwrapped,closure,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/closure-once.mjs,aes,unwrapped,closure,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/other-module-each.mjs,aes,unwrapped,other-module,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/unwrapped/other-module-once.mjs,aes,unwrapped,other-module,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+aes/file/dropped-each.mjs,aes,file,dropped,each,static,the file,static,static,static,call,file,ephemeral,ephemeral,ephemeral,static,static
+aes/file/dropped-once.mjs,aes,file,dropped,once,static,the file,static,static,static,call,file,ephemeral,ephemeral,ephemeral,static,static
+aes/file/module-variable-each.mjs,aes,file,module-variable,each,static,the file,static,static,static,module,file,static,static,static,static,static
+aes/file/module-variable-once.mjs,aes,file,module-variable,once,static,the file,static,static,static,module,file,static,static,static,static,static
+aes/file/returned-each.mjs,aes,file,returned,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/returned-once.mjs,aes,file,returned,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/map-each.mjs,aes,file,map,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/map-once.mjs,aes,file,map,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/closure-each.mjs,aes,file,closure,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/closure-once.mjs,aes,file,closure,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/other-module-each.mjs,aes,file,other-module,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/file/other-module-once.mjs,aes,file,other-module,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+aes/environment/dropped-each.mjs,aes,environment,dropped,each,static,the file,static,static,static,call,environment,ephemeral,ephemeral,ephemeral,static,static
+aes/environment/dropped-once.mjs,aes,environment,dropped,once,static,the file,static,static,static,call,environment,ephemeral,ephemeral,ephemeral,static,static
+aes/environment/module-variable-each.mjs,aes,environment,module-variable,each,static,the file,static,static,static,module,environment,static,static,static,static,static
+aes/environment/module-variable-once.mjs,aes,environment,module-variable,once,static,the file,static,static,static,module,environment,static,static,static,static,static
+aes/environment/returned-each.mjs,aes,environment,returned,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/returned-once.mjs,aes,environment,returned,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/map-each.mjs,aes,environment,map,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/map-once.mjs,aes,environment,map,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/closure-each.mjs,aes,environment,closure,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/closure-once.mjs,aes,environment,closure,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/other-module-each.mjs,aes,environment,other-module,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/environment/other-module-once.mjs,aes,environment,other-module,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+aes/parameter/dropped-each.mjs,aes,parameter,dropped,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,ephemeral,ephemeral,unknown,unknown
+aes/parameter/dropped-once.mjs,aes,parameter,dropped,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,ephemeral,ephemeral,unknown,unknown
+aes/parameter/module-variable-each.mjs,aes,parameter,module-variable,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,module,unknown,static,static,static,unknown,unknown
+aes/parameter/module-variable-once.mjs,aes,parameter,module-variable,once,caller decides,calls and bytes,static|static,ephemeral|static,static|static,module,unknown,static,static,static,unknown,unknown
+aes/parameter/returned-each.mjs,aes,parameter,returned,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/returned-once.mjs,aes,parameter,returned,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/map-each.mjs,aes,parameter,map,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/map-once.mjs,aes,parameter,map,once,caller decides,calls and bytes,static|static,static|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/closure-each.mjs,aes,parameter,closure,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/closure-once.mjs,aes,parameter,closure,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/other-module-each.mjs,aes,parameter,other-module,each,caller decides,calls and bytes,ephemeral|static,ephemeral|static,static|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+aes/parameter/other-module-once.mjs,aes,parameter,other-module,once,caller decides,calls and bytes,static|static,ephemeral|static,static|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/generated/dropped-each.mjs,x25519,generated,dropped,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,ephemeral,ephemeral,ephemeral,unknown
+x25519/generated/dropped-once.mjs,x25519,generated,dropped,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,ephemeral,ephemeral,unknown,unknown
+x25519/generated/module-variable-each.mjs,x25519,generated,module-variable,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,module,generated,static,static,static,unknown,unknown
+x25519/generated/module-variable-once.mjs,x25519,generated,module-variable,once,caller decides,calls,static,ephemeral,ephemeral,module,generated,static,static,static,unknown,unknown
+x25519/generated/returned-each.mjs,x25519,generated,returned,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/returned-once.mjs,x25519,generated,returned,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/map-each.mjs,x25519,generated,map,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/map-once.mjs,x25519,generated,map,once,caller decides,calls,static,static,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/closure-each.mjs,x25519,generated,closure,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/closure-once.mjs,x25519,generated,closure,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/other-module-each.mjs,x25519,generated,other-module,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/generated/other-module-once.mjs,x25519,generated,other-module,once,caller decides,calls,static,ephemeral,ephemeral,call,generated,ephemeral,static,unknown,unknown,unknown
+x25519/module/dropped-each.mjs,x25519,module,dropped,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/dropped-once.mjs,x25519,module,dropped,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/module-variable-each.mjs,x25519,module,module-variable,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/module-variable-once.mjs,x25519,module,module-variable,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/returned-each.mjs,x25519,module,returned,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/returned-once.mjs,x25519,module,returned,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/map-each.mjs,x25519,module,map,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/map-once.mjs,x25519,module,map,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/closure-each.mjs,x25519,module,closure,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/closure-once.mjs,x25519,module,closure,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/other-module-each.mjs,x25519,module,other-module,each,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/module/other-module-once.mjs,x25519,module,other-module,once,static,the file,static,static,static,module,generated,static,static,static,static,unknown
+x25519/lazy/dropped-each.mjs,x25519,lazy,dropped,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/dropped-once.mjs,x25519,lazy,dropped,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/module-variable-each.mjs,x25519,lazy,module-variable,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/module-variable-once.mjs,x25519,lazy,module-variable,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/returned-each.mjs,x25519,lazy,returned,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/returned-once.mjs,x25519,lazy,returned,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/map-each.mjs,x25519,lazy,map,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/map-once.mjs,x25519,lazy,map,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/closure-each.mjs,x25519,lazy,closure,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/closure-once.mjs,x25519,lazy,closure,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/other-module-each.mjs,x25519,lazy,other-module,each,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/lazy/other-module-once.mjs,x25519,lazy,other-module,once,static,the file,static,static,static,call,generated,ephemeral,static,unknown,static,unknown
+x25519/derived-fresh/dropped-each.mjs,x25519,derived-fresh,dropped,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,unknown,ephemeral,ephemeral,ephemeral,ephemeral,unknown
+x25519/derived-fresh/dropped-once.mjs,x25519,derived-fresh,dropped,once,caller decides,calls,static,ephemeral,ephemeral,call,unknown,ephemeral,ephemeral,ephemeral,unknown,unknown
+x25519/derived-fresh/module-variable-each.mjs,x25519,derived-fresh,module-variable,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,module,unknown,static,static,static,unknown,unknown
+x25519/derived-fresh/module-variable-once.mjs,x25519,derived-fresh,module-variable,once,caller decides,calls,static,ephemeral,ephemeral,module,unknown,static,static,static,unknown,unknown
+x25519/derived-fresh/returned-each.mjs,x25519,derived-fresh,returned,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/returned-once.mjs,x25519,derived-fresh,returned,once,caller decides,calls,static,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/map-each.mjs,x25519,derived-fresh,map,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/map-once.mjs,x25519,derived-fresh,map,once,caller decides,calls,static,static,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/closure-each.mjs,x25519,derived-fresh,closure,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/closure-once.mjs,x25519,derived-fresh,closure,once,caller decides,calls,static,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/other-module-each.mjs,x25519,derived-fresh,other-module,each,ephemeral,the file,ephemeral,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fresh/other-module-once.mjs,x25519,derived-fresh,other-module,once,caller decides,calls,static,ephemeral,ephemeral,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/derived-fixed/dropped-each.mjs,x25519,derived-fixed,dropped,each,static,the file,static,static,static,call,unknown,ephemeral,ephemeral,ephemeral,static,unknown
+x25519/derived-fixed/dropped-once.mjs,x25519,derived-fixed,dropped,once,static,the file,static,static,static,call,unknown,ephemeral,ephemeral,ephemeral,static,unknown
+x25519/derived-fixed/module-variable-each.mjs,x25519,derived-fixed,module-variable,each,static,the file,static,static,static,module,unknown,static,static,static,static,unknown
+x25519/derived-fixed/module-variable-once.mjs,x25519,derived-fixed,module-variable,once,static,the file,static,static,static,module,unknown,static,static,static,static,unknown
+x25519/derived-fixed/returned-each.mjs,x25519,derived-fixed,returned,each,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/returned-once.mjs,x25519,derived-fixed,returned,once,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/map-each.mjs,x25519,derived-fixed,map,each,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/map-once.mjs,x25519,derived-fixed,map,once,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/closure-each.mjs,x25519,derived-fixed,closure,each,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/closure-once.mjs,x25519,derived-fixed,closure,once,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/other-module-each.mjs,x25519,derived-fixed,other-module,each,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/derived-fixed/other-module-once.mjs,x25519,derived-fixed,other-module,once,static,the file,static,static,static,call,unknown,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/dropped-each.mjs,x25519,unwrapped,dropped,each,static,the file,static,static,static,call,unwrapped,ephemeral,ephemeral,ephemeral,static,unknown
+x25519/unwrapped/dropped-once.mjs,x25519,unwrapped,dropped,once,static,the file,static,static,static,call,unwrapped,ephemeral,ephemeral,ephemeral,static,unknown
+x25519/unwrapped/module-variable-each.mjs,x25519,unwrapped,module-variable,each,static,the file,static,static,static,module,unwrapped,static,static,static,static,unknown
+x25519/unwrapped/module-variable-once.mjs,x25519,unwrapped,module-variable,once,static,the file,static,static,static,module,unwrapped,static,static,static,static,unknown
+x25519/unwrapped/returned-each.mjs,x25519,unwrapped,returned,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/returned-once.mjs,x25519,unwrapped,returned,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/map-each.mjs,x25519,unwrapped,map,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/map-once.mjs,x25519,unwrapped,map,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/closure-each.mjs,x25519,unwrapped,closure,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/closure-once.mjs,x25519,unwrapped,closure,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/other-module-each.mjs,x25519,unwrapped,other-module,each,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/unwrapped/other-module-once.mjs,x25519,unwrapped,other-module,once,static,the file,static,static,static,call,unwrapped,ephemeral,static,unknown,static,unknown
+x25519/file/dropped-each.mjs,x25519,file,dropped,each,static,the file,static,static,static,call,file,ephemeral,ephemeral,ephemeral,static,static
+x25519/file/dropped-once.mjs,x25519,file,dropped,once,static,the file,static,static,static,call,file,ephemeral,ephemeral,ephemeral,static,static
+x25519/file/module-variable-each.mjs,x25519,file,module-variable,each,static,the file,static,static,static,module,file,static,static,static,static,static
+x25519/file/module-variable-once.mjs,x25519,file,module-variable,once,static,the file,static,static,static,module,file,static,static,static,static,static
+x25519/file/returned-each.mjs,x25519,file,returned,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/returned-once.mjs,x25519,file,returned,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/map-each.mjs,x25519,file,map,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/map-once.mjs,x25519,file,map,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/closure-each.mjs,x25519,file,closure,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/closure-once.mjs,x25519,file,closure,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/other-module-each.mjs,x25519,file,other-module,each,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/file/other-module-once.mjs,x25519,file,other-module,once,static,the file,static,static,static,call,file,ephemeral,static,unknown,static,static
+x25519/environment/dropped-each.mjs,x25519,environment,dropped,each,static,the file,static,static,static,call,environment,ephemeral,ephemeral,ephemeral,static,static
+x25519/environment/dropped-once.mjs,x25519,environment,dropped,once,static,the file,static,static,static,call,environment,ephemeral,ephemeral,ephemeral,static,static
+x25519/environment/module-variable-each.mjs,x25519,environment,module-variable,each,static,the file,static,static,static,module,environment,static,static,static,static,static
+x25519/environment/module-variable-once.mjs,x25519,environment,module-variable,once,static,the file,static,static,static,module,environment,static,static,static,static,static
+x25519/environment/returned-each.mjs,x25519,environment,returned,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/returned-once.mjs,x25519,environment,returned,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/map-each.mjs,x25519,environment,map,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/map-once.mjs,x25519,environment,map,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/closure-each.mjs,x25519,environment,closure,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/closure-once.mjs,x25519,environment,closure,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/other-module-each.mjs,x25519,environment,other-module,each,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/environment/other-module-once.mjs,x25519,environment,other-module,once,static,the file,static,static,static,call,environment,ephemeral,static,unknown,static,static
+x25519/parameter/dropped-each.mjs,x25519,parameter,dropped,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,ephemeral,ephemeral,unknown,unknown
+x25519/parameter/dropped-once.mjs,x25519,parameter,dropped,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,ephemeral,ephemeral,unknown,unknown
+x25519/parameter/module-variable-each.mjs,x25519,parameter,module-variable,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,module,unknown,static,static,static,unknown,unknown
+x25519/parameter/module-variable-once.mjs,x25519,parameter,module-variable,once,caller decides,calls and bytes,static|static,ephemeral|static,static|static,module,unknown,static,static,static,unknown,unknown
+x25519/parameter/returned-each.mjs,x25519,parameter,returned,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/returned-once.mjs,x25519,parameter,returned,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/map-each.mjs,x25519,parameter,map,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/map-once.mjs,x25519,parameter,map,once,caller decides,calls and bytes,static|static,static|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/closure-each.mjs,x25519,parameter,closure,each,caller decides,bytes,ephemeral|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/closure-once.mjs,x25519,parameter,closure,once,caller decides,calls and bytes,static|static,ephemeral|static,ephemeral|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/other-module-each.mjs,x25519,parameter,other-module,each,caller decides,calls and bytes,ephemeral|static,ephemeral|static,static|static,call,unknown,ephemeral,static,unknown,unknown,unknown
+x25519/parameter/other-module-once.mjs,x25519,parameter,other-module,once,caller decides,calls and bytes,static|static,ephemeral|static,static|static,call,unknown,ephemeral,static,unknown,unknown,unknown

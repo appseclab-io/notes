@@ -13,7 +13,7 @@
     },
     {
       "id": "lazy",
-      "label": "Generated on first use, then kept (memoized)",
+      "label": "Generated on first use, then kept (memoized as a promise)",
       "input": "once"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "id": "once",
-      "label": "Once per run"
+      "label": "Once per call of main"
     }
   ],
   "kinds": {
@@ -105,7 +105,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/generated/dropped-once",
@@ -118,7 +120,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/generated/module-variable-each",
@@ -131,7 +135,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/module-variable-once",
@@ -144,7 +150,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/returned-each",
@@ -157,7 +165,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/returned-once",
@@ -170,7 +180,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/map-each",
@@ -179,11 +191,13 @@
       "origin": "generated",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 10,
+      "siteLine": 11,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/map-once",
@@ -196,7 +210,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/closure-each",
@@ -209,7 +225,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/closure-once",
@@ -222,7 +240,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/other-module-each",
@@ -235,7 +255,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/generated/other-module-once",
@@ -248,7 +270,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/dropped-each",
@@ -261,7 +285,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/dropped-once",
@@ -274,7 +300,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/module-variable-each",
@@ -287,7 +315,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/module-variable-once",
@@ -300,7 +330,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/returned-each",
@@ -313,7 +345,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/returned-once",
@@ -326,7 +360,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/map-each",
@@ -339,7 +375,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/map-once",
@@ -352,7 +390,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/closure-each",
@@ -365,7 +405,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/closure-once",
@@ -378,7 +420,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/other-module-each",
@@ -391,7 +435,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/module/other-module-once",
@@ -404,7 +450,9 @@
       "siteColumn": 24,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/dropped-each",
@@ -417,7 +465,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/dropped-once",
@@ -430,7 +480,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/module-variable-each",
@@ -443,7 +495,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/module-variable-once",
@@ -456,7 +510,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/returned-each",
@@ -469,7 +525,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/returned-once",
@@ -482,7 +540,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/map-each",
@@ -495,7 +555,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/map-once",
@@ -508,7 +570,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/closure-each",
@@ -521,7 +585,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/closure-once",
@@ -534,7 +600,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/other-module-each",
@@ -547,7 +615,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/lazy/other-module-once",
@@ -560,7 +630,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/dropped-each",
@@ -573,7 +645,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/derived-fresh/dropped-once",
@@ -586,7 +660,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/derived-fresh/module-variable-each",
@@ -599,7 +675,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/module-variable-once",
@@ -612,7 +690,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/returned-each",
@@ -625,7 +705,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/returned-once",
@@ -638,7 +720,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/map-each",
@@ -647,11 +731,13 @@
       "origin": "derived-fresh",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 15,
+      "siteLine": 16,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/map-once",
@@ -664,7 +750,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/closure-each",
@@ -677,7 +765,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/closure-once",
@@ -690,7 +780,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/other-module-each",
@@ -703,7 +795,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fresh/other-module-once",
@@ -716,7 +810,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/dropped-each",
@@ -729,7 +825,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/derived-fixed/dropped-once",
@@ -742,7 +840,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/derived-fixed/module-variable-each",
@@ -755,7 +855,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/module-variable-once",
@@ -768,7 +870,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/returned-each",
@@ -781,7 +885,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/returned-once",
@@ -794,7 +900,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/map-each",
@@ -803,11 +911,13 @@
       "origin": "derived-fixed",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 16,
+      "siteLine": 17,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/map-once",
@@ -820,7 +930,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/closure-each",
@@ -833,7 +945,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/closure-once",
@@ -846,7 +960,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/other-module-each",
@@ -859,7 +975,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/derived-fixed/other-module-once",
@@ -872,7 +990,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.deriveKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/dropped-each",
@@ -885,7 +1005,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/unwrapped/dropped-once",
@@ -898,7 +1020,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/unwrapped/module-variable-each",
@@ -911,7 +1035,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/module-variable-once",
@@ -924,7 +1050,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/returned-each",
@@ -937,7 +1065,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/returned-once",
@@ -950,7 +1080,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/map-each",
@@ -959,11 +1091,13 @@
       "origin": "unwrapped",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 14,
+      "siteLine": 15,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/map-once",
@@ -976,7 +1110,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/closure-each",
@@ -989,7 +1125,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/closure-once",
@@ -1002,7 +1140,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/other-module-each",
@@ -1015,7 +1155,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/unwrapped/other-module-once",
@@ -1028,7 +1170,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/dropped-each",
@@ -1041,7 +1185,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/file/dropped-once",
@@ -1054,7 +1200,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/file/module-variable-each",
@@ -1067,7 +1215,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/module-variable-once",
@@ -1080,7 +1230,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/returned-each",
@@ -1093,7 +1245,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/returned-once",
@@ -1106,7 +1260,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/map-each",
@@ -1115,11 +1271,13 @@
       "origin": "file",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 12,
+      "siteLine": 13,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/map-once",
@@ -1132,7 +1290,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/closure-each",
@@ -1145,7 +1305,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/closure-once",
@@ -1158,7 +1320,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/other-module-each",
@@ -1171,7 +1335,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/file/other-module-once",
@@ -1184,7 +1350,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/dropped-each",
@@ -1197,7 +1365,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/environment/dropped-once",
@@ -1210,7 +1380,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/environment/module-variable-each",
@@ -1223,7 +1395,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/module-variable-once",
@@ -1236,7 +1410,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/returned-each",
@@ -1249,7 +1425,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/returned-once",
@@ -1262,7 +1440,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/map-each",
@@ -1271,11 +1451,13 @@
       "origin": "environment",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 10,
+      "siteLine": 11,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/map-once",
@@ -1288,7 +1470,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/closure-each",
@@ -1301,7 +1485,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/closure-once",
@@ -1314,7 +1500,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/other-module-each",
@@ -1327,7 +1515,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/environment/other-module-once",
@@ -1340,7 +1530,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/dropped-each",
@@ -1353,7 +1545,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/parameter/dropped-once",
@@ -1366,7 +1560,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "aes/parameter/module-variable-each",
@@ -1379,7 +1575,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/module-variable-once",
@@ -1392,7 +1590,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/returned-each",
@@ -1405,7 +1605,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/returned-once",
@@ -1418,7 +1620,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/map-each",
@@ -1427,11 +1631,13 @@
       "origin": "parameter",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 10,
+      "siteLine": 11,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/map-once",
@@ -1444,7 +1650,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/closure-each",
@@ -1457,7 +1665,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/closure-once",
@@ -1470,7 +1680,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/other-module-each",
@@ -1483,7 +1695,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "aes/parameter/other-module-once",
@@ -1496,7 +1710,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/dropped-each",
@@ -1509,7 +1725,9 @@
       "siteColumn": 21,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/generated/dropped-once",
@@ -1522,7 +1740,9 @@
       "siteColumn": 21,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/generated/module-variable-each",
@@ -1535,7 +1755,9 @@
       "siteColumn": 19,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/module-variable-once",
@@ -1548,7 +1770,9 @@
       "siteColumn": 19,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/returned-each",
@@ -1561,7 +1785,9 @@
       "siteColumn": 16,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/returned-once",
@@ -1574,7 +1800,9 @@
       "siteColumn": 16,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/map-each",
@@ -1583,11 +1811,13 @@
       "origin": "generated",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 9,
+      "siteLine": 10,
       "siteColumn": 26,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/map-once",
@@ -1600,7 +1830,9 @@
       "siteColumn": 26,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/closure-each",
@@ -1613,7 +1845,9 @@
       "siteColumn": 21,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/closure-once",
@@ -1626,7 +1860,9 @@
       "siteColumn": 21,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/other-module-each",
@@ -1639,7 +1875,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/generated/other-module-once",
@@ -1652,7 +1890,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/dropped-each",
@@ -1665,7 +1905,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/dropped-once",
@@ -1678,7 +1920,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/module-variable-each",
@@ -1691,7 +1935,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/module-variable-once",
@@ -1704,7 +1950,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/returned-each",
@@ -1717,7 +1965,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/returned-once",
@@ -1730,7 +1980,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/map-each",
@@ -1743,7 +1995,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/map-once",
@@ -1756,7 +2010,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/closure-each",
@@ -1769,7 +2025,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/closure-once",
@@ -1782,7 +2040,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/other-module-each",
@@ -1795,7 +2055,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/module/other-module-once",
@@ -1808,7 +2070,9 @@
       "siteColumn": 40,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/dropped-each",
@@ -1821,7 +2085,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/dropped-once",
@@ -1834,7 +2100,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/module-variable-each",
@@ -1847,7 +2115,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/module-variable-once",
@@ -1860,7 +2130,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/returned-each",
@@ -1873,7 +2145,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/returned-once",
@@ -1886,7 +2160,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/map-each",
@@ -1899,7 +2175,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/map-once",
@@ -1912,7 +2190,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/closure-each",
@@ -1925,7 +2205,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/closure-once",
@@ -1938,7 +2220,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/other-module-each",
@@ -1951,7 +2235,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/lazy/other-module-once",
@@ -1964,7 +2250,9 @@
       "siteColumn": 14,
       "siteCall": "crypto.subtle.generateKey",
       "input": "once",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/dropped-each",
@@ -1977,7 +2265,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/derived-fresh/dropped-once",
@@ -1990,7 +2280,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/derived-fresh/module-variable-each",
@@ -2003,7 +2295,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/module-variable-once",
@@ -2016,7 +2310,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/returned-each",
@@ -2029,7 +2325,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/returned-once",
@@ -2042,7 +2340,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/map-each",
@@ -2051,11 +2351,13 @@
       "origin": "derived-fresh",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 23,
+      "siteLine": 24,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/map-once",
@@ -2068,7 +2370,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/closure-each",
@@ -2081,7 +2385,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/closure-once",
@@ -2094,7 +2400,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/other-module-each",
@@ -2107,7 +2415,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fresh/other-module-once",
@@ -2120,7 +2430,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "fresh",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/dropped-each",
@@ -2133,7 +2445,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/derived-fixed/dropped-once",
@@ -2146,7 +2460,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/derived-fixed/module-variable-each",
@@ -2159,7 +2475,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/module-variable-once",
@@ -2172,7 +2490,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/returned-each",
@@ -2185,7 +2505,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/returned-once",
@@ -2198,7 +2520,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/map-each",
@@ -2207,11 +2531,13 @@
       "origin": "derived-fixed",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 24,
+      "siteLine": 25,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/map-once",
@@ -2224,7 +2550,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/closure-each",
@@ -2237,7 +2565,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/closure-once",
@@ -2250,7 +2580,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/other-module-each",
@@ -2263,7 +2595,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/derived-fixed/other-module-once",
@@ -2276,7 +2610,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/dropped-each",
@@ -2289,7 +2625,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/unwrapped/dropped-once",
@@ -2302,7 +2640,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/unwrapped/module-variable-each",
@@ -2315,7 +2655,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/module-variable-once",
@@ -2328,7 +2670,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/returned-each",
@@ -2341,7 +2685,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/returned-once",
@@ -2354,7 +2700,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/map-each",
@@ -2363,11 +2711,13 @@
       "origin": "unwrapped",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 13,
+      "siteLine": 14,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/map-once",
@@ -2380,7 +2730,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/closure-each",
@@ -2393,7 +2745,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/closure-once",
@@ -2406,7 +2760,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/other-module-each",
@@ -2419,7 +2775,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/unwrapped/other-module-once",
@@ -2432,7 +2790,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.unwrapKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/dropped-each",
@@ -2445,7 +2805,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/file/dropped-once",
@@ -2458,7 +2820,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/file/module-variable-each",
@@ -2471,7 +2835,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/module-variable-once",
@@ -2484,7 +2850,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/returned-each",
@@ -2497,7 +2865,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/returned-once",
@@ -2510,7 +2880,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/map-each",
@@ -2519,11 +2891,13 @@
       "origin": "file",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 11,
+      "siteLine": 12,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/map-once",
@@ -2536,7 +2910,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/closure-each",
@@ -2549,7 +2925,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/closure-once",
@@ -2562,7 +2940,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/other-module-each",
@@ -2575,7 +2955,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/file/other-module-once",
@@ -2588,7 +2970,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/dropped-each",
@@ -2601,7 +2985,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/environment/dropped-once",
@@ -2614,7 +3000,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/environment/module-variable-each",
@@ -2627,7 +3015,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/module-variable-once",
@@ -2640,7 +3030,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/returned-each",
@@ -2653,7 +3045,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/returned-once",
@@ -2666,7 +3060,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/map-each",
@@ -2675,11 +3071,13 @@
       "origin": "environment",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 9,
+      "siteLine": 10,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/map-once",
@@ -2692,7 +3090,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/closure-each",
@@ -2705,7 +3105,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/closure-once",
@@ -2718,7 +3120,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/other-module-each",
@@ -2731,7 +3135,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/environment/other-module-once",
@@ -2744,7 +3150,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "stored",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/dropped-each",
@@ -2757,7 +3165,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "local-single"
+      "useInFunction": "local-single",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/parameter/dropped-once",
@@ -2770,7 +3180,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "local-loop"
+      "useInFunction": "local-loop",
+      "afterUse": "dropped",
+      "storedOrReturned": false
     },
     {
       "id": "x25519/parameter/module-variable-each",
@@ -2783,7 +3195,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/module-variable-once",
@@ -2796,7 +3210,9 @@
       "siteColumn": 18,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/returned-each",
@@ -2809,7 +3225,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/returned-once",
@@ -2822,7 +3240,9 @@
       "siteColumn": 15,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/map-each",
@@ -2831,11 +3251,13 @@
       "origin": "parameter",
       "flow": "map",
       "cadence": "each",
-      "siteLine": 9,
+      "siteLine": 10,
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/map-once",
@@ -2848,7 +3270,9 @@
       "siteColumn": 25,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/closure-each",
@@ -2861,7 +3285,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/closure-once",
@@ -2874,7 +3300,9 @@
       "siteColumn": 20,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "handed back",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/other-module-each",
@@ -2887,7 +3315,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     },
     {
       "id": "x25519/parameter/other-module-once",
@@ -2900,7 +3330,9 @@
       "siteColumn": 13,
       "siteCall": "crypto.subtle.importKey",
       "input": "caller",
-      "useInFunction": "leaves"
+      "useInFunction": "leaves",
+      "afterUse": "retained",
+      "storedOrReturned": true
     }
   ],
   "controls": [
@@ -2942,6 +3374,7 @@
       "kind": "aes",
       "label": "Lazy key, memoized with if (!cached) cached = await ...",
       "expect": "static",
+      "expectAtOnce": "ephemeral",
       "siteLine": 5
     },
     {
@@ -2958,6 +3391,7 @@
       "kind": "aes",
       "label": "Lazy key, memoized with cached ||= await ...",
       "expect": "static",
+      "expectAtOnce": "ephemeral",
       "siteLine": 4
     },
     {
@@ -2966,7 +3400,25 @@
       "kind": "x25519",
       "label": "Lazy key pair, memoized with if (!cached) cached = (await ...).privateKey",
       "expect": "static",
+      "expectAtOnce": "ephemeral",
       "siteLine": 5
+    },
+    {
+      "id": "aes-rotate-every-4",
+      "file": "controls/aes-rotate-every-4.mjs",
+      "kind": "aes",
+      "label": "Oracle check: a new key every four operations",
+      "expect": "2 keys for 8 operations",
+      "expectAtOnce": "ephemeral",
+      "siteLine": 11
+    },
+    {
+      "id": "aes-same-bytes-new-object",
+      "file": "controls/aes-same-bytes-new-object.mjs",
+      "kind": "aes",
+      "label": "Oracle check: the same bytes imported as a new key object for every operation",
+      "expect": "static",
+      "siteLine": 10
     },
     {
       "id": "no-key",

@@ -1,0 +1,12 @@
+== the calls made at once, repeated
+every file with its eight calls made at once, 10 times: 2400 runs, the count of distinct keys equal to oracle.json in 2400
+
+== the folder scanned with other settings (cdxgen source at 2547b2e)
+a package.json (type module, no dependency) at the root: 0 packages, 267 key entries; the same keyScope and keyOrigin in 216 of 216
+-t js: 0 packages, 267 key entries; the same keyScope and keyOrigin in 216 of 216
+--deep: 0 packages, 267 key entries; the same keyScope and keyOrigin in 216 of 216
+--evidence --deep (what the image's cbom shortcut adds): 0 packages, 267 key entries; the same keyScope and keyOrigin in 216 of 216
+--evidence --deep, with the package.json and lock file of the lab of note 015 at the root: 15 packages, 267 key entries; the same keyScope and keyOrigin in 216 of 216
+
+== each of the 216 files scanned alone (cdxgen source at 2547b2e)
+each file scanned alone: the same keyScope and keyOrigin as in the scan of the folder in 216 of 216
