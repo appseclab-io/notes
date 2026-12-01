@@ -1,6 +1,6 @@
 # Note 022: static or ephemeral?
 
-Draft. The note is not written yet. The lab answers a question asked in [CycloneDX Discussion 1260](https://github.com/CycloneDX/specification/discussions/1260).
+Draft. The note is not written yet. The lab answers a question asked in [CycloneDX Discussion 1260](https://github.com/CycloneDX/specification/discussions/1260), and its numbers were posted there on 1 December 2026, as [this reply](https://github.com/CycloneDX/specification/discussions/1260#discussioncomment-20053764).
 
 Note 015 found that a CBOM generator, cdxgen, wrote nothing about keys. Its fix, [cdxgen pull request 4922](https://github.com/cdxgen/cdxgen/pull/4922) (merged 29 November 2026, in no release yet), writes one key entry at each call that makes or loads a key, with two properties of its own: `cdx:crypto:keyOrigin` (generated, file, environment, derived, unwrapped, …) and `cdx:crypto:keyScope` (module, call or unknown). On 30 November we asked the CycloneDX project where a CBOM made from source should say whether a key is static or ephemeral. Mehrn0ush, who contributes to the cryptography part of the specification, answered with a suggestion: an optional value on the key entry, for example `"lifetime": "static" | "ephemeral" | "unknown"`, in the sense of NIST SP 800-56A. Ephemeral: generated for a single operation or key-establishment transaction and not reused. Static: used over a long period, across many. The same answer said that code scope is close to that and not the same ("a key created per call and then stored or returned is not ephemeral"), and that a tool could map what it finds onto the value and say `unknown` when its analysis cannot tell.
 
@@ -23,7 +23,7 @@ This lab measures where a reading of source code can give that value, and where 
 | `tls/replay.mjs` | TLS 1.3 on the loopback interface: do key shares repeat across connections, and does a server accept one that does? |
 | `run.sh`, `results.txt` | Every step, and our run |
 | `extra-checks.sh`, `checks/`, `results-extra-checks.txt` | Every file run ten more times with its calls at once; the folder scanned with other settings and each file scanned alone, compared with the scan the lab keeps |
-| `upstream/cyclonedx/discussion-1260-reply.md` | The numbers as a reply to the discussion, not posted |
+| `upstream/cyclonedx/discussion-1260-reply.md` | The numbers as a reply to the discussion, [posted on 1 December 2026](https://github.com/CycloneDX/specification/discussions/1260#discussioncomment-20053764) |
 
 ## Run it
 

@@ -1,6 +1,7 @@
 <!--
-Draft reply for https://github.com/CycloneDX/specification/discussions/1260 (category Q&A), not posted.
-It answers Mehrn0ush's reply of 1 Dec 2026 with the test promised in the thread. Every number comes from
+Posted on 1 Dec 2026 (13:02:25 UTC) as https://github.com/CycloneDX/specification/discussions/1260#discussioncomment-20053764
+(category Q&A, a reply in the thread of Mehrn0ush's comment). The text below the comment is the reply as posted,
+compared with the page that day. It answers Mehrn0ush's reply of 1 Dec 2026 with the test promised in the thread. Every number comes from
 ../../results.txt (run of 1 Dec 2026, after the review described in the README). It reports measurements only: the
 suggested property and its values are Mehrn0ush's, and the reply proposes no schema change of its own.
 What it takes care to say: the counts follow a grid we made up; the rule "what holds without looking at
@@ -9,8 +10,8 @@ measure; that whether a key kept and never reused is ephemeral is a matter of de
 documents keyScope as where a key is held, not as a lifetime. It names no pull request with owner/repo#number,
 which would put a link to this comment on that pull request's page.
 The lab link points to the branch pending/022-static-or-ephemeral, pushed on 1 Dec 2026, because notes main keeps
-labs of published notes only. When the note is published and the lab reaches main, the posted reply can be edited
-to link main, before the branch is deleted.
+labs of published notes only. When the note is published and the lab reaches main, the posted reply has to be
+edited to link main, before the branch is deleted.
 -->
 
 Thanks, @Mehrn0ush. I ran the test I offered. These are counts on a grid I made up, not rates, and the rule in the second bullet is mine, applied by hand, not a tool's output.
