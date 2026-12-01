@@ -1,0 +1,4 @@
+cirq-core==1.7.0
+pennylane==0.45.1
+qiskit==2.6.2
+pyqir==0.12.9

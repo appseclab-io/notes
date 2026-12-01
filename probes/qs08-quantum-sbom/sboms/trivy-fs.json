@@ -1,0 +1,137 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0e4ab718-8604-498e-a8af-286a5bebf5f5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:43:40+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "08413955-0b35-4b26-bca0-1b3de44cdfcc",
+      "type": "application",
+      "name": "/src",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "0b69f2a6-c528-4cd6-ae0d-5874a9d80a67",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/cirq-core@1.7.0",
+      "type": "library",
+      "name": "cirq-core",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/cirq-core@1.7.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pennylane@0.45.1",
+      "type": "library",
+      "name": "pennylane",
+      "version": "0.45.1",
+      "purl": "pkg:pypi/pennylane@0.45.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pyqir@0.12.9",
+      "type": "library",
+      "name": "pyqir",
+      "version": "0.12.9",
+      "purl": "pkg:pypi/pyqir@0.12.9",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/qiskit@2.6.2",
+      "type": "library",
+      "name": "qiskit",
+      "version": "2.6.2",
+      "purl": "pkg:pypi/qiskit@2.6.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "08413955-0b35-4b26-bca0-1b3de44cdfcc",
+      "dependsOn": [
+        "0b69f2a6-c528-4cd6-ae0d-5874a9d80a67"
+      ]
+    },
+    {
+      "ref": "0b69f2a6-c528-4cd6-ae0d-5874a9d80a67",
+      "dependsOn": [
+        "pkg:pypi/cirq-core@1.7.0",
+        "pkg:pypi/pennylane@0.45.1",
+        "pkg:pypi/pyqir@0.12.9",
+        "pkg:pypi/qiskit@2.6.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cirq-core@1.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pennylane@0.45.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyqir@0.12.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/qiskit@2.6.2",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

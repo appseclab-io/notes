@@ -1,0 +1,68 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "control.py",
+          "version": "1"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "control",
+      "bom-ref": "control",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "artifacts/qir/bell_pyqir.ll",
+      "bom-ref": "file:artifacts/qir/bell_pyqir.ll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94b6e7d017be98815bdc914b408a5b9e36cba8a41db66d997a7624cc924d07e6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "artifacts/openqasm3/ghz_qiskit.qasm",
+      "bom-ref": "file:artifacts/openqasm3/ghz_qiskit.qasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ea37c5e5f1ea1645f701166b8e84b1f88ed7251f185a9e5742e889b9867f1ee"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "qiskit/_accelerate.abi3.so",
+      "bom-ref": "file:qiskit/_accelerate.abi3.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "623cc1cc517f2082ba0a074e17cf00d2d29e9353a3d49a03c3173ebe23cac884"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "LLVM",
+      "version": "20.1.0",
+      "bom-ref": "llvm"
+    }
+  ]
+}

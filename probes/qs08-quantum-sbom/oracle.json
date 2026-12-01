@@ -1,0 +1,3367 @@
+{
+  "about": "What project/ really holds, read from the files before any SBOM generator ran.",
+  "python_site_packages": ".venv/lib/python3.12/site-packages",
+  "distributions": [
+    {
+      "name": "appdirs",
+      "key": "appdirs",
+      "version": "1.4.4",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "8839f5f295ed9897df7359605560a7b7ed2f4914",
+        "9394d57d730d2861d37e9db09ba109293b86c0636ea104794ea4201fc8b01bc3"
+      ]
+    },
+    {
+      "name": "attrs",
+      "key": "attrs",
+      "version": "26.1.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "89068272cc1dc340d8fd910a62be241c42414339",
+        "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc"
+      ]
+    },
+    {
+      "name": "autograd",
+      "key": "autograd",
+      "version": "1.8.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "b6af780de8fdedfb752008216cef543ce45ca8bf",
+        "289596b340e398b7d30d3e8b6fa56212d1cc6657afc07986745ac5664398da50"
+      ]
+    },
+    {
+      "name": "autoray",
+      "key": "autoray",
+      "version": "0.8.4",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "0d826ed5131e6f48ae0cbf5d6968572ea09f1d47",
+        "7ac236f854cf02455b4b702aafc283888a8d73630d259cf22c70f40155edcfd9"
+      ]
+    },
+    {
+      "name": "cachetools",
+      "key": "cachetools",
+      "version": "8.0.4",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "f622008696ee0f5554fc7e4145a5d2a88282f094",
+        "1b9529b9efd5f19e00c8fb6c1054c46ee895ea3f829b4382eb597ed720289649"
+      ]
+    },
+    {
+      "name": "certifi",
+      "key": "certifi",
+      "version": "2026.11.20",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "7a7324febd30b11ec1b268bca06ceca77f1f62f5",
+        "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "key": "charset-normalizer",
+      "version": "3.5.3",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "fd2efdd5697202fb2c977dcf9b57708867a51f3a",
+        "e2670ffc491022ebfae4daab957be0b54fdde29dabbdfea1e104c58d664f98e3"
+      ]
+    },
+    {
+      "name": "cirq-core",
+      "key": "cirq-core",
+      "version": "1.7.0",
+      "role": "direct",
+      "sdk": "Cirq",
+      "metadata_file_hashes": [
+        "6d4646521c07a95ffacb0bedbe55f2ca98416206",
+        "8060f344e94320f7b393d3146b3cf976f55849e8c3f077995f6f4c74a77989b9"
+      ]
+    },
+    {
+      "name": "contourpy",
+      "key": "contourpy",
+      "version": "1.4.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "87f599f043196a866c5396bfcab58ec51a89fa95",
+        "40450acd747b288a5db999c435e1e921ffee0a38c7884a80cd46934c8004568f"
+      ]
+    },
+    {
+      "name": "cycler",
+      "key": "cycler",
+      "version": "0.12.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "7d3502b4fe8345e59b4069765f5a89999f7adf5f",
+        "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36"
+      ]
+    },
+    {
+      "name": "diastatic-malt",
+      "key": "diastatic-malt",
+      "version": "2.15.3",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "9f0411e1bb595a76218363248ef06b9719749225",
+        "37ed06b60aad04607d6f15107d9d98bfdefa395fc6d56a5f37ca605b27e8164b"
+      ]
+    },
+    {
+      "name": "dill",
+      "key": "dill",
+      "version": "0.4.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "81f03256a5e66b724752ec05131fd0f1095bba22",
+        "040d6c84eddf29c8c14dc2aef214962a919803f557243824dd4f8aa3b49e3868"
+      ]
+    },
+    {
+      "name": "duet",
+      "key": "duet",
+      "version": "0.2.9",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "95ce5b5a3a6569650a16bd7c9951c426e2aaa5ab",
+        "3ed83e04acd588ca4daad930e9bc8c97af9b54a560df6dc17fa02464326237cc"
+      ]
+    },
+    {
+      "name": "fonttools",
+      "key": "fonttools",
+      "version": "4.69.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "bc284d2902b6884026500802de8a7d7a3216528d",
+        "8f1968d56f7981aa66954ed34e8164f88f460ebe999db89ccffa38f3c143279d"
+      ]
+    },
+    {
+      "name": "gast",
+      "key": "gast",
+      "version": "0.7.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "de14356464240080c827f5b4de3ece21667299e4",
+        "ba832aed1cfdf57d9e92cb04570b92339af4caddc4cdff1d54beb644fe87c76a"
+      ]
+    },
+    {
+      "name": "idna",
+      "key": "idna",
+      "version": "3.20",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "87f7ee3eff90651bc93b49565c95ec526a2f9f5f",
+        "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85"
+      ]
+    },
+    {
+      "name": "kiwisolver",
+      "key": "kiwisolver",
+      "version": "1.5.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "dada697a12e9381c07fda3f3235c938aa34ef1f7",
+        "f07b7b6c0c9c2a624c8a31f931e16712f2cf3490e7dfd51643d68e9d42d4b2c9"
+      ]
+    },
+    {
+      "name": "matplotlib",
+      "key": "matplotlib",
+      "version": "3.11.2",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "e52d74aedbab047dfd716fc4962f1207581d5afa",
+        "e5f532226d1025af2dd15ff951df27391f66d46403b8244ea61e6b8eb3e4d806"
+      ]
+    },
+    {
+      "name": "mpmath",
+      "key": "mpmath",
+      "version": "1.3.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "ba6fcb9ace9d4236cfdb12ec41963f1bdd027d10",
+        "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406"
+      ]
+    },
+    {
+      "name": "networkx",
+      "key": "networkx",
+      "version": "3.7",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "2921250217fdaa8da72c29a8f97b5e67553176d9",
+        "ffcf42a343af6ffc54ff9cc4c09cf9638cd73b131370f395abd11b630186c90c"
+      ]
+    },
+    {
+      "name": "numpy",
+      "key": "numpy",
+      "version": "2.5.5",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "4f72cc04c3c9a5f220d6e7feaedc712928d2f0c4",
+        "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff"
+      ]
+    },
+    {
+      "name": "packaging",
+      "key": "packaging",
+      "version": "26.4",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "f430dcd48b8deaf29ff91141811ae7a8a75a9daa",
+        "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+      ]
+    },
+    {
+      "name": "pandas",
+      "key": "pandas",
+      "version": "3.0.6",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "2e49b7c9a679b5dc678fc50efdc5a39683dedce9",
+        "c2e8c472e1f49c30b7b00dc1cde8b8ed384b1b6d85b4d5ffe163e800e71dbc61"
+      ]
+    },
+    {
+      "name": "pennylane",
+      "key": "pennylane",
+      "version": "0.45.1",
+      "role": "direct",
+      "sdk": "PennyLane",
+      "metadata_file_hashes": [
+        "6d8a9f2e7f663791c30708720418fb10b9532ef2",
+        "5b444d854894aaf140bb002894cba23298a1eb0b149d6df1943c697813e10ab8"
+      ]
+    },
+    {
+      "name": "pennylane_lightning",
+      "key": "pennylane-lightning",
+      "version": "0.45.0",
+      "role": "transitive",
+      "sdk": "PennyLane",
+      "metadata_file_hashes": [
+        "26cf132f761ff2a383473517029d9f7aa3daf6b7",
+        "84f2de883e53f051b1b817e80503acee22a4aebacb02277a378a6dbd4cafa017"
+      ]
+    },
+    {
+      "name": "pillow",
+      "key": "pillow",
+      "version": "13.0.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "cc576f3b63fa92ceddaa98e82cb5e3ae1e468583",
+        "dba7fdfe24e302f46bae562f55d66cc367c0618abae9894a1ebec93dc8f0e511"
+      ]
+    },
+    {
+      "name": "pip",
+      "key": "pip",
+      "version": "26.2.2",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "ef0e8bc0215a4483b4a36f8ab1c19f70d6eb9a10",
+        "3a766774ee86c4ff1d30020ebb24cf1eb0b2d59964e96c167e30f711650f16fd"
+      ]
+    },
+    {
+      "name": "pyparsing",
+      "key": "pyparsing",
+      "version": "3.3.3",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "b176a90e2a8fdf4151460aa300794591487ed4c3",
+        "f2ca34052d720622d300023472ef8ae94fe5b57d69acbb28a8667f6dd0e13497"
+      ]
+    },
+    {
+      "name": "pyqir",
+      "key": "pyqir",
+      "version": "0.12.9",
+      "role": "direct",
+      "sdk": "PyQIR (QIR Alliance)",
+      "metadata_file_hashes": [
+        "c35c530d1d7344eace626df8714ca911b5a8321b",
+        "c67b21640a03baf8425a6b4cab74b26446dfb95d026168612f2c0653a96d5546"
+      ]
+    },
+    {
+      "name": "python-dateutil",
+      "key": "python-dateutil",
+      "version": "4.0.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "deb522d75702f529f54a5b5d75a569f02bc9c49b",
+        "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907"
+      ]
+    },
+    {
+      "name": "qiskit",
+      "key": "qiskit",
+      "version": "2.6.2",
+      "role": "direct",
+      "sdk": "Qiskit",
+      "metadata_file_hashes": [
+        "2473e4f5d593437547b438a66a44a0fc87b28bbe",
+        "e407c8863a9b3eaa91564fe221a78a48ef8bd3096661c79006172a8178ce5e20"
+      ]
+    },
+    {
+      "name": "requests",
+      "key": "requests",
+      "version": "2.34.2",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "abbc8d33a3bfeb767d3208566b9a0e217062f8aa",
+        "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27"
+      ]
+    },
+    {
+      "name": "rustworkx",
+      "key": "rustworkx",
+      "version": "0.18.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "7d48124dd1fdc054ed55939ad0a2d3880747bf8d",
+        "8ca4f6330a2589ae529b2a112a8339d8aa489ffb7217210b50b68ad9eb5a0718"
+      ]
+    },
+    {
+      "name": "scipy",
+      "key": "scipy",
+      "version": "1.18.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "6771ed2f73b4c4b609116bfe2e688632e8207814",
+        "1adfbde8be136cbf348b889c51028e7e1824cdb90d29a26d8e81501948864fae"
+      ]
+    },
+    {
+      "name": "scipy-openblas32",
+      "key": "scipy-openblas32",
+      "version": "0.3.34.481.5",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "cd6a36a6a9a1f8995c04658d671036b87b96b1ae",
+        "c8e289fae525a7cca0fbb764399fcb9d8e13a370467358ea46dadee9c72330e9"
+      ]
+    },
+    {
+      "name": "stevedore",
+      "key": "stevedore",
+      "version": "5.10.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "0d5abe8b21573371114109c0e15d2d01ec46f26c",
+        "4ff758cc7c759a7047a7bf8e2dfbeacfc4cfe221752d5e8985b36d21f253adb4"
+      ]
+    },
+    {
+      "name": "sympy",
+      "key": "sympy",
+      "version": "1.14.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "7c83bcdf21f5dd6c706435dc381a71ec3a0e30e6",
+        "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595"
+      ]
+    },
+    {
+      "name": "termcolor",
+      "key": "termcolor",
+      "version": "3.3.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "cb3b72677d91c942c64c840f38f7295538220e68",
+        "880aeaba6300677d4ecc022fb63f8adcd57a753b6fd2b5ec17841f722f910196"
+      ]
+    },
+    {
+      "name": "tomlkit",
+      "key": "tomlkit",
+      "version": "0.15.3",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "d32f14b2b1e9f496f0c924f96dc19b0133930e7a",
+        "e140cb7ec3b37111d8bcf4628b75e6eaa12b6a414f5ecda2c142d29945a35567"
+      ]
+    },
+    {
+      "name": "tqdm",
+      "key": "tqdm",
+      "version": "4.70.1",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "ffb89f671e373e6492871d55be07ae226362bfa6",
+        "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "key": "typing-extensions",
+      "version": "4.16.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "510f2798ee23c416b9c396ef607b3da53555e29a",
+        "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+      ]
+    },
+    {
+      "name": "tzdata",
+      "key": "tzdata",
+      "version": "2026.6",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "0841cccbbbea4a5d1c79a7b44bfa117cfced423e",
+        "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8"
+      ]
+    },
+    {
+      "name": "urllib3",
+      "key": "urllib3",
+      "version": "2.8.0",
+      "role": "transitive",
+      "sdk": null,
+      "metadata_file_hashes": [
+        "253a570671fee329e22c78477e5a98745c827b1b",
+        "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4"
+      ]
+    }
+  ],
+  "native_binaries": [
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libXau.6.dylib",
+      "name": "libXau.6.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "c30323abc362ae0e5ff8b043e13a179a1bf6a9f76011ffc57195fd43020de535",
+      "bytes": 69584
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libavif.16.4.2.dylib",
+      "name": "libavif.16.4.2.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "5e27779af8078c5586c045176db72779a09e5f87c6d516373913a6c092b76340",
+      "bytes": 2999136
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libbrotlicommon.1.2.0.dylib",
+      "name": "libbrotlicommon.1.2.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "3f4843c17f3cccc986279a4c9ac8a11dc3077c412fd856d1bad8231bf027a25f",
+      "bytes": 183712
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libbrotlidec.1.2.0.dylib",
+      "name": "libbrotlidec.1.2.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "351fa4a2f4faed4147dfead81a8b0f5500ada31db64f74c8368bc1ab894f0dd1",
+      "bytes": 104080
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libfreetype.6.dylib",
+      "name": "libfreetype.6.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "b1e5b0bd6f696d9458bbd370c1417f8b1a6bb6953c26c4c0543750f96ec32c33",
+      "bytes": 769872
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib",
+      "name": "libharfbuzz.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "2c88b14217bd5c823d615282dc79b860c79b7d066ddae72ad4d10e0ecca8bcb5",
+      "bytes": 1625248
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libjpeg.62.4.0.dylib",
+      "name": "libjpeg.62.4.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "172444d18ef193c128e3f9f4323e9d22b0d824b8172a1389ecd048b279280629",
+      "bytes": 701120
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/liblcms2.2.dylib",
+      "name": "liblcms2.2.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "188685d4468afb124af58f471fb2382f94b98ef560995bc910eefab50134e8fb",
+      "bytes": 421168
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/liblzma.5.dylib",
+      "name": "liblzma.5.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "f08e18e2363a8e4fc8099de9c8b0b96b30a6a2e4a60e890f2cebb1a9e25a92fa",
+      "bytes": 216944
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libopenjp2.2.5.4.dylib",
+      "name": "libopenjp2.2.5.4.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "2af52733d40803561752e12d6e917a5e16932a1fb7426760a2e6d8c10989c47a",
+      "bytes": 430576
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libpng16.16.dylib",
+      "name": "libpng16.16.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "4777ff2529c03d4181470fb9afa10081d36153055c2989aa16bb15d6b513e772",
+      "bytes": 257296
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libsharpyuv.0.dylib",
+      "name": "libsharpyuv.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "6b2d464413fc35783c79936f1e6be631585448a37765cf79c238be2ea5e5505b",
+      "bytes": 85856
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libtiff.6.dylib",
+      "name": "libtiff.6.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "d17ccc4d89a37c1db72aca63fdf26b2f07eaaeb737a5232a337585e3c920b3ed",
+      "bytes": 572544
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libwebp.7.dylib",
+      "name": "libwebp.7.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "0a2ba0179e6bcc1bccc1a88c38b7d8efd0302d45a1bfc1eb4cf1f1f03ede73f0",
+      "bytes": 512672
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libwebpdemux.2.dylib",
+      "name": "libwebpdemux.2.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "f5ec6b6750ee91ff032ba62b18afc5f37c7bc842bfc9b2d325df41bc656ea066",
+      "bytes": 69616
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libwebpmux.3.dylib",
+      "name": "libwebpmux.3.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "f9c291035190c3af29494ce9fb62987c25ee78c4365c92c323ccc5ec8740143d",
+      "bytes": 105792
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libxcb.1.1.0.dylib",
+      "name": "libxcb.1.1.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "125bcffc8971652784b6a8b4061501f891aeafdf361aa4b777ba3bacc548bc84",
+      "bytes": 193760
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/.dylibs/libz.1.3.1.zlib-ng.dylib",
+      "name": "libz.1.3.1.zlib-ng.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "39ffbe6a87460a579cf414c3ee668e449b32c2cdc2cc0b64921d53fd59cb56ed",
+      "bytes": 176320
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_avif.cpython-312-darwin.so",
+      "name": "_avif.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "e8a87d29c9ea3e81527efb1818ab7b6ead5bed54e4c2664c73e47f67746fd5f8",
+      "bytes": 73680
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imaging.cpython-312-darwin.so",
+      "name": "_imaging.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "058a696be42c06bf77d5efd929c13f734a5e1a0c0a9e4b3e684ee5af13b4aa8f",
+      "bytes": 634480
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imagingcms.cpython-312-darwin.so",
+      "name": "_imagingcms.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "c940dbd46ca213366037fd958d11678497a5cd41971fc54126ac37baad396a81",
+      "bytes": 97856
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imagingft.cpython-312-darwin.so",
+      "name": "_imagingft.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "bbd5e4c25140c7c3b476e14ee613457c55da2694029e9a4b0805ed6711fdfd2c",
+      "bytes": 117344
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imagingmath.cpython-312-darwin.so",
+      "name": "_imagingmath.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "3209a70da6bb99bc9f2dc4d98d168baae82440a5062e91a19acccf6c2b653ff6",
+      "bytes": 72160
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imagingmorph.cpython-312-darwin.so",
+      "name": "_imagingmorph.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "0237c1c8ca6ab8ad087d8c6cc929d8cfbd49396491b990503e47963f616a021d",
+      "bytes": 51472
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_imagingtk.cpython-312-darwin.so",
+      "name": "_imagingtk.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "1e11150b6f16eae297ea7da2193fa66ff4597d85db9e5d60c7238f190c5dd745",
+      "bytes": 52784
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/PIL/_webp.cpython-312-darwin.so",
+      "name": "_webp.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pillow",
+      "sdk": null,
+      "sha256": "3c4c8cb49c955900e361ca1bcaf44f8863ffa9edb9f7b3372e15e8938a053320",
+      "bytes": 75760
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/charset_normalizer/cd.cpython-312-darwin.so",
+      "name": "cd.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "charset-normalizer",
+      "sdk": null,
+      "sha256": "3370c33672e14f653ce823060b7ccca7eb897d4fa6e19088de589f88250f226f",
+      "bytes": 363680
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/charset_normalizer/md.cpython-312-darwin.so",
+      "name": "md.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "charset-normalizer",
+      "sdk": null,
+      "sha256": "e103039f3cd3c4cdbb022a029a99467e3289afa75794f2548f46a40f238f9ea1",
+      "bytes": 631296
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/contourpy/_contourpy.cpython-312-darwin.so",
+      "name": "_contourpy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "contourpy",
+      "sdk": null,
+      "sha256": "94b0620997e1c68227d334f676df2093c1d6519aa7afd7562c02fbad50b63ed4",
+      "bytes": 913968
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/cu2qu/cu2qu.cpython-312-darwin.so",
+      "name": "cu2qu.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "fa281365b054c6f63b9199422d765a79c20722a71d0a8b302114d9bebc91c823",
+      "bytes": 375480
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/feaLib/lexer.cpython-312-darwin.so",
+      "name": "lexer.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "6df785a661865a580ade467ba781e876a7eb05c3e253932e0406612217a3f1fb",
+      "bytes": 410776
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/misc/bezierTools.cpython-312-darwin.so",
+      "name": "bezierTools.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "f7bdd539cdafdfb3b157b667a85b5ff8f8c336cf1d525ecef0523b7d856752e7",
+      "bytes": 1086128
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/pens/momentsPen.cpython-312-darwin.so",
+      "name": "momentsPen.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "55883da54f072f1602a51a088b9876118e1a9d08688997d01737f7d06ac031d2",
+      "bytes": 278752
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/qu2cu/qu2cu.cpython-312-darwin.so",
+      "name": "qu2cu.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "16995df8581d47a9d88e9b76ad07fefa0d3ae374cff460b129b184f9b7c8dfd5",
+      "bytes": 383896
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/varLib/avar/_mapping.cpython-312-darwin.so",
+      "name": "_mapping.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "b9ba7aaadb8a2ab14646f782804a64956a8095e994082c794856b1f68cb8b5e3",
+      "bytes": 771568
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/fontTools/varLib/iup.cpython-312-darwin.so",
+      "name": "iup.cpython-312-darwin.so",
+      "format": "Mach-O universal",
+      "distribution": "fonttools",
+      "sdk": null,
+      "sha256": "a10980c6245497ad6ed299ecceeb58b6a6ff3965deb1e2f530e27b5ea8f2e371",
+      "bytes": 511720
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/kiwisolver/_cext.cpython-312-darwin.so",
+      "name": "_cext.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "kiwisolver",
+      "sdk": null,
+      "sha256": "e8e129fe112f08d8ba4a863e2cdbeca88b4a9e431bda778f2c046ee35d99531c",
+      "bytes": 222392
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/_c_internal_utils.cpython-312-darwin.so",
+      "name": "_c_internal_utils.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "cd438743c6aef5493ec32ba4005ed70a5f7ac764f58e72479243a0163674261d",
+      "bytes": 194584
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/_image.cpython-312-darwin.so",
+      "name": "_image.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "8bb558941acd00aeb76e0bfb1d7a7895f0348d1fbeb14583efebcf051a3b40bb",
+      "bytes": 415888
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/_path.cpython-312-darwin.so",
+      "name": "_path.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "1ec84fa9d161399088f1fab28cddc1441c020c8a75b9b2b4ce0b773b1c77a878",
+      "bytes": 383368
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/_qhull.cpython-312-darwin.so",
+      "name": "_qhull.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "8107172f7c04bb576e9a80fcae51036adaf111f13d289f8309aa567178ac9f87",
+      "bytes": 585424
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/_tri.cpython-312-darwin.so",
+      "name": "_tri.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "cb9d3abccdb17f8c2cee2e686837fc430a1aa35d3468a0b155dbdb0474c3ad69",
+      "bytes": 326328
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/backends/_backend_agg.cpython-312-darwin.so",
+      "name": "_backend_agg.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "bdad7968034cad76b274f8a2c84548d6b4f1699246e0ca991ee8afb07185d3d8",
+      "bytes": 523552
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/backends/_macosx.cpython-312-darwin.so",
+      "name": "_macosx.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "6ccc9b66a9780ca0dc0773059c48e453a006e96ba2f8eb4c60c3e440e69f0e8a",
+      "bytes": 123968
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/backends/_tkagg.cpython-312-darwin.so",
+      "name": "_tkagg.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "e840194b4b7dbc17174c661e5c6ba1c71e176c48474a66db4e62f11cb1f71b41",
+      "bytes": 216624
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/matplotlib/ft2font.cpython-312-darwin.so",
+      "name": "ft2font.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "matplotlib",
+      "sdk": null,
+      "sha256": "8067caff7a73c076d55b88059f05a7d4b2cbcbf99c9768845a4dcfa9288c035c",
+      "bytes": 2726416
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_multiarray_tests.cpython-312-darwin.so",
+      "name": "_multiarray_tests.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "0f3d65596b4b4de3a81196304b05a70dfb9a532a557c9009be8cbc5dd0b0e199",
+      "bytes": 121144
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-darwin.so",
+      "name": "_multiarray_umath.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "f2355caac93b4410ee53aa65d4826ddd79f7731054315a0cddbe4f93495de82a",
+      "bytes": 3949160
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_operand_flag_tests.cpython-312-darwin.so",
+      "name": "_operand_flag_tests.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "3bc91ca40433918a9b1d7e0c019eb4fc105dec72a2b514d79ba9b70e317a3552",
+      "bytes": 51240
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_rational_tests.cpython-312-darwin.so",
+      "name": "_rational_tests.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "b6cd8689eabd427741a143073dd42052693c3f418678b73ee46ed636bd700d6a",
+      "bytes": 73352
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_simd.cpython-312-darwin.so",
+      "name": "_simd.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "cd676d6897322c6b2a057076290bd615b70e8cf388470c4b370043b665c3dd99",
+      "bytes": 339640
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_struct_ufunc_tests.cpython-312-darwin.so",
+      "name": "_struct_ufunc_tests.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "3b02330edbcee7ad971538b2a94088d1aacd5cd39341a67cd4d81f7132923606",
+      "bytes": 51496
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/_core/_umath_tests.cpython-312-darwin.so",
+      "name": "_umath_tests.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "4b867d2b1d9cf29108471282d045bc412c7187f7855c819f4e836d03263fd046",
+      "bytes": 72000
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/fft/_pocketfft_umath.cpython-312-darwin.so",
+      "name": "_pocketfft_umath.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "aa188d7ea3fc0e3115ecef1f7908142d13dbd7cc8f5f6fc10ccaf26f1fc82f47",
+      "bytes": 313272
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-darwin.so",
+      "name": "_umath_linalg.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "cb9279f92847d88e6e99b8ad045eeba298609906fec60b55f509da358a913852",
+      "bytes": 154880
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/linalg/lapack_lite.cpython-312-darwin.so",
+      "name": "lapack_lite.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "589a06b6b00f654543b09afe714008a19c6eb84e0bf92bcaaa985219520b7a6d",
+      "bytes": 53024
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_bounded_integers.cpython-312-darwin.so",
+      "name": "_bounded_integers.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "2a6e1f5612fba2c48d192367894b4becff4f8e364cafac604123ddff6697bfc6",
+      "bytes": 342728
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_common.cpython-312-darwin.so",
+      "name": "_common.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "376a2a6c6b2a8a6e835503ea56ffcb45663c07cd3fbc501c3e92a79d2b04e640",
+      "bytes": 266032
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_generator.cpython-312-darwin.so",
+      "name": "_generator.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "78e7271d8913beb30501a34e8309adc40b944fb1ec3aa987a3e971662454d3d6",
+      "bytes": 756976
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_mt19937.cpython-312-darwin.so",
+      "name": "_mt19937.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "523da854f75a080a0b0f4fb618d6f2c6381009ea95df6666bb4735bfcf11c2c4",
+      "bytes": 155648
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_pcg64.cpython-312-darwin.so",
+      "name": "_pcg64.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "911c8d5c8db90f26989672ff5dc06ccaee25ad45002c1b5f622df02d34f69abb",
+      "bytes": 159344
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_philox.cpython-312-darwin.so",
+      "name": "_philox.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "ef10cc434316b2ed5cc44e3396423a5bbb7b21d967b0972da2651137f0d47a2e",
+      "bytes": 139600
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/_sfc64.cpython-312-darwin.so",
+      "name": "_sfc64.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "2df33d54f46493341f203e78031c6721aa792b1d78a3ce4f74e2f465d9c635fa",
+      "bytes": 101984
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/bit_generator.cpython-312-darwin.so",
+      "name": "bit_generator.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "901c652e59e823f4abcc1a732fcace0a47668c52ecc4084a96c239ad8aa252fb",
+      "bytes": 241664
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/numpy/random/mtrand.cpython-312-darwin.so",
+      "name": "mtrand.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "numpy",
+      "sdk": null,
+      "sha256": "e23f4f6e48f0443d071ce20434531c5247c16eeaca5077270551e69bd017bb68",
+      "bytes": 620448
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/_cyutility.cpython-312-darwin.so",
+      "name": "_cyutility.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "2d6cc910f815b1b25ee01186a87f69fb2c73700c1d67f37c078c46c0819343d3",
+      "bytes": 204672
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/algos.cpython-312-darwin.so",
+      "name": "algos.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "d9bb1105299a717cdd14d11b8b48c12f68058974637d46c7b36a6ccc08e6d5e7",
+      "bytes": 1628264
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/arrays.cpython-312-darwin.so",
+      "name": "arrays.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "f24307935d751c4fa614c38650a52d8e6a12101e8ed66438c86cb9e5d74f1141",
+      "bytes": 120656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/byteswap.cpython-312-darwin.so",
+      "name": "byteswap.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "2c2e81448043e1bc7822d7e7a6144162d2dad4ce3323d7cf0e6481313486d93e",
+      "bytes": 75488
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/groupby.cpython-312-darwin.so",
+      "name": "groupby.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "79d65c13b8f6bfd04dda08e3c1bf3f545b6389a38a808117d2de0275cb49f110",
+      "bytes": 2034656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/hashing.cpython-312-darwin.so",
+      "name": "hashing.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "c63fbd6ec8837ebd2bf55e4e35681afcdbc25ae7db3fdf68211bfcf2dac6b3d1",
+      "bytes": 95296
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/hashtable.cpython-312-darwin.so",
+      "name": "hashtable.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "3a8749de2a26fa4d593ca7c9c0518877831993d51cabaacd7ac2acfc565f66af",
+      "bytes": 1899632
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/index.cpython-312-darwin.so",
+      "name": "index.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "bd51e08d000aa77b2e0797a98440836e90cb39841a81ac9027060a49bcab1351",
+      "bytes": 718680
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/indexing.cpython-312-darwin.so",
+      "name": "indexing.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "0e4ccdf04e2c066bc6062cbb443edfc63b0d191013d1ccd3f883fb6e53929af9",
+      "bytes": 78240
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/internals.cpython-312-darwin.so",
+      "name": "internals.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "4ca1cd714dd8a99127e9b2946414062331e96e0821de0617c9c6003ecfd3617f",
+      "bytes": 285344
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/interval.cpython-312-darwin.so",
+      "name": "interval.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "46586261f8b997d26913af890027fd92535e24f1b5f6b2ac51c29d015122116e",
+      "bytes": 1070640
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/join.cpython-312-darwin.so",
+      "name": "join.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "79bd1cfc4287183d2f235f6f448dee98438993e77c232f2f3596797051a7db90",
+      "bytes": 1003000
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/json.cpython-312-darwin.so",
+      "name": "json.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "49a0848878d8824c2b271563c80c4a3db34072f97f5f30b99658cb521c71d92a",
+      "bytes": 93832
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/lib.cpython-312-darwin.so",
+      "name": "lib.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "b73fd3457808fe8dd0cb59a4c6916d2a1ba3f7461713d7cd50e97189801101f0",
+      "bytes": 591192
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/missing.cpython-312-darwin.so",
+      "name": "missing.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "a9e1e8d0744c61ca0a80e4957ebfd7bf669fba1ce0c8eb01ca75e6e498c64b70",
+      "bytes": 198672
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/ops.cpython-312-darwin.so",
+      "name": "ops.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "4c8883101530b0b20871c65aa9c3d53ba464830dfcbbb613bf7818a15139ad7d",
+      "bytes": 132120
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/ops_dispatch.cpython-312-darwin.so",
+      "name": "ops_dispatch.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "d42d312a2bc3a84b49fdc59d5d7ed7fefc599f9e5e614a11ef3ccd7db09ab0ca",
+      "bytes": 75328
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/pandas_datetime.cpython-312-darwin.so",
+      "name": "pandas_datetime.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "b1558cbd0227172b3f28739371961a92b0af91ccf1079dcf1bba623da02f833a",
+      "bytes": 70184
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/pandas_parser.cpython-312-darwin.so",
+      "name": "pandas_parser.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "9c88cb23ddfbeb56a88e1d576ad2d54dae6dffe5996842b8d2ad75be7001d127",
+      "bytes": 70448
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/parsers.cpython-312-darwin.so",
+      "name": "parsers.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "70c30a9170c9dd66b7306dbd1bb0b8c4a828bdbeb8ff4afe45efc4fb7db06ca7",
+      "bytes": 408224
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/properties.cpython-312-darwin.so",
+      "name": "properties.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "9044e6081770e25f603b468c1a991cc05b22ca1ed5fdf4d4ffadbae817974bde",
+      "bytes": 98000
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/reshape.cpython-312-darwin.so",
+      "name": "reshape.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "7637b01fd63a0f82acf7c70ddb4524fe399ad6cac6406f75414ee73ae8f6b311",
+      "bytes": 153040
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/sas.cpython-312-darwin.so",
+      "name": "sas.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "868e4069b0c40f0e7483d7a8daa423a4298bc21d96cd958abb6bb1b4dfda2910",
+      "bytes": 138824
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/sparse.cpython-312-darwin.so",
+      "name": "sparse.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "ca1a2cd3d58215a5fda9513bddcf962fdb6ea6f9153ff6f2a84c3cc071f6e958",
+      "bytes": 775440
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/testing.cpython-312-darwin.so",
+      "name": "testing.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "1349910a04f3124d3662802efe6325cf7f3dfbd2a25f90cc7cea56c762b768db",
+      "bytes": 115616
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslib.cpython-312-darwin.so",
+      "name": "tslib.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "3a591bbac2ad18eb90434fbc76fc4a3a5e7c2b4589ccf4a0dc61a3c6a3d6a6ed",
+      "bytes": 152984
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/base.cpython-312-darwin.so",
+      "name": "base.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "d9096ad1dbe582197c0d1821ebc65a7985489d9f88273459d7d5e397e5a5be2d",
+      "bytes": 75976
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/ccalendar.cpython-312-darwin.so",
+      "name": "ccalendar.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "e7989019821565311fc1a1dea52e6e793df4aac70fb0eed044209df2ee89eb44",
+      "bytes": 96000
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/conversion.cpython-312-darwin.so",
+      "name": "conversion.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "1fec349e22afcdbfcb5c89bcc924ad93c38f4c91a2cf0a34d9fbad4c569478b1",
+      "bytes": 175856
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/dtypes.cpython-312-darwin.so",
+      "name": "dtypes.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "ca2f39e05747f114a8a0107d113f7dfd34ae2e44b19b4549e72bfa58cbf2ce73",
+      "bytes": 159936
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/fields.cpython-312-darwin.so",
+      "name": "fields.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "6be8f35c5c17adb9b08c7fe235fdc6f4e0f907eb27dd358ef446e8d11986f43f",
+      "bytes": 199120
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/nattype.cpython-312-darwin.so",
+      "name": "nattype.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "0fdf6eb2b593132d52d7d5bf87aa00aa0e2f36e718b7c37e2600d64323f519de",
+      "bytes": 227856
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/np_datetime.cpython-312-darwin.so",
+      "name": "np_datetime.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "583f8a249cbac1cd9e1dfb9a9ba93440b68a8dc952424644efedb0d10035c0d9",
+      "bytes": 140688
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/offsets.cpython-312-darwin.so",
+      "name": "offsets.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "be010b6bfefbfd67e4450c0e5359c0159957172adbbd6e8014213bc4c30accd1",
+      "bytes": 1045168
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/parsing.cpython-312-darwin.so",
+      "name": "parsing.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "3fba7f7df29e9e3e86dfb0ed2736e4ddb55b1a7862f4e7f0049c8a6db7df9b81",
+      "bytes": 248480
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/period.cpython-312-darwin.so",
+      "name": "period.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "6c66e68877da0d5669327129cdf480048f8c36cc7cb12fee4780a634783d055a",
+      "bytes": 367264
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/strptime.cpython-312-darwin.so",
+      "name": "strptime.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "8978a17dc72b7ebdd9c813b22595185002ffb783c36f4d2267ce7230ee9d6d26",
+      "bytes": 215600
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/timedeltas.cpython-312-darwin.so",
+      "name": "timedeltas.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "6d2259f2013ea6eb934a7a53c50e03fcbe5eea6e117b1537493f389a1f7ba007",
+      "bytes": 475824
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/timestamps.cpython-312-darwin.so",
+      "name": "timestamps.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "61042f066534e9381a637d6d6279a18e4803b25cc52dc421a06a2684f1792530",
+      "bytes": 495440
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/timezones.cpython-312-darwin.so",
+      "name": "timezones.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "76cc537d35b3bda9ee43e0635db45f7a6455287b4b5c9406dbd093fea6b5c1d4",
+      "bytes": 174560
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/tzconversion.cpython-312-darwin.so",
+      "name": "tzconversion.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "6ed7aa4e795ca1bc5fd0e4fa36edf37c8a391b2ea036f5eca170d40489b5eae9",
+      "bytes": 176080
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/tslibs/vectorized.cpython-312-darwin.so",
+      "name": "vectorized.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "288001d4e4bc83fcdab5316c767df25b35c6e05134ac26344dd8aa51d8713b3c",
+      "bytes": 117456
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/window/aggregations.cpython-312-darwin.so",
+      "name": "aggregations.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "07cf0f94b1a3b55574aacca4927b52fdcd8821fb5eba10ce2e3f849c276dd3cb",
+      "bytes": 404784
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/window/indexers.cpython-312-darwin.so",
+      "name": "indexers.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "7898a64e6fd86bc3df0cc5f8803cef9451dd28a278bad1c6490930a318228dbd",
+      "bytes": 202160
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pandas/_libs/writers.cpython-312-darwin.so",
+      "name": "writers.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pandas",
+      "sdk": null,
+      "sha256": "c565c6c81d9b6f5e61539b950337828923609aa8cc903e615e5c4fa17cc7dbb3",
+      "bytes": 116080
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pennylane_lightning/liblightning_qubit_catalyst.dylib",
+      "name": "liblightning_qubit_catalyst.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "pennylane-lightning",
+      "sdk": "PennyLane",
+      "sha256": "32b212dad2ceb47ebd38d4821e8aefc10d7d6dbe363455f6ffa58bfb3e23f9a9",
+      "bytes": 1835504
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pennylane_lightning/lightning_qubit_ops.cpython-312-darwin.so",
+      "name": "lightning_qubit_ops.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pennylane-lightning",
+      "sdk": "PennyLane",
+      "sha256": "0d24b3ffa18a8b875e0017bb50096741fc25d0b02c89a5113942eeae27e6e159",
+      "bytes": 1229528
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/t32.exe",
+      "name": "t32.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "6b4195e640a85ac32eb6f9628822a622057df1e459df7c17a12f97aeabc9415b",
+      "bytes": 97792
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/t64-arm.exe",
+      "name": "t64-arm.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "ebc4c06b7d95e74e315419ee7e88e1d0f71e9e9477538c00a93a9ff8c66a6cfc",
+      "bytes": 182784
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/t64.exe",
+      "name": "t64.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "81a618f21cb87db9076134e70388b6e9cb7c2106739011b6a51772d22cae06b7",
+      "bytes": 108032
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/w32.exe",
+      "name": "w32.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "47872cc77f8e18cf642f868f23340a468e537e64521d9a3a416c8b84384d064b",
+      "bytes": 91648
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/w64-arm.exe",
+      "name": "w64-arm.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "c5dc9884a8f458371550e09bd396e5418bf375820a31b9899f6499bf391c7b2e",
+      "bytes": 168448
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pip/_vendor/distlib/w64.exe",
+      "name": "w64.exe",
+      "format": "PE (Windows)",
+      "distribution": "pip",
+      "sdk": null,
+      "sha256": "7a319ffaba23a017d7b1e18ba726ba6c54c53d6446db55f92af53c279894f8ad",
+      "bytes": 101888
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/pyqir/_native.abi3.so",
+      "name": "_native.abi3.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "pyqir",
+      "sdk": "PyQIR (QIR Alliance)",
+      "sha256": "763210d633dfb82cba76a1f9043edf5ab36aa19dc8d539eebe1d693fc3418712",
+      "bytes": 5571648
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/qiskit/_accelerate.abi3.so",
+      "name": "_accelerate.abi3.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "qiskit",
+      "sdk": "Qiskit",
+      "sha256": "623cc1cc517f2082ba0a074e17cf00d2d29e9353a3d49a03c3173ebe23cac884",
+      "bytes": 17163680
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/rustworkx/rustworkx.abi3.so",
+      "name": "rustworkx.abi3.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "rustworkx",
+      "sdk": null,
+      "sha256": "b7137f4914e246751f4b3d99de93f974da061b7d9a4cbedbf4f630fa920e3d81",
+      "bytes": 6093456
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/.dylibs/libgcc_s.1.1.dylib",
+      "name": "libgcc_s.1.1.dylib",
+      "format": "Mach-O universal",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "76ef5f8847dbf656bc2b2cb91f8a08f47589259151e809b11fb30334485503a9",
+      "bytes": 183040
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/.dylibs/libgfortran.5.dylib",
+      "name": "libgfortran.5.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "309aa581ea231790ecd99932f5be4b77e99e3fb820d2b127ab8ec3993160095f",
+      "bytes": 1901520
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/.dylibs/libquadmath.0.dylib",
+      "name": "libquadmath.0.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "240cd8c9bc65a7f61f8f0c69db2699eb1fdb7f5dc226ebfce01559f9a33ade6d",
+      "bytes": 363936
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_cyutility.cpython-312-darwin.so",
+      "name": "_cyutility.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c48927d1c3b75d3715df4470cbd4c12f0d49d5f9dd3ff375248927048d3498c8",
+      "bytes": 170096
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_ccallback_c.cpython-312-darwin.so",
+      "name": "_ccallback_c.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "3495ad924881f2ad827ba0d74a91f9184c6696a16fce71e4d265b929ff54df96",
+      "bytes": 115072
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_fpumode.cpython-312-darwin.so",
+      "name": "_fpumode.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7402df5e1a2197acbf6fc8b7558d72e30b9116fdb7aa204f2ac9278fa90cc56f",
+      "bytes": 50240
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_test_ccallback.cpython-312-darwin.so",
+      "name": "_test_ccallback.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "d459b377de85187cb09df2b02af86e896f186628ba946a864895d3a5468215ad",
+      "bytes": 53080
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_test_deprecation_call.cpython-312-darwin.so",
+      "name": "_test_deprecation_call.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "167fd48a00d90af0f579a2c5b36f2b9124bdf312e3968eeb3a3132d51200932f",
+      "bytes": 75888
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_test_deprecation_def.cpython-312-darwin.so",
+      "name": "_test_deprecation_def.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "90aef02368898a3e4f1d7b61fecd3a6c2d8125886e2bcef924a5064d68fe2436",
+      "bytes": 55096
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/_uarray/_uarray.cpython-312-darwin.so",
+      "name": "_uarray.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9047dbd782d4d3a95c337a45951ebfa14dfc115ae14b366b028fe067b8549961",
+      "bytes": 120656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/_lib/messagestream.cpython-312-darwin.so",
+      "name": "messagestream.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "51c9ff6f33fa4671f8094247ce16d1a961fdf37bab28642dd3e0535110813400",
+      "bytes": 97376
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/cluster/hierarchy/_hierarchy.cpython-312-darwin.so",
+      "name": "_hierarchy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "4a57fe6ef2f4e16b8dbd5f55eb3e7f0ab6df093a6603f2ae329dabb646f6c7d8",
+      "bytes": 238752
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-darwin.so",
+      "name": "_optimal_leaf_ordering.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "b04c19bd6d5ca1a614239c33f1f727dd9c1b7f0506460ecd486b03b7e30b79c9",
+      "bytes": 152784
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/cluster/vq/_vq.cpython-312-darwin.so",
+      "name": "_vq.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7ebfbd7a6ab8fa0dea9a2d7bf309cfbcfccb9e876227f70166407abb01ab4724",
+      "bytes": 128936
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/fft/_duccfft/pyduccfft.cpython-312-darwin.so",
+      "name": "pyduccfft.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "1d38cbdec88af07005a72f70b295ef85e9bdacc0f035f3e44cd8ce4b67263cdb",
+      "bytes": 1374688
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/fftpack/convolve.cpython-312-darwin.so",
+      "name": "convolve.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "da0844f732ff40768fc36d9f9d0db5c023d7ca092d1a6706123490ca4b198bb4",
+      "bytes": 114960
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/integrate/_dop.cpython-312-darwin.so",
+      "name": "_dop.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "72c4e031e1c563439c57afd57393b3a07a2e623255a2e224019b58ea44d784a6",
+      "bytes": 85368
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/integrate/_odepack.cpython-312-darwin.so",
+      "name": "_odepack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c449592a4819ec6e38077cd0317eb4ef895384c34970af3c2dd5e9afc872defa",
+      "bytes": 86512
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/integrate/_quadpack.cpython-312-darwin.so",
+      "name": "_quadpack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7858f1e79afc97eb2004eae6bffc73c7a3c11671216d22d5037123f5ffe2b414",
+      "bytes": 104240
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/integrate/_test_multivariate.cpython-312-darwin.so",
+      "name": "_test_multivariate.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "8afd6032c31c8f54b566f80888e22a1a75921f919878cb46e6bcdeefddf7b7d9",
+      "bytes": 50744
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/integrate/_vode.cpython-312-darwin.so",
+      "name": "_vode.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "731f47738d8da5d86181d4a1f8389bda96be23c789cc9fb753b27dc797d62c87",
+      "bytes": 120536
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_dierckx.cpython-312-darwin.so",
+      "name": "_dierckx.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "094e7392d78cea32d8fb6ba94e26a45f8c3f788af3c5c31bdf629be6cec5fbe6",
+      "bytes": 109392
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_fitpack.cpython-312-darwin.so",
+      "name": "_fitpack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "da383717421eea2dd08541449e651ad667f660ac75e68fb3320dd4436f477434",
+      "bytes": 236080
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_interpnd.cpython-312-darwin.so",
+      "name": "_interpnd.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "3a3867ba342d277ddf8da8430295d9821787bdd5792a3e221c612548fb18f968",
+      "bytes": 221920
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_ppoly.cpython-312-darwin.so",
+      "name": "_ppoly.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c8139dcb012c867067a514fa2ca0f264459aad6f43e0a5e77f72201bf483b50d",
+      "bytes": 200944
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_rbfinterp_pythran.cpython-312-darwin.so",
+      "name": "_rbfinterp_pythran.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "a95e09931139a11c910f8844f81cfdf971df0d57c53cc18fbcdd15dd755a431e",
+      "bytes": 304120
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/interpolate/_rgi_cython.cpython-312-darwin.so",
+      "name": "_rgi_cython.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "713f34d6a7984ab50e1c4c608c0ec804889e03b144740d7133ce114d5997405b",
+      "bytes": 116912
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/io/_fast_matrix_market/_fmm_core.cpython-312-darwin.so",
+      "name": "_fmm_core.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "6cf17722e80f93a95b1ef571d04a82a440187b11f188fb33a40676d1474de9b4",
+      "bytes": 2178496
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/io/matlab/_mio5_utils.cpython-312-darwin.so",
+      "name": "_mio5_utils.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "a4f4fadb35a77aa6ff3d0848933c9063f5070d2b6e11c6829bc8685778c87b14",
+      "bytes": 206656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/io/matlab/_mio_utils.cpython-312-darwin.so",
+      "name": "_mio_utils.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "ebc11d51d7d5c99e45b1f0cf8fd1155c12108e326fb33d3bb7b769b093d50275",
+      "bytes": 94992
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/io/matlab/_streams.cpython-312-darwin.so",
+      "name": "_streams.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "ab594111cf87c55ff4dcc9c8a48a1fc0d1d5501165999d9781528813b1b3fc68",
+      "bytes": 133408
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_batched_linalg.cpython-312-darwin.so",
+      "name": "_batched_linalg.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "f343ce939a78ac27ed272569e3a52756e01ccdbaaf7b118c1fd37c0850b2e0d0",
+      "bytes": 263112
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_cythonized_array_utils.cpython-312-darwin.so",
+      "name": "_cythonized_array_utils.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c506ebb3d3353437e81a7ea769ef387faaddda6d2fef6560d25952b9176e58ac",
+      "bytes": 206192
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_decomp_interpolative.cpython-312-darwin.so",
+      "name": "_decomp_interpolative.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "3f87c958e79023b933a42f33110aa1408b8a8e75dd76d578f4898fb2340defdc",
+      "bytes": 551608
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_decomp_update.cpython-312-darwin.so",
+      "name": "_decomp_update.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "d1ea68338dc2dff4056f9c661f7ee2fb913a6479173639f177d7ffeb975806ea",
+      "bytes": 250232
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_fblas.cpython-312-darwin.so",
+      "name": "_fblas.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "6502e4e093d03932479317d45bfea018ef0999bc5c4bd46687253322c13e9448",
+      "bytes": 553920
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_flapack.cpython-312-darwin.so",
+      "name": "_flapack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "430d25bffa6a2d20794bd36289064101af7d58b77a5a9d3ce561df60329eff7b",
+      "bytes": 1887888
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_internal_matfuncs.cpython-312-darwin.so",
+      "name": "_internal_matfuncs.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "3fb1cf17a2ade6a5f2964ed94f74dab63afe0b69c38ec7b9221118cb05790ddc",
+      "bytes": 122616
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_linalg_pythran.cpython-312-darwin.so",
+      "name": "_linalg_pythran.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "6a70990106c015360f7eb78309e9b5a135c9ae301fc7fa04828b19948abb6bc5",
+      "bytes": 145992
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-darwin.so",
+      "name": "_matfuncs_sqrtm_triu.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "bab23faa3dadfbf9c824ef4c881970b7a2763518441444f277238f71bd30a002",
+      "bytes": 115816
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/_solve_toeplitz.cpython-312-darwin.so",
+      "name": "_solve_toeplitz.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "a886584cdde82f9c9b8b65506f05428880b6324a68457d564e76e02dad203fe8",
+      "bytes": 132552
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/cython_blas.cpython-312-darwin.so",
+      "name": "cython_blas.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "6656ce3f6cd5ab1244b41b680854a18670a7e45828560cb715024f64eb915bb8",
+      "bytes": 149040
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/linalg/cython_lapack.cpython-312-darwin.so",
+      "name": "cython_lapack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "66c2350107d731ce312499b03e065d5b4d8fa7005f792866770fc66a392c313f",
+      "bytes": 373888
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/ndimage/_ctest.cpython-312-darwin.so",
+      "name": "_ctest.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "fd7ba01631b021fe76c3a0566f3de4a5f0d265571bb3515c25a2e2e57d224a32",
+      "bytes": 51200
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/ndimage/_cytest.cpython-312-darwin.so",
+      "name": "_cytest.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "35e1dcc2fc3a3f8575f271e6b2dd53a0b4fa5802b61d0e882a564d41c956d9a2",
+      "bytes": 96816
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/ndimage/_nd_image.cpython-312-darwin.so",
+      "name": "_nd_image.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "e6b5ecf24ffe8b3bcac97c6c12eab10cf8e94019c2e92a2a0093d57489e44f65",
+      "bytes": 156128
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/ndimage/_ni_label.cpython-312-darwin.so",
+      "name": "_ni_label.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "1441ae26438bc3ee2bed0c61a8fc91e42a7b790afb2a218782886010d9cd80e8",
+      "bytes": 189136
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/ndimage/_rank_filter_1d.cpython-312-darwin.so",
+      "name": "_rank_filter_1d.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "5dea8cfe0d83943cdd25362a8ca5c144a46d3160bd2d18a7f2ff280739875ae0",
+      "bytes": 52536
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/odr/__odrpack.cpython-312-darwin.so",
+      "name": "__odrpack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "eea05ea0bf1c74a3ab859a6ed582baafaa91727e88844432f7c57ca8d352d330",
+      "bytes": 240656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_bglu_dense.cpython-312-darwin.so",
+      "name": "_bglu_dense.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7d14b39b46639462bd7137c4e942e215a3dc0368a14085a686ac93eb4b5b7092",
+      "bytes": 172624
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_direct.cpython-312-darwin.so",
+      "name": "_direct.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "74d47eaafd6e4c2341674f88214e6943f4a8a21772f1d8cf244956a77058c419",
+      "bytes": 69456
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_group_columns.cpython-312-darwin.so",
+      "name": "_group_columns.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "362f28ad7e39f3c7207221cd1fcc9ba5f342f7e4993ccaee7781018924c38b8c",
+      "bytes": 95656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-darwin.so",
+      "name": "_core.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "83964acedc1180ffb9cdab9b45bf5c2dba9dcf388cfbaf83bb325b0a9dc82fb0",
+      "bytes": 5312552
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-darwin.so",
+      "name": "_highs_options.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "d804f80e2780cb1f52f568e63a05a57a6beba48c791667b1526d2b23111fedaa",
+      "bytes": 406024
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_lbfgsb.cpython-312-darwin.so",
+      "name": "_lbfgsb.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "24a8a24d2fa62c723161f800a86662f15300acbf35b16b3d3749047896b552f9",
+      "bytes": 68288
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_lsap.cpython-312-darwin.so",
+      "name": "_lsap.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7733b54e306c7f5512b81c6a52519dfdf3469e6eda6a55affe7bb11430085f74",
+      "bytes": 54232
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_lsq/givens_elimination.cpython-312-darwin.so",
+      "name": "givens_elimination.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "8f1240a454a49bd7a99976b76d617db1d6a97d87a4f295c648a93140422585f7",
+      "bytes": 78824
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_minpack.cpython-312-darwin.so",
+      "name": "_minpack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "80425cb08edfeb4851e905eaa12eea6b2daa739b306ae4a3ac1711c95318067a",
+      "bytes": 103392
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_moduleTNC.cpython-312-darwin.so",
+      "name": "_moduleTNC.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "a2774cfe0545caac44389e8619e11b11bdb9d916e0929169b5795f17b8f249c1",
+      "bytes": 146432
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_pava_pybind.cpython-312-darwin.so",
+      "name": "_pava_pybind.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "f42f7b1fcad7a7b0a5f8927e0af3ec065229b79ad0603266c677e772f0288969",
+      "bytes": 226304
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_slsqplib.cpython-312-darwin.so",
+      "name": "_slsqplib.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "89a69a2839997f291abbd03bae7dfbdf71ba11995d4675cc501ddfb3c648a771",
+      "bytes": 70112
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_trlib/_trlib.cpython-312-darwin.so",
+      "name": "_trlib.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "d0dd10d19d1a36f3feebf0a2d8ca8dd2262f44d74fd5db5692a18219b6859c0c",
+      "bytes": 183552
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/_zeros.cpython-312-darwin.so",
+      "name": "_zeros.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9e293a938b43eb7b4ad4a194c1d8df3fc491df464397df93d5e852ea5961cb32",
+      "bytes": 51488
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/optimize/cython_optimize/_zeros.cpython-312-darwin.so",
+      "name": "_zeros.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "0f289317770fb71afc34a5a5a9ef78e78115b32d46ef3b1655a3275e76b9a385",
+      "bytes": 115184
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_max_len_seq_inner.cpython-312-darwin.so",
+      "name": "_max_len_seq_inner.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "58d6a07d534999bff2ab6fb79a8e59a7818a730a5008169a25d2ef5c2be959a3",
+      "bytes": 76104
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_peak_finding_utils.cpython-312-darwin.so",
+      "name": "_peak_finding_utils.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "f1c879f266f7893034f022124f69ae41e5397abf6151bb3cf69f243b54fc777c",
+      "bytes": 131944
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_sigtools.cpython-312-darwin.so",
+      "name": "_sigtools.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "ef178698287fc0ff2cd4ded9308aba9b34cd50abc426efc18eee9bae4d693099",
+      "bytes": 123248
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_sosfilt.cpython-312-darwin.so",
+      "name": "_sosfilt.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "24b924b997b2cdf58ab67a508795aac22e8f6439a313e36f780a3ac2624509c1",
+      "bytes": 115216
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_spline.cpython-312-darwin.so",
+      "name": "_spline.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "53635f1ff5cc1c191898681d92a03c4e7a48f3dfe98aad771782d25fd75c7147",
+      "bytes": 69696
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/signal/_upfirdn_apply.cpython-312-darwin.so",
+      "name": "_upfirdn_apply.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "7473575ea92fecd7a2e3bb92155bbdb78ad92ceb79de45c04279a2c6f9d8fbc6",
+      "bytes": 185640
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/_csparsetools.cpython-312-darwin.so",
+      "name": "_csparsetools.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "0e944ca7fc2141e371baac9775845fa7a0ea473cdd7acf8aac635b03a8bf6746",
+      "bytes": 388400
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/_sparsetools.cpython-312-darwin.so",
+      "name": "_sparsetools.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "077b33d61dc1a677cb56bb4835572623986f7f0a1c0d35d6eaf85fc0df5dade2",
+      "bytes": 3662624
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_flow.cpython-312-darwin.so",
+      "name": "_flow.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "08661ba1bfeb7c5b71ee189617152f3cd9724c20a4868cfa546ed922af8d62ee",
+      "bytes": 166696
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_matching.cpython-312-darwin.so",
+      "name": "_matching.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "15f78e1f7a9387816e24353fa6af16858f20e4340d9d920b7600901459e0712c",
+      "bytes": 165696
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_min_spanning_tree.cpython-312-darwin.so",
+      "name": "_min_spanning_tree.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "875042dfb3e93a84f3bde8bfd65fbfbd917191691971206067598bc1a8fa0c11",
+      "bytes": 114952
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_reordering.cpython-312-darwin.so",
+      "name": "_reordering.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "2b517693aaaebf37965a57cecac87e0db783ee52c5507e3e1e5b4508affe7a51",
+      "bytes": 150656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-darwin.so",
+      "name": "_shortest_path.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "8f4085fd2186bc33b6be281733e8fb5245459a3972359b9892aafceea3b72078",
+      "bytes": 347208
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_tools.cpython-312-darwin.so",
+      "name": "_tools.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "02005754ec402765999ae4466a7b8cd80f0faccabb4d389d65941b81f33f7d7c",
+      "bytes": 165392
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/csgraph/_traversal.cpython-312-darwin.so",
+      "name": "_traversal.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "b4e7126a2c3ba555a5a50ebf86c436d5c0544c19d657f2ba3dc2c10cf73375c4",
+      "bytes": 293376
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/linalg/_dsolve/_superlu.cpython-312-darwin.so",
+      "name": "_superlu.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "dc5797bee155da521013ae2621cfc6537886a8be3243dd788d31dbfe271e30c6",
+      "bytes": 279072
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-darwin.so",
+      "name": "_arpacklib.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "f8981e4e514d32d62dd635d980d6f84661254ec720ed670fbda83239a17512b3",
+      "bytes": 176800
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/sparse/linalg/_propack.cpython-312-darwin.so",
+      "name": "_propack.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "4da33c45714432e639cfaf725e9a0e463f8a756bc87b94846d5b1f3d671d094b",
+      "bytes": 139200
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_ckdtree.cpython-312-darwin.so",
+      "name": "_ckdtree.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9302bfa863405a8dc0a817d576bb4a0ed6d0c460c4c1ce903463dd343af56563",
+      "bytes": 533632
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_distance_pybind.cpython-312-darwin.so",
+      "name": "_distance_pybind.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "53e72cb821c61d61edc3624ee701423b1a115fe5b2ae6d761e732078c2cefba8",
+      "bytes": 562632
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_distance_wrap.cpython-312-darwin.so",
+      "name": "_distance_wrap.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9d0f38bd8075a6782c62ec2301c0ab850fff412892d3fcfc5b7cf8a14a824410",
+      "bytes": 104376
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_hausdorff.cpython-312-darwin.so",
+      "name": "_hausdorff.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9882f3084c0c8752cc596bd5882398bd31f0d53d0c9a9710e922e1897bc96313",
+      "bytes": 97648
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_qhull.cpython-312-darwin.so",
+      "name": "_qhull.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "da32b9a670f98b404049e28015c7dff4ce748ef0ee25ad789342906d5d3b1600",
+      "bytes": 721680
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/_voronoi.cpython-312-darwin.so",
+      "name": "_voronoi.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "870c16b551c8a066c634c99ff2042afd4301fe151cf78346976c9e006ca49905",
+      "bytes": 97328
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/transform/_rigid_transform_cy.cpython-312-darwin.so",
+      "name": "_rigid_transform_cy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "eb062daa4abf7e4dad280781785e5eb943f059753fd55979fd1654b12d88e63a",
+      "bytes": 218616
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/spatial/transform/_rotation_cy.cpython-312-darwin.so",
+      "name": "_rotation_cy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "5a5913d8c8700fc7b96951b14f1c65a9d946a9c368589bf47052839873f04bba",
+      "bytes": 409184
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_comb.cpython-312-darwin.so",
+      "name": "_comb.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "5d99a20baf57660f7c3ac5c57db51bc8ed139cff380b578bb8f6ae73f58cf8ab",
+      "bytes": 78120
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_ellip_harm_2.cpython-312-darwin.so",
+      "name": "_ellip_harm_2.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "6998b9aa6b5133b08c53d5595b706d7e809c1c6c1b92626f604c0ecddc2216da",
+      "bytes": 113472
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_gufuncs.cpython-312-darwin.so",
+      "name": "_gufuncs.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c6656783e3049fe4abfcd81c13a903517e4be0e43f14fdaaa99d43d232ea3b2d",
+      "bytes": 632896
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_specfun.cpython-312-darwin.so",
+      "name": "_specfun.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "500d21e44a4c226258bd898ad1dbdfca3174ae2c35383a22a976094a0c4561ec",
+      "bytes": 184656
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_special_ufuncs.cpython-312-darwin.so",
+      "name": "_special_ufuncs.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "651f24f15864d5a3e14ac9c8eafb697154fcd46aa3ef539da3746a67bcc3bbc3",
+      "bytes": 1131816
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_test_internal.cpython-312-darwin.so",
+      "name": "_test_internal.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9219e7c9e669e5607abce8d001aad06f540ab714a7a8c2e0c2025f8c6c99c041",
+      "bytes": 97416
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_ufuncs.cpython-312-darwin.so",
+      "name": "_ufuncs.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "a0889d5c82454d79d4cd4cc8a589a62a382d667da8e2b030e637f58708bd340c",
+      "bytes": 686048
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/_ufuncs_cxx.cpython-312-darwin.so",
+      "name": "_ufuncs_cxx.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "eb2112f8a8dd431d07e44b3e7bd5e8d9652278271d17d5fb7841cdd68dcdd27f",
+      "bytes": 1504352
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/special/cython_special.cpython-312-darwin.so",
+      "name": "cython_special.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "0c0d6e920fee7bb8968442b50a27f546e3e087c7e4122b6cfe86d7fe5fc733f8",
+      "bytes": 1696856
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_ansari_swilk_statistics.cpython-312-darwin.so",
+      "name": "_ansari_swilk_statistics.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "adec9f596fc5ab40cd18c805dd30721ceae4feeae3440b08e38bf835480763f6",
+      "bytes": 114272
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_biasedurn.cpython-312-darwin.so",
+      "name": "_biasedurn.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "e62705b640b283bc74b0cc78a8d19132e712cdc245ecee795a42d53cf56ddf4a",
+      "bytes": 157712
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_levy_stable/levyst.cpython-312-darwin.so",
+      "name": "levyst.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "707a83df6dd93d96ebba2e3c1274cedf8da78628078b9fabd70751ab39d91fea",
+      "bytes": 78992
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_qmc_cy.cpython-312-darwin.so",
+      "name": "_qmc_cy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "382403aa52b3cd69415e68cdf364a211d6071527856ceee198fb4e15b5387beb",
+      "bytes": 123264
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_qmvnt_cy.cpython-312-darwin.so",
+      "name": "_qmvnt_cy.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "79e9a893f928c1fb9305841680aaf1f673deaa0f0f3b5484277b453e5828db9a",
+      "bytes": 132384
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_rcont/rcont.cpython-312-darwin.so",
+      "name": "rcont.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "c340036ec9b76d64143e563b5aa071637221bab0416b1df9bcc48aadb2642049",
+      "bytes": 113736
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_sobol.cpython-312-darwin.so",
+      "name": "_sobol.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "426dbc8990840ad5bf1cc0658c67fc0167518e924ccb78db00d550860ef017f7",
+      "bytes": 168320
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_stats.cpython-312-darwin.so",
+      "name": "_stats.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "9f058c77fda23a33d9df51b42c805526f49d6248667725c804e786b60497ffeb",
+      "bytes": 391248
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_stats_pythran.cpython-312-darwin.so",
+      "name": "_stats_pythran.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "3445197046b1f7870012c6cc38188fb8d085d76024a2aafe4d97e4c67c89fa42",
+      "bytes": 149640
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy/stats/_unuran/unuran_wrapper.cpython-312-darwin.so",
+      "name": "unuran_wrapper.cpython-312-darwin.so",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy",
+      "sdk": null,
+      "sha256": "b6603dae7e3c12168c120fe78bfc9f04fbc2647bcb77ac3ccb729e1c244b084a",
+      "bytes": 539128
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/scipy_openblas32/lib/libscipy_openblas.dylib",
+      "name": "libscipy_openblas.dylib",
+      "format": "Mach-O 64-bit",
+      "distribution": "scipy-openblas32",
+      "sdk": null,
+      "sha256": "5c9248363aaec97a4f392af3361910d3570ba59b30b13319df76f0f4e0212777",
+      "bytes": 15837784
+    }
+  ],
+  "embedded_components": [
+    {
+      "name": "LLVM",
+      "version": "20.1.0",
+      "inside": ".venv/lib/python3.12/site-packages/pyqir/_native.abi3.so",
+      "distribution": "pyqir",
+      "evidence": "the string '20.1.0 24a30daaa559829ad079f2ff7f73eb4e18095f88' (release and LLVM commit) in the library"
+    }
+  ],
+  "wheel_sboms": [
+    {
+      "distribution": "pillow",
+      "version": "13.0.0",
+      "file": ".venv/lib/python3.12/site-packages/pillow-13.0.0.dist-info/sboms/pillow-13.0.0.cdx.json",
+      "components": [
+        {
+          "name": "PIL._avif",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imaging",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imagingcms",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imagingft",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imagingmath",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imagingmorph",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._imagingtk",
+          "version": "13.0.0"
+        },
+        {
+          "name": "PIL._webp",
+          "version": "13.0.0"
+        },
+        {
+          "name": "fribidi-shim",
+          "version": "1.x"
+        },
+        {
+          "name": "pythoncapi_compat",
+          "version": null
+        },
+        {
+          "name": "raqm",
+          "version": "0.11.0"
+        },
+        {
+          "name": "FreeType",
+          "version": "2.14.3"
+        },
+        {
+          "name": "FriBiDi",
+          "version": "1.0.17"
+        },
+        {
+          "name": "HarfBuzz",
+          "version": "14.5.0"
+        },
+        {
+          "name": "libavif",
+          "version": "1.4.2"
+        },
+        {
+          "name": "libimagequant",
+          "version": "4.4.1"
+        },
+        {
+          "name": "libjpeg / libjpeg-turbo",
+          "version": "3.2.0"
+        },
+        {
+          "name": "libtiff",
+          "version": "4.7.2"
+        },
+        {
+          "name": "libwebp",
+          "version": "1.6.0"
+        },
+        {
+          "name": "libxcb",
+          "version": "1.17.0"
+        },
+        {
+          "name": "Little CMS 2",
+          "version": "2.19.1"
+        },
+        {
+          "name": "OpenJPEG",
+          "version": "2.5.4"
+        },
+        {
+          "name": "pybind11",
+          "version": null
+        },
+        {
+          "name": "zlib",
+          "version": "2.3.3"
+        }
+      ]
+    },
+    {
+      "distribution": "pyqir",
+      "version": "0.12.9",
+      "file": ".venv/lib/python3.12/site-packages/pyqir-0.12.9.dist-info/sboms/pyqir.cyclonedx.json",
+      "components": [
+        {
+          "name": "qirlib",
+          "version": "0.12.9"
+        },
+        {
+          "name": "anyhow",
+          "version": "1.0.98"
+        },
+        {
+          "name": "cc",
+          "version": "1.2.48"
+        },
+        {
+          "name": "cmake",
+          "version": "0.1.54"
+        },
+        {
+          "name": "const-str",
+          "version": "0.6.2"
+        },
+        {
+          "name": "find-msvc-tools",
+          "version": "0.1.5"
+        },
+        {
+          "name": "heck",
+          "version": "0.5.0"
+        },
+        {
+          "name": "lazy_static",
+          "version": "1.5.0"
+        },
+        {
+          "name": "libc",
+          "version": "0.2.171"
+        },
+        {
+          "name": "llvm-sys",
+          "version": "201.0.1"
+        },
+        {
+          "name": "once_cell",
+          "version": "1.21.3"
+        },
+        {
+          "name": "portable-atomic",
+          "version": "1.11.0"
+        },
+        {
+          "name": "proc-macro2",
+          "version": "1.0.94"
+        },
+        {
+          "name": "pyo3-build-config",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-ffi",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-macros-backend",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-macros",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3",
+          "version": "0.29.0"
+        },
+        {
+          "name": "quote",
+          "version": "1.0.40"
+        },
+        {
+          "name": "regex-lite",
+          "version": "0.1.7"
+        },
+        {
+          "name": "semver",
+          "version": "1.0.26"
+        },
+        {
+          "name": "shlex",
+          "version": "1.3.0"
+        },
+        {
+          "name": "syn",
+          "version": "2.0.100"
+        },
+        {
+          "name": "target-lexicon",
+          "version": "0.13.5"
+        },
+        {
+          "name": "unicode-ident",
+          "version": "1.0.18"
+        }
+      ]
+    },
+    {
+      "distribution": "rustworkx",
+      "version": "0.18.1",
+      "file": ".venv/lib/python3.12/site-packages/rustworkx-0.18.1.dist-info/sboms/rustworkx.cyclonedx.json",
+      "components": [
+        {
+          "name": "rustworkx-core",
+          "version": "0.18.1"
+        },
+        {
+          "name": "adler2",
+          "version": "2.0.1"
+        },
+        {
+          "name": "allocator-api2",
+          "version": "0.2.21"
+        },
+        {
+          "name": "anyhow",
+          "version": "1.0.102"
+        },
+        {
+          "name": "approx",
+          "version": "0.5.1"
+        },
+        {
+          "name": "autocfg",
+          "version": "1.5.0"
+        },
+        {
+          "name": "bitflags",
+          "version": "2.11.1"
+        },
+        {
+          "name": "block-buffer",
+          "version": "0.10.4"
+        },
+        {
+          "name": "bytemuck",
+          "version": "1.25.0"
+        },
+        {
+          "name": "cfg-if",
+          "version": "1.0.4"
+        },
+        {
+          "name": "chacha20",
+          "version": "0.10.0"
+        },
+        {
+          "name": "cpufeatures",
+          "version": "0.2.17"
+        },
+        {
+          "name": "cpufeatures",
+          "version": "0.3.0"
+        },
+        {
+          "name": "crc32fast",
+          "version": "1.5.0"
+        },
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.6"
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.18"
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.21"
+        },
+        {
+          "name": "crypto-common",
+          "version": "0.1.7"
+        },
+        {
+          "name": "digest",
+          "version": "0.10.7"
+        },
+        {
+          "name": "either",
+          "version": "1.15.0"
+        },
+        {
+          "name": "equivalent",
+          "version": "1.0.2"
+        },
+        {
+          "name": "fixedbitset",
+          "version": "0.5.7"
+        },
+        {
+          "name": "flate2",
+          "version": "1.1.9"
+        },
+        {
+          "name": "foldhash",
+          "version": "0.1.5"
+        },
+        {
+          "name": "generic-array",
+          "version": "0.14.7"
+        },
+        {
+          "name": "getrandom",
+          "version": "0.2.17"
+        },
+        {
+          "name": "getrandom",
+          "version": "0.4.2"
+        },
+        {
+          "name": "hashbrown",
+          "version": "0.15.5"
+        },
+        {
+          "name": "hashbrown",
+          "version": "0.17.1"
+        },
+        {
+          "name": "heck",
+          "version": "0.5.0"
+        },
+        {
+          "name": "hermit-abi",
+          "version": "0.5.2"
+        },
+        {
+          "name": "id-arena",
+          "version": "2.3.0"
+        },
+        {
+          "name": "indexmap",
+          "version": "2.14.0"
+        },
+        {
+          "name": "itertools",
+          "version": "0.13.0"
+        },
+        {
+          "name": "itertools",
+          "version": "0.14.0"
+        },
+        {
+          "name": "itoa",
+          "version": "1.0.18"
+        },
+        {
+          "name": "leb128fmt",
+          "version": "0.1.0"
+        },
+        {
+          "name": "libc",
+          "version": "0.2.186"
+        },
+        {
+          "name": "libm",
+          "version": "0.2.16"
+        },
+        {
+          "name": "log",
+          "version": "0.4.29"
+        },
+        {
+          "name": "matrixmultiply",
+          "version": "0.3.10"
+        },
+        {
+          "name": "memchr",
+          "version": "2.8.0"
+        },
+        {
+          "name": "miniz_oxide",
+          "version": "0.8.9"
+        },
+        {
+          "name": "nalgebra-macros",
+          "version": "0.2.2"
+        },
+        {
+          "name": "nalgebra-sparse",
+          "version": "0.10.0"
+        },
+        {
+          "name": "nalgebra",
+          "version": "0.33.3"
+        },
+        {
+          "name": "ndarray-stats",
+          "version": "0.7.0"
+        },
+        {
+          "name": "ndarray",
+          "version": "0.17.2"
+        },
+        {
+          "name": "noisy_float",
+          "version": "0.2.1"
+        },
+        {
+          "name": "num-bigint",
+          "version": "0.4.6"
+        },
+        {
+          "name": "num-complex",
+          "version": "0.4.6"
+        },
+        {
+          "name": "num-integer",
+          "version": "0.1.46"
+        },
+        {
+          "name": "num-rational",
+          "version": "0.4.2"
+        },
+        {
+          "name": "num-traits",
+          "version": "0.2.19"
+        },
+        {
+          "name": "num_cpus",
+          "version": "1.17.0"
+        },
+        {
+          "name": "numpy",
+          "version": "0.29.0"
+        },
+        {
+          "name": "once_cell",
+          "version": "1.21.4"
+        },
+        {
+          "name": "paste",
+          "version": "1.0.15"
+        },
+        {
+          "name": "pest",
+          "version": "2.8.6"
+        },
+        {
+          "name": "pest_derive",
+          "version": "2.8.6"
+        },
+        {
+          "name": "pest_generator",
+          "version": "2.8.6"
+        },
+        {
+          "name": "pest_meta",
+          "version": "2.8.6"
+        },
+        {
+          "name": "petgraph",
+          "version": "0.8.3"
+        },
+        {
+          "name": "portable-atomic-util",
+          "version": "0.2.7"
+        },
+        {
+          "name": "portable-atomic",
+          "version": "1.13.1"
+        },
+        {
+          "name": "ppv-lite86",
+          "version": "0.2.21"
+        },
+        {
+          "name": "prettyplease",
+          "version": "0.2.37"
+        },
+        {
+          "name": "priority-queue",
+          "version": "2.7.0"
+        },
+        {
+          "name": "proc-macro2",
+          "version": "1.0.106"
+        },
+        {
+          "name": "pyo3-build-config",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-ffi",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-macros-backend",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3-macros",
+          "version": "0.29.0"
+        },
+        {
+          "name": "pyo3",
+          "version": "0.29.0"
+        },
+        {
+          "name": "quick-xml",
+          "version": "0.37.5"
+        },
+        {
+          "name": "quote",
+          "version": "1.0.45"
+        },
+        {
+          "name": "r-efi",
+          "version": "6.0.0"
+        },
+        {
+          "name": "rand",
+          "version": "0.10.1"
+        },
+        {
+          "name": "rand",
+          "version": "0.8.6"
+        },
+        {
+          "name": "rand_chacha",
+          "version": "0.3.1"
+        },
+        {
+          "name": "rand_core",
+          "version": "0.10.1"
+        },
+        {
+          "name": "rand_core",
+          "version": "0.6.4"
+        },
+        {
+          "name": "rand_distr",
+          "version": "0.6.0"
+        },
+        {
+          "name": "rand_pcg",
+          "version": "0.10.2"
+        },
+        {
+          "name": "rawpointer",
+          "version": "0.2.1"
+        },
+        {
+          "name": "rayon-cond",
+          "version": "0.4.0"
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0"
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0"
+        },
+        {
+          "name": "rustc-hash",
+          "version": "2.1.2"
+        },
+        {
+          "name": "safe_arch",
+          "version": "0.7.4"
+        },
+        {
+          "name": "semver",
+          "version": "1.0.28"
+        },
+        {
+          "name": "serde",
+          "version": "1.0.228"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.228"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.228"
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.149"
+        },
+        {
+          "name": "sha2",
+          "version": "0.10.9"
+        },
+        {
+          "name": "simba",
+          "version": "0.9.1"
+        },
+        {
+          "name": "simd-adler32",
+          "version": "0.3.9"
+        },
+        {
+          "name": "smallvec",
+          "version": "1.15.2"
+        },
+        {
+          "name": "sprs",
+          "version": "0.11.4"
+        },
+        {
+          "name": "syn",
+          "version": "2.0.117"
+        },
+        {
+          "name": "target-lexicon",
+          "version": "0.13.5"
+        },
+        {
+          "name": "typenum",
+          "version": "1.20.0"
+        },
+        {
+          "name": "ucd-trie",
+          "version": "0.1.7"
+        },
+        {
+          "name": "unicode-ident",
+          "version": "1.0.24"
+        },
+        {
+          "name": "unicode-xid",
+          "version": "0.2.6"
+        },
+        {
+          "name": "version_check",
+          "version": "0.9.5"
+        },
+        {
+          "name": "wasi",
+          "version": "0.11.1+wasi-snapshot-preview1"
+        },
+        {
+          "name": "wasip2",
+          "version": "1.0.1+wasi-0.2.4"
+        },
+        {
+          "name": "wasip3",
+          "version": "0.4.0+wasi-0.3.0-rc-2026-01-06"
+        },
+        {
+          "name": "wasm-encoder",
+          "version": "0.244.0"
+        },
+        {
+          "name": "wasm-metadata",
+          "version": "0.244.0"
+        },
+        {
+          "name": "wasmparser",
+          "version": "0.244.0"
+        },
+        {
+          "name": "wide",
+          "version": "0.7.33"
+        },
+        {
+          "name": "wit-bindgen-core",
+          "version": "0.51.0"
+        },
+        {
+          "name": "wit-bindgen-rust-macro",
+          "version": "0.51.0"
+        },
+        {
+          "name": "wit-bindgen-rust",
+          "version": "0.51.0"
+        },
+        {
+          "name": "wit-bindgen",
+          "version": "0.46.0"
+        },
+        {
+          "name": "wit-bindgen",
+          "version": "0.51.0"
+        },
+        {
+          "name": "wit-component",
+          "version": "0.244.0"
+        },
+        {
+          "name": "wit-parser",
+          "version": "0.244.0"
+        },
+        {
+          "name": "zerocopy-derive",
+          "version": "0.8.48"
+        },
+        {
+          "name": "zerocopy",
+          "version": "0.8.48"
+        },
+        {
+          "name": "zmij",
+          "version": "1.0.21"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/compiled/bell_cirq_cz.qasm",
+      "name": "bell_cirq_cz.qasm",
+      "format": "OpenQASM 2.0",
+      "compiled": true,
+      "written_by": "cirq-core",
+      "sha256": "04786e1bb3c53c416d2659717334ffcbac7825974398f149ab4a64cf65e9d73e",
+      "bytes": 342
+    },
+    {
+      "path": "artifacts/compiled/ghz_qiskit_transpiled.qasm",
+      "name": "ghz_qiskit_transpiled.qasm",
+      "format": "OpenQASM 3.0",
+      "compiled": true,
+      "written_by": "qiskit",
+      "sha256": "d06b3d3100d9f64341dbef532f850bcf63a7c645169675df230276b1f75a1f36",
+      "bytes": 160
+    },
+    {
+      "path": "artifacts/compiled/ghz_qiskit_transpiled.qpy",
+      "name": "ghz_qiskit_transpiled.qpy",
+      "format": "QPY (Qiskit binary circuit)",
+      "compiled": true,
+      "written_by": "qiskit",
+      "sha256": "28b257eb72b0649ca0a9f6bb26a13f9cfbedc6e658d8d800fae3fb2adc88d2b9",
+      "bytes": 611
+    },
+    {
+      "path": "artifacts/openqasm2/bell_cirq.qasm",
+      "name": "bell_cirq.qasm",
+      "format": "OpenQASM 2.0",
+      "compiled": false,
+      "written_by": "cirq-core",
+      "sha256": "e2c3c11be19851c9bbb9a719c473bcdd54898a3606afc790b5c8e2ac775e0f4d",
+      "bytes": 258
+    },
+    {
+      "path": "artifacts/openqasm2/ry_cnot_pennylane.qasm",
+      "name": "ry_cnot_pennylane.qasm",
+      "format": "OpenQASM 2.0",
+      "compiled": false,
+      "written_by": "pennylane",
+      "sha256": "c0dfc8d36b98f97d59bbdd810ab78a30b474201c013f56dcc1a954c76b577e30",
+      "bytes": 130
+    },
+    {
+      "path": "artifacts/openqasm3/bell_cirq.qasm",
+      "name": "bell_cirq.qasm",
+      "format": "OpenQASM 3.0",
+      "compiled": false,
+      "written_by": "cirq-core",
+      "sha256": "1494f2186a264af7849553bfb6378be3aef7f8cece88b933f5846ddf7bd51e0b",
+      "bytes": 258
+    },
+    {
+      "path": "artifacts/openqasm3/ghz_qiskit.qasm",
+      "name": "ghz_qiskit.qasm",
+      "format": "OpenQASM 3.0",
+      "compiled": false,
+      "written_by": "qiskit",
+      "sha256": "5ea37c5e5f1ea1645f701166b8e84b1f88ed7251f185a9e5742e889b9867f1ee",
+      "bytes": 161
+    },
+    {
+      "path": "artifacts/qir/bell_pyqir.bc",
+      "name": "bell_pyqir.bc",
+      "format": "QIR (LLVM bitcode)",
+      "compiled": false,
+      "written_by": "pyqir",
+      "sha256": "cb187796c783ffd14f2d189184cceb7cc3a4b5635cd68e05c1773a05320bf0d8",
+      "bytes": 2048
+    },
+    {
+      "path": "artifacts/qir/bell_pyqir.ll",
+      "name": "bell_pyqir.ll",
+      "format": "QIR (LLVM text)",
+      "compiled": false,
+      "written_by": "pyqir",
+      "sha256": "94b6e7d017be98815bdc914b408a5b9e36cba8a41db66d997a7624cc924d07e6",
+      "bytes": 936
+    }
+  ]
+}
