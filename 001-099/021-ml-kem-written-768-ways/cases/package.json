@@ -1,0 +1,7 @@
+{
+  "name": "note-021-cases",
+  "version": "1.0.0",
+  "description": "The cases of the lab of note 021. They call nothing but Node.js.",
+  "private": true,
+  "license": "MIT"
+}

@@ -1,0 +1,7 @@
+import crypto from 'node:crypto';
+
+// Make an ML-KEM key pair. ES module, default import. The name in a template literal, with the level as a number.
+export function run() {
+  const level = 512;
+  return crypto.generateKeyPairSync(`ml-kem-${level}`);
+}

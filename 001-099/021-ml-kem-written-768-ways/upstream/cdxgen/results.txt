@@ -1,0 +1,97 @@
+
+== Versions
+Run on 01 Dec 2026, 16:07 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+OpenSSL 4.1.0 23 Oct 2026 
+master: commit 2547b2e of 01 Dec 2026, Merge pull request #4927 from cdxgen/feat/tls-pq-key-exchange
+
+== 1. The files: seven folders, each scanned alone
+a-code: dsa.js kem.js 
+b-code-and-its-certificate: dsa.js kem.js ml-dsa-65.crt 
+c-code-and-another-certificate: dsa.js kem.js ml-dsa-44.crt 
+d-certificate: ml-dsa-65.crt 
+e-kem-code-and-its-certificate: kem.js ml-kem-768.crt 
+f-tls: client.js server.js 
+g-default: default.js literal.js 
+every ML-DSA certificate, checked against itself:
+  b-code-and-its-certificate/ml-dsa-65.crt: OK, key ML-DSA-65
+  c-code-and-another-certificate/ml-dsa-44.crt: OK, key ML-DSA-44
+  d-certificate/ml-dsa-65.crt: OK, key ML-DSA-65
+  (fixtures/ml-kem-768.crt is signed by the lab's ML-DSA-65 certificate, files/ml-dsa-65.crt two folders up: OK)
+the private keys on disk: 0
+
+== 2. What each CBOM holds
+a-code
+  release (Validating BOM valid (js) 0.0s)
+    ml-dsa-65: algorithmFamily ML-DSA, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+  master (Validating BOM valid (js) 0.0s)
+    ml-dsa-65: algorithmFamily ML-DSA, primitive signature, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+    2 key entries written at a call link to crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18: in the CBOM
+    2 key entries written at a call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: in the CBOM
+b-code-and-its-certificate
+  release (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+    certificate ml-dsa-65
+  master (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+    certificate ml-dsa-65
+    2 key entries written at a call link to crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18: NOT IN THE CBOM
+    2 key entries written at a call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: in the CBOM
+c-code-and-another-certificate
+  release (Validating BOM valid (js) 0.0s)
+    ML-DSA-44: algorithmFamily -, primitive signature, parameterSetIdentifier 44, nistQuantumSecurityLevel 2; code places -
+    ml-dsa-65: algorithmFamily ML-DSA, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+    certificate ml-dsa-44
+  master (Validating BOM valid (js) 0.0s)
+    ML-DSA-44: algorithmFamily -, primitive signature, parameterSetIdentifier 44, nistQuantumSecurityLevel 2; code places -
+    ml-dsa-65: algorithmFamily ML-DSA, primitive signature, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places dsa.js:4:9
+    ml-kem-768: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places kem.js:4:9
+    certificate ml-dsa-44
+    2 key entries written at a call link to crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18: in the CBOM
+    2 key entries written at a call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: in the CBOM
+d-certificate
+  release (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places -
+    certificate ml-dsa-65
+  master (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places -
+    certificate ml-dsa-65
+e-kem-code-and-its-certificate
+  release (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places -
+    ML-KEM-768: algorithmFamily -, primitive kem, parameterSetIdentifier 768, nistQuantumSecurityLevel 3; code places kem.js:4:9
+    certificate AppSecLab lab 021 ml-kem-768
+  master (Validating BOM valid (js) 0.0s)
+    ML-DSA-65: algorithmFamily -, primitive signature, parameterSetIdentifier 65, nistQuantumSecurityLevel 3; code places -
+    ML-KEM-768: algorithmFamily -, primitive kem, parameterSetIdentifier 768, nistQuantumSecurityLevel 3; code places kem.js:4:9
+    certificate AppSecLab lab 021 ml-kem-768
+    2 key entries written at a call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: NOT IN THE CBOM
+f-tls
+  release (Validating BOM valid (js) 0.0s)
+  master (Validating BOM valid (js) 0.0s)
+g-default
+  release (Validating BOM valid (js) 0.0s)
+    ml-kem-1024: algorithmFamily ML-KEM, primitive -, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places default.js:4:9 literal.js:4:9
+  master (Validating BOM valid (js) 0.0s)
+    ml-kem-1024: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier -, nistQuantumSecurityLevel -; code places default.js:4:9 literal.js:4:9
+    4 key entries written at a call link to crypto/algorithm/ml-kem-1024@2.16.840.1.101.3.4.4.3: in the CBOM
+
+== 3. The two entries of ml-kem-1024 in g-default, places and source types aside
+release: literal.js and default.js, each scanned alone, get the same entry
+master: literal.js and default.js, each scanned alone, get the same entry
+
+== 4. The reproduction printed in the report, as printed
+{"name":"ml-dsa-65","algorithmProperties":{"algorithmFamily":"ML-DSA"}}
+{"name":"ML-DSA-65","algorithmProperties":{"primitive":"signature","parameterSetIdentifier":"65","nistQuantumSecurityLevel":3}}
+private keys written: 0
+
+== 5. The scanner's own schema check, for every CBOM above
+  valid: 18 CBOMs
+
+cboms/: 14 CBOMs, one per folder and version

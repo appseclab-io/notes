@@ -1,0 +1,12 @@
+const crypto = require('node:crypto');
+
+// Make an ML-KEM key pair. Inside a method of a class. The name in a variable set on another line.
+class KeyMaker {
+  run() {
+    let type;
+    type = 'ml-kem-512';
+    return crypto.generateKeyPairSync(type);
+  }
+}
+
+module.exports = { run: (...args) => new KeyMaker().run(...args) };

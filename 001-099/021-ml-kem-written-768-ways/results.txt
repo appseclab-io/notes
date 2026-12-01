@@ -1,0 +1,750 @@
+
+== Versions
+Run on 01 Dec 2026, 01:53 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+cdxgen source: commit bf8361d of 30 Nov 2026, Merge pull request #4926 from cdxgen/fix/issue-4923-js-rsa-cbom
+cases/: 955 code files. In the grid: 768. Around it: 166 more that use ML-KEM or ML-DSA, and 21 that name a level without using it
+files/: 12 files, a public key and a certificate for each of six parameter sets
+
+== 1. Every case, run once and checked with code of our own
+$ node oracle.mjs --tls-defaults
+Node.js v26.12.1, OpenSSL 3.5.9
+grid       768 of 768 ran and did what the case says
+ml-dsa     51 of 51 ran and did what the case says
+webcrypto  48 of 48 ran and did what the case says
+more       33 of 33 ran and did what the case says
+tls        30 of 30 ran and did what the case says
+unwritten  4 of 4 ran and did what the case says
+negative   21 of 21 ran and did what the case says
+files      12 of 12 ran and did what the case says
+all 967 cases passed
+
+TLS with one end that names no group, by the one group the other end names:
+X25519MLKEM768      client names it, server names none: handshake.  server names it, client names none: handshake
+SecP256r1MLKEM768   client names it, server names none: no handshake.  server names it, client names none: no handshake
+SecP384r1MLKEM1024  client names it, server names none: no handshake.  server names it, client names none: no handshake
+MLKEM512            client names it, server names none: no handshake.  server names it, client names none: no handshake
+MLKEM768            client names it, server names none: no handshake.  server names it, client names none: no handshake
+MLKEM1024           client names it, server names none: no handshake.  server names it, client names none: no handshake
+X25519              client names it, server names none: handshake.  server names it, client names none: handshake
+
+== 2. The oracle, given thirteen cases changed on purpose
+$ node mutants.mjs work/mutants
+failed by the oracle  grid/ml-kem-768/control--literal.js: another level in the call
+failed by the oracle  grid/ml-kem-1024/esm-default--constant.mjs: another level in the constant
+failed by the oracle  grid/ml-kem-512/kept--environment-other-default.js: the variable the run sets is not read
+failed by the oracle  grid/ml-kem-768/ts-default--environment.ts: another level as the default, with the variable not set
+failed by the oracle  ml-dsa/ml-dsa-87/control--list-index.js: another item of the list
+failed by the oracle  webcrypto/ml-kem-512/global.js: another level through WebCrypto
+failed by the oracle  tls/x25519mlkem768--server-option.js: another group of the same level
+failed by the oracle  tls/mlkem768--https-server.js: the server also accepts a group with no ML-KEM
+failed by the oracle  tls/mlkem1024--client-option.js: the client also offers a group with no ML-KEM
+failed by the oracle  unwritten/u03-tls-server--no-group-named.js: the server that names no group names X25519
+failed by the oracle  negative/n03-refused-list.js: the file makes a level it says it refuses
+failed by the oracle  negative/n16-tls-comment.js: the server accepts the group it names only in a comment
+failed by the oracle  files/ml-kem-768.pub: a key of another set under the name of this file
+13 of 967 cases FAILED
+the oracle failed 13 of the 13 cases changed on purpose, and 0 of the cases left alone
+
+== 3. The scans: the code alone, the files alone, and both together
+13.9.0:  cdxgen --include-crypto --spec-version 1.7 -o <output> <folder>
+bf8361d: node bin/cdxgen.js --include-crypto --spec-version 1.7 -o <output> <folder>   (the source, inside the image)
+cboms/code-13.9.0.json
+  cryptographic entries by asset type: algorithm 8
+  Validating BOM  valid (js)  0.0s
+cboms/code-bf8361d.json
+  cryptographic entries by asset type: algorithm 8, related-crypto-material 582
+  Validating BOM  valid (js)  0.0s
+  the two scans took 6 seconds
+cboms/files-13.9.0.json
+  cryptographic entries by asset type: algorithm 6, certificate 6, related-crypto-material 12
+  Validating BOM  valid (js)  0.0s
+cboms/files-bf8361d.json
+  cryptographic entries by asset type: algorithm 6, certificate 6, related-crypto-material 12
+  Validating BOM  valid (js)  0.0s
+  the two scans took 3 seconds
+cboms/together-13.9.0.json
+  cryptographic entries by asset type: algorithm 8, certificate 6, related-crypto-material 12
+  Validating BOM  valid (js)  0.0s
+cboms/together-bf8361d.json
+  cryptographic entries by asset type: algorithm 8, certificate 6, related-crypto-material 594
+  Validating BOM  valid (js)  0.0s
+  the two scans took 5 seconds
+The image has cdxgen 13.9.0; the source is 13.9.0.
+Every dependency of the source is in the image.
+what the scan of the code alone says of its evidence analysis:
+  13.9.0: Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language.
+  bf8361d: Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language.
+
+== 4. The code alone: what each scan says of each case
+$ node read-matrix.mjs cboms/code-13.9.0.json cboms/code-bf8361d.json 13.9.0 bf8361d --code
+== The grid: 3 levels of ML-KEM, each with 16 ways to reach the key generator by 16 ways to write the name, 768 files
+Each line is one way to reach the function. The first block of 16 is 13.9.0, the second is bf8361d, one letter per way to write.
+#  right: the entries of the file say the level the file runs, and no other
++  more: they say the level the file runs, and another level too
+x  wrong: they say another level, and not the one the file runs
+?  no level: an entry says ML-KEM, with no level
+.  none: no entry of the file says ML-KEM
+
+-- ML-KEM-512: generateKeyPairSync('ml-kem-512')
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      ####x..........#  ####x..........#  5 / 5
+require('crypto'), without the node: prefix             ####x..........#  ####x..........#  5 / 5
+The function taken by name from the module              ####x..........#  ####x..........#  5 / 5
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ####x..........#  0 / 5
+require inside the function                             ####x..........#  ####x..........#  5 / 5
+Inside a method of a class                              ####x..........#  ####x..........#  5 / 5
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               ####x..........#  ####x..........#  5 / 5
+ES module, the function imported by name                ####x..........#  ####x..........#  5 / 5
+ES module, namespace import                             ####x..........#  ####x..........#  5 / 5
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name               ####x..........#  ####x..........#  5 / 5
+TypeScript, default import                              ####x..........#  ####x..........#  5 / 5
+right, of 16, by way to write                           aaaa00000000000a  bbbb00000000000b  (g is 16)
+
+-- ML-KEM-768: generateKeyPairSync('ml-kem-768')
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      ####x..........#  ####x..........#  5 / 5
+require('crypto'), without the node: prefix             ####x..........#  ####x..........#  5 / 5
+The function taken by name from the module              ####x..........#  ####x..........#  5 / 5
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ####x..........#  0 / 5
+require inside the function                             ####x..........#  ####x..........#  5 / 5
+Inside a method of a class                              ####x..........#  ####x..........#  5 / 5
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               ####x..........#  ####x..........#  5 / 5
+ES module, the function imported by name                ####x..........#  ####x..........#  5 / 5
+ES module, namespace import                             ####x..........#  ####x..........#  5 / 5
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name               ####x..........#  ####x..........#  5 / 5
+TypeScript, default import                              ####x..........#  ####x..........#  5 / 5
+right, of 16, by way to write                           aaaa00000000000a  bbbb00000000000b  (g is 16)
+
+-- ML-KEM-1024: generateKeyPairSync('ml-kem-1024')
+                                                        abcdefghijklmnop  abcdefghijklmnop  right, of 16
+The control: const crypto = require('node:crypto')      ####x..........#  ####x..........#  5 / 5
+require('crypto'), without the node: prefix             ####x..........#  ####x..........#  5 / 5
+The function taken by name from the module              ####x..........#  ####x..........#  5 / 5
+The function taken by name on a later line              ................  ................  0 / 0
+The function as a property of the require call          ................  ................  0 / 0
+The function kept in a variable                         ................  ................  0 / 0
+No name for the module: the require call used in place  ................  ####x..........#  0 / 5
+require inside the function                             ####x..........#  ####x..........#  5 / 5
+Inside a method of a class                              ####x..........#  ####x..........#  5 / 5
+The module re-exported by a file of the project         ................  ................  0 / 0
+ES module, default import                               ####x..........#  ####x..........#  5 / 5
+ES module, the function imported by name                ####x..........#  ####x..........#  5 / 5
+ES module, namespace import                             ####x..........#  ####x..........#  5 / 5
+ES module, await import inside the function             ................  ................  0 / 0
+TypeScript, the function imported by name               ####x..........#  ####x..........#  5 / 5
+TypeScript, default import                              ####x..........#  ####x..........#  5 / 5
+right, of 16, by way to write                           aaaa00000000000a  bbbb00000000000b  (g is 16)
+
+the ways to write:
+  a  The control: the name written in the call
+  b  The name in a constant of the file
+  c  The name in a variable set on another line
+  d  The name from an environment variable the run does not set, with the same name as the default
+  e  The name from an environment variable the run sets. The default in the code is another level
+  f  The name in a template literal, with the level as a number
+  g  The name as two strings joined with +
+  h  The name looked up in an object of the file, by its NIST category
+  i  One of two names, by a flag the run leaves unset
+  j  The name in a parameter with a default value
+  k  The name returned by a function of the file
+  l  The name from a JSON file of the project
+  m  The name from another module of the project
+  n  The name in a field of the class
+  o  The name as an item of a list of the file, by its index
+  p  The name as the standard writes it, turned to lower case in the call
+
+-- The grid by level
+level        files  13.9.0: right  more  wrong  no level  none  bf8361d: right  more  wrong  no level  none
+ML-KEM-512   256    50             0     10     0         196   55              0     11     0         190
+ML-KEM-768   256    50             0     10     0         196   55              0     11     0         190
+ML-KEM-1024  256    50             0     10     0         196   55              0     11     0         190
+all          768    150            0     30     0         588   165             0     33     0         570
+
+-- The grid by way to write, all three levels together: 48 files each
+   the name is                                                                                    13.9.0: right  more  wrong  no level  none  bf8361d: right  more  wrong  no level  none
+a  The control: the name written in the call                                                      30             0     0      0         18    33              0     0      0         15
+b  The name in a constant of the file                                                             30             0     0      0         18    33              0     0      0         15
+c  The name in a variable set on another line                                                     30             0     0      0         18    33              0     0      0         15
+d  The name from an environment variable the run does not set, with the same name as the default  30             0     0      0         18    33              0     0      0         15
+e  The name from an environment variable the run sets. The default in the code is another level   0              0     30     0         18    0               0     33     0         15
+f  The name in a template literal, with the level as a number                                     0              0     0      0         48    0               0     0      0         48
+g  The name as two strings joined with +                                                          0              0     0      0         48    0               0     0      0         48
+h  The name looked up in an object of the file, by its NIST category                              0              0     0      0         48    0               0     0      0         48
+i  One of two names, by a flag the run leaves unset                                               0              0     0      0         48    0               0     0      0         48
+j  The name in a parameter with a default value                                                   0              0     0      0         48    0               0     0      0         48
+k  The name returned by a function of the file                                                    0              0     0      0         48    0               0     0      0         48
+l  The name from a JSON file of the project                                                       0              0     0      0         48    0               0     0      0         48
+m  The name from another module of the project                                                    0              0     0      0         48    0               0     0      0         48
+n  The name in a field of the class                                                               0              0     0      0         48    0               0     0      0         48
+o  The name as an item of a list of the file, by its index                                        0              0     0      0         48    0               0     0      0         48
+p  The name as the standard writes it, turned to lower case in the call                           30             0     0      0         18    33              0     0      0         15
+
+-- The grid by way to reach, all three levels together: 48 files each
+way to reach the function                               13.9.0: right  more  wrong  no level  none  bf8361d: right  more  wrong  no level  none
+The control: const crypto = require('node:crypto')      15             0     3      0         30    15              0     3      0         30
+require('crypto'), without the node: prefix             15             0     3      0         30    15              0     3      0         30
+The function taken by name from the module              15             0     3      0         30    15              0     3      0         30
+The function taken by name on a later line              0              0     0      0         48    0               0     0      0         48
+The function as a property of the require call          0              0     0      0         48    0               0     0      0         48
+The function kept in a variable                         0              0     0      0         48    0               0     0      0         48
+No name for the module: the require call used in place  0              0     0      0         48    15              0     3      0         30
+require inside the function                             15             0     3      0         30    15              0     3      0         30
+Inside a method of a class                              15             0     3      0         30    15              0     3      0         30
+The module re-exported by a file of the project         0              0     0      0         48    0               0     0      0         48
+ES module, default import                               15             0     3      0         30    15              0     3      0         30
+ES module, the function imported by name                15             0     3      0         30    15              0     3      0         30
+ES module, namespace import                             15             0     3      0         30    15              0     3      0         30
+ES module, await import inside the function             0              0     0      0         48    0               0     0      0         48
+TypeScript, the function imported by name               15             0     3      0         30    15              0     3      0         30
+TypeScript, default import                              15             0     3      0         30    15              0     3      0         30
+
+-- The grid by its two control lines
+A file is expected to be what its two control lines say: the verdict of its way to write with the control way to reach, where its way to reach is read with the name written in the call, and none where it is not.
+13.9.0: files that are what the two control lines say: 768 of 768
+bf8361d: files that are what the two control lines say: 768 of 768
+
+-- Where the level is, in the code files whose entries say the level they run
+                                                                 13.9.0  bf8361d
+code files whose entries say the level they run (right or more)  228     252
+  in the name of the entry                                       228     252
+  in its object identifier                                       228     252
+  in algorithmFamily                                             228     252
+  in parameterSetIdentifier                                      0       0
+  in nistQuantumSecurityLevel                                    0       0
+
+== Around the grid: 166 more files that use ML-KEM or ML-DSA
+Each cell: what 13.9.0 says / what bf8361d says.
+
+-- ML-DSA: generateKeyPairSync with the control way to reach, by how the name is written, and one line through WebCrypto (51 cases)
+how the code is written                                                                        ML-DSA-44      ML-DSA-65      ML-DSA-87
+The control: the name written in the call                                                      right / right  right / right  right / right
+The name in a constant of the file                                                             right / right  right / right  right / right
+The name in a variable set on another line                                                     right / right  right / right  right / right
+The name from an environment variable the run does not set, with the same name as the default  right / right  right / right  right / right
+The name from an environment variable the run sets. The default in the code is another level   wrong / wrong  wrong / wrong  wrong / wrong
+The name in a template literal, with the level as a number                                     none / none    none / none    none / none
+The name as two strings joined with +                                                          none / none    none / none    none / none
+The name looked up in an object of the file, by its NIST category                              none / none    none / none    none / none
+One of two names, by a flag the run leaves unset                                               none / none    none / none    none / none
+The name in a parameter with a default value                                                   none / none    none / none    none / none
+The name returned by a function of the file                                                    none / none    none / none    none / none
+The name from a JSON file of the project                                                       none / none    none / none    none / none
+The name from another module of the project                                                    none / none    none / none    none / none
+The name in a field of the class                                                               none / none    none / none    none / none
+The name as an item of a list of the file, by its index                                        none / none    none / none    none / none
+The name as the standard writes it, turned to lower case in the call                           right / right  right / right  right / right
+Through WebCrypto: crypto.subtle.generateKey({ name: 'ML-DSA-…' }, …)                          right / right  right / right  right / right
+
+-- ML-KEM through WebCrypto: subtle.generateKey({ name: 'ML-KEM-…' }, …), by the way to reach subtle (48 cases)
+how the code is written                               ML-KEM-512     ML-KEM-768     ML-KEM-1024
+The control: crypto.subtle of require('node:crypto')  right / right  right / right  right / right
+The global crypto, with no import                     right / right  right / right  right / right
+globalThis.crypto                                     none / right   none / right   none / right
+subtle taken by name from the module                  right / right  right / right  right / right
+webcrypto taken by name from the module               right / right  right / right  right / right
+webcrypto taken by name from require('crypto')        right / right  right / right  right / right
+subtle taken from webcrypto of the module             none / none    none / none    none / none
+subtle taken by name from the global                  none / right   none / right   none / right
+subtle of the global kept in a constant               right / right  right / right  right / right
+The global under another name                         none / right   none / right   none / right
+subtle taken inside the function                      none / none    none / none    none / none
+Inside a method of a class                            right / right  right / right  right / right
+ES module, webcrypto imported by name                 right / right  right / right  right / right
+ES module, subtle imported by name                    right / right  right / right  right / right
+ES module, default import of the module               right / right  right / right  right / right
+TypeScript, the global                                right / right  right / right  right / right
+
+-- More ways, one at a time: what did not fit the 16 of the grid. The name is written in the call (33 cases)
+how the code is written                                                                           ML-KEM-512     ML-KEM-768     ML-KEM-1024
+The function taken under another name                                                             right / right  right / right  right / right
+The module under another name                                                                     right / right  right / right  right / right
+The function reached with brackets                                                                right / right  right / right  right / right
+process.getBuiltinModule('node:crypto')                                                           none / none    none / none    none / none
+ES module, the function imported under another name                                               right / right  right / right  right / right
+ES module, require made with createRequire                                                        right / right  right / right  right / right
+TypeScript, namespace import                                                                      right / right  right / right  right / right
+The asynchronous call, with a callback: crypto.generateKeyPair(name, callback)                    right / right  right / right  right / right
+The asynchronous call, promisified                                                                none / none    none / none    none / none
+WebCrypto, the algorithm as a string: subtle.generateKey('ML-KEM-…', …)                           right / right  right / right  right / right
+WebCrypto, the string in lower case, as node:crypto writes it: subtle.generateKey('ml-kem-…', …)  right / right  right / right  right / right
+
+-- TLS: a key exchange group that carries ML-KEM, named in the code (30 cases)
+how the code is written                                                              X25519MLKEM768  SecP256r1MLKEM768  SecP384r1MLKEM1024  MLKEM512     MLKEM768     MLKEM1024
+A server: tls.createServer, the group written in the options                         none / none     none / none        none / none         none / none  none / none  none / none
+A server: tls.createServer, the group in a constant of the file                      none / none     none / none        none / none         none / none  none / none  none / none
+A server: https.createServer, the group written in the options                       none / none     none / none        none / none         none / none  none / none  none / none
+A client: tls.connect, the group written in the options                              none / none     none / none        none / none         none / none  none / none  none / none
+A client: tls.createSecureContext with the group, then tls.connect with the context  none / none     none / none        none / none         none / none  none / none  none / none
+
+-- The level is not in the code (4 cases)
+What the file ran is what the oracle saw, with our keys and the Node.js of the image. Nothing in the text of the file says it.
+file                                           what the file does                                                                                 ran             13.9.0  bf8361d  entries of the file, bf8361d
+unwritten/u01-encapsulate--key-from-caller.js  crypto.encapsulate with a public key the caller passes. Ours is ML-KEM-768                         ML-KEM-768      none    none     -
+unwritten/u02-sign--key-from-caller.js         crypto.sign with a private key the caller passes. Ours is ML-DSA-65                                ML-DSA-65       none    none     -
+unwritten/u03-tls-server--no-group-named.js    A TLS server that names no group. With the client of the same Node.js it agrees on X25519MLKEM768  X25519MLKEM768  none    none     -
+unwritten/u04-tls-client--no-group-named.js    A TLS client that names no group. With the server of the same Node.js it agrees on X25519MLKEM768  X25519MLKEM768  none    none     -
+
+-- Totals: every file that uses ML-KEM or ML-DSA
+group      files  13.9.0: right  more  wrong  no level  none  bf8361d: right  more  wrong  no level  none
+grid       768    150            0     30     0         588   165             0     33     0         570
+ml-dsa     51     18             0     3      0         30    18              0     3      0         30
+webcrypto  48     33             0     0      0         15    42              0     0      0         6
+more       33     27             0     0      0         6     27              0     0      0         6
+tls        30     0              0     0      0         30    0               0     0      0         30
+unwritten  4      0              0     0      0         4     0               0     0      0         4
+all        934    228            0     33     0         673   252             0     36     0         646
+
+== Code that names a level and does not use it (21 cases)
+clean: no entry of the file says a set the file does not run.  false level: one does
+file                                         what the file does                                                                                                          13.9.0  bf8361d  entries of the file, bf8361d
+negative/n01-comment.js                      The name is in a comment. The code only hashes                                                                              clean   clean    sha-256 algorithmFamily SHA-2 primitive hash
+negative/n02-message.js                      The name is in the text of an error. No key is made                                                                         clean   clean    -
+negative/n03-refused-list.js                 The two lower levels are in a list of what the code refuses. The key it makes is ML-KEM-1024                                clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+negative/n04-refused-by-comparison.js        The lowest level is refused by a comparison. The key the code makes is ML-KEM-1024                                          clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+negative/n05-labels.js                       The names are keys of a table of labels for a screen                                                                        clean   clean    -
+negative/n06-code-in-a-string.js             A call with the lowest level is inside a string: an example shown to users                                                  clean   clean    -
+negative/n07-own-function.js                 A function of the project has the name of the API. No library is imported                                                   clean   clean    -
+negative/n08-own-object.js                   An object of the project is named crypto. It is not the module                                                              clean   clean    -
+negative/n09-old-name-in-a-variable.js       The name sits in a variable, for a record, in a file that imports node:crypto. The code only hashes                         clean   clean    sha-256 algorithmFamily SHA-2 primitive hash
+negative/n10-default-of-another-function.js  The lowest level is the default of a parameter of a function that writes a sentence. The key the code makes is ML-KEM-1024  clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+negative/n11-x25519.js                       An X25519 key pair. ML-KEM-768 is only in a comment                                                                         clean   clean    x25519 primitive key-agree
+negative/n12-category-switch.js              The names are the cases of a switch that gives the category of a key for a report. No library is imported                   clean   clean    -
+negative/n13-refused-by-pattern.js           The two lower levels are in a pattern of what the code refuses. The key it makes is ML-KEM-1024                             clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+negative/n14-ml-dsa-refused-list.js          The two lower levels of ML-DSA are in a list of what the code refuses. The key it makes is ML-DSA-87                        clean   clean    ml-dsa-87 algorithmFamily ML-DSA primitive signature
+negative/n15-ml-dsa-refused-key.js           A signature is checked with a key the caller passes, after keys of the lowest level are refused. Ours is ML-DSA-65          clean   clean    -
+negative/n16-tls-comment.js                  A TLS server that accepts X25519 only. X25519MLKEM768 is in a comment                                                       clean   clean    -
+negative/n17-tls-refused-groups.js           The groups of the lower levels are in a list of what the code refuses. The group of the server is SecP384r1MLKEM1024        clean   clean    -
+negative/n18-old-name-beside-a-call.js       The lowest level sits in a variable, for a sentence, beside a call that makes ML-KEM-1024                                   clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+negative/n19-flag-name.js                    The level is in the name of a flag. The key is X25519                                                                       clean   clean    x25519 primitive key-agree
+negative/n20-names-hashed.js                 The six names are in a list, in a file that imports node:crypto. The code only hashes the list                              clean   clean    sha-256 algorithmFamily SHA-2 primitive hash
+negative/n21-webcrypto-refused-list.js       The two lower levels are in a list of WebCrypto names the code refuses. The key it makes is ML-KEM-1024                     clean   clean    ml-kem-1024 algorithmFamily ML-KEM primitive kem
+
+13.9.0: 21 of 21 clean.  bf8361d: 21 of 21 clean.
+
+== The entries, counted
+13.9.0: 8 algorithm entries; files they point to that are no case: 0
+13.9.0: ml-dsa-44 points to 7 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: ml-dsa-65 points to 7 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: ml-dsa-87 points to 8 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: ml-kem-1024 points to 86 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: ml-kem-512 points to 80 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: ml-kem-768 points to 80 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+13.9.0: 0 key entries written at a call; 0 of them link to an algorithm entry, and 0 of those links name an entry that is not in the CBOM
+bf8361d: 8 algorithm entries; files they point to that are no case: 0
+bf8361d: ml-dsa-44 points to 7 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: ml-dsa-65 points to 7 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: ml-dsa-87 points to 8 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: ml-kem-1024 points to 95 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: ml-kem-512 points to 89 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: ml-kem-768 points to 89 files in cdx:crypto:sourceLocation, and to 0 in evidence.occurrences
+bf8361d: 582 key entries written at a call; 582 of them link to an algorithm entry, and 0 of those links name an entry that is not in the CBOM
+
+verdicts.csv: 955 lines, one per code file
+
+== 5. The files alone: a public key and a certificate for each parameter set
+$ node read-matrix.mjs cboms/files-13.9.0.json cboms/files-bf8361d.json 13.9.0 bf8361d --files
+13.9.0: 6 algorithm entries: ML-DSA-44 primitive signature parameterSetIdentifier 44 nistQuantumSecurityLevel 2; ML-DSA-65 primitive signature parameterSetIdentifier 65 nistQuantumSecurityLevel 3; ML-DSA-87 primitive signature parameterSetIdentifier 87 nistQuantumSecurityLevel 5; ML-KEM-1024 primitive kem parameterSetIdentifier 1024 nistQuantumSecurityLevel 5; ML-KEM-512 primitive kem parameterSetIdentifier 512 nistQuantumSecurityLevel 1; ML-KEM-768 primitive kem parameterSetIdentifier 768 nistQuantumSecurityLevel 3
+bf8361d: 6 algorithm entries: ML-DSA-44 primitive signature parameterSetIdentifier 44 nistQuantumSecurityLevel 2; ML-DSA-65 primitive signature parameterSetIdentifier 65 nistQuantumSecurityLevel 3; ML-DSA-87 primitive signature parameterSetIdentifier 87 nistQuantumSecurityLevel 5; ML-KEM-1024 primitive kem parameterSetIdentifier 1024 nistQuantumSecurityLevel 5; ML-KEM-512 primitive kem parameterSetIdentifier 512 nistQuantumSecurityLevel 1; ML-KEM-768 primitive kem parameterSetIdentifier 768 nistQuantumSecurityLevel 3
+
+-- The files, entry by entry, 13.9.0
+file                   holds        verdict   entry of the file  the key                          its link to an algorithm entry  where that entry has the level
+files/ml-kem-512.pub   ML-KEM-512   no level  public-key         public-key, no size              none                            -
+files/ml-kem-512.crt   ML-KEM-512   right     certificate        public-key ML-KEM-512, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-768.pub   ML-KEM-768   no level  public-key         public-key, no size              none                            -
+files/ml-kem-768.crt   ML-KEM-768   right     certificate        public-key ML-KEM-768, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-1024.pub  ML-KEM-1024  no level  public-key         public-key, no size              none                            -
+files/ml-kem-1024.crt  ML-KEM-1024  right     certificate        public-key ML-KEM-1024, no size  resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-44.pub    ML-DSA-44    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-44.crt    ML-DSA-44    right     certificate        public-key ML-DSA-44, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-65.pub    ML-DSA-65    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-65.crt    ML-DSA-65    right     certificate        public-key ML-DSA-65, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-87.pub    ML-DSA-87    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-87.crt    ML-DSA-87    right     certificate        public-key ML-DSA-87, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+
+-- The files, entry by entry, bf8361d
+file                   holds        verdict   entry of the file  the key                          its link to an algorithm entry  where that entry has the level
+files/ml-kem-512.pub   ML-KEM-512   no level  public-key         public-key, no size              none                            -
+files/ml-kem-512.crt   ML-KEM-512   right     certificate        public-key ML-KEM-512, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-768.pub   ML-KEM-768   no level  public-key         public-key, no size              none                            -
+files/ml-kem-768.crt   ML-KEM-768   right     certificate        public-key ML-KEM-768, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-1024.pub  ML-KEM-1024  no level  public-key         public-key, no size              none                            -
+files/ml-kem-1024.crt  ML-KEM-1024  right     certificate        public-key ML-KEM-1024, no size  resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-44.pub    ML-DSA-44    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-44.crt    ML-DSA-44    right     certificate        public-key ML-DSA-44, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-65.pub    ML-DSA-65    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-65.crt    ML-DSA-65    right     certificate        public-key ML-DSA-65, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-87.pub    ML-DSA-87    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-87.crt    ML-DSA-87    right     certificate        public-key ML-DSA-87, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+
+the property cdx:crypto:algorithm of each certificate entry:
+13.9.0  CN=AppSecLab lab 021 ml-dsa-44: ML-DSA
+13.9.0  CN=AppSecLab lab 021 ml-dsa-65: ML-DSA
+13.9.0  CN=AppSecLab lab 021 ml-dsa-87: ML-DSA
+13.9.0  CN=AppSecLab lab 021 ml-kem-1024: 0
+13.9.0  CN=AppSecLab lab 021 ml-kem-512: 0
+13.9.0  CN=AppSecLab lab 021 ml-kem-768: 0
+bf8361d  CN=AppSecLab lab 021 ml-dsa-44: ML-DSA
+bf8361d  CN=AppSecLab lab 021 ml-dsa-65: ML-DSA
+bf8361d  CN=AppSecLab lab 021 ml-dsa-87: ML-DSA
+bf8361d  CN=AppSecLab lab 021 ml-kem-1024: 0
+bf8361d  CN=AppSecLab lab 021 ml-kem-512: 0
+bf8361d  CN=AppSecLab lab 021 ml-kem-768: 0
+
+== 6. Both together: the same code, with the certificates beside it
+$ node shapes.mjs <the six CBOMs>
+set          scan               name of the entry  bom-ref                                              algorithmFamily  primitive  parameterSetIdentifier  nistQuantumSecurityLevel  code files it points to
+ML-KEM-512   code, 13.9.0       ml-kem-512         crypto/algorithm/ml-kem-512@2.16.840.1.101.3.4.4.1   ML-KEM           -          -                       -                         80
+ML-KEM-512   files, 13.9.0      ML-KEM-512         crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1   -                kem        512                     1                         0
+ML-KEM-512   together, 13.9.0   ML-KEM-512         crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1   -                kem        512                     1                         80
+ML-KEM-512   code, bf8361d      ml-kem-512         crypto/algorithm/ml-kem-512@2.16.840.1.101.3.4.4.1   ML-KEM           kem        -                       -                         89
+ML-KEM-512   files, bf8361d     ML-KEM-512         crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1   -                kem        512                     1                         0
+ML-KEM-512   together, bf8361d  ML-KEM-512         crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1   -                kem        512                     1                         89
+ML-KEM-768   code, 13.9.0       ml-kem-768         crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2   ML-KEM           -          -                       -                         80
+ML-KEM-768   files, 13.9.0      ML-KEM-768         crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2   -                kem        768                     3                         0
+ML-KEM-768   together, 13.9.0   ML-KEM-768         crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2   -                kem        768                     3                         80
+ML-KEM-768   code, bf8361d      ml-kem-768         crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2   ML-KEM           kem        -                       -                         89
+ML-KEM-768   files, bf8361d     ML-KEM-768         crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2   -                kem        768                     3                         0
+ML-KEM-768   together, bf8361d  ML-KEM-768         crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2   -                kem        768                     3                         89
+ML-KEM-1024  code, 13.9.0       ml-kem-1024        crypto/algorithm/ml-kem-1024@2.16.840.1.101.3.4.4.3  ML-KEM           -          -                       -                         86
+ML-KEM-1024  files, 13.9.0      ML-KEM-1024        crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3  -                kem        1024                    5                         0
+ML-KEM-1024  together, 13.9.0   ML-KEM-1024        crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3  -                kem        1024                    5                         86
+ML-KEM-1024  code, bf8361d      ml-kem-1024        crypto/algorithm/ml-kem-1024@2.16.840.1.101.3.4.4.3  ML-KEM           kem        -                       -                         95
+ML-KEM-1024  files, bf8361d     ML-KEM-1024        crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3  -                kem        1024                    5                         0
+ML-KEM-1024  together, bf8361d  ML-KEM-1024        crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3  -                kem        1024                    5                         95
+ML-DSA-44    code, 13.9.0       ml-dsa-44          crypto/algorithm/ml-dsa-44@2.16.840.1.101.3.4.3.17   ML-DSA           -          -                       -                         7
+ML-DSA-44    files, 13.9.0      ML-DSA-44          crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17   -                signature  44                      2                         0
+ML-DSA-44    together, 13.9.0   ML-DSA-44          crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17   -                signature  44                      2                         7
+ML-DSA-44    code, bf8361d      ml-dsa-44          crypto/algorithm/ml-dsa-44@2.16.840.1.101.3.4.3.17   ML-DSA           signature  -                       -                         7
+ML-DSA-44    files, bf8361d     ML-DSA-44          crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17   -                signature  44                      2                         0
+ML-DSA-44    together, bf8361d  ML-DSA-44          crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17   -                signature  44                      2                         7
+ML-DSA-65    code, 13.9.0       ml-dsa-65          crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18   ML-DSA           -          -                       -                         7
+ML-DSA-65    files, 13.9.0      ML-DSA-65          crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18   -                signature  65                      3                         0
+ML-DSA-65    together, 13.9.0   ML-DSA-65          crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18   -                signature  65                      3                         7
+ML-DSA-65    code, bf8361d      ml-dsa-65          crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18   ML-DSA           signature  -                       -                         7
+ML-DSA-65    files, bf8361d     ML-DSA-65          crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18   -                signature  65                      3                         0
+ML-DSA-65    together, bf8361d  ML-DSA-65          crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18   -                signature  65                      3                         7
+ML-DSA-87    code, 13.9.0       ml-dsa-87          crypto/algorithm/ml-dsa-87@2.16.840.1.101.3.4.3.19   ML-DSA           -          -                       -                         8
+ML-DSA-87    files, 13.9.0      ML-DSA-87          crypto/algorithm/ML-DSA-87@2.16.840.1.101.3.4.3.19   -                signature  87                      5                         0
+ML-DSA-87    together, 13.9.0   ML-DSA-87          crypto/algorithm/ML-DSA-87@2.16.840.1.101.3.4.3.19   -                signature  87                      5                         8
+ML-DSA-87    code, bf8361d      ml-dsa-87          crypto/algorithm/ml-dsa-87@2.16.840.1.101.3.4.3.19   ML-DSA           signature  -                       -                         8
+ML-DSA-87    files, bf8361d     ML-DSA-87          crypto/algorithm/ML-DSA-87@2.16.840.1.101.3.4.3.19   -                signature  87                      5                         0
+ML-DSA-87    together, bf8361d  ML-DSA-87          crypto/algorithm/ML-DSA-87@2.16.840.1.101.3.4.3.19   -                signature  87                      5                         8
+code, 13.9.0: name in lower case, algorithmFamily, no primitive, no parameterSetIdentifier, no nistQuantumSecurityLevel
+files, 13.9.0: name in upper case, no algorithmFamily, primitive, parameterSetIdentifier, nistQuantumSecurityLevel
+together, 13.9.0: name in upper case, no algorithmFamily, primitive, parameterSetIdentifier, nistQuantumSecurityLevel
+code, bf8361d: name in lower case, algorithmFamily, primitive, no parameterSetIdentifier, no nistQuantumSecurityLevel
+files, bf8361d: name in upper case, no algorithmFamily, primitive, parameterSetIdentifier, nistQuantumSecurityLevel
+together, bf8361d: name in upper case, no algorithmFamily, primitive, parameterSetIdentifier, nistQuantumSecurityLevel
+
+$ node read-matrix.mjs cboms/together-13.9.0.json cboms/together-bf8361d.json 13.9.0 bf8361d --summary
+
+-- Totals: every file that uses ML-KEM or ML-DSA
+group      files  13.9.0: right  more  wrong  no level  none  bf8361d: right  more  wrong  no level  none
+grid       768    150            0     30     0         588   165             0     33     0         570
+ml-dsa     51     18             0     3      0         30    18              0     3      0         30
+webcrypto  48     33             0     0      0         15    42              0     0      0         6
+more       33     27             0     0      0         6     27              0     0      0         6
+tls        30     0              0     0      0         30    0               0     0      0         30
+files      12     6              0     0      6         0     6               0     0      6         0
+unwritten  4      0              0     0      0         4     0               0     0      0         4
+all        946    234            0     33     6         673   258             0     36     6         646
+
+-- Where the level is, in the code files whose entries say the level they run
+                                                                 13.9.0  bf8361d
+code files whose entries say the level they run (right or more)  228     252
+  in the name of the entry                                       228     252
+  in its object identifier                                       228     252
+  in algorithmFamily                                             0       0
+  in parameterSetIdentifier                                      228     252
+  in nistQuantumSecurityLevel                                    228     252
+
+-- The files, entry by entry, 13.9.0
+file                   holds        verdict   entry of the file  the key                          its link to an algorithm entry  where that entry has the level
+files/ml-kem-512.pub   ML-KEM-512   no level  public-key         public-key, no size              none                            -
+files/ml-kem-512.crt   ML-KEM-512   right     certificate        public-key ML-KEM-512, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-768.pub   ML-KEM-768   no level  public-key         public-key, no size              none                            -
+files/ml-kem-768.crt   ML-KEM-768   right     certificate        public-key ML-KEM-768, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-1024.pub  ML-KEM-1024  no level  public-key         public-key, no size              none                            -
+files/ml-kem-1024.crt  ML-KEM-1024  right     certificate        public-key ML-KEM-1024, no size  resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-44.pub    ML-DSA-44    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-44.crt    ML-DSA-44    right     certificate        public-key ML-DSA-44, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-65.pub    ML-DSA-65    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-65.crt    ML-DSA-65    right     certificate        public-key ML-DSA-65, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-87.pub    ML-DSA-87    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-87.crt    ML-DSA-87    right     certificate        public-key ML-DSA-87, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+
+-- The files, entry by entry, bf8361d
+file                   holds        verdict   entry of the file  the key                          its link to an algorithm entry  where that entry has the level
+files/ml-kem-512.pub   ML-KEM-512   no level  public-key         public-key, no size              none                            -
+files/ml-kem-512.crt   ML-KEM-512   right     certificate        public-key ML-KEM-512, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-768.pub   ML-KEM-768   no level  public-key         public-key, no size              none                            -
+files/ml-kem-768.crt   ML-KEM-768   right     certificate        public-key ML-KEM-768, no size   resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-kem-1024.pub  ML-KEM-1024  no level  public-key         public-key, no size              none                            -
+files/ml-kem-1024.crt  ML-KEM-1024  right     certificate        public-key ML-KEM-1024, no size  resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-44.pub    ML-DSA-44    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-44.crt    ML-DSA-44    right     certificate        public-key ML-DSA-44, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-65.pub    ML-DSA-65    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-65.crt    ML-DSA-65    right     certificate        public-key ML-DSA-65, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+files/ml-dsa-87.pub    ML-DSA-87    no level  public-key         public-key, no size              none                            -
+files/ml-dsa-87.crt    ML-DSA-87    right     certificate        public-key ML-DSA-87, no size    resolves                        name, object identifier, parameterSetIdentifier, nistQuantumSecurityLevel
+
+code that names a level and does not use it: 13.9.0 21 of 21 clean, bf8361d 21 of 21 clean
+
+== The entries, counted
+13.9.0: 8 algorithm entries; files they point to that are no case: 0
+13.9.0: ML-DSA-44 points to 7 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: ML-DSA-65 points to 7 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: ML-DSA-87 points to 8 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: ML-KEM-1024 points to 86 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: ML-KEM-512 points to 80 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: ML-KEM-768 points to 80 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+13.9.0: 0 key entries written at a call; 0 of them link to an algorithm entry, and 0 of those links name an entry that is not in the CBOM
+bf8361d: 8 algorithm entries; files they point to that are no case: 0
+bf8361d: ML-DSA-44 points to 7 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: ML-DSA-65 points to 7 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: ML-DSA-87 points to 8 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: ML-KEM-1024 points to 95 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: ML-KEM-512 points to 89 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: ML-KEM-768 points to 89 files in cdx:crypto:sourceLocation, and to 4 in evidence.occurrences
+bf8361d: 582 key entries written at a call; 582 of them link to an algorithm entry, and 578 of those links name an entry that is not in the CBOM (crypto/algorithm/ml-dsa-44@2.16.840.1.101.3.4.3.17, crypto/algorithm/ml-dsa-65@2.16.840.1.101.3.4.3.18, crypto/algorithm/ml-dsa-87@2.16.840.1.101.3.4.3.19, crypto/algorithm/ml-kem-1024@2.16.840.1.101.3.4.4.3, crypto/algorithm/ml-kem-512@2.16.840.1.101.3.4.4.1, crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2)
+
+verdicts of the code files that are not the same in the scan of the code alone and in the scan of both together:
+  13.9.0: 0
+  bf8361d: 0
+
+== 7. What makes the entry change: one call, scanned alone and with one more file beside it
+the call: cases/grid/ml-kem-768/control--literal.js, crypto.generateKeyPairSync('ml-kem-768')
+the call alone
+  13.9.0
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive none, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+  bf8361d
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+    2 key entries written at the call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2, which is in the CBOM
+the call and files/ml-kem-768.pub
+  13.9.0
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive none, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+  bf8361d
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+    2 key entries written at the call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2, which is in the CBOM
+the call and files/ml-kem-768.crt
+  13.9.0
+    entry ML-KEM-768, bom-ref crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2: algorithmFamily none, primitive kem, parameterSetIdentifier 768, nistQuantumSecurityLevel 3, code files 1
+  bf8361d
+    entry ML-KEM-768, bom-ref crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2: algorithmFamily none, primitive kem, parameterSetIdentifier 768, nistQuantumSecurityLevel 3, code files 1
+    2 key entries written at the call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2, which is NOT in the CBOM
+the call and files/ml-kem-512.crt
+  13.9.0
+    entry ML-KEM-512, bom-ref crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1: algorithmFamily none, primitive kem, parameterSetIdentifier 512, nistQuantumSecurityLevel 1, code files 0
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive none, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+  bf8361d
+    entry ML-KEM-512, bom-ref crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1: algorithmFamily none, primitive kem, parameterSetIdentifier 512, nistQuantumSecurityLevel 1, code files 0
+    entry ml-kem-768, bom-ref crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2: algorithmFamily ML-KEM, primitive kem, parameterSetIdentifier none, nistQuantumSecurityLevel none, code files 1
+    2 key entries written at the call link to crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2, which is in the CBOM
+
+== 8. One question, asked of each CBOM four ways
+$ node policy.mjs cboms/code-13.9.0.json "code, 13.9.0" --code
+== "Is anything below the highest level?", asked of the scan of code, 13.9.0
+files that run, or hold a key of, a set below the highest of its family: 625 of 955 (grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1)
+algorithm entries of ML-KEM or ML-DSA: 6; with the level in the name: 6; with the object identifier of the set: 6; with algorithmFamily: 6; with parameterSetIdentifier: 0; with nistQuantumSecurityLevel: 0
+asked by           entries that answer                           files flagged  below and flagged, of 625  below and not flagged  flagged and not below  files in evidence.occurrences of those entries
+name               ml-dsa-44, ml-dsa-65, ml-kem-512, ml-kem-768  174            163                        462                    11                     0
+object identifier  ml-dsa-44, ml-dsa-65, ml-kem-512, ml-kem-768  174            163                        462                    11                     0
+parameter set      none                                          0              0                          625                    0                      0
+category           none                                          0              0                          625                    0                      0
+
+asked by name
+  below and not flagged, by group: grid 402, ml-dsa 21, webcrypto 10, more 4, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: ml-dsa 1, grid 10
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by object identifier
+  below and not flagged, by group: grid 402, ml-dsa 21, webcrypto 10, more 4, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: ml-dsa 1, grid 10
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by parameter set
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by category
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+$ node policy.mjs cboms/code-bf8361d.json "code, bf8361d" --code
+== "Is anything below the highest level?", asked of the scan of code, bf8361d
+files that run, or hold a key of, a set below the highest of its family: 625 of 955 (grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1)
+algorithm entries of ML-KEM or ML-DSA: 6; with the level in the name: 6; with the object identifier of the set: 6; with algorithmFamily: 6; with parameterSetIdentifier: 0; with nistQuantumSecurityLevel: 0
+asked by           entries that answer                           files flagged  below and flagged, of 625  below and not flagged  flagged and not below  files in evidence.occurrences of those entries
+name               ml-dsa-44, ml-dsa-65, ml-kem-512, ml-kem-768  192            180                        445                    12                     0
+object identifier  ml-dsa-44, ml-dsa-65, ml-kem-512, ml-kem-768  192            180                        445                    12                     0
+parameter set      none                                          0              0                          625                    0                      0
+category           none                                          0              0                          625                    0                      0
+
+asked by name
+  below and not flagged, by group: grid 391, ml-dsa 21, webcrypto 4, more 4, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: ml-dsa 1, grid 11
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by object identifier
+  below and not flagged, by group: grid 391, ml-dsa 21, webcrypto 4, more 4, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: ml-dsa 1, grid 11
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by parameter set
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by category
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+$ node policy.mjs cboms/together-13.9.0.json "together, 13.9.0" 
+== "Is anything below the highest level?", asked of the scan of together, 13.9.0
+files that run, or hold a key of, a set below the highest of its family: 633 of 967 (grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1, files 8)
+algorithm entries of ML-KEM or ML-DSA: 6; with the level in the name: 6; with the object identifier of the set: 6; with algorithmFamily: 0; with parameterSetIdentifier: 6; with nistQuantumSecurityLevel: 6
+asked by           entries that answer                           files flagged  below and flagged, of 633  below and not flagged  flagged and not below  files in evidence.occurrences of those entries
+name               ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  178            167                        466                    11                     16
+object identifier  ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  178            167                        466                    11                     16
+parameter set      none                                          0              0                          633                    0                      0
+category           ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  178            167                        466                    11                     16
+
+asked by name
+  below and not flagged, by group: grid 402, ml-dsa 21, webcrypto 10, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 10
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by object identifier
+  below and not flagged, by group: grid 402, ml-dsa 21, webcrypto 10, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 10
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by parameter set
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1, files 8
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by category
+  below and not flagged, by group: grid 402, ml-dsa 21, webcrypto 10, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 10
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 11 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+$ node policy.mjs cboms/together-bf8361d.json "together, bf8361d" 
+== "Is anything below the highest level?", asked of the scan of together, bf8361d
+files that run, or hold a key of, a set below the highest of its family: 633 of 967 (grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1, files 8)
+algorithm entries of ML-KEM or ML-DSA: 6; with the level in the name: 6; with the object identifier of the set: 6; with algorithmFamily: 0; with parameterSetIdentifier: 6; with nistQuantumSecurityLevel: 6
+asked by           entries that answer                           files flagged  below and flagged, of 633  below and not flagged  flagged and not below  files in evidence.occurrences of those entries
+name               ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  196            184                        449                    12                     16
+object identifier  ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  196            184                        449                    12                     16
+parameter set      none                                          0              0                          633                    0                      0
+category           ML-DSA-44, ML-DSA-65, ML-KEM-512, ML-KEM-768  196            184                        449                    12                     16
+
+asked by name
+  below and not flagged, by group: grid 391, ml-dsa 21, webcrypto 4, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 11
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by object identifier
+  below and not flagged, by group: grid 391, ml-dsa 21, webcrypto 4, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 11
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by parameter set
+  below and not flagged, by group: grid 512, ml-dsa 34, webcrypto 32, more 22, tls 20, unwritten 4, negative 1, files 8
+  flagged and not below, by group: -
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+asked by category
+  below and not flagged, by group: grid 391, ml-dsa 21, webcrypto 4, more 4, tls 20, unwritten 4, negative 1, files 4
+  flagged and not below, by group: ml-dsa 1, grid 11
+  the first of them: grid/ml-kem-1024/by-name--environment-other-default.js, grid/ml-kem-1024/class--environment-other-default.js, grid/ml-kem-1024/control--environment-other-default.js
+  files that run the lowest level, are not flagged, and have an entry of the highest level: 12 (the first: grid/ml-kem-512/by-name--environment-other-default.js)
+
+
+== 9. Eight cases scanned alone: the other code in the folder changes nothing
+grid/ml-kem-768/control--literal.js
+  13.9.0  alone: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  13.9.0  in cases/: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  alone: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  in cases/: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+grid/ml-kem-512/by-name--constant.js
+  13.9.0  alone: ml-kem-512, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  13.9.0  in cases/: ml-kem-512, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  alone: ml-kem-512, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  in cases/: ml-kem-512, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+grid/ml-kem-1024/esm-default--standard-spelling.mjs
+  13.9.0  alone: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  13.9.0  in cases/: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  alone: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  in cases/: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+grid/ml-kem-512/control--environment-other-default.js
+  13.9.0  alone: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  13.9.0  in cases/: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  alone: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  in cases/: ml-kem-1024, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+grid/ml-kem-1024/kept--literal.js
+  13.9.0  alone: no entry of ML-KEM or ML-DSA
+  13.9.0  in cases/: no entry of ML-KEM or ML-DSA
+  bf8361d  alone: no entry of ML-KEM or ML-DSA
+  bf8361d  in cases/: no entry of ML-KEM or ML-DSA
+grid/ml-kem-768/control--template-number.js
+  13.9.0  alone: no entry of ML-KEM or ML-DSA
+  13.9.0  in cases/: no entry of ML-KEM or ML-DSA
+  bf8361d  alone: no entry of ML-KEM or ML-DSA
+  bf8361d  in cases/: no entry of ML-KEM or ML-DSA
+webcrypto/ml-kem-768/global-this.js
+  13.9.0  alone: no entry of ML-KEM or ML-DSA
+  13.9.0  in cases/: no entry of ML-KEM or ML-DSA
+  bf8361d  alone: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+  bf8361d  in cases/: ml-kem-768, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+tls/x25519mlkem768--server-option.js
+  13.9.0  alone: no entry of ML-KEM or ML-DSA
+  13.9.0  in cases/: no entry of ML-KEM or ML-DSA
+  bf8361d  alone: no entry of ML-KEM or ML-DSA
+  bf8361d  in cases/: no entry of ML-KEM or ML-DSA
+
+== 10. A name written in the call and a default of another level: what tells their entries apart
+13.9.0: the two entries are the same, the place aside
+bf8361d: the two entries are the same, the place aside
+the entry of the default, without its place (bf8361d):
+[{"bom-ref":"crypto/algorithm/ml-kem-768@2.16.840.1.101.3.4.4.2","cryptoProperties":{"algorithmProperties":{"algorithmFamily":"ML-KEM","cryptoFunctions":["keygen"],"primitive":"kem"},"assetType":"algorithm","oid":"2.16.840.1.101.3.4.4.2"},"description":"ML-KEM-768 post-quantum key encapsulation (FIPS 203)","name":"ml-kem-768","properties":[{"name":"cdx:crypto:primitive","value":"kem"},{"name":"cdx:crypto:sourceType","value":"js-ast:node:crypto.generateKeyPairSync"}],"tags":["cryptographic-asset"],"type":"cryptographic-asset"}]
+
+== 11. Calls the scanner cannot read: what the debug output says of them
+$ CDXGEN_DEBUG_MODE=debug node bin/cdxgen.js --include-crypto --spec-version 1.7 <one case that is read and three that are not>
+control--literal.js: ml-kem-512, algorithmFamily ML-KEM, parameterSetIdentifier none, nistQuantumSecurityLevel none
+kept--literal.js: no entry of ML-KEM or ML-DSA
+control--template-number.js: no entry of ML-KEM or ML-DSA
+mlkem512--server-option.js: no entry of ML-KEM or ML-DSA
+lines of the debug output: 1174
+lines of the debug output that have "control--literal.js": 0
+lines of the debug output that have "kept--literal.js": 0
+lines of the debug output that have "control--template-number.js": 0
+lines of the debug output that have "mlkem512--server-option.js": 0
+lines of the debug output that have "generateKeyPairSync": 0
+lines of the debug output that have "ecdhCurve": 0
+lines of the debug output that have "ml-kem": 0
+lines of the debug output about a skipped or unresolved name: 0
