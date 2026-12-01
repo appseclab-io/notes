@@ -3,9 +3,9 @@ Draft reply for https://github.com/CycloneDX/specification/discussions/1260 (cat
 It answers Mehrn0ush's reply of 1 Dec 2026 with the test promised in the thread. Every number comes from
 ../../results.txt (run of 1 Dec 2026). It reports measurements only: the suggested property and its values
 are Mehrn0ush's, and the reply proposes no schema change of its own.
-The lab link answers 404 until the lab is on a public branch of appseclab-io/notes: notes main keeps labs of
-published notes only, so either the lab goes to main before its note, or the reply links a pushed branch, or the
-last line waits. That is the founder's call.
+The lab link points to the branch pending/022-static-or-ephemeral, pushed on 1 Dec 2026 (the folder answered 200
+there that day), because notes main keeps labs of published notes only. When the note is published and the lab
+reaches main, the posted reply can be edited to link main, before the branch is deleted.
 -->
 
 Thanks, @Mehrn0ush. I ran the test I offered.
@@ -26,4 +26,4 @@ cdxgen master (`2547b2e`, key entries from cdxgen/cdxgen#4922) wrote a key entry
 
 TLS 1.3 on loopback (Node.js 26.12.1, OpenSSL 3.5.9): 8 handshakes, 8 distinct shares per side; a ClientHello sent again with the same share got a ServerHello twice (RFC 9846 §4.3.8 has receivers permit reuse).
 
-Lab and raw results: https://github.com/appseclab-io/notes/tree/main/001-099/022-static-or-ephemeral
+Lab and raw results: https://github.com/appseclab-io/notes/tree/pending/022-static-or-ephemeral/001-099/022-static-or-ephemeral
