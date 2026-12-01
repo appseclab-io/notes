@@ -1,0 +1,122 @@
+[
+ {
+  "name": "fribidi-shim",
+  "version": "1.x",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "pythoncapi-compat",
+  "version": null,
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "raqm",
+  "version": "0.11.0",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "freetype",
+  "version": "2.14.3",
+  "project": 200,
+  "pypi_name": "Freetype",
+  "summary": "Freetype 2 library bindings",
+  "latest": "Milestone1",
+  "has_version": false,
+  "home": "http://indic-computing.sourceforge.net/projects/pyfreetype2.html",
+  "n_releases": 1,
+  "django_project": 404
+ },
+ {
+  "name": "fribidi",
+  "version": "1.0.17",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "harfbuzz",
+  "version": "14.5.0",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "libavif",
+  "version": "1.4.2",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "libimagequant",
+  "version": "4.4.1",
+  "project": 200,
+  "pypi_name": "libimagequant",
+  "summary": "Unofficial Python bindings for libimagequant",
+  "latest": "2.17.0.0",
+  "has_version": false,
+  "home": "https://github.com/RoadrunnerWMC/libimagequant-python",
+  "n_releases": 7,
+  "django_project": 404
+ },
+ {
+  "name": "libjpeg / libjpeg-turbo",
+  "version": "3.2.0",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "libtiff",
+  "version": "4.7.2",
+  "project": 200,
+  "pypi_name": "libtiff",
+  "summary": "PyLibTiff: a Python tiff library.",
+  "latest": "0.4.2",
+  "has_version": false,
+  "home": "https://github.com/pearu/pylibtiff",
+  "n_releases": 3,
+  "django_project": 404
+ },
+ {
+  "name": "libwebp",
+  "version": "1.6.0",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "libxcb",
+  "version": "1.17.0",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "little cms 2",
+  "version": "2.19.1",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "openjpeg",
+  "version": "2.5.4",
+  "project": 404,
+  "django_project": 404
+ },
+ {
+  "name": "pybind11",
+  "version": null,
+  "project": 200,
+  "pypi_name": "pybind11",
+  "summary": "Seamless operability between C++11 and Python",
+  "latest": "3.1.0",
+  "has_version": null,
+  "home": "https://github.com/pybind/pybind11",
+  "n_releases": 68,
+  "django_project": 404
+ },
+ {
+  "name": "zlib",
+  "version": "2.3.3",
+  "project": 404,
+  "django_project": 404
+ }
+]
