@@ -24,6 +24,7 @@ This lab measures where a reading of source code can give that value, and where 
 | `run.sh`, `results.txt` | Every step, and our run |
 | `extra-checks.sh`, `checks/`, `results-extra-checks.txt` | Every file run ten more times with its calls at once; the folder scanned with other settings and each file scanned alone, compared with the scan the lab keeps |
 | `upstream/cyclonedx/discussion-1260-reply.md` | The numbers as a reply to the discussion, [posted on 1 December 2026](https://github.com/CycloneDX/specification/discussions/1260#discussioncomment-20053764) |
+| `upstream/cyclonedx/discussion-1260-reply-2.md` | A second reply the same day, after two answers from the project: the counts by unit (operation, call of the entry point, process), [as posted](https://github.com/CycloneDX/specification/discussions/1260#discussioncomment-20058097) |
 
 ## Run it
 
