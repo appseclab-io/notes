@@ -22,6 +22,12 @@ Each folder has its own README with what it needs and the command to run it. The
 - Some folders hold code or a dependency list that is vulnerable on purpose, because that is what the note measures. It is there to be read and scanned, not installed or deployed.
 - One lab, 015, has a step that starts a container with `--privileged`, running as root, so that a tracer can attach its probes. That step is a script of its own (`runtime/trace.sh`); the rest of the lab runs without it.
 
+## What is not here
+
+Labs of notes that are not published yet. A lab joins this repository, in one commit, on the day its note goes out. When a lab finds what may be a vulnerability in someone else's software, it goes to that project's maintainers privately first, by their security policy, and the lab and the note come out after a fix or a date agreed with them.
+
+A few tags keep earlier links working: they point at the state of a lab that a report or a discussion linked before its note was published.
+
 ## Credits
 
 A lab that builds on someone else's research says so in its README, with a link to the original and its license. The code in this repository is ours unless a file says otherwise.
