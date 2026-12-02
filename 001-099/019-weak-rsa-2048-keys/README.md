@@ -1,6 +1,6 @@
 # Note 019: weak RSA-2048 keys in a CBOM
 
-Draft. The note is written and not yet published.
+Lab for the note [Can a CBOM tell a weak RSA key? Six keys, one record](https://www.appseclab.io/blog/019-weak-rsa-2048-keys/).
 
 [Note 017](https://www.appseclab.io/blog/017-where-do-we-use-rsa/) asked a CBOM where a code base uses RSA. This lab asks the next question: **when a CBOM lists an RSA key, can it tell a weak key from a sound one?**
 
@@ -103,7 +103,7 @@ How we got there. We first suspected a cap on the size of the files read, becaus
 - The five weak keys are ours. We did not look for weak keys in real code or in real certificates.
 - The reason for the line at 64 bits comes from reading the source of the plugin and of Go. We did not build either one.
 - The second column is one commit of cdxgen's main branch, run with the dependencies of the 13.9.0 image, not a release.
-- Nothing from this lab has been sent to either project yet.
+- The certificate left out over its exponent went to cdxgen in [issue 4929](https://github.com/cdxgen/cdxgen/issues/4929), with the lab of note 020. Prabhu Subramanian merged fixes on 2 December 2026, in cdxgen ([pull request 4931](https://github.com/cdxgen/cdxgen/pull/4931)) and in its certificate plugin ([cdxgen-plugins-bin pull request 257](https://github.com/cdxgen/cdxgen-plugins-bin/pull/257)), and closed the issue. No release had them that day, and this lab did not run them.
 
 ## Credits
 
