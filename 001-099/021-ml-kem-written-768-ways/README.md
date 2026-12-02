@@ -1,6 +1,6 @@
 # Note 021: ML-KEM written 768 ways
 
-Draft. The note is not written yet.
+Lab for the note [Which ML-KEM level is it? 768 files, 150 right](https://www.appseclab.io/blog/021-ml-kem-written-768-ways/).
 
 On 30 November 2026 the Cryptography Incident Review Group published its [initial assessment](https://cirg.org/statements/1/) of a quantum attack on module-lattice problems. It says the attack falls far short of the current NIST standards, and it recommends that those who adopt them "choose the highest security level each application can support". To act on that, someone has to know where the code is below the highest level. This lab asks whether a CBOM can say so: **when code asks for ML-KEM at a level, does the CBOM record the right level, and in a field a policy can read?**
 

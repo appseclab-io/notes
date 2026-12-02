@@ -51,6 +51,10 @@ At `2547b2e`, the lines the report cites:
 
 The order of the merge is read, not tested by changing the source. The scans fit it.
 
+## Status
+
+Posted on 1 December 2026 at 16:44 UTC as [cdxgen issue 4930](https://github.com/cdxgen/cdxgen/issues/4930), with the text of `issue-pq-level-fields.md`. On 2 December 2026, when note 021 was published, the issue was open, with no comment and no label, and 13.9.0 was still cdxgen's latest release.
+
 ## Credits
 
 [cdxgen](https://github.com/cdxgen/cdxgen) is an OWASP Foundation project by Prabhu Subramanian and its contributors, under the Apache 2.0 license. The certificates are made with [OpenSSL](https://www.openssl.org/), under the Apache 2.0 license. The recommendation behind the question is the [statement of the Cryptography Incident Review Group](https://cirg.org/statements/1/) of 30 November 2026.
