@@ -24,6 +24,7 @@ The lab does not test RSA, and it does not test any rumour about RSA. The four p
 | `run.sh` | Runs all of it. Its output is `results.txt`. |
 | `cbom-release.json`, `cbom-merged.json` | The CBOMs of `uses/`, from the release and from the merged fix. |
 | `cbom-exponents-release.json`, `cbom-exponents-merged.json` | The CBOMs of the twelve certificates. |
+| `exponents-csv.sh`, `exponents.csv` | The twelve certificates as a table, one row each: the size of the public exponent, whether NIST SP 800-56B Rev. 2 allows it, and whether each CBOM lists the certificate. The script reads only the two CBOMs above; `run.sh` calls it after step 8. |
 
 `uses/keys/` and `exponents/certs/` are made on every run and git ignores them, so the CBOMs here point to files that are not in the repository. Their hashes change on every run.
 

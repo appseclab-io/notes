@@ -118,6 +118,8 @@ for set in $SETS; do
     printf '  public exponent %4s bits: %s\n' "$bits" "$([ "$listed" -gt 0 ] && echo listed || echo 'NOT LISTED')"
   done
 done
+# The same verdicts as a table, one row per certificate, for whoever wants them as data.
+sh "$HERE/exponents-csv.sh" $SIZES > "$HERE/exponents.csv"
 
 step "9. What the scan says about the certificates it leaves out: the release in debug mode"
 echo "\$ CDXGEN_DEBUG_MODE=debug cdxgen --include-crypto --spec-version 1.7 exponents/certs"

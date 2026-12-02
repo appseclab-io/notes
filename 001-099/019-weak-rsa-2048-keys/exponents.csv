@@ -1,0 +1,13 @@
+certificate,exponent_bits,nist_sp_800_56b,release,merged
+e-0017.crt,17,allowed,listed,listed
+e-0031.crt,31,allowed,listed,listed
+e-0032.crt,32,allowed,listed,listed
+e-0033.crt,33,allowed,listed,listed
+e-0062.crt,62,allowed,listed,listed
+e-0063.crt,63,allowed,listed,listed
+e-0064.crt,64,allowed,left out,left out
+e-0065.crt,65,allowed,left out,left out
+e-0066.crt,66,allowed,left out,left out
+e-0128.crt,128,allowed,left out,left out
+e-0512.crt,512,not allowed,left out,left out
+e-2045.crt,2045,not allowed,left out,left out
