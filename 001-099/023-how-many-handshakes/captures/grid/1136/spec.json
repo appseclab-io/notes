@@ -1,0 +1,19 @@
+{
+ "family": "time",
+ "side": "server",
+ "group": "x25519mlkem768",
+ "kind": "ttl",
+ "t_ms": 2000,
+ "ratio": "1/1",
+ "d_ms": 2000,
+ "bg": false,
+ "rep": 0,
+ "offset_ms": 581,
+ "delay_ms": 1772,
+ "rule": "ttl:2000",
+ "id": "1136",
+ "port": 23408,
+ "client_rc": 0,
+ "client_err": "",
+ "tcpdump": "106 packets captured\n212 packets received by filter\n0 packets dropped by kernel"
+}

@@ -1,0 +1,14 @@
+{
+ "family": "count",
+ "side": "client",
+ "group": "x25519",
+ "k": 2,
+ "m": 0,
+ "phase": 0,
+ "rule": "count:2:0",
+ "id": "0332",
+ "port": 20996,
+ "client_rc": 0,
+ "client_err": "",
+ "tcpdump": "110 packets captured\n220 packets received by filter\n0 packets dropped by kernel"
+}

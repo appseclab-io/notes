@@ -1,0 +1,19 @@
+{
+ "family": "time",
+ "side": "client",
+ "group": "x25519mlkem768",
+ "kind": "epoch",
+ "t_ms": 500,
+ "ratio": "1/2",
+ "d_ms": 250,
+ "bg": false,
+ "rep": 0,
+ "offset_ms": 2,
+ "delay_ms": 48,
+ "rule": "epoch:500:2",
+ "id": "1216",
+ "port": 23648,
+ "client_rc": 0,
+ "client_err": "",
+ "tcpdump": "111 packets captured\n222 packets received by filter\n0 packets dropped by kernel"
+}

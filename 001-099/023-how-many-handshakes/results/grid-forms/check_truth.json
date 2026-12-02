@@ -1,0 +1,14 @@
+{
+ "log_against_wire": {
+  "probes": 512,
+  "matched": 512,
+  "mismatches": [],
+  "mismatch_count": 0
+ },
+ "spacing_minus_planned_D": {
+  "all": null,
+  "T=500": null,
+  "T=2000": null,
+  "worst_runs": []
+ }
+}

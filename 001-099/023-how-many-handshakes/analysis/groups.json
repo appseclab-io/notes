@@ -1,0 +1,359 @@
+{
+ "about": "TLS Supported Groups (IANA registry) and the parts of each ML-KEM key share (RFC 10024 4.1-4.2; draft-ietf-tls-mlkem for the pure ML-KEM groups). Copied from facts/tls.json of the lab-standards skill at commit 018bf03, when it was still named crypto-standards.",
+ "groups": {
+  "1": {
+   "name": "sect163k1",
+   "part": "sect163k1"
+  },
+  "2": {
+   "name": "sect163r1",
+   "part": "sect163r1"
+  },
+  "3": {
+   "name": "sect163r2",
+   "part": "sect163r2"
+  },
+  "4": {
+   "name": "sect193r1",
+   "part": "sect193r1"
+  },
+  "5": {
+   "name": "sect193r2",
+   "part": "sect193r2"
+  },
+  "6": {
+   "name": "sect233k1",
+   "part": "sect233k1"
+  },
+  "7": {
+   "name": "sect233r1",
+   "part": "sect233r1"
+  },
+  "8": {
+   "name": "sect239k1",
+   "part": "sect239k1"
+  },
+  "9": {
+   "name": "sect283k1",
+   "part": "sect283k1"
+  },
+  "10": {
+   "name": "sect283r1",
+   "part": "sect283r1"
+  },
+  "11": {
+   "name": "sect409k1",
+   "part": "sect409k1"
+  },
+  "12": {
+   "name": "sect409r1",
+   "part": "sect409r1"
+  },
+  "13": {
+   "name": "sect571k1",
+   "part": "sect571k1"
+  },
+  "14": {
+   "name": "sect571r1",
+   "part": "sect571r1"
+  },
+  "15": {
+   "name": "secp160k1",
+   "part": "secp160k1"
+  },
+  "16": {
+   "name": "secp160r1",
+   "part": "secp160r1"
+  },
+  "17": {
+   "name": "secp160r2",
+   "part": "secp160r2"
+  },
+  "18": {
+   "name": "secp192k1",
+   "part": "secp192k1"
+  },
+  "19": {
+   "name": "secp192r1",
+   "part": "secp192r1"
+  },
+  "20": {
+   "name": "secp224k1",
+   "part": "secp224k1"
+  },
+  "21": {
+   "name": "secp224r1",
+   "part": "secp224r1"
+  },
+  "22": {
+   "name": "secp256k1",
+   "part": "secp256k1"
+  },
+  "23": {
+   "name": "secp256r1",
+   "part": "secp256r1"
+  },
+  "24": {
+   "name": "secp384r1",
+   "part": "secp384r1"
+  },
+  "25": {
+   "name": "secp521r1",
+   "part": "secp521r1"
+  },
+  "26": {
+   "name": "brainpoolP256r1",
+   "part": "brainpoolp256r1"
+  },
+  "27": {
+   "name": "brainpoolP384r1",
+   "part": "brainpoolp384r1"
+  },
+  "28": {
+   "name": "brainpoolP512r1",
+   "part": "brainpoolp512r1"
+  },
+  "29": {
+   "name": "x25519",
+   "part": "x25519"
+  },
+  "30": {
+   "name": "x448",
+   "part": "x448"
+  },
+  "31": {
+   "name": "brainpoolP256r1tls13",
+   "part": "brainpoolp256r1tls13"
+  },
+  "32": {
+   "name": "brainpoolP384r1tls13",
+   "part": "brainpoolp384r1tls13"
+  },
+  "33": {
+   "name": "brainpoolP512r1tls13",
+   "part": "brainpoolp512r1tls13"
+  },
+  "34": {
+   "name": "GC256A",
+   "part": "gc256a"
+  },
+  "35": {
+   "name": "GC256B",
+   "part": "gc256b"
+  },
+  "36": {
+   "name": "GC256C",
+   "part": "gc256c"
+  },
+  "37": {
+   "name": "GC256D",
+   "part": "gc256d"
+  },
+  "38": {
+   "name": "GC512A",
+   "part": "gc512a"
+  },
+  "39": {
+   "name": "GC512B",
+   "part": "gc512b"
+  },
+  "40": {
+   "name": "GC512C",
+   "part": "gc512c"
+  },
+  "41": {
+   "name": "curveSM2",
+   "part": "curvesm2"
+  },
+  "42": {
+   "name": "bign-curve256v1",
+   "part": "bign-curve256v1"
+  },
+  "43": {
+   "name": "bign-curve384v1",
+   "part": "bign-curve384v1"
+  },
+  "44": {
+   "name": "bign-curve512v1",
+   "part": "bign-curve512v1"
+  },
+  "256": {
+   "name": "ffdhe2048",
+   "part": "ffdhe2048"
+  },
+  "257": {
+   "name": "ffdhe3072",
+   "part": "ffdhe3072"
+  },
+  "258": {
+   "name": "ffdhe4096",
+   "part": "ffdhe4096"
+  },
+  "259": {
+   "name": "ffdhe6144",
+   "part": "ffdhe6144"
+  },
+  "260": {
+   "name": "ffdhe8192",
+   "part": "ffdhe8192"
+  },
+  "512": {
+   "name": "MLKEM512",
+   "part": "mlkem512",
+   "client": [
+    [
+     "mlkem512-ek",
+     800
+    ]
+   ],
+   "server": [
+    [
+     "mlkem512-ct",
+     768
+    ]
+   ],
+   "source": "draft-ietf-tls-mlkem"
+  },
+  "513": {
+   "name": "MLKEM768",
+   "part": "mlkem768",
+   "client": [
+    [
+     "mlkem768-ek",
+     1184
+    ]
+   ],
+   "server": [
+    [
+     "mlkem768-ct",
+     1088
+    ]
+   ],
+   "source": "draft-ietf-tls-mlkem"
+  },
+  "514": {
+   "name": "MLKEM1024",
+   "part": "mlkem1024",
+   "client": [
+    [
+     "mlkem1024-ek",
+     1568
+    ]
+   ],
+   "server": [
+    [
+     "mlkem1024-ct",
+     1568
+    ]
+   ],
+   "source": "draft-ietf-tls-mlkem"
+  },
+  "4585": {
+   "name": "SecP256r1MLKEM512",
+   "part": "secp256r1mlkem512"
+  },
+  "4586": {
+   "name": "MLKEM512X25519",
+   "part": "mlkem512x25519"
+  },
+  "4587": {
+   "name": "SecP256r1MLKEM768",
+   "part": "secp256r1mlkem768",
+   "client": [
+    [
+     "secp256r1",
+     65
+    ],
+    [
+     "mlkem768-ek",
+     1184
+    ]
+   ],
+   "server": [
+    [
+     "secp256r1",
+     65
+    ],
+    [
+     "mlkem768-ct",
+     1088
+    ]
+   ],
+   "source": "rfc10024"
+  },
+  "4588": {
+   "name": "X25519MLKEM768",
+   "part": "x25519mlkem768",
+   "client": [
+    [
+     "mlkem768-ek",
+     1184
+    ],
+    [
+     "x25519",
+     32
+    ]
+   ],
+   "server": [
+    [
+     "mlkem768-ct",
+     1088
+    ],
+    [
+     "x25519",
+     32
+    ]
+   ],
+   "source": "rfc10024"
+  },
+  "4589": {
+   "name": "SecP384r1MLKEM1024",
+   "part": "secp384r1mlkem1024",
+   "client": [
+    [
+     "secp384r1",
+     97
+    ],
+    [
+     "mlkem1024-ek",
+     1568
+    ]
+   ],
+   "server": [
+    [
+     "secp384r1",
+     97
+    ],
+    [
+     "mlkem1024-ct",
+     1568
+    ]
+   ],
+   "source": "rfc10024"
+  },
+  "4590": {
+   "name": "curveSM2MLKEM768",
+   "part": "curvesm2mlkem768"
+  },
+  "4591": {
+   "name": "MLKEM1024X448",
+   "part": "mlkem1024x448"
+  },
+  "25497": {
+   "name": "X25519Kyber768Draft00 (OBSOLETE)",
+   "part": "x25519kyber768draft00 (obsolete)"
+  },
+  "25498": {
+   "name": "SecP256r1Kyber768Draft00 (OBSOLETE)",
+   "part": "secp256r1kyber768draft00 (obsolete)"
+  },
+  "65281": {
+   "name": "arbitrary_explicit_prime_curves",
+   "part": "arbitrary_explicit_prime_curves"
+  },
+  "65282": {
+   "name": "arbitrary_explicit_char2_curves",
+   "part": "arbitrary_explicit_char2_curves"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "log_against_wire": {
+  "probes": 13440,
+  "matched": 13440,
+  "mismatches": [],
+  "mismatch_count": 0
+ },
+ "spacing_minus_planned_D": {
+  "all": {
+   "gaps": 7168,
+   "median_ms": -0.03,
+   "p95_ms": 6.92,
+   "p99_ms": 19.97,
+   "max_ms": 186.49,
+   "min_ms": -244.13
+  },
+  "all_absolute": {
+   "gaps": 7168,
+   "median_ms": 1.01,
+   "p95_ms": 13.0,
+   "p99_ms": 68.14,
+   "max_ms": 244.13,
+   "min_ms": 0.0
+  },
+  "T=500": {
+   "gaps": 3584,
+   "median_ms": -0.03,
+   "p95_ms": 5.95,
+   "p99_ms": 34.36,
+   "max_ms": 186.49,
+   "min_ms": -244.13
+  },
+  "T=2000": {
+   "gaps": 3584,
+   "median_ms": -0.03,
+   "p95_ms": 7.31,
+   "p99_ms": 10.36,
+   "max_ms": 84.81,
+   "min_ms": -139.37
+  },
+  "worst_runs": [
+   {
+    "run": "1512",
+    "max_abs_ms": 244.13
+   },
+   {
+    "run": "1547",
+    "max_abs_ms": 193.0
+   },
+   {
+    "run": "1534",
+    "max_abs_ms": 186.49
+   },
+   {
+    "run": "1530",
+    "max_abs_ms": 185.43
+   },
+   {
+    "run": "1464",
+    "max_abs_ms": 183.55
+   }
+  ]
+ }
+}

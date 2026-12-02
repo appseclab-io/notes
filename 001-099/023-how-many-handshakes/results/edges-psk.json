@@ -1,0 +1,331 @@
+{
+ "pairs": {
+  "erlang__erlang": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 8
+   },
+   "client_offers": {
+    "x25519": 8
+   }
+  },
+  "gnutls__gnutls": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 4,
+   "psk_accepted": 4,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 8
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 8
+   }
+  },
+  "go__go": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 7,
+   "psk_accepted": 7,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 8
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 8
+   }
+  },
+  "java__java": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 7,
+   "psk_accepted": 7,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 8
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 8
+   }
+  },
+  "openssl__openssl": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 7,
+   "psk_accepted": 7,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 8
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 8
+   }
+  },
+  "rustls__rustls": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 8
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 8
+   }
+  }
+ },
+ "as_server": {
+  "erlang": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.020953,
+   "tightest_pair_s": 0.001665,
+   "tightest_triple_s": 0.003488,
+   "distinct": {
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.003488
+  },
+  "gnutls": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.296224,
+   "tightest_pair_s": 0.04152,
+   "tightest_triple_s": 0.084461,
+   "distinct": {
+    "secp256r1": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.084461
+  },
+  "go": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.005373,
+   "tightest_pair_s": 0.000699,
+   "tightest_triple_s": 0.001405,
+   "distinct": {
+    "mlkem768-ct": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001405
+  },
+  "java": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.448107,
+   "tightest_pair_s": 0.04978,
+   "tightest_triple_s": 0.103744,
+   "distinct": {
+    "mlkem768-ct": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.103744
+  },
+  "openssl": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 3.532432,
+   "tightest_pair_s": 0.502649,
+   "tightest_triple_s": 1.006252,
+   "distinct": {
+    "mlkem768-ct": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 1.006252
+  },
+  "rustls": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.004545,
+   "tightest_pair_s": 0.000604,
+   "tightest_triple_s": 0.001222,
+   "distinct": {
+    "mlkem768-ct": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001222
+  }
+ },
+ "as_client": {
+  "erlang": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.026854,
+   "tightest_pair_s": 0.001725,
+   "tightest_triple_s": 0.003483,
+   "distinct": {
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.003483
+  },
+  "gnutls": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.296224,
+   "tightest_pair_s": 0.040989,
+   "tightest_triple_s": 0.083997,
+   "distinct": {
+    "secp256r1": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.083997
+  },
+  "go": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.005522,
+   "tightest_pair_s": 0.000704,
+   "tightest_triple_s": 0.001412,
+   "distinct": {
+    "mlkem768-ek": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 8,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001412
+  },
+  "java": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.478618,
+   "tightest_pair_s": 0.049873,
+   "tightest_triple_s": 0.104268,
+   "distinct": {
+    "mlkem768-ek": 8,
+    "x25519": 16
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.104268
+  },
+  "openssl": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 3.532599,
+   "tightest_pair_s": 0.502675,
+   "tightest_triple_s": 1.006276,
+   "distinct": {
+    "mlkem768-ek": 8,
+    "x25519": 16
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 1.006276
+  },
+  "rustls": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 0.032863,
+   "tightest_pair_s": 0.000596,
+   "tightest_triple_s": 0.001222,
+   "distinct": {
+    "mlkem768-ek": 8,
+    "x25519": 8
+   },
+   "same_value_inside_one_connection": 8,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001222
+  }
+ },
+ "whole_share_as_server": {
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen"
+ },
+ "whole_share_as_client": {
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen"
+ },
+ "bytes_as_server": {
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen"
+ },
+ "bytes_as_client": {
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen"
+ }
+}

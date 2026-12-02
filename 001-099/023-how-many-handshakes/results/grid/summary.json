@@ -1,0 +1,19 @@
+{
+ "runs": 1680,
+ "methods_agree": 1680,
+ "cells": 13440,
+ "cells_n_at_least_2": 11760,
+ "confusion": {
+  "detector=False truth=False": 3153,
+  "detector=True truth=True": 8607,
+  "detector_bytes=False truth=False": 3153,
+  "detector_bytes=True truth=True": 8607,
+  "rule=False truth=False": 1220,
+  "rule=True truth=True": 3372,
+  "whole_share=False truth=False": 3153,
+  "whole_share=False truth=True": 3448,
+  "whole_share=True truth=True": 5159
+ },
+ "problems": [],
+ "problem_count": 0
+}

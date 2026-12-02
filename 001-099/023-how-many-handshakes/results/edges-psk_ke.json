@@ -1,0 +1,69 @@
+{
+ "pairs": {
+  "openssl__openssl": {
+   "methods_agree": true,
+   "connections": 8,
+   "server_hellos": 8,
+   "hello_retry": 0,
+   "psk_offered": 7,
+   "psk_accepted": 7,
+   "server_hello_without_share": 7,
+   "group": {
+    "X25519MLKEM768": 1
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 8
+   }
+  }
+ },
+ "as_server": {
+  "openssl": {
+   "connections": 8,
+   "samples": 1,
+   "without_share": 7,
+   "span_s": 0.0,
+   "tightest_pair_s": null,
+   "tightest_triple_s": null,
+   "distinct": {
+    "mlkem768-ct": 1,
+    "x25519": 1
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "inconclusive",
+   "rules_out_reuse_longer_than_s": null
+  }
+ },
+ "as_client": {
+  "openssl": {
+   "connections": 8,
+   "samples": 8,
+   "without_share": 0,
+   "span_s": 3.543939,
+   "tightest_pair_s": 0.502903,
+   "tightest_triple_s": 1.008298,
+   "distinct": {
+    "mlkem768-ek": 8,
+    "x25519": 16
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 1.008298
+  }
+ },
+ "whole_share_as_server": {
+  "openssl": "inconclusive"
+ },
+ "whole_share_as_client": {
+  "openssl": "no reuse seen"
+ },
+ "bytes_as_server": {
+  "openssl": "inconclusive"
+ },
+ "bytes_as_client": {
+  "openssl": "no reuse seen"
+ }
+}

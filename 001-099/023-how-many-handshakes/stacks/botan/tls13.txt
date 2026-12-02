@@ -1,0 +1,4 @@
+# Botan TLS policy for lab 023: TLS 1.3 only, every other setting as the library ships it.
+allow_tls12 = false
+allow_tls13 = true
+allow_dtls12 = false

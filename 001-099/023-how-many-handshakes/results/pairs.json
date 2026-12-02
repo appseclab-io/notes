@@ -1,0 +1,1901 @@
+{
+ "pairs": {
+  "botan__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "botan__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "botan__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "botan__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "botan__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "botan__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "botan__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "botan__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "botan__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "botan__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "erlang__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "erlang__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "erlang__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "erlang__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "erlang__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "erlang__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "erlang__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "erlang__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "erlang__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "erlang__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "gnutls__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "gnutls__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "gnutls__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "gnutls__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "gnutls__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "gnutls__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "gnutls__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "gnutls__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "gnutls__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "gnutls__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp521r1": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "go__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "go__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "go__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "go__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "go__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "go__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "go__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "go__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "go__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "go__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "java__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "java__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "java__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "java__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "java__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "java__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "java__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "java__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "java__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "java__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "mbedtls__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "mbedtls__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "mbedtls__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "mbedtls__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "mbedtls__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "mbedtls__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "mbedtls__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "mbedtls__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "mbedtls__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "mbedtls__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp521r1": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "nss__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "nss__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "nss__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "nss__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "nss__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "nss__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "nss__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "nss__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "nss__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "nss__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "openssl__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 32,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "openssl__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "openssl__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "openssl__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "openssl__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "openssl__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "openssl__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "openssl__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "openssl__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "openssl__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "rustls__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "rustls__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "rustls__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "rustls__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "rustls__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "rustls__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "rustls__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "rustls__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "rustls__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "rustls__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "wolfssl__botan": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "wolfssl__erlang": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "wolfssl__gnutls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "secp256r1": 32
+   },
+   "client_offers": {
+    "secp256r1 + x25519": 32
+   }
+  },
+  "wolfssl__go": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "wolfssl__java": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "wolfssl__mbedtls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "x25519": 32
+   },
+   "client_offers": {
+    "x25519": 32
+   }
+  },
+  "wolfssl__nss": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  },
+  "wolfssl__openssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "wolfssl__rustls": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768 + x25519": 32
+   }
+  },
+  "wolfssl__wolfssl": {
+   "methods_agree": true,
+   "connections": 32,
+   "server_hellos": 32,
+   "hello_retry": 0,
+   "psk_offered": 0,
+   "psk_accepted": 0,
+   "server_hello_without_share": 0,
+   "group": {
+    "X25519MLKEM768": 32
+   },
+   "client_offers": {
+    "X25519MLKEM768": 32
+   }
+  }
+ },
+ "as_server": {
+  "botan": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 37.999891,
+   "tightest_pair_s": 0.000951,
+   "tightest_triple_s": 0.001994,
+   "distinct": {
+    "mlkem768-ct": 224,
+    "secp256r1": 32,
+    "x25519": 288
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 32,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001994
+  },
+  "erlang": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 22.112418,
+   "tightest_pair_s": 0.00126,
+   "tightest_triple_s": 0.002605,
+   "distinct": {
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 64,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.002605
+  },
+  "gnutls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 37.371693,
+   "tightest_pair_s": 0.000682,
+   "tightest_triple_s": 0.001366,
+   "distinct": {
+    "secp256r1": 32,
+    "secp521r1": 32,
+    "x25519": 256
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 64,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001366
+  },
+  "go": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 8.063486,
+   "tightest_pair_s": 0.000607,
+   "tightest_triple_s": 0.001244,
+   "distinct": {
+    "mlkem768-ct": 224,
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 32,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001244
+  },
+  "java": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 16.734375,
+   "tightest_pair_s": 0.003195,
+   "tightest_triple_s": 0.006624,
+   "distinct": {
+    "mlkem768-ct": 192,
+    "secp256r1": 32,
+    "x25519": 288
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.006624
+  },
+  "mbedtls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 13.283234,
+   "tightest_pair_s": 0.001567,
+   "tightest_triple_s": 0.003185,
+   "distinct": {
+    "secp256r1": 32,
+    "secp521r1": 32,
+    "x25519": 256
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 64,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.003185
+  },
+  "nss": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 137.781043,
+   "tightest_pair_s": 0.000944,
+   "tightest_triple_s": 0.001906,
+   "distinct": {
+    "mlkem768-ct": 192,
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001906
+  },
+  "openssl": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 37.516557,
+   "tightest_pair_s": 0.00072,
+   "tightest_triple_s": 0.001479,
+   "distinct": {
+    "mlkem768-ct": 224,
+    "secp256r1": 32,
+    "x25519": 288
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 32,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001479
+  },
+  "rustls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 7.909873,
+   "tightest_pair_s": 0.000564,
+   "tightest_triple_s": 0.001131,
+   "distinct": {
+    "mlkem768-ct": 192,
+    "secp256r1": 32,
+    "x25519": 288
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001131
+  },
+  "wolfssl": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 8.423263,
+   "tightest_pair_s": 0.000801,
+   "tightest_triple_s": 0.001623,
+   "distinct": {
+    "mlkem768-ct": 192,
+    "secp256r1": 32,
+    "x25519": 288
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001623
+  }
+ },
+ "as_client": {
+  "botan": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 292.564592,
+   "tightest_pair_s": 0.007337,
+   "tightest_triple_s": 0.014844,
+   "distinct": {
+    "mlkem768-ek": 96,
+    "x25519": 416
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.014844
+  },
+  "erlang": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 302.143028,
+   "tightest_pair_s": 0.001198,
+   "tightest_triple_s": 0.002454,
+   "distinct": {
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.002454
+  },
+  "gnutls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 321.160364,
+   "tightest_pair_s": 0.004222,
+   "tightest_triple_s": 0.00853,
+   "distinct": {
+    "secp256r1": 320,
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.00853
+  },
+  "go": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 319.811015,
+   "tightest_pair_s": 0.000742,
+   "tightest_triple_s": 0.001509,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 320,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001509
+  },
+  "java": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 313.397427,
+   "tightest_pair_s": 0.013712,
+   "tightest_triple_s": 0.062174,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "x25519": 640
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.062174
+  },
+  "mbedtls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 295.480726,
+   "tightest_pair_s": 0.002985,
+   "tightest_triple_s": 0.006042,
+   "distinct": {
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.006042
+  },
+  "nss": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 293.910548,
+   "tightest_pair_s": 0.004611,
+   "tightest_triple_s": 0.009247,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "x25519": 416
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.009247
+  },
+  "openssl": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 319.770081,
+   "tightest_pair_s": 0.003863,
+   "tightest_triple_s": 0.007866,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "x25519": 640
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.007866
+  },
+  "rustls": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 311.749965,
+   "tightest_pair_s": 0.000551,
+   "tightest_triple_s": 0.001111,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "x25519": 320
+   },
+   "same_value_inside_one_connection": 320,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001111
+  },
+  "wolfssl": {
+   "connections": 320,
+   "samples": 320,
+   "without_share": 0,
+   "span_s": 295.436932,
+   "tightest_pair_s": 0.00083,
+   "tightest_triple_s": 0.001689,
+   "distinct": {
+    "mlkem768-ek": 320,
+    "secp521r1": 64,
+    "x25519": 352
+   },
+   "same_value_inside_one_connection": 0,
+   "hello_retry_connections": 0,
+   "reused": [],
+   "verdict": "no reuse seen",
+   "rules_out_reuse_longer_than_s": 0.001689
+  }
+ },
+ "whole_share_as_server": {
+  "botan": "no reuse seen",
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "mbedtls": "no reuse seen",
+  "nss": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen",
+  "wolfssl": "no reuse seen"
+ },
+ "whole_share_as_client": {
+  "botan": "no reuse seen",
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "mbedtls": "no reuse seen",
+  "nss": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen",
+  "wolfssl": "no reuse seen"
+ },
+ "bytes_as_server": {
+  "botan": "no reuse seen",
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "mbedtls": "no reuse seen",
+  "nss": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen",
+  "wolfssl": "no reuse seen"
+ },
+ "bytes_as_client": {
+  "botan": "no reuse seen",
+  "erlang": "no reuse seen",
+  "gnutls": "no reuse seen",
+  "go": "no reuse seen",
+  "java": "no reuse seen",
+  "mbedtls": "no reuse seen",
+  "nss": "no reuse seen",
+  "openssl": "no reuse seen",
+  "rustls": "no reuse seen",
+  "wolfssl": "no reuse seen"
+ }
+}

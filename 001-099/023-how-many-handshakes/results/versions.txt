@@ -1,0 +1,21 @@
+Ubuntu 26.04.1 LTS
+openssl 3.5.5-1ubuntu3.7
+gnutls-bin 3.8.12-2ubuntu1.1
+golang-go 2:1.26~1
+rustc 1.93.1ubuntu1
+botan 3.10.0+dfsg-2
+default-jdk-headless 2:1.25-77
+erlang-nox 1:27.3.4.6+dfsg-1ubuntu0.2
+libnss3-tools 2:3.120-1ubuntu2.2
+libwolfssl-dev 5.9.1-0.1
+libmbedtls-dev 3.6.5-0.1ubuntu2
+tshark 4.6.4-1
+tcpdump 4.99.6-1
+python3 3.14.3-0ubuntu2
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+go version go1.26.8 linux/arm64
+openjdk version "25.0.5.1" 2026-11-17
+Erlang/OTP 27, ssl 11.2.12.4
+3.10.0
+rustls version = "0.23.46"
+aws-lc-rs version = "1.19.0"

@@ -1,0 +1,15 @@
+{
+ "family": "forms",
+ "side": "client",
+ "group": "x25519",
+ "k": 0,
+ "m": 1,
+ "phase": 0,
+ "rule": "count:0:0",
+ "forms": true,
+ "id": "1727",
+ "port": 25181,
+ "client_rc": 0,
+ "client_err": "",
+ "tcpdump": "110 packets captured\n220 packets received by filter\n0 packets dropped by kernel"
+}

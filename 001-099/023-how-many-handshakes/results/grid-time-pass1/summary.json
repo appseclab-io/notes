@@ -1,0 +1,15 @@
+{
+ "runs": 1024,
+ "methods_agree": 1024,
+ "cells": 8192,
+ "cells_n_at_least_2": 7168,
+ "confusion": {
+  "detector=False truth=False": 1768,
+  "detector=True truth=True": 5400,
+  "whole_share=False truth=False": 1768,
+  "whole_share=False truth=True": 2719,
+  "whole_share=True truth=True": 2681
+ },
+ "problems": [],
+ "problem_count": 0
+}
