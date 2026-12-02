@@ -1,6 +1,6 @@
 # Note 020: weak and malformed RSA keys in a CBOM, 1,024 files
 
-Draft. The note is written and not yet published.
+Lab for the note [Does a CBOM see a malformed RSA key? 1,024 files](https://www.appseclab.io/blog/020-weak-and-malformed-rsa-keys/).
 
 [Note 019](../019-weak-rsa-2048-keys/) found that a CBOM records a weak RSA key and a sound one as the same entry, and that a certificate whose public exponent has 64 bits or more leaves the CBOM without a word. This lab asks what else makes a key leave, and **whether the keys most worth flagging, the weak ones and the badly written ones, reach the CBOM at all**.
 
@@ -365,7 +365,7 @@ The keys are new on every run. Four runs of `run.sh`, two before the lab was rev
 - `readers.py` and `in-use.py` use the command line of OpenSSL and LibreSSL. A program that calls the library directly may behave differently.
 - The master is one commit, run with the dependencies of the 13.9.0 image, not a release.
 - badkeys ran without its blocklist.
-- The skipped certificates went to the project on 1 December 2026, as [cdxgen issue 4929](https://github.com/cdxgen/cdxgen/issues/4929). The crash in badkeys went to the project the same day, as [badkeys issue 56](https://github.com/badkeys/badkeys/issues/56).
+- The skipped certificates went to the project on 1 December 2026, as [cdxgen issue 4929](https://github.com/cdxgen/cdxgen/issues/4929). The crash in badkeys went to the project the same day, as [badkeys issue 56](https://github.com/badkeys/badkeys/issues/56). Both were closed on 2 December 2026 with fixes on the projects' main branches: Prabhu Subramanian's cdxgen pull request 4931 and cdxgen-plugins-bin pull request 257, and Hanno Böck's badkeys commit `5c0062bc`. No release had them that day, and this lab did not run them.
 
 ## Credits
 
