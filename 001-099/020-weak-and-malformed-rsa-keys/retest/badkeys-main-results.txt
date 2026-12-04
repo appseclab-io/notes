@@ -1,0 +1,78 @@
+
+== Versions
+Run on 03 Dec 2026, 18:05 UTC
+badkeys 0.0.22, cryptography 50.0.2, pyOpenSSL 26.4.0, Python 3.15.2, OpenSSL 4.0.3 29 Sep 2026
+openssl command: OpenSSL 4.1.0 23 Oct 2026 ; Darwin arm64
+
+== 1. One modulus, four keys, ten kinds of input
+$ python3 make-inputs.py
+wrote 35 inputs to work/inputs/: three keys in ten kinds of input, and a fourth in the five that hold a SubjectPublicKeyInfo; no private key
+
+== 2. What badkeys answers for each input
+$ python3 grid.py $BADKEYS
+input                      e = 65,537                                   e = 1                                        e = 65,536                                   e = 65,537, one bit marked unused           
+PUBLIC KEY, PEM            rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  unparseable (Could not deserialize key data)
+RSA PUBLIC KEY, PEM        rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+certificate, PEM           rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+certificate, --crt-lines   rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+certificate request        rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+OpenSSH public key         rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+OpenSSH key, --ssh-lines   rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+DKIM record, --dkim        rsa: nothing found                           unparseable (keyparseerror)                  unparseable (keyparseerror)                  unparseable (keyparseerror)                 
+DNSKEY record, --dnssec    rsa: nothing found                           rsa: rsawarnings (exponent_not_65537), rsainvalid (invalid_e) rsa: rsawarnings (exponent_not_65537)        -                                           
+JSON Web Key, --jwk        rsa: nothing found                           rsa: rsainvalid (invalid_e), rsawarnings (exponent_not_65537) rsa: rsawarnings (exponent_not_65537)        -                                           
+
+calls that end in a Python traceback: 0 of 35   (- : that kind of input holds no SubjectPublicKeyInfo)
+
+Two certificates in one call, the one with e = 65,536 first:
+  two files:          exit code 0, 2 of 2 answered
+  --crt-lines, 2 lines: exit code 0, 2 of 2 answered
+
+The even exponent where the numbers do not go through cryptography, with every check but rsawarnings, the one
+that -w turns on:
+  DNSKEY record, --dnssec    rsa: nothing found
+  JSON Web Key, --jwk        rsa: nothing found
+
+== 3. The reproduction of the report, run as printed, with fixtures/even-exponent.crt
+what openssl reads from the certificate: Public-Key: (2048 bit) Exponent: 65536 (0x10000) 
+{"type": "unsupported", "results": {}, "exception": "ValueError", "errmsg": "e must be odd.", "where": "even-exponent.crt"}
+{"type": "rsa", "n": "b511927a2032f71d7170c999425ab6d040bb5fd7bd51f1b0a228c8f1a0e94814995888a60f4f840e13c3cd848cfe1cb292d5049f4d5fb97eda484e7c8b87865e2d8bde7604dea8583434d731c377332a627c8eb14e0cb1f077
+exit code 0
+{"type": "rsa", "n": "b511927a2032f71d7170c999425ab6d040bb5fd7bd51f1b0a228c8f1a0e94814995888a60f4f840e13c3cd848cfe1cb292d5049f4d5fb97eda484e7c8b87865e2d8bde7604dea8583434d731c377332a627c8eb14e0cb1f077
+{"type": "unsupported", "results": {}, "exception": "ValueError", "errmsg": "e must be odd.", "where": "even-exponent.crt"}
+exit code 0
+the same with fixtures/exponent-1.crt: openssl reads Exponent: 1 (0x1), and badkeys ends with: {"type": "unsupported", "results": {}, "exception": "ValueError", "errmsg": "e must be >= 3 and < n.", "where": "fixtures/exponent-1.crt"}
+the same with fixtures/unused-bit.crt: openssl reads Exponent: 65536 (0x10000), and badkeys ends with: {"type": "unparseable", "results": {}, "exception": "ValueError", "errmsg": "error parsing asn1 value: ParseError { kind: InvalidValue, location: [\"Certificate::tbs_cert\", \"TbsCertificate::spki\", \"SubjectPublicKeyInfo::subject_public_key\"] }", "where": "fixtures/unused-bit.crt"}
+
+== 4. The one change, on a copy of the package: ValueError added to the except of the fallback
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError
+$ python3 grid.py "python work/patched/run.py"
+input                      e = 65,537                                   e = 1                                        e = 65,536                                   e = 65,537, one bit marked unused           
+PUBLIC KEY, PEM            rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  unparseable (Could not deserialize key data)
+RSA PUBLIC KEY, PEM        rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+certificate, PEM           rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+certificate, --crt-lines   rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+certificate request        rsa: nothing found                           unsupported (e must be >= 3 and < n)         unsupported (e must be odd)                  unparseable (error parsing asn1 value: ParseError)
+OpenSSH public key         rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+OpenSSH key, --ssh-lines   rsa: nothing found                           unparseable (e must be >= 3 and < n)         unparseable (e must be odd)                  -                                           
+DKIM record, --dkim        rsa: nothing found                           unparseable (keyparseerror)                  unparseable (keyparseerror)                  unparseable (keyparseerror)                 
+DNSKEY record, --dnssec    rsa: nothing found                           rsa: rsainvalid (invalid_e), rsawarnings (exponent_not_65537) rsa: rsawarnings (exponent_not_65537)        -                                           
+JSON Web Key, --jwk        rsa: nothing found                           rsa: rsawarnings (exponent_not_65537), rsainvalid (invalid_e) rsa: rsawarnings (exponent_not_65537)        -                                           
+
+calls that end in a Python traceback: 0 of 35   (- : that kind of input holds no SubjectPublicKeyInfo)
+
+Two certificates in one call, the one with e = 65,536 first:
+  two files:          exit code 0, 2 of 2 answered
+  --crt-lines, 2 lines: exit code 0, 2 of 2 answered
+
+The even exponent where the numbers do not go through cryptography, with every check but rsawarnings, the one
+that -w turns on:
+  DNSKEY record, --dnssec    rsa: nothing found
+  JSON Web Key, --jwk        rsa: nothing found
+
+the certificate of the report, with the change:
+  {"type": "unsupported", "results": {}, "exception": "ValueError", "errmsg": "e must be odd.", "where": "even-exponent.crt"}
+  exit code 0
+the three fixtures are the files the report embeds: 763b4c16f47c  fixtures/even-exponent.crt 82faafc38aaf  fixtures/exponent-1.crt 07ebdf829cde  fixtures/unused-bit.crt 

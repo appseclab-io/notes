@@ -1,0 +1,179 @@
+
+1. Files whose certificate (c1: public key) is listed, by set
+file                                13.9.0  13.9.0, no plugin  master + plugin main  master + plugin 4.4.0  master, no plugin
+c1-public-key.pub                  128/128            128/128               128/128                128/128            128/128
+c2-certificate.crt                  42/128            128/128               128/128                128/128            128/128
+c3-certificate.der                  42/128            128/128               128/128                128/128            128/128
+c4-chain.pem                        42/128            128/128               128/128                128/128            128/128
+c5-bundle.p7b                       42/128              0/128               128/128                128/128            128/128
+c6-trusted.pem                      42/128              0/128               128/128                128/128            128/128
+c7-truststore.p12                   42/128              0/128               128/128                 42/128              0/128
+c8-secret.yaml                     128/128            128/128               128/128                128/128            128/128
+all eight                         508/1024           640/1024             1024/1024               938/1024           896/1024
+c2-c7 (the six the plugin reads)   252/768            384/768               768/768                682/768            640/768
+
+2. What the files not listed get
+  13.9.0: c2-certificate.crt 86 nothing; c3-certificate.der 86 nothing; c4-chain.pem 86 nothing; c5-bundle.p7b 86 nothing; c6-trusted.pem 86 nothing; c7-truststore.p12 86 a keystore entry marked keystoreReadable false
+  13.9.0, no plugin: c5-bundle.p7b 128 nothing; c6-trusted.pem 128 a keystore entry marked keystoreReadable false; c7-truststore.p12 128 a keystore entry marked keystoreReadable false
+  master + plugin main: none
+  master + plugin 4.4.0: c7-truststore.p12 86 a keystore entry marked keystoreReadable false
+  master, no plugin: c7-truststore.p12 128 a keystore entry marked keystoreReadable false
+
+3. Entries per file
+  13.9.0: files with our certificate listed twice or more: 0; issuer listed from the files with two certificates (c4, c5, c7): 298/384; keystore entries (container, keystoreReadable): {('c6', None): 42, ('c7', 'false'): 86, ('c7', None): 42}
+  13.9.0, no plugin: files with our certificate listed twice or more: 0; issuer listed from the files with two certificates (c4, c5, c7): 128/384; keystore entries (container, keystoreReadable): {('c6', 'false'): 128, ('c7', 'false'): 128}
+  master + plugin main: files with our certificate listed twice or more: 0; issuer listed from the files with two certificates (c4, c5, c7): 384/384; keystore entries (container, keystoreReadable): {('c7', None): 128}
+  master + plugin 4.4.0: files with our certificate listed twice or more: 0; issuer listed from the files with two certificates (c4, c5, c7): 298/384; keystore entries (container, keystoreReadable): {('c7', 'false'): 86, ('c7', None): 42}
+  master, no plugin: files with our certificate listed twice or more: 0; issuer listed from the files with two certificates (c4, c5, c7): 256/384; keystore entries (container, keystoreReadable): {('c7', 'false'): 128}
+
+4. What a listed entry says, against what was written (only entries that state the fact are counted)
+  13.9.0: certificate fingerprints stated 380, SPKI digests 1140, key sizes 268, exponents 0, keyStrength 156; wrong: none
+  13.9.0, no plugin: certificate fingerprints stated 512, SPKI digests 1536, key sizes 448, exponents 0, keyStrength 0; wrong: none
+  master + plugin main: certificate fingerprints stated 896, SPKI digests 2944, key sizes 768, exponents 896, keyStrength 480; wrong: none
+      f3-unsigned: key entry with no size: 128
+      f8-unused-bits: key entry with no exponent: 128
+      f8-unused-bits: key entry with no size: 128
+  master + plugin 4.4.0: certificate fingerprints stated 810, SPKI digests 2686, key sizes 618, exponents 574, keyStrength 156; wrong: none
+  master, no plugin: certificate fingerprints stated 768, SPKI digests 2560, key sizes 672, exponents 784, keyStrength 0; wrong: none
+      f3-unsigned: key entry with no size: 112
+      f8-unused-bits: key entry with no exponent: 112
+      f8-unused-bits: key entry with no size: 112
+
+5. 13.9.0: what the certificate and its key entry say, by form (c2-c8, 112 files a form)
+  f1-der           78  key RSA-<bits>, size yes, e no, cert algorithm RSA, keyStrength yes, parseIssues -
+  f1-der           16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f1-der           15  not listed (x)
+  f1-der            3  not listed (U)
+  f2-padded        80  not listed (x)
+  f2-padded        16  not listed (U)
+  f2-padded        16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f3-unsigned      80  not listed (x)
+  f3-unsigned      16  not listed (U)
+  f3-unsigned      16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f4-no-null       80  not listed (x)
+  f4-no-null       16  not listed (U)
+  f4-no-null       16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f5-pss           96  key 1.2.840.113549.1.1.10, size no, e no, cert algorithm 0, keyStrength no, parseIssues -
+  f5-pss           16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing      78  key RSA-<bits>, size yes, e no, cert algorithm RSA, keyStrength yes, parseIssues -
+  f6-trailing      16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing      15  not listed (x)
+  f6-trailing       3  not listed (U)
+  f7-ber-length    80  not listed (x)
+  f7-ber-length    16  not listed (U)
+  f7-ber-length    16  key RSA-<bits>, size yes, e no, cert algorithm None, keyStrength no, parseIssues -
+  f8-unused-bits   80  not listed (x)
+  f8-unused-bits   16  not listed (U)
+  f8-unused-bits   16  key RSA, size no, e no, cert algorithm None, keyStrength no, parseIssues -
+
+5. master + plugin main: what the certificate and its key entry say, by form (c2-c8, 112 files a form)
+  f1-der           78  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues -
+  f1-der           18  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues rsa-exponent-out-of-range
+  f1-der           13  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f1-der            3  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f2-padded        96  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues invalid-public-key
+  f2-padded        16  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f3-unsigned      78  key RSA, size no, e yes, cert algorithm RSA, keyStrength no, parseIssues rsa-modulus-not-positive
+  f3-unsigned      18  key RSA, size no, e yes, cert algorithm RSA, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f3-unsigned      13  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-modulus-not-positive
+  f3-unsigned       3  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f4-no-null       96  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues rsa-parameters-not-null
+  f4-no-null       16  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-parameters-not-null
+  f5-pss           96  key RSA-PSS-<bits>, size yes, e yes, cert algorithm 0, keyStrength no, parseIssues -
+  f5-pss           16  key RSA-PSS-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing      78  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues -
+  f6-trailing      18  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues rsa-exponent-out-of-range
+  f6-trailing      13  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing       3  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f7-ber-length    96  key RSA-<bits>, size yes, e yes, cert algorithm RSA, keyStrength yes, parseIssues invalid-public-key
+  f7-ber-length    16  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f8-unused-bits   96  key RSA, size no, e no, cert algorithm RSA, keyStrength no, parseIssues invalid-public-key
+  f8-unused-bits   16  key RSA, size no, e no, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+
+5. master + plugin 4.4.0: what the certificate and its key entry say, by form (c2-c8, 112 files a form)
+  f1-der           78  key RSA-<bits>, size yes, e no, cert algorithm RSA, keyStrength yes, parseIssues -
+  f1-der           18  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f1-der           13  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f1-der            3  not listed (U)
+  f2-padded        96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f2-padded        16  not listed (U)
+  f3-unsigned      78  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-modulus-not-positive
+  f3-unsigned      18  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f3-unsigned      16  not listed (U)
+  f4-no-null       96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-parameters-not-null
+  f4-no-null       16  not listed (U)
+  f5-pss           96  key 1.2.840.113549.1.1.10, size no, e no, cert algorithm 0, keyStrength no, parseIssues -
+  f5-pss           16  key RSA-PSS-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing      78  key RSA-<bits>, size yes, e no, cert algorithm RSA, keyStrength yes, parseIssues -
+  f6-trailing      18  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f6-trailing      13  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing       3  not listed (U)
+  f7-ber-length    96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f7-ber-length    16  not listed (U)
+  f8-unused-bits   96  key RSA, size no, e no, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f8-unused-bits   16  not listed (U)
+
+5. master, no plugin: what the certificate and its key entry say, by form (c2-c8, 112 files a form)
+  f1-der           78  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f1-der           18  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f1-der           16  not listed (U)
+  f2-padded        96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f2-padded        16  not listed (U)
+  f3-unsigned      78  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-modulus-not-positive
+  f3-unsigned      18  key RSA, size no, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f3-unsigned      16  not listed (U)
+  f4-no-null       96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-parameters-not-null
+  f4-no-null       16  not listed (U)
+  f5-pss           96  key RSA-PSS-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f5-pss           16  not listed (U)
+  f6-trailing      78  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues -
+  f6-trailing      18  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues rsa-exponent-out-of-range
+  f6-trailing      16  not listed (U)
+  f7-ber-length    96  key RSA-<bits>, size yes, e yes, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f7-ber-length    16  not listed (U)
+  f8-unused-bits   96  key RSA, size no, e no, cert algorithm None, keyStrength no, parseIssues invalid-public-key
+  f8-unused-bits   16  not listed (U)
+
+6. 13.9.0: the PUBLIC KEY files (c1), by form (16 a form)
+  f1-der           16  key c1-public-key.pub, size no, e no, parseIssues -
+  f2-padded        16  key c1-public-key.pub, size no, e no, parseIssues -
+  f3-unsigned      16  key c1-public-key.pub, size no, e no, parseIssues -
+  f4-no-null       16  key c1-public-key.pub, size no, e no, parseIssues -
+  f5-pss           16  key c1-public-key.pub, size no, e no, parseIssues -
+  f6-trailing      16  key c1-public-key.pub, size no, e no, parseIssues -
+  f7-ber-length    16  key c1-public-key.pub, size no, e no, parseIssues -
+  f8-unused-bits   16  key c1-public-key.pub, size no, e no, parseIssues -
+
+6. master + plugin main: the PUBLIC KEY files (c1), by form (16 a form)
+  f1-der           13  key RSA-<bits>, size yes, e yes, parseIssues -
+  f1-der            3  key RSA-<bits>, size yes, e yes, parseIssues rsa-exponent-out-of-range
+  f2-padded        16  key RSA-<bits>, size yes, e yes, parseIssues invalid-public-key
+  f3-unsigned      13  key RSA, size no, e yes, parseIssues rsa-modulus-not-positive
+  f3-unsigned       3  key RSA, size no, e yes, parseIssues rsa-exponent-out-of-range
+  f4-no-null       16  key RSA-<bits>, size yes, e yes, parseIssues rsa-parameters-not-null
+  f5-pss           16  key RSA-PSS-<bits>, size yes, e yes, parseIssues -
+  f6-trailing      13  key RSA-<bits>, size yes, e yes, parseIssues -
+  f6-trailing       3  key RSA-<bits>, size yes, e yes, parseIssues rsa-exponent-out-of-range
+  f7-ber-length    16  key RSA-<bits>, size yes, e yes, parseIssues invalid-public-key
+  f8-unused-bits   16  key RSA, size no, e no, parseIssues invalid-public-key
+
+7. master + plugin main: certificates Go's parser refuses and parseIssues: refused and marked 602, refused and not marked 0, marked and not refused 0, neither 294
+
+7. master + plugin 4.4.0: certificates Go's parser refuses and parseIssues: refused and marked 516, refused and not marked 0, marked and not refused 0, neither 294
+
+7. master, no plugin: certificates Go's parser refuses and parseIssues: refused and marked 516, refused and not marked 0, marked and not refused 0, neither 252
+
+8. The same certificate, with the plugin of main and without a plugin: facts that differ (master)
+   128  c2 cert_alg: stated with the plugin, absent without   e.g. k01-control/f1-der/c2-certificate.crt: RSA / None
+    80  c2 cert_strength: stated with the plugin, absent without   e.g. k01-control/f1-der/c2-certificate.crt: 2048 / None
+   128  c3 cert_alg: stated with the plugin, absent without   e.g. k01-control/f1-der/c3-certificate.der: RSA / None
+    80  c3 cert_strength: stated with the plugin, absent without   e.g. k01-control/f1-der/c3-certificate.der: 2048 / None
+   128  c4 cert_alg: stated with the plugin, absent without   e.g. k01-control/f1-der/c4-chain.pem: RSA / None
+    80  c4 cert_strength: stated with the plugin, absent without   e.g. k01-control/f1-der/c4-chain.pem: 2048 / None
+   128  c5 cert_alg: stated with the plugin, absent without   e.g. k01-control/f1-der/c5-bundle.p7b: RSA / None
+    80  c5 cert_strength: stated with the plugin, absent without   e.g. k01-control/f1-der/c5-bundle.p7b: 2048 / None
+   128  c6 cert_alg: stated with the plugin, absent without   e.g. k01-control/f1-der/c6-trusted.pem: RSA / None
+    80  c6 cert_strength: stated with the plugin, absent without   e.g. k01-control/f1-der/c6-trusted.pem: 2048 / None
+   128  c7: listed as L with the plugin, U without
+
+retest-verdicts.csv: 1024 rows
