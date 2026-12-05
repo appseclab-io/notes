@@ -1,0 +1,109 @@
+Run: 2026-12-05T01:05Z  cdxgen: cdb9f7ae7 of 2026-12-04 (CycloneDX Generator 13.10.0), its locked dependencies, Node.js of ghcr.io/cdxgen/cdxgen:v13.9.0-arm64  flags: --spec-version 1.7, network off
+
+One component per case, each case scanned alone, once as a wheel and once installed
+
+case  place      format         what the case varies                                       stated purl                     written purl                     bom-ref written             verdict
+c01   wheel      cyclonedx-1.6  library, no purl, no CPE                                   -                               -                                zlib                        kept
+c01   installed  cyclonedx-1.6  library, no purl, no CPE                                   -                               -                                zlib                        kept
+c02   wheel      cyclonedx-1.6  library, no purl, a CPE                                    -                               -                                zlib                        kept (cpe kept)
+c02   installed  cyclonedx-1.6  library, no purl, a CPE                                    -                               -                                zlib                        kept (cpe kept)
+c03   wheel      cyclonedx-1.6  library, no purl, a bom-ref that is a generic purl (Pillow -                               -                                pkg:generic/zlib@1.3.1      kept
+c03   installed  cyclonedx-1.6  library, no purl, a bom-ref that is a generic purl (Pillow -                               -                                pkg:generic/zlib@1.3.1      kept
+c04   wheel      cyclonedx-1.6  library, a generic purl (control)                          pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           zlib                        kept
+c04   installed  cyclonedx-1.6  library, a generic purl (control)                          pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           zlib                        kept
+c05   wheel      cyclonedx-1.6  library, a github purl (control)                           pkg:github/madler/zlib@v1.3.1   pkg:github/madler/zlib@v1.3.1    zlib                        kept
+c05   installed  cyclonedx-1.6  library, a github purl (control)                           pkg:github/madler/zlib@v1.3.1   pkg:github/madler/zlib@v1.3.1    zlib                        kept
+c06   wheel      cyclonedx-1.6  library, a pypi purl (control)                             pkg:pypi/cffi@2.0.0             pkg:pypi/cffi@2.0.0              cffi                        kept
+c06   installed  cyclonedx-1.6  library, a pypi purl (control)                             pkg:pypi/cffi@2.0.0             pkg:pypi/cffi@2.0.0              cffi                        kept
+c07   wheel      cyclonedx-1.6  library, no purl, a group                                  -                               -                                zlib                        kept
+c07   installed  cyclonedx-1.6  library, no purl, a group                                  -                               -                                zlib                        kept
+c08   wheel      cyclonedx-1.6  library, no purl, no version                               -                               -                                zlib                        kept
+c08   installed  cyclonedx-1.6  library, no purl, no version                               -                               -                                zlib                        kept
+c09   wheel      cyclonedx-1.6  library, no purl, a name with spaces                       -                               -                                lcms2                       kept
+c09   installed  cyclonedx-1.6  library, no purl, a name with spaces                       -                               -                                lcms2                       kept
+c10   wheel      cyclonedx-1.6  file, no purl (control)                                    -                               -                                zlib.h                      kept
+c10   installed  cyclonedx-1.6  file, no purl (control)                                    -                               -                                zlib.h                      kept
+c11   wheel      cyclonedx-1.6  application, no purl, a plain bom-ref (control)            -                               -                                nasm                        kept
+c11   installed  cyclonedx-1.6  application, no purl, a plain bom-ref (control)            -                               -                                nasm                        kept
+c12   wheel      cyclonedx-1.6  application, no purl, a bom-ref that is a generic purl     -                               -                                pkg:generic/nasm@2.16.03    kept
+c12   installed  cyclonedx-1.6  application, no purl, a bom-ref that is a generic purl     -                               -                                pkg:generic/nasm@2.16.03    kept
+c13   wheel      cyclonedx-1.6  firmware, no purl                                          -                               -                                intel-ucode                 kept
+c13   installed  cyclonedx-1.6  firmware, no purl                                          -                               -                                intel-ucode                 kept
+c14   wheel      cyclonedx-1.6  framework, no purl                                         -                               -                                qt                          kept
+c14   installed  cyclonedx-1.6  framework, no purl                                         -                               -                                qt                          kept
+s01   wheel      spdx-2.3       SPDX 2.3 package, no purl                                  -                               -                                SPDXRef-zlib                kept
+s01   installed  spdx-2.3       SPDX 2.3 package, no purl                                  -                               -                                SPDXRef-zlib                kept
+s02   wheel      spdx-2.3       SPDX 2.3 package, a CPE only                               -                               -                                SPDXRef-zlib                kept (cpe dropped)
+s02   installed  spdx-2.3       SPDX 2.3 package, a CPE only                               -                               -                                SPDXRef-zlib                kept (cpe dropped)
+s03   wheel      spdx-2.3       SPDX 2.3 package, a generic purl (control)                 pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           pkg:generic/zlib@1.3.1      kept
+s03   installed  spdx-2.3       SPDX 2.3 package, a generic purl (control)                 pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           pkg:generic/zlib@1.3.1      kept
+t01   wheel      spdx-3.0       SPDX 3.0 package, no purl                                  -                               -                                https://example.invalid/spd kept
+t01   installed  spdx-3.0       SPDX 3.0 package, no purl                                  -                               -                                https://example.invalid/spd kept
+t02   wheel      spdx-3.0       SPDX 3.0 package, a generic purl (control)                 pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           pkg:generic/zlib@1.3.1      kept
+t02   installed  spdx-3.0       SPDX 3.0 package, a generic purl (control)                 pkg:generic/zlib@1.3.1          pkg:generic/zlib@1.3.1           pkg:generic/zlib@1.3.1      kept
+t03   wheel      spdx-3.0       SPDX 3.0 file, no purl (control)                           -                               -                                https://example.invalid/spd kept
+t03   installed  spdx-3.0       SPDX 3.0 file, no purl (control)                           -                               -                                https://example.invalid/spd kept
+
+Case p01: Pillow 13.0.0's SBOM, as its PyPI wheel ships it
+
+place      name                     version  stated purl                              written purl                                     verdict
+wheel      PIL._avif                13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._avif   pkg:pypi/pillow@13.0.0#c-ext/PIL._avif           kept
+wheel      PIL._imaging             13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging        kept
+wheel      PIL._imagingcms          13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms     kept
+wheel      PIL._imagingft           13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft      kept
+wheel      PIL._imagingmath         13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath    kept
+wheel      PIL._imagingmorph        13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph   kept
+wheel      PIL._imagingtk           13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk      kept
+wheel      PIL._webp                13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._webp   pkg:pypi/pillow@13.0.0#c-ext/PIL._webp           kept
+wheel      fribidi-shim             1.x      -                                        -                                                kept
+wheel      pythoncapi_compat        -        -                                        -                                                kept
+wheel      raqm                     0.11.0   -                                        -                                                kept
+wheel      FreeType                 2.14.3   -                                        -                                                kept
+wheel      FriBiDi                  1.0.17   -                                        -                                                kept
+wheel      HarfBuzz                 14.5.0   -                                        -                                                kept
+wheel      libavif                  1.4.2    -                                        -                                                kept
+wheel      libimagequant            4.4.1    -                                        -                                                kept
+wheel      libjpeg / libjpeg-turbo  3.2.0    -                                        -                                                kept
+wheel      libtiff                  4.7.2    -                                        -                                                kept
+wheel      libwebp                  1.6.0    -                                        -                                                kept
+wheel      libxcb                   1.17.0   -                                        -                                                kept
+wheel      Little CMS 2             2.19.1   -                                        -                                                kept
+wheel      OpenJPEG                 2.5.4    -                                        -                                                kept
+wheel      pybind11                 -        -                                        -                                                kept
+wheel      zlib                     2.3.3    -                                        -                                                kept
+installed  PIL._avif                13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._avif   pkg:pypi/pillow@13.0.0#c-ext/PIL._avif           kept
+installed  PIL._imaging             13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging        kept
+installed  PIL._imagingcms          13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms     kept
+installed  PIL._imagingft           13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft      kept
+installed  PIL._imagingmath         13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath    kept
+installed  PIL._imagingmorph        13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph   kept
+installed  PIL._imagingtk           13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk      kept
+installed  PIL._webp                13.0.0   pkg:pypi/pillow@13.0.0#c-ext/PIL._webp   pkg:pypi/pillow@13.0.0#c-ext/PIL._webp           kept
+installed  fribidi-shim             1.x      -                                        -                                                kept
+installed  pythoncapi_compat        -        -                                        -                                                kept
+installed  raqm                     0.11.0   -                                        -                                                kept
+installed  FreeType                 2.14.3   -                                        -                                                kept
+installed  FriBiDi                  1.0.17   -                                        -                                                kept
+installed  HarfBuzz                 14.5.0   -                                        -                                                kept
+installed  libavif                  1.4.2    -                                        -                                                kept
+installed  libimagequant            4.4.1    -                                        -                                                kept
+installed  libjpeg / libjpeg-turbo  3.2.0    -                                        -                                                kept
+installed  libtiff                  4.7.2    -                                        -                                                kept
+installed  libwebp                  1.6.0    -                                        -                                                kept
+installed  libxcb                   1.17.0   -                                        -                                                kept
+installed  Little CMS 2             2.19.1   -                                        -                                                kept
+installed  OpenJPEG                 2.5.4    -                                        -                                                kept
+installed  pybind11                 -        -                                        -                                                kept
+installed  zlib                     2.3.3    -                                        -                                                kept
+
+verdicts per component and place: kept 88
+small cases: 20; their document states no purl: 15; cdxgen wrote one in both places: 0 ()
+left without a purl as stated: c01 c02 c03 c07 c08 c09 c10 c11 c12 c13 c14 s01 s02 t01 t03; controls with a purl kept in both places: 5 of 5
+Pillow, per place: 24 components, 8 with a stated purl, kept 8; 16 without, invented 0; places that agree: True
+
+The jar reader (-t jar), one document under META-INF/sbom/
+
+group       name          stated purl                                    written purl
+-           zlib          -                                              -
+madler      zlib-grouped  -                                              -
+io.quarkus  quarkus-core  pkg:maven/io.quarkus/quarkus-core@3.20.0?type=jar pkg:maven/io.quarkus/quarkus-core@3.20.0?type=jar

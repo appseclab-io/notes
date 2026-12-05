@@ -1,0 +1,33 @@
++------------------------+------------+--------------------------+----------------------------------------------------+
+|                                           SECURE MODE: Environment audit                                            |
+|                                                        1 low                                                        |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Category               | Severity   | Variable(s)              | Details                                            |
++------------------------+------------+--------------------------+----------------------------------------------------+
+| Credential Exposure    | LOW        | SWIFT_SIGNING_KEY        | Credential-like environment variables are set. Bui |
+|                        |            |                          | ld tools or install scripts invoked during SBOM ge |
+|                        |            |                          | neration may read inherited environment variables. |
+|                        |            |                          | Mitigation: Unset unneeded secrets when scanning u |
+|                        |            |                          | ntrusted repositories. Prefer ephemeral, scoped CI |
+|                        |            |                          |  credentials injected only for the step that needs |
+|                        |            |                          |  them.                                             |
++------------------------+------------+--------------------------+----------------------------------------------------+
+✔ Preparing environment  0.0s
+Running python command without '-S' argument.
+Running pip/uv install without '--only-binary' argument.
+The version or the version specifiers used for a dependency is invalid. Try with a different python type such as -t python310 or -t python39.
+Original error from pip:
+
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff84a2fef0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/cirq-core/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff853e51f0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/cirq-core/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff8475e870>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/cirq-core/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff8475ea80>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/cirq-core/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0xffff8475ec90>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/cirq-core/
+ERROR: Could not find a version that satisfies the requirement cirq-core==1.7.0 (from versions: none)
+ERROR: No matching distribution found for cirq-core==1.7.0
+
+  43 pypi, 18 cargo in /app
+✔ Scanning 1 path  61 components  28.6s
+✔ Generating BOM  61 components  28.6s
+✔ Post-processing BOM  0.0s
+✔ Validating BOM  valid (js)  0.0s

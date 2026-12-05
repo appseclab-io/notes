@@ -1,0 +1,1609 @@
+{
+ "documents": [
+  {
+   "distribution": "pillow-13.0.0",
+   "document": "lib/python3.12/site-packages/pillow-13.0.0.dist-info/sboms/pillow-13.0.0.cdx.json",
+   "sha256": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44",
+   "specVersion": "1.7",
+   "metadata_component": {
+    "type": "library",
+    "group": null,
+    "name": "Pillow",
+    "version": "13.0.0",
+    "purl": "pkg:pypi/pillow@13.0.0"
+   },
+   "components": [
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._avif",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._avif",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._avif",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imaging",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imaging",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imagingcms",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingcms",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imagingft",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingft",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imagingmath",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmath",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imagingmorph",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingmorph",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._imagingtk",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._imagingtk",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "PIL._webp",
+     "version": "13.0.0",
+     "purl": "pkg:pypi/pillow@13.0.0#c-ext/PIL._webp",
+     "bom-ref": "pkg:pypi/pillow@13.0.0#c-ext/PIL._webp",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "fribidi-shim",
+     "version": "1.x",
+     "purl": null,
+     "bom-ref": "pkg:pypi/pillow@13.0.0#thirdparty/fribidi-shim",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pythoncapi_compat",
+     "version": null,
+     "purl": null,
+     "bom-ref": "pkg:github/python/pythoncapi-compat",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "raqm",
+     "version": "0.11.0",
+     "purl": null,
+     "bom-ref": "pkg:pypi/pillow@13.0.0#thirdparty/raqm",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "FreeType",
+     "version": "2.14.3",
+     "purl": null,
+     "bom-ref": "pkg:generic/freetype2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "FriBiDi",
+     "version": "1.0.17",
+     "purl": null,
+     "bom-ref": "pkg:generic/fribidi",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "HarfBuzz",
+     "version": "14.5.0",
+     "purl": null,
+     "bom-ref": "pkg:generic/harfbuzz",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libavif",
+     "version": "1.4.2",
+     "purl": null,
+     "bom-ref": "pkg:generic/libavif",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libimagequant",
+     "version": "4.4.1",
+     "purl": null,
+     "bom-ref": "pkg:generic/libimagequant",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libjpeg / libjpeg-turbo",
+     "version": "3.2.0",
+     "purl": null,
+     "bom-ref": "pkg:generic/libjpeg",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libtiff",
+     "version": "4.7.2",
+     "purl": null,
+     "bom-ref": "pkg:generic/libtiff",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libwebp",
+     "version": "1.6.0",
+     "purl": null,
+     "bom-ref": "pkg:generic/libwebp",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libxcb",
+     "version": "1.17.0",
+     "purl": null,
+     "bom-ref": "pkg:generic/libxcb",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "Little CMS 2",
+     "version": "2.19.1",
+     "purl": null,
+     "bom-ref": "pkg:generic/littlecms2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "OpenJPEG",
+     "version": "2.5.4",
+     "purl": null,
+     "bom-ref": "pkg:generic/openjpeg",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pybind11",
+     "version": null,
+     "purl": null,
+     "bom-ref": "pkg:pypi/pybind11",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "zlib",
+     "version": "2.3.3",
+     "purl": null,
+     "bom-ref": "pkg:generic/zlib",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "distribution": "pyqir-0.12.9",
+   "document": "lib/python3.12/site-packages/pyqir-0.12.9.dist-info/sboms/pyqir.cyclonedx.json",
+   "sha256": "07a824854493bbce4af51fa46770be93735f70e1560d1e35eaa282d91f6c9be1",
+   "specVersion": "1.5",
+   "metadata_component": {
+    "type": "library",
+    "group": null,
+    "name": "pyqir",
+    "version": "0.12.9",
+    "purl": "pkg:cargo/pyqir@0.12.9?download_url=file://."
+   },
+   "components": [
+    {
+     "type": "library",
+     "group": null,
+     "name": "qirlib",
+     "version": "0.12.9",
+     "purl": "pkg:cargo/qirlib@0.12.9?download_url=file://../qirlib",
+     "bom-ref": "path+file:///Users/cloudtest/vss/_work/1/s/qirlib#0.12.9",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "anyhow",
+     "version": "1.0.98",
+     "purl": "pkg:cargo/anyhow@1.0.98",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.98",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "cc",
+     "version": "1.2.48",
+     "purl": "pkg:cargo/cc@1.2.48",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#cc@1.2.48",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "cmake",
+     "version": "0.1.54",
+     "purl": "pkg:cargo/cmake@0.1.54",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#cmake@0.1.54",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "const-str",
+     "version": "0.6.2",
+     "purl": "pkg:cargo/const-str@0.6.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#const-str@0.6.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "find-msvc-tools",
+     "version": "0.1.5",
+     "purl": "pkg:cargo/find-msvc-tools@0.1.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#find-msvc-tools@0.1.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "heck",
+     "version": "0.5.0",
+     "purl": "pkg:cargo/heck@0.5.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#heck@0.5.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "lazy_static",
+     "version": "1.5.0",
+     "purl": "pkg:cargo/lazy_static@1.5.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#lazy_static@1.5.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libc",
+     "version": "0.2.171",
+     "purl": "pkg:cargo/libc@0.2.171",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.171",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "llvm-sys",
+     "version": "201.0.1",
+     "purl": "pkg:cargo/llvm-sys@201.0.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#llvm-sys@201.0.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "once_cell",
+     "version": "1.21.3",
+     "purl": "pkg:cargo/once_cell@1.21.3",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#once_cell@1.21.3",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "portable-atomic",
+     "version": "1.11.0",
+     "purl": "pkg:cargo/portable-atomic@1.11.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#portable-atomic@1.11.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "proc-macro2",
+     "version": "1.0.94",
+     "purl": "pkg:cargo/proc-macro2@1.0.94",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.94",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-build-config",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-build-config@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-build-config@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-ffi",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-ffi@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-ffi@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-macros-backend",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-macros-backend@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-macros-backend@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-macros",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-macros@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-macros@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "quote",
+     "version": "1.0.40",
+     "purl": "pkg:cargo/quote@1.0.40",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.40",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "regex-lite",
+     "version": "0.1.7",
+     "purl": "pkg:cargo/regex-lite@0.1.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#regex-lite@0.1.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "semver",
+     "version": "1.0.26",
+     "purl": "pkg:cargo/semver@1.0.26",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#semver@1.0.26",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "shlex",
+     "version": "1.3.0",
+     "purl": "pkg:cargo/shlex@1.3.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#shlex@1.3.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "syn",
+     "version": "2.0.100",
+     "purl": "pkg:cargo/syn@2.0.100",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#syn@2.0.100",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "target-lexicon",
+     "version": "0.13.5",
+     "purl": "pkg:cargo/target-lexicon@0.13.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#target-lexicon@0.13.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "unicode-ident",
+     "version": "1.0.18",
+     "purl": "pkg:cargo/unicode-ident@1.0.18",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.18",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "distribution": "rustworkx-0.18.1",
+   "document": "lib/python3.12/site-packages/rustworkx-0.18.1.dist-info/sboms/rustworkx.cyclonedx.json",
+   "sha256": "d777da62e409d6611889a0d5c93fff384529e47d167c57c2db3bcddb869b2157",
+   "specVersion": "1.5",
+   "metadata_component": {
+    "type": "library",
+    "group": null,
+    "name": "rustworkx",
+    "version": "0.18.1",
+    "purl": "pkg:cargo/rustworkx@0.18.1?download_url=file://."
+   },
+   "components": [
+    {
+     "type": "library",
+     "group": null,
+     "name": "rustworkx-core",
+     "version": "0.18.1",
+     "purl": "pkg:cargo/rustworkx-core@0.18.1?download_url=file://rustworkx-core",
+     "bom-ref": "path+file:///Users/runner/work/rustworkx/rustworkx/rustworkx-core#0.18.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "adler2",
+     "version": "2.0.1",
+     "purl": "pkg:cargo/adler2@2.0.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#adler2@2.0.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "allocator-api2",
+     "version": "0.2.21",
+     "purl": "pkg:cargo/allocator-api2@0.2.21",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#allocator-api2@0.2.21",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "anyhow",
+     "version": "1.0.102",
+     "purl": "pkg:cargo/anyhow@1.0.102",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.102",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "approx",
+     "version": "0.5.1",
+     "purl": "pkg:cargo/approx@0.5.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#approx@0.5.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "autocfg",
+     "version": "1.5.0",
+     "purl": "pkg:cargo/autocfg@1.5.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#autocfg@1.5.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "bitflags",
+     "version": "2.11.1",
+     "purl": "pkg:cargo/bitflags@2.11.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#bitflags@2.11.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "block-buffer",
+     "version": "0.10.4",
+     "purl": "pkg:cargo/block-buffer@0.10.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#block-buffer@0.10.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "bytemuck",
+     "version": "1.25.0",
+     "purl": "pkg:cargo/bytemuck@1.25.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#bytemuck@1.25.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "cfg-if",
+     "version": "1.0.4",
+     "purl": "pkg:cargo/cfg-if@1.0.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#cfg-if@1.0.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "chacha20",
+     "version": "0.10.0",
+     "purl": "pkg:cargo/chacha20@0.10.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#chacha20@0.10.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "cpufeatures",
+     "version": "0.2.17",
+     "purl": "pkg:cargo/cpufeatures@0.2.17",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#cpufeatures@0.2.17",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "cpufeatures",
+     "version": "0.3.0",
+     "purl": "pkg:cargo/cpufeatures@0.3.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#cpufeatures@0.3.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "crc32fast",
+     "version": "1.5.0",
+     "purl": "pkg:cargo/crc32fast@1.5.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#crc32fast@1.5.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "crossbeam-deque",
+     "version": "0.8.6",
+     "purl": "pkg:cargo/crossbeam-deque@0.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#crossbeam-deque@0.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "crossbeam-epoch",
+     "version": "0.9.18",
+     "purl": "pkg:cargo/crossbeam-epoch@0.9.18",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#crossbeam-epoch@0.9.18",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "crossbeam-utils",
+     "version": "0.8.21",
+     "purl": "pkg:cargo/crossbeam-utils@0.8.21",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#crossbeam-utils@0.8.21",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "crypto-common",
+     "version": "0.1.7",
+     "purl": "pkg:cargo/crypto-common@0.1.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#crypto-common@0.1.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "digest",
+     "version": "0.10.7",
+     "purl": "pkg:cargo/digest@0.10.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#digest@0.10.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "either",
+     "version": "1.15.0",
+     "purl": "pkg:cargo/either@1.15.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#either@1.15.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "equivalent",
+     "version": "1.0.2",
+     "purl": "pkg:cargo/equivalent@1.0.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#equivalent@1.0.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "fixedbitset",
+     "version": "0.5.7",
+     "purl": "pkg:cargo/fixedbitset@0.5.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#fixedbitset@0.5.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "flate2",
+     "version": "1.1.9",
+     "purl": "pkg:cargo/flate2@1.1.9",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#flate2@1.1.9",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "foldhash",
+     "version": "0.1.5",
+     "purl": "pkg:cargo/foldhash@0.1.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#foldhash@0.1.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "generic-array",
+     "version": "0.14.7",
+     "purl": "pkg:cargo/generic-array@0.14.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "getrandom",
+     "version": "0.2.17",
+     "purl": "pkg:cargo/getrandom@0.2.17",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.2.17",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "getrandom",
+     "version": "0.4.2",
+     "purl": "pkg:cargo/getrandom@0.4.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "hashbrown",
+     "version": "0.15.5",
+     "purl": "pkg:cargo/hashbrown@0.15.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#hashbrown@0.15.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "hashbrown",
+     "version": "0.17.1",
+     "purl": "pkg:cargo/hashbrown@0.17.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#hashbrown@0.17.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "heck",
+     "version": "0.5.0",
+     "purl": "pkg:cargo/heck@0.5.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#heck@0.5.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "hermit-abi",
+     "version": "0.5.2",
+     "purl": "pkg:cargo/hermit-abi@0.5.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#hermit-abi@0.5.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "id-arena",
+     "version": "2.3.0",
+     "purl": "pkg:cargo/id-arena@2.3.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#id-arena@2.3.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "indexmap",
+     "version": "2.14.0",
+     "purl": "pkg:cargo/indexmap@2.14.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#indexmap@2.14.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "itertools",
+     "version": "0.13.0",
+     "purl": "pkg:cargo/itertools@0.13.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#itertools@0.13.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "itertools",
+     "version": "0.14.0",
+     "purl": "pkg:cargo/itertools@0.14.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#itertools@0.14.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "itoa",
+     "version": "1.0.18",
+     "purl": "pkg:cargo/itoa@1.0.18",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#itoa@1.0.18",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "leb128fmt",
+     "version": "0.1.0",
+     "purl": "pkg:cargo/leb128fmt@0.1.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#leb128fmt@0.1.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libc",
+     "version": "0.2.186",
+     "purl": "pkg:cargo/libc@0.2.186",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "libm",
+     "version": "0.2.16",
+     "purl": "pkg:cargo/libm@0.2.16",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#libm@0.2.16",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "log",
+     "version": "0.4.29",
+     "purl": "pkg:cargo/log@0.4.29",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#log@0.4.29",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "matrixmultiply",
+     "version": "0.3.10",
+     "purl": "pkg:cargo/matrixmultiply@0.3.10",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#matrixmultiply@0.3.10",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "memchr",
+     "version": "2.8.0",
+     "purl": "pkg:cargo/memchr@2.8.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "miniz_oxide",
+     "version": "0.8.9",
+     "purl": "pkg:cargo/miniz_oxide@0.8.9",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#miniz_oxide@0.8.9",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "nalgebra-macros",
+     "version": "0.2.2",
+     "purl": "pkg:cargo/nalgebra-macros@0.2.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#nalgebra-macros@0.2.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "nalgebra-sparse",
+     "version": "0.10.0",
+     "purl": "pkg:cargo/nalgebra-sparse@0.10.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#nalgebra-sparse@0.10.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "nalgebra",
+     "version": "0.33.3",
+     "purl": "pkg:cargo/nalgebra@0.33.3",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#nalgebra@0.33.3",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "ndarray-stats",
+     "version": "0.7.0",
+     "purl": "pkg:cargo/ndarray-stats@0.7.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#ndarray-stats@0.7.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "ndarray",
+     "version": "0.17.2",
+     "purl": "pkg:cargo/ndarray@0.17.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#ndarray@0.17.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "noisy_float",
+     "version": "0.2.1",
+     "purl": "pkg:cargo/noisy_float@0.2.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#noisy_float@0.2.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num-bigint",
+     "version": "0.4.6",
+     "purl": "pkg:cargo/num-bigint@0.4.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num-bigint@0.4.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num-complex",
+     "version": "0.4.6",
+     "purl": "pkg:cargo/num-complex@0.4.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num-complex@0.4.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num-integer",
+     "version": "0.1.46",
+     "purl": "pkg:cargo/num-integer@0.1.46",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num-integer@0.1.46",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num-rational",
+     "version": "0.4.2",
+     "purl": "pkg:cargo/num-rational@0.4.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num-rational@0.4.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num-traits",
+     "version": "0.2.19",
+     "purl": "pkg:cargo/num-traits@0.2.19",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "num_cpus",
+     "version": "1.17.0",
+     "purl": "pkg:cargo/num_cpus@1.17.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#num_cpus@1.17.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "numpy",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/numpy@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#numpy@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "once_cell",
+     "version": "1.21.4",
+     "purl": "pkg:cargo/once_cell@1.21.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#once_cell@1.21.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "paste",
+     "version": "1.0.15",
+     "purl": "pkg:cargo/paste@1.0.15",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#paste@1.0.15",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pest",
+     "version": "2.8.6",
+     "purl": "pkg:cargo/pest@2.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pest@2.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pest_derive",
+     "version": "2.8.6",
+     "purl": "pkg:cargo/pest_derive@2.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pest_derive@2.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pest_generator",
+     "version": "2.8.6",
+     "purl": "pkg:cargo/pest_generator@2.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pest_generator@2.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pest_meta",
+     "version": "2.8.6",
+     "purl": "pkg:cargo/pest_meta@2.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pest_meta@2.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "petgraph",
+     "version": "0.8.3",
+     "purl": "pkg:cargo/petgraph@0.8.3",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#petgraph@0.8.3",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "portable-atomic-util",
+     "version": "0.2.7",
+     "purl": "pkg:cargo/portable-atomic-util@0.2.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#portable-atomic-util@0.2.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "portable-atomic",
+     "version": "1.13.1",
+     "purl": "pkg:cargo/portable-atomic@1.13.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#portable-atomic@1.13.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "ppv-lite86",
+     "version": "0.2.21",
+     "purl": "pkg:cargo/ppv-lite86@0.2.21",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#ppv-lite86@0.2.21",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "prettyplease",
+     "version": "0.2.37",
+     "purl": "pkg:cargo/prettyplease@0.2.37",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#prettyplease@0.2.37",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "priority-queue",
+     "version": "2.7.0",
+     "purl": "pkg:cargo/priority-queue@2.7.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#priority-queue@2.7.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "proc-macro2",
+     "version": "1.0.106",
+     "purl": "pkg:cargo/proc-macro2@1.0.106",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-build-config",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-build-config@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-build-config@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-ffi",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-ffi@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-ffi@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-macros-backend",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-macros-backend@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-macros-backend@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3-macros",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3-macros@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3-macros@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "pyo3",
+     "version": "0.29.0",
+     "purl": "pkg:cargo/pyo3@0.29.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#pyo3@0.29.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "quick-xml",
+     "version": "0.37.5",
+     "purl": "pkg:cargo/quick-xml@0.37.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#quick-xml@0.37.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "quote",
+     "version": "1.0.45",
+     "purl": "pkg:cargo/quote@1.0.45",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "r-efi",
+     "version": "6.0.0",
+     "purl": "pkg:cargo/r-efi@6.0.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#r-efi@6.0.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand",
+     "version": "0.10.1",
+     "purl": "pkg:cargo/rand@0.10.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand@0.10.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand",
+     "version": "0.8.6",
+     "purl": "pkg:cargo/rand@0.8.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand@0.8.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand_chacha",
+     "version": "0.3.1",
+     "purl": "pkg:cargo/rand_chacha@0.3.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand_chacha@0.3.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand_core",
+     "version": "0.10.1",
+     "purl": "pkg:cargo/rand_core@0.10.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand_core@0.10.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand_core",
+     "version": "0.6.4",
+     "purl": "pkg:cargo/rand_core@0.6.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand_core@0.6.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand_distr",
+     "version": "0.6.0",
+     "purl": "pkg:cargo/rand_distr@0.6.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand_distr@0.6.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rand_pcg",
+     "version": "0.10.2",
+     "purl": "pkg:cargo/rand_pcg@0.10.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rand_pcg@0.10.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rawpointer",
+     "version": "0.2.1",
+     "purl": "pkg:cargo/rawpointer@0.2.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rawpointer@0.2.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rayon-cond",
+     "version": "0.4.0",
+     "purl": "pkg:cargo/rayon-cond@0.4.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rayon-cond@0.4.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rayon-core",
+     "version": "1.13.0",
+     "purl": "pkg:cargo/rayon-core@1.13.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rayon-core@1.13.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rayon",
+     "version": "1.12.0",
+     "purl": "pkg:cargo/rayon@1.12.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rayon@1.12.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "rustc-hash",
+     "version": "2.1.2",
+     "purl": "pkg:cargo/rustc-hash@2.1.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#rustc-hash@2.1.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "safe_arch",
+     "version": "0.7.4",
+     "purl": "pkg:cargo/safe_arch@0.7.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#safe_arch@0.7.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "semver",
+     "version": "1.0.28",
+     "purl": "pkg:cargo/semver@1.0.28",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#semver@1.0.28",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "serde",
+     "version": "1.0.228",
+     "purl": "pkg:cargo/serde@1.0.228",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "serde_core",
+     "version": "1.0.228",
+     "purl": "pkg:cargo/serde_core@1.0.228",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "serde_derive",
+     "version": "1.0.228",
+     "purl": "pkg:cargo/serde_derive@1.0.228",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#serde_derive@1.0.228",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "serde_json",
+     "version": "1.0.149",
+     "purl": "pkg:cargo/serde_json@1.0.149",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "sha2",
+     "version": "0.10.9",
+     "purl": "pkg:cargo/sha2@0.10.9",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "simba",
+     "version": "0.9.1",
+     "purl": "pkg:cargo/simba@0.9.1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#simba@0.9.1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "simd-adler32",
+     "version": "0.3.9",
+     "purl": "pkg:cargo/simd-adler32@0.3.9",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#simd-adler32@0.3.9",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "smallvec",
+     "version": "1.15.2",
+     "purl": "pkg:cargo/smallvec@1.15.2",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#smallvec@1.15.2",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "sprs",
+     "version": "0.11.4",
+     "purl": "pkg:cargo/sprs@0.11.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#sprs@0.11.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "syn",
+     "version": "2.0.117",
+     "purl": "pkg:cargo/syn@2.0.117",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#syn@2.0.117",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "target-lexicon",
+     "version": "0.13.5",
+     "purl": "pkg:cargo/target-lexicon@0.13.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#target-lexicon@0.13.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "typenum",
+     "version": "1.20.0",
+     "purl": "pkg:cargo/typenum@1.20.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#typenum@1.20.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "ucd-trie",
+     "version": "0.1.7",
+     "purl": "pkg:cargo/ucd-trie@0.1.7",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#ucd-trie@0.1.7",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "unicode-ident",
+     "version": "1.0.24",
+     "purl": "pkg:cargo/unicode-ident@1.0.24",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.24",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "unicode-xid",
+     "version": "0.2.6",
+     "purl": "pkg:cargo/unicode-xid@0.2.6",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#unicode-xid@0.2.6",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "version_check",
+     "version": "0.9.5",
+     "purl": "pkg:cargo/version_check@0.9.5",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#version_check@0.9.5",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasi",
+     "version": "0.11.1+wasi-snapshot-preview1",
+     "purl": "pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasi@0.11.1+wasi-snapshot-preview1",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasip2",
+     "version": "1.0.1+wasi-0.2.4",
+     "purl": "pkg:cargo/wasip2@1.0.1+wasi-0.2.4",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasip2@1.0.1+wasi-0.2.4",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasip3",
+     "version": "0.4.0+wasi-0.3.0-rc-2026-01-06",
+     "purl": "pkg:cargo/wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasm-encoder",
+     "version": "0.244.0",
+     "purl": "pkg:cargo/wasm-encoder@0.244.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasm-encoder@0.244.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasm-metadata",
+     "version": "0.244.0",
+     "purl": "pkg:cargo/wasm-metadata@0.244.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasm-metadata@0.244.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wasmparser",
+     "version": "0.244.0",
+     "purl": "pkg:cargo/wasmparser@0.244.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wasmparser@0.244.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wide",
+     "version": "0.7.33",
+     "purl": "pkg:cargo/wide@0.7.33",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wide@0.7.33",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-bindgen-core",
+     "version": "0.51.0",
+     "purl": "pkg:cargo/wit-bindgen-core@0.51.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-bindgen-core@0.51.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-bindgen-rust-macro",
+     "version": "0.51.0",
+     "purl": "pkg:cargo/wit-bindgen-rust-macro@0.51.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-bindgen-rust-macro@0.51.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-bindgen-rust",
+     "version": "0.51.0",
+     "purl": "pkg:cargo/wit-bindgen-rust@0.51.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-bindgen-rust@0.51.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-bindgen",
+     "version": "0.46.0",
+     "purl": "pkg:cargo/wit-bindgen@0.46.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-bindgen@0.46.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-bindgen",
+     "version": "0.51.0",
+     "purl": "pkg:cargo/wit-bindgen@0.51.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-bindgen@0.51.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-component",
+     "version": "0.244.0",
+     "purl": "pkg:cargo/wit-component@0.244.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-component@0.244.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "wit-parser",
+     "version": "0.244.0",
+     "purl": "pkg:cargo/wit-parser@0.244.0",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#wit-parser@0.244.0",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "zerocopy-derive",
+     "version": "0.8.48",
+     "purl": "pkg:cargo/zerocopy-derive@0.8.48",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#zerocopy-derive@0.8.48",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "zerocopy",
+     "version": "0.8.48",
+     "purl": "pkg:cargo/zerocopy@0.8.48",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#zerocopy@0.8.48",
+     "depth": 0
+    },
+    {
+     "type": "library",
+     "group": null,
+     "name": "zmij",
+     "version": "1.0.21",
+     "purl": "pkg:cargo/zmij@1.0.21",
+     "bom-ref": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
+     "depth": 0
+    }
+   ]
+  }
+ ],
+ "components": 173,
+ "with_purl": 157,
+ "without_purl": 16
+}

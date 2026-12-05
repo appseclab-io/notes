@@ -1,0 +1,44 @@
+Run: 2026-12-05T01:15Z  cdxgen: cdb9f7ae7 of 2026-12-04, its locked dependencies, Node.js of ghcr.io/cdxgen/cdxgen:v13.9.0-arm64  network off
+
+qs08-cdb9f7a/cdxgen-default.json: cdxgen 13.10.0; components in the tree: 209 (148 nested)
+  oracle: 173 components in 3 documents, 157 with a stated purl, 16 without
+  verdicts: changed 5, kept 161, merged 7
+  pillow-13.0.0: kept 24
+  pyqir-0.12.9: changed 1, kept 17, merged 7
+  rustworkx-0.18.1: changed 4, kept 120
+  distribution      name                     version   stated purl                  written purl                         verdict
+  pyqir-0.12.9      qirlib                   0.12.9    pkg:cargo/qirlib@0.12.9?download_url=file://../qirlib pkg:cargo/qirlib@0.12.9              changed
+  pyqir-0.12.9      heck                     0.5.0     pkg:cargo/heck@0.5.0         pkg:cargo/heck@0.5.0                 merged
+  pyqir-0.12.9      pyo3-build-config        0.29.0    pkg:cargo/pyo3-build-config@0.29.0 pkg:cargo/pyo3-build-config@0.29.0   merged
+  pyqir-0.12.9      pyo3-ffi                 0.29.0    pkg:cargo/pyo3-ffi@0.29.0    pkg:cargo/pyo3-ffi@0.29.0            merged
+  pyqir-0.12.9      pyo3-macros-backend      0.29.0    pkg:cargo/pyo3-macros-backend@0.29.0 pkg:cargo/pyo3-macros-backend@0.29.0 merged
+  pyqir-0.12.9      pyo3-macros              0.29.0    pkg:cargo/pyo3-macros@0.29.0 pkg:cargo/pyo3-macros@0.29.0         merged
+  pyqir-0.12.9      pyo3                     0.29.0    pkg:cargo/pyo3@0.29.0        pkg:cargo/pyo3@0.29.0                merged
+  pyqir-0.12.9      target-lexicon           0.13.5    pkg:cargo/target-lexicon@0.13.5 pkg:cargo/target-lexicon@0.13.5      merged
+  rustworkx-0.18.1  rustworkx-core           0.18.1    pkg:cargo/rustworkx-core@0.18.1?download_url=file://rustworkx-core pkg:cargo/rustworkx-core@0.18.1      changed
+  rustworkx-0.18.1  wasi                     0.11.1+wasi-snapshot-preview1 pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1 pkg:cargo/wasi@0.11.1%2Bwasi-snapshot-preview1 changed
+  rustworkx-0.18.1  wasip2                   1.0.1+wasi-0.2.4 pkg:cargo/wasip2@1.0.1+wasi-0.2.4 pkg:cargo/wasip2@1.0.1%2Bwasi-0.2.4  changed
+  rustworkx-0.18.1  wasip3                   0.4.0+wasi-0.3.0-rc-2026-01-06 pkg:cargo/wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06 pkg:cargo/wasip3@0.4.0%2Bwasi-0.3.0-rc-2026-01-06 changed
+  components with an embedded source that match no oracle entry: 0
+
+qs08-cdb9f7a/cdxgen-research-deep.json: cdxgen 13.10.0; components in the tree: 209 (148 nested)
+  oracle: 173 components in 3 documents, 157 with a stated purl, 16 without
+  verdicts: changed 5, kept 161, merged 7
+  pillow-13.0.0: kept 24
+  pyqir-0.12.9: changed 1, kept 17, merged 7
+  rustworkx-0.18.1: changed 4, kept 120
+  distribution      name                     version   stated purl                  written purl                         verdict
+  pyqir-0.12.9      qirlib                   0.12.9    pkg:cargo/qirlib@0.12.9?download_url=file://../qirlib pkg:cargo/qirlib@0.12.9              changed
+  pyqir-0.12.9      heck                     0.5.0     pkg:cargo/heck@0.5.0         pkg:cargo/heck@0.5.0                 merged
+  pyqir-0.12.9      pyo3-build-config        0.29.0    pkg:cargo/pyo3-build-config@0.29.0 pkg:cargo/pyo3-build-config@0.29.0   merged
+  pyqir-0.12.9      pyo3-ffi                 0.29.0    pkg:cargo/pyo3-ffi@0.29.0    pkg:cargo/pyo3-ffi@0.29.0            merged
+  pyqir-0.12.9      pyo3-macros-backend      0.29.0    pkg:cargo/pyo3-macros-backend@0.29.0 pkg:cargo/pyo3-macros-backend@0.29.0 merged
+  pyqir-0.12.9      pyo3-macros              0.29.0    pkg:cargo/pyo3-macros@0.29.0 pkg:cargo/pyo3-macros@0.29.0         merged
+  pyqir-0.12.9      pyo3                     0.29.0    pkg:cargo/pyo3@0.29.0        pkg:cargo/pyo3@0.29.0                merged
+  pyqir-0.12.9      target-lexicon           0.13.5    pkg:cargo/target-lexicon@0.13.5 pkg:cargo/target-lexicon@0.13.5      merged
+  rustworkx-0.18.1  rustworkx-core           0.18.1    pkg:cargo/rustworkx-core@0.18.1?download_url=file://rustworkx-core pkg:cargo/rustworkx-core@0.18.1      changed
+  rustworkx-0.18.1  wasi                     0.11.1+wasi-snapshot-preview1 pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1 pkg:cargo/wasi@0.11.1%2Bwasi-snapshot-preview1 changed
+  rustworkx-0.18.1  wasip2                   1.0.1+wasi-0.2.4 pkg:cargo/wasip2@1.0.1+wasi-0.2.4 pkg:cargo/wasip2@1.0.1%2Bwasi-0.2.4  changed
+  rustworkx-0.18.1  wasip3                   0.4.0+wasi-0.3.0-rc-2026-01-06 pkg:cargo/wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06 pkg:cargo/wasip3@0.4.0%2Bwasi-0.3.0-rc-2026-01-06 changed
+  components with an embedded source that match no oracle entry: 0
+
