@@ -26,7 +26,7 @@ Each with the smallest file that shows it, in `fixtures/`:
 2. `rsa-pss.crt`, `ed448.crt`, `SLH-DSA-SHA2-128s.crt`: with the plugin the certificate says `cdx:crypto:algorithm=0`, while its key entry names the key. `ed25519.crt` and `ML-DSA-44.crt` are named correctly.
 3. The plugin and the JavaScript reader describe the same certificate with different properties.
 
-The plan for them: https://github.com/cdxgen/.github, `plans/cdxgen-cbom-certificate-readers.md`.
+The plan for them: https://github.com/cdxgen/.github/pull/33 (`plans/cdxgen-cbom-case-format.md`, deliverable D4).
 
 ## Scripts
 
