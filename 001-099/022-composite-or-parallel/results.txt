@@ -1,0 +1,292 @@
+== Versions
+openjdk version "27.0.1.1" 2026-11-17
+BouncyCastle 1.87 (bcprov, bcpkix, bcutil), Apache PDFBox 3.0.8
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+CBOMkit-theia ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981
+
+== Grid and oracle (BouncyCastle)
+wrote 21 files
+c1-composite-mldsa65-p256.p7s      1 SignerInfo(s) match truth
+    ee-composite-mldsa65-p256 1.3.6.1.5.5.7.6.45 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+c2-composite-mldsa87-p384.p7s      1 SignerInfo(s) match truth
+    ee-composite-mldsa87-p384 1.3.6.1.5.5.7.6.49 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+c3-composite-ts.p7s                1 SignerInfo(s) match truth
+    ee-composite-mldsa65-p256 1.3.6.1.5.5.7.6.45 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+m1-three-multiple-signatures.p7s   3 SignerInfo(s) match truth
+    ee-ecdsa-p256-one-signer 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+    ee-mldsa65-one-signer 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+    ee-slhdsa-sha2-128s-one-signer 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+m2-one-signature-stripped.p7s      2 SignerInfo(s) match truth
+    ee-ecdsa-p256-one-signer 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/1:1
+    ee-mldsa65-one-signer 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/1:1
+m3-mixed-digests.p7s               3 SignerInfo(s) match truth
+    ee-ecdsa-p256-one-signer 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-pq-mldsa87 - ms:2/2:2
+    ee-mldsa65-one-signer 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+    ee-slhdsa-sha2-128s-one-signer 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.1 ca-pq-mldsa87 - ms:2/2:2
+m4-one-hash-corrupted.p7s          3 SignerInfo(s) match truth
+    ee-ecdsa-p256-one-signer 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:1
+    ee-mldsa65-one-signer 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+    ee-slhdsa-sha2-128s-one-signer 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - ms:2/2:2
+p1-ecdsa-mldsa-same-ca.p7s         2 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-pq-ca 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+p2-ecdsa-mldsa-two-cas.p7s         2 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-classic-ca 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+p3-three-same-ca-ts.p7s            3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-pq-ca 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+    ee-slhdsa-sha2-128s 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+p4-three-classic-ca.p7s            3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-classic-ca 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+    ee-mldsa65-by-classic-ca 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-classic-p384 - -
+    ee-slhdsa-sha2-128s-by-classic-ca 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+p5-three-diverse-ts.p7s            3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-pq-ca 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-slhdsa-sha2-128s@2026-12-02T00:00:00Z -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-slhdsa-sha2-128s@2026-12-02T00:00:00Z -
+    ee-slhdsa-sha2-128s 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-mldsa65@2026-12-02T00:00:00Z -
+pdf-c1-composite-mldsa65-p256.pdf  1 SignerInfo(s) match truth
+    ee-composite-mldsa65-p256 1.3.6.1.5.5.7.6.45 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+pdf-p3-three-incremental-ts.pdf    3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-pq-ca 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+    ee-slhdsa-sha2-128s 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-p256@2026-12-02T00:00:00Z -
+pdf-p4-three-incremental-classic-ca.pdf 3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-classic-ca 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+    ee-mldsa65-by-classic-ca 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-classic-p384 - -
+    ee-slhdsa-sha2-128s-by-classic-ca 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+pdf-p5-three-incremental-diverse-ts.pdf 3 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-pq-ca 1.2.840.10045.4.3.4 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-slhdsa-sha2-128s@2026-12-02T00:00:00Z -
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-slhdsa-sha2-128s@2026-12-02T00:00:00Z -
+    ee-slhdsa-sha2-128s 2.16.840.1.101.3.4.3.20 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 tsa-mldsa65@2026-12-02T00:00:00Z -
+pdf-s1-ecdsa.pdf                   1 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-classic-ca 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+pdf-x2-unsigned.pdf                0 SignerInfo(s) match truth
+s1-ecdsa.p7s                       1 SignerInfo(s) match truth
+    ee-ecdsa-p256-by-classic-ca 1.2.840.10045.4.3.2 2.16.840.1.101.3.4.2.1 ca-classic-p384 - -
+s2-mldsa65.p7s                     1 SignerInfo(s) match truth
+    ee-mldsa65 2.16.840.1.101.3.4.3.18 2.16.840.1.101.3.4.2.3 ca-pq-mldsa87 - -
+x1-certs-only.p7s                  0 SignerInfo(s) match truth
+40 SignerInfos in 21 files, 0 files differ from truth.tsv
+
+== The oracle must catch nine deliberate errors in a copy of truth.tsv
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(p2[^	]*	ee-mldsa65	[^	]*	)2.16.840.1.101.3.4.2.3/${1}2.16.840.1.101.3.4.2.1/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(p4[^	]*	ee-mldsa65-by-classic-ca	[^	]*	[^	]*	)ca-classic-p384/${1}ca-pq-mldsa87/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(p3[^	]*	ee-slhdsa-sha2-128s	.*	)tsa-p256[^	]*/${1}-/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): $_="" if /^p1[^	]*	ee-mldsa65	/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): $_="" if /^pdf-p3[^	]*	ee-mldsa65	/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(p5[^	]*	ee-slhdsa-sha2-128s	.*	)tsa-mldsa65/${1}tsa-p256/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(m2[^	]*	ee-mldsa65-one-signer	.*	)ms:2\/1:1$/${1}ms:2\/2:2/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(m1[^	]*	ee-ecdsa-p256-one-signer	.*	)ms:2\/2:2$/${1}-/
+caught (40 SignerInfos in 21 files, 1 files differ from truth.tsv): s/^(m4[^	]*	ee-ecdsa-p256-one-signer	.*	)ms:2\/2:1$/${1}ms:2\/2:2/
+
+== Second check: OpenSSL cms -verify
+c1-composite-mldsa65-p256.p7s: CMS routines:cms_signerinfo_verify_cert:certificate verify error:crypto/cms/cms_smime.c:329:Verify error: unspecified certificate verification error
+c2-composite-mldsa87-p384.p7s: CMS routines:cms_signerinfo_verify_cert:certificate verify error:crypto/cms/cms_smime.c:329:Verify error: unspecified certificate verification error
+c3-composite-ts.p7s: CMS routines:cms_signerinfo_verify_cert:certificate verify error:crypto/cms/cms_smime.c:329:Verify error: unspecified certificate verification error
+m1-three-multiple-signatures.p7s: CMS Verification successful
+m2-one-signature-stripped.p7s: CMS Verification successful
+m3-mixed-digests.p7s: CMS Verification successful
+m4-one-hash-corrupted.p7s: CMS Verification successful
+p1-ecdsa-mldsa-same-ca.p7s: CMS Verification successful
+p2-ecdsa-mldsa-two-cas.p7s: CMS Verification successful
+p3-three-same-ca-ts.p7s: CMS Verification successful
+p4-three-classic-ca.p7s: CMS Verification successful
+p5-three-diverse-ts.p7s: CMS Verification successful
+s1-ecdsa.p7s: CMS Verification successful
+s2-mldsa65.p7s: CMS Verification successful
+x1-certs-only.p7s: CMS routines:CMS_verify:no signers:crypto/cms/cms_smime.c:392:
+pdf-c1-composite-mldsa65-p256.1 covers 2018 of 182020 bytes (the whole file but its Contents): CMS routines:cms_signerinfo_verify_cert:certificate verify error:crypto/cms/cms_smime.c:329:Verify error: unspecified certificate verification error
+pdf-p3-three-incremental-ts.1 covers 2015 of 544661 bytes: CMS Verification successful
+pdf-p3-three-incremental-ts.2 covers 183252 of 544661 bytes: CMS Verification successful
+pdf-p3-three-incremental-ts.3 covers 364659 of 544661 bytes (the whole file but its Contents): CMS Verification successful
+pdf-p4-three-incremental-classic-ca.1 covers 2020 of 544692 bytes: CMS Verification successful
+pdf-p4-three-incremental-classic-ca.2 covers 183270 of 544692 bytes: CMS Verification successful
+pdf-p4-three-incremental-classic-ca.3 covers 364690 of 544692 bytes (the whole file but its Contents): CMS Verification successful
+pdf-p5-three-incremental-diverse-ts.1 covers 2015 of 544661 bytes: CMS Verification successful
+pdf-p5-three-incremental-diverse-ts.2 covers 183252 of 544661 bytes: CMS Verification successful
+pdf-p5-three-incremental-diverse-ts.3 covers 364659 of 544661 bytes (the whole file but its Contents): CMS Verification successful
+pdf-s1-ecdsa.1 covers 2020 of 182022 bytes (the whole file but its Contents): CMS Verification successful
+pdf-x2-unsigned.pdf: no signature
+
+cdxgen master: commit cdb9f7ae7
+
+== Per signed file: the truth, then what each CBOM lists with that file as its location
+
+x1-certs-only.p7s: control: three certificates, no signature
+  truth: 0 SignerInfo(s): 
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/0; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/0; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-by-pq-ca', 'ee-mldsa65', 'ee-slhdsa-sha2-128s']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 0/0; hashes -
+
+s1-ecdsa.p7s: single classical
+  truth: 1 SignerInfo(s): ee-ecdsa-p256-by-classic-ca SHA256withECDSA digest SHA-256 CA ca-classic-p384
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 6 assets; certificates ['ee-ecdsa-p256-by-classic-ca']; algorithm OIDs ['1.2.840.10045.2.1', '1.2.840.10045.4.3.3']; SignerInfo OIDs found 0/1; hashes ['SHA384']
+
+s2-mldsa65.p7s: single ML-DSA
+  truth: 1 SignerInfo(s): ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 4 assets; certificates ['ee-mldsa65']; algorithm OIDs ['2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/1; hashes -
+
+c1-composite-mldsa65-p256.p7s: composite (RFC 10082)
+  truth: 1 SignerInfo(s): ee-composite-mldsa65-p256 MLDSA65-ECDSA-P256-SHA512 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 4 assets; certificates ['ee-composite-mldsa65-p256']; algorithm OIDs ['1.3.6.1.5.5.7.6.45', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/1; hashes -
+
+c2-composite-mldsa87-p384.p7s: composite (RFC 10082)
+  truth: 1 SignerInfo(s): ee-composite-mldsa87-p384 MLDSA87-ECDSA-P384-SHA512 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 4 assets; certificates ['ee-composite-mldsa87-p384']; algorithm OIDs ['1.3.6.1.5.5.7.6.49', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/1; hashes -
+
+c3-composite-ts.p7s: composite (RFC 10082), timestamped
+  truth: 1 SignerInfo(s): ee-composite-mldsa65-p256 MLDSA65-ECDSA-P256-SHA512 digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 4 assets; certificates ['ee-composite-mldsa65-p256']; algorithm OIDs ['1.3.6.1.5.5.7.6.45', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/1; hashes -
+
+p1-ecdsa-mldsa-same-ca.p7s: parallel, 2 SignerInfos, same CA, same digest
+  truth: 2 SignerInfo(s): ee-ecdsa-p256-by-pq-ca SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  theia  : 8 assets; certificates ['ee-ecdsa-p256-by-pq-ca', 'ee-mldsa65']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/2; hashes -
+
+p2-ecdsa-mldsa-two-cas.p7s: parallel, 2 SignerInfos, different CAs and digests
+  truth: 2 SignerInfo(s): ee-ecdsa-p256-by-classic-ca SHA256withECDSA digest SHA-256 CA ca-classic-p384; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  theia  : 10 assets; certificates ['ee-ecdsa-p256-by-classic-ca', 'ee-mldsa65']; algorithm OIDs ['1.2.840.10045.2.1', '1.2.840.10045.4.3.3', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19']; SignerInfo OIDs found 1/2; hashes ['SHA384']
+
+p3-three-same-ca-ts.p7s: parallel, 3 SignerInfos, same CA, same digest, same TSA
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-pq-ca SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256; ee-slhdsa-sha2-128s SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-by-pq-ca', 'ee-mldsa65', 'ee-slhdsa-sha2-128s']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes -
+
+p5-three-diverse-ts.p7s: parallel, 3 SignerInfos, same CA, timestamps from a TSA of another family
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-pq-ca SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87 TSA tsa-slhdsa-sha2-128s; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87 TSA tsa-slhdsa-sha2-128s; ee-slhdsa-sha2-128s SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87 TSA tsa-mldsa65
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-by-pq-ca', 'ee-mldsa65', 'ee-slhdsa-sha2-128s']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes -
+
+m1-three-multiple-signatures.p7s: parallel, one signer, 3 SignerInfos bound by the RFC 5752 multiple-signatures attribute
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-one-signer SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87; ee-mldsa65-one-signer ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87; ee-slhdsa-sha2-128s-one-signer SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-one-signer', 'ee-mldsa65-one-signer', 'ee-slhdsa-sha2-128s-one-signer']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes -
+
+m2-one-signature-stripped.p7s: m1 with the SLH-DSA SignerInfo removed after signing (its certificate stays)
+  truth: 2 SignerInfo(s): ee-ecdsa-p256-one-signer SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87; ee-mldsa65-one-signer ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/2; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-one-signer', 'ee-mldsa65-one-signer', 'ee-slhdsa-sha2-128s-one-signer']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 1/2; hashes -
+
+m3-mixed-digests.p7s: as m1, with SHA-256, SHA-512 and SHA-256 digests, so each value's algID must be its own SignerInfo's digest
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-one-signer SHA256withECDSA digest SHA-256 CA ca-pq-mldsa87; ee-mldsa65-one-signer ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87; ee-slhdsa-sha2-128s-one-signer SLH-DSA-SHA2-128S digest SHA-256 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-one-signer', 'ee-mldsa65-one-signer', 'ee-slhdsa-sha2-128s-one-signer']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes -
+
+m4-one-hash-corrupted.p7s: as m1, with one hash byte flipped in one value of the ECDSA SignerInfo before signing
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-one-signer SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87; ee-mldsa65-one-signer ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87; ee-slhdsa-sha2-128s-one-signer SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 12 assets; certificates ['ee-ecdsa-p256-one-signer', 'ee-mldsa65-one-signer', 'ee-slhdsa-sha2-128s-one-signer']; algorithm OIDs ['1.2.840.10045.2.1', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.19', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes -
+
+p4-three-classic-ca.p7s: parallel, 3 SignerInfos, one classical CA for all, mixed digests
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-classic-ca SHA256withECDSA digest SHA-256 CA ca-classic-p384; ee-mldsa65-by-classic-ca ML-DSA-65 digest SHA-512 CA ca-classic-p384; ee-slhdsa-sha2-128s-by-classic-ca SLH-DSA-SHA2-128S digest SHA-256 CA ca-classic-p384
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 18 assets; certificates ['ee-ecdsa-p256-by-classic-ca', 'ee-mldsa65-by-classic-ca', 'ee-slhdsa-sha2-128s-by-classic-ca']; algorithm OIDs ['1.2.840.10045.2.1', '1.2.840.10045.4.3.3', '2.16.840.1.101.3.4.3.18', '2.16.840.1.101.3.4.3.20']; SignerInfo OIDs found 2/3; hashes ['SHA384']
+
+pdf-x2-unsigned.pdf: control: the PDF, no signature
+  truth: 0 SignerInfo(s): 
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/0; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/0; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/0; hashes -
+
+pdf-s1-ecdsa.pdf: PAdES, one classical signature
+  truth: 1 SignerInfo(s): ee-ecdsa-p256-by-classic-ca SHA256withECDSA digest SHA-256 CA ca-classic-p384
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+
+pdf-c1-composite-mldsa65-p256.pdf: PAdES, one composite signature (RFC 10082)
+  truth: 1 SignerInfo(s): ee-composite-mldsa65-p256 MLDSA65-ECDSA-P256-SHA512 digest SHA-512 CA ca-pq-mldsa87
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/1; hashes -
+
+pdf-p3-three-incremental-ts.pdf: PAdES, three incremental signatures, same CA, same digest, same TSA
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-pq-ca SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256; ee-slhdsa-sha2-128s SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87 TSA tsa-p256
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+
+pdf-p5-three-incremental-diverse-ts.pdf: PAdES, three incremental signatures, timestamps from a TSA of another family
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-pq-ca SHA512withECDSA digest SHA-512 CA ca-pq-mldsa87 TSA tsa-slhdsa-sha2-128s; ee-mldsa65 ML-DSA-65 digest SHA-512 CA ca-pq-mldsa87 TSA tsa-slhdsa-sha2-128s; ee-slhdsa-sha2-128s SLH-DSA-SHA2-128S digest SHA-512 CA ca-pq-mldsa87 TSA tsa-mldsa65
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+
+pdf-p4-three-incremental-classic-ca.pdf: PAdES, three incremental signatures, one classical CA, mixed digests
+  truth: 3 SignerInfo(s): ee-ecdsa-p256-by-classic-ca SHA256withECDSA digest SHA-256 CA ca-classic-p384; ee-mldsa65-by-classic-ca ML-DSA-65 digest SHA-512 CA ca-classic-p384; ee-slhdsa-sha2-128s-by-classic-ca SLH-DSA-SHA2-128S digest SHA-256 CA ca-classic-p384
+  release: 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  master : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+  theia  : 0 assets; certificates -; algorithm OIDs -; SignerInfo OIDs found 0/3; hashes -
+
+== Totals over the 21 files
+truth: 21 files (two of them controls with no signature), 40 SignerInfos, 13 timestamp tokens
+release: files with any asset 0/21; signers whose certificate is listed 0/40; SignerInfo signature-algorithm OIDs 0; SignerInfo digests 0/40; TSA certificates under the signed file 0/13
+master : files with any asset 0/21; signers whose certificate is listed 0/40; SignerInfo signature-algorithm OIDs 0; SignerInfo digests 0/40; TSA certificates under the signed file 0/13
+theia  : files with any asset 15/21; signers whose certificate is listed 29/40; SignerInfo signature-algorithm OIDs 19; SignerInfo digests 0/40; TSA certificates under the signed file 0/13
+
+== Composite: every component with a composite OID, of any asset type; are the two parts listed?
+release: related-crypto-material '1.3.6.1.5.5.7.6.45' oid None primitive None at ['ee-composite-mldsa65-p256.crt']
+release: related-crypto-material '1.3.6.1.5.5.7.6.49' oid None primitive None at ['ee-composite-mldsa87-p384.crt']
+master : algorithm               'MLDSA65-ECDSA-P256-SHA512' oid 1.3.6.1.5.5.7.6.45 primitive signature at ['ee-composite-mldsa65-p256.crt']
+master : algorithm               'MLDSA87-ECDSA-P384-SHA512' oid 1.3.6.1.5.5.7.6.49 primitive signature at ['ee-composite-mldsa87-p384.crt']
+master : related-crypto-material '1.3.6.1.5.5.7.6.45' oid None primitive None at ['ee-composite-mldsa65-p256.crt']
+master : related-crypto-material '1.3.6.1.5.5.7.6.49' oid None primitive None at ['ee-composite-mldsa87-p384.crt']
+theia  : algorithm               '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['ee-composite-mldsa65-p256.crt']
+theia  : related-crypto-material '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['ee-composite-mldsa65-p256.crt']
+theia  : algorithm               '1.3.6.1.5.5.7.6.49' oid 1.3.6.1.5.5.7.6.49 primitive None at ['ee-composite-mldsa87-p384.crt']
+theia  : related-crypto-material '1.3.6.1.5.5.7.6.49' oid 1.3.6.1.5.5.7.6.49 primitive None at ['ee-composite-mldsa87-p384.crt']
+theia  : algorithm               '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['c1-composite-mldsa65-p256.p7s']
+theia  : related-crypto-material '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['c1-composite-mldsa65-p256.p7s']
+theia  : algorithm               '1.3.6.1.5.5.7.6.49' oid 1.3.6.1.5.5.7.6.49 primitive None at ['c2-composite-mldsa87-p384.p7s']
+theia  : related-crypto-material '1.3.6.1.5.5.7.6.49' oid 1.3.6.1.5.5.7.6.49 primitive None at ['c2-composite-mldsa87-p384.p7s']
+theia  : algorithm               '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['c3-composite-ts.p7s']
+theia  : related-crypto-material '1.3.6.1.5.5.7.6.45' oid 1.3.6.1.5.5.7.6.45 primitive None at ['c3-composite-ts.p7s']
+
+== Links: what the CBOM relates to what (dependencies by the asset types they join; relatedCryptographicAssets wherever it sits)
+release: dependencies {'certificate -> certificate': 14}; relatedCryptographicAssets {'certificate.certificateProperties -> publicKey': 16, 'certificate.certificateProperties -> algorithm': 16}
+         certificate -> certificate edges (14): ee-composite-mldsa65-p256 -> ca-pq-mldsa87; ee-composite-mldsa87-p384 -> ca-pq-mldsa87; ee-ecdsa-p256-by-classic-ca -> ca-classic-p384; ee-ecdsa-p256-by-pq-ca -> ca-pq-mldsa87; ee-ecdsa-p256-one-signer -> ca-pq-mldsa87; ee-mldsa65 -> ca-pq-mldsa87; ee-mldsa65-by-classic-ca -> ca-classic-p384; ee-mldsa65-one-signer -> ca-pq-mldsa87; ee-slhdsa-sha2-128s -> ca-pq-mldsa87; ee-slhdsa-sha2-128s-by-classic-ca -> ca-classic-p384; ee-slhdsa-sha2-128s-one-signer -> ca-pq-mldsa87; tsa-mldsa65 -> ca-pq-mldsa87; tsa-p256 -> ca-classic-p384; tsa-slhdsa-sha2-128s -> ca-pq-mldsa87
+master : dependencies {'certificate -> certificate': 14}; relatedCryptographicAssets {'certificate.certificateProperties -> publicKey': 16, 'certificate.certificateProperties -> algorithm': 16}
+         certificate -> certificate edges (14): ee-composite-mldsa65-p256 -> ca-pq-mldsa87; ee-composite-mldsa87-p384 -> ca-pq-mldsa87; ee-ecdsa-p256-by-classic-ca -> ca-classic-p384; ee-ecdsa-p256-by-pq-ca -> ca-pq-mldsa87; ee-ecdsa-p256-one-signer -> ca-pq-mldsa87; ee-mldsa65 -> ca-pq-mldsa87; ee-mldsa65-by-classic-ca -> ca-classic-p384; ee-mldsa65-one-signer -> ca-pq-mldsa87; ee-slhdsa-sha2-128s -> ca-pq-mldsa87; ee-slhdsa-sha2-128s-by-classic-ca -> ca-classic-p384; ee-slhdsa-sha2-128s-one-signer -> ca-pq-mldsa87; tsa-mldsa65 -> ca-pq-mldsa87; tsa-p256 -> ca-classic-p384; tsa-slhdsa-sha2-128s -> ca-pq-mldsa87
+theia  : dependencies {'algorithm -> algorithm': 20}; relatedCryptographicAssets -
+
+== Control x1-certs-only.p7s (three certificates, no signature) next to p3 (the same three certificates, three signatures)
+release: x1 lists 0 distinct (type, oid/name) pairs; p3 lists 0; identical shape: True
+         as a full list of assets: x1 0, p3 0, identical: True
+master : x1 lists 0 distinct (type, oid/name) pairs; p3 lists 0; identical shape: True
+         as a full list of assets: x1 0, p3 0, identical: True
+theia  : x1 lists 10 distinct (type, oid/name) pairs; p3 lists 10; identical shape: True
+         as a full list of assets: x1 12, p3 12, identical: True
+
+== Timestamps: p3 (three tokens, all from the ECDSA TSA) next to p5 (tokens from the SLH-DSA and ML-DSA TSAs), as CMS files and as PDFs
+release: p3-three-same-ca-ts.p7s 0 assets, p5-three-diverse-ts.p7s 0 assets, identical: True
+release: pdf-p3-three-incremental-ts.pdf 0 assets, pdf-p5-three-incremental-diverse-ts.pdf 0 assets, identical: True
+master : p3-three-same-ca-ts.p7s 0 assets, p5-three-diverse-ts.p7s 0 assets, identical: True
+master : pdf-p3-three-incremental-ts.pdf 0 assets, pdf-p5-three-incremental-diverse-ts.pdf 0 assets, identical: True
+theia  : p3-three-same-ca-ts.p7s 12 assets, p5-three-diverse-ts.p7s 12 assets, identical: True
+theia  : pdf-p3-three-incremental-ts.pdf 0 assets, pdf-p5-three-incremental-diverse-ts.pdf 0 assets, identical: True
+
+== RFC 5752: m1 (three SignerInfos bound by the multiple-signatures attribute) next to m2 (one stripped) and m4 (one hash corrupted)
+release: m1 0 assets, m2 0 assets, identical: True; m1 identical to m4: True; attribute OID 1.2.840.113549.1.9.16.2.51 anywhere in the CBOM: False; 'multiple' anywhere: False
+master : m1 0 assets, m2 0 assets, identical: True; m1 identical to m4: True; attribute OID 1.2.840.113549.1.9.16.2.51 anywhere in the CBOM: False; 'multiple' anywhere: False
+theia  : m1 12 assets, m2 12 assets, identical: True; m1 identical to m4: True; attribute OID 1.2.840.113549.1.9.16.2.51 anywhere in the CBOM: False; 'multiple' anywhere: False

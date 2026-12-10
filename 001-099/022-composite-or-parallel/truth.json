@@ -1,0 +1,559 @@
+{
+  "signatures/x1-certs-only.p7s": {
+    "construction": "control: three certificates, no signature",
+    "signer_infos": 0,
+    "signers": [
+
+    ],
+    "certificates": [
+      "ee-ecdsa-p256-by-pq-ca",
+      "ee-mldsa65",
+      "ee-slhdsa-sha2-128s"
+    ]
+  },
+  "signatures/s1-ecdsa.p7s": {
+    "construction": "single classical",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-classic-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/s2-mldsa65.p7s": {
+    "construction": "single ML-DSA",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/c1-composite-mldsa65-p256.p7s": {
+    "construction": "composite (RFC 10082)",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-composite-mldsa65-p256",
+        "certificate_key": "1.3.6.1.5.5.7.6.45",
+        "signature_algorithm": "MLDSA65-ECDSA-P256-SHA512",
+        "signature_oid": "1.3.6.1.5.5.7.6.45",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/c2-composite-mldsa87-p384.p7s": {
+    "construction": "composite (RFC 10082)",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-composite-mldsa87-p384",
+        "certificate_key": "1.3.6.1.5.5.7.6.49",
+        "signature_algorithm": "MLDSA87-ECDSA-P384-SHA512",
+        "signature_oid": "1.3.6.1.5.5.7.6.49",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/c3-composite-ts.p7s": {
+    "construction": "composite (RFC 10082), timestamped",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-composite-mldsa65-p256",
+        "certificate_key": "1.3.6.1.5.5.7.6.45",
+        "signature_algorithm": "MLDSA65-ECDSA-P256-SHA512",
+        "signature_oid": "1.3.6.1.5.5.7.6.45",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      }
+    ]
+  },
+  "signatures/p1-ecdsa-mldsa-same-ca.p7s": {
+    "construction": "parallel, 2 SignerInfos, same CA, same digest",
+    "signer_infos": 2,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-pq-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/p2-ecdsa-mldsa-two-cas.p7s": {
+    "construction": "parallel, 2 SignerInfos, different CAs and digests",
+    "signer_infos": 2,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-classic-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "signatures/p3-three-same-ca-ts.p7s": {
+    "construction": "parallel, 3 SignerInfos, same CA, same digest, same TSA",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-pq-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      }
+    ]
+  },
+  "signatures/p5-three-diverse-ts.p7s": {
+    "construction": "parallel, 3 SignerInfos, same CA, timestamps from a TSA of another family",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-pq-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-slhdsa-sha2-128s"
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-slhdsa-sha2-128s"
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-mldsa65"
+      }
+    ]
+  },
+  "signatures/m1-three-multiple-signatures.p7s": {
+    "construction": "parallel, one signer, 3 SignerInfos bound by the RFC 5752 multiple-signatures attribute",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-one-signer",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      },
+      {
+        "signer": "ee-mldsa65-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      }
+    ]
+  },
+  "signatures/m2-one-signature-stripped.p7s": {
+    "construction": "m1 with the SLH-DSA SignerInfo removed after signing (its certificate stays)",
+    "signer_infos": 2,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-one-signer",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": false
+      },
+      {
+        "signer": "ee-mldsa65-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": false
+      }
+    ],
+    "stripped": "ee-slhdsa-sha2-128s-one-signer"
+  },
+  "signatures/m3-mixed-digests.p7s": {
+    "construction": "as m1, with SHA-256, SHA-512 and SHA-256 digests, so each value's algID must be its own SignerInfo's digest",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-one-signer",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      },
+      {
+        "signer": "ee-mldsa65-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      }
+    ]
+  },
+  "signatures/m4-one-hash-corrupted.p7s": {
+    "construction": "as m1, with one hash byte flipped in one value of the ECDSA SignerInfo before signing",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-one-signer",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": false
+      },
+      {
+        "signer": "ee-mldsa65-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s-one-signer",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null,
+        "multiple_signatures_values": 2,
+        "multiple_signatures_complete": true
+      }
+    ],
+    "corrupted_hash_in": "ee-ecdsa-p256-one-signer"
+  },
+  "signatures/p4-three-classic-ca.p7s": {
+    "construction": "parallel, 3 SignerInfos, one classical CA for all, mixed digests",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-classic-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-mldsa65-by-classic-ca",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s-by-classic-ca",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      }
+    ]
+  },
+  "pdf/pdf-x2-unsigned.pdf": {
+    "construction": "control: the PDF, no signature",
+    "signer_infos": 0,
+    "signers": [
+
+    ]
+  },
+  "pdf/pdf-s1-ecdsa.pdf": {
+    "construction": "PAdES, one classical signature",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-classic-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      }
+    ]
+  },
+  "pdf/pdf-c1-composite-mldsa65-p256.pdf": {
+    "construction": "PAdES, one composite signature (RFC 10082)",
+    "signer_infos": 1,
+    "signers": [
+      {
+        "signer": "ee-composite-mldsa65-p256",
+        "certificate_key": "1.3.6.1.5.5.7.6.45",
+        "signature_algorithm": "MLDSA65-ECDSA-P256-SHA512",
+        "signature_oid": "1.3.6.1.5.5.7.6.45",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": null
+      }
+    ]
+  },
+  "pdf/pdf-p3-three-incremental-ts.pdf": {
+    "construction": "PAdES, three incremental signatures, same CA, same digest, same TSA",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-pq-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-p256"
+      }
+    ]
+  },
+  "pdf/pdf-p5-three-incremental-diverse-ts.pdf": {
+    "construction": "PAdES, three incremental signatures, timestamps from a TSA of another family",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-pq-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA512withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.4",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-slhdsa-sha2-128s"
+      },
+      {
+        "signer": "ee-mldsa65",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-slhdsa-sha2-128s"
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-pq-mldsa87",
+        "timestamp": "tsa-mldsa65"
+      }
+    ]
+  },
+  "pdf/pdf-p4-three-incremental-classic-ca.pdf": {
+    "construction": "PAdES, three incremental signatures, one classical CA, mixed digests",
+    "signer_infos": 3,
+    "signers": [
+      {
+        "signer": "ee-ecdsa-p256-by-classic-ca",
+        "certificate_key": "1.2.840.10045.2.1",
+        "signature_algorithm": "SHA256withECDSA",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-mldsa65-by-classic-ca",
+        "certificate_key": "2.16.840.1.101.3.4.3.18",
+        "signature_algorithm": "ML-DSA-65",
+        "signature_oid": "2.16.840.1.101.3.4.3.18",
+        "digest": "SHA-512",
+        "digest_oid": "2.16.840.1.101.3.4.2.3",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      },
+      {
+        "signer": "ee-slhdsa-sha2-128s-by-classic-ca",
+        "certificate_key": "2.16.840.1.101.3.4.3.20",
+        "signature_algorithm": "SLH-DSA-SHA2-128S",
+        "signature_oid": "2.16.840.1.101.3.4.3.20",
+        "digest": "SHA-256",
+        "digest_oid": "2.16.840.1.101.3.4.2.1",
+        "issuer": "ca-classic-p384",
+        "timestamp": null
+      }
+    ]
+  }
+}
