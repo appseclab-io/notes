@@ -118,6 +118,7 @@ Needs Java 17+ and, from Maven Central in `~/.m2`, the three BouncyCastle 1.87 j
 - `Make.java`: the grid (CMS files and PDFs), `truth.json` and `truth.tsv`
 - `Oracle.java`: rebuilds every SignerInfo, CA and time stamp and compares them with `truth.tsv`; `run.sh` also checks it catches nine planted errors
 - `read-cboms.py`: compares each CBOM with `truth.json`
+- `seen-csv.py`: writes `seen.csv`, one row per signature and whether each CBOM saw it (its digest, its time stamp, or a signature algorithm only the SignerInfo carries); added on 11 December 2026 from the same three CBOMs, 0 of 40 in each
 - `pdf-extract.py`: pulls each signature and its signed bytes out of a PDF for the OpenSSL check
 - `run.sh`: runs all of it; `results.txt` is the output of 8 December 2026
 - `files/`: the certificates, signed files and PDFs; `cboms/`: the three CBOMs

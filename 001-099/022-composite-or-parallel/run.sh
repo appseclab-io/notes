@@ -76,3 +76,4 @@ fi
 docker run --rm --network none -v "$HERE/files:/scan:ro" "$THEIA" dir /scan > cboms/cbom-theia.json 2> work/theia.log
 echo
 python3 -I read-cboms.py truth.json cboms
+python3 -I seen-csv.py truth.json cboms > seen.csv
