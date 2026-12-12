@@ -1,0 +1,13 @@
+# www.google.com, 2026-12-11T22:23Z
+0 CN=www.google.com | prime256v1
+1 C=US, O=Google Trust Services, CN=WE2 | prime256v1
+2 C=US, O=Google Trust Services LLC, CN=GTS Root R4 | secp384r1
+# github.com, 2026-12-11T22:23Z
+0 CN=github.com | prime256v1
+1 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36 | prime256v1
+2 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root E46 | secp384r1
+# www.wikipedia.org, 2026-12-11T22:23Z
+0 CN=*.wikipedia.org | prime256v1
+1 C=US, O=Let's Encrypt, CN=YE1 | secp384r1
+2 C=US, O=ISRG, CN=Root YE | secp384r1
+3 C=US, O=Internet Security Research Group, CN=ISRG Root X2 | secp384r1

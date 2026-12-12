@@ -1,0 +1,9 @@
+# Google Chrome 161.0.8213.0 canary
+flag-off	www.google.com	OK	known_root=True
+flag-off	github.com	OK	known_root=True
+flag-off	www.wikipedia.org	OK	known_root=True
+flag-off	127.0.0.1	OK	known_root=False
+flag-on	www.google.com	ERR_CERT_WEAK_KEY	known_root=True
+flag-on	github.com	ERR_CERT_WEAK_KEY	known_root=True
+flag-on	www.wikipedia.org	OK	known_root=True
+flag-on	127.0.0.1	OK	known_root=False

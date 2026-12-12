@@ -1,0 +1,80 @@
+== Versions
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+pyca/cryptography 51.0.1 Python 3.15.3
+
+== Build
+94 cases, 282 certificates per naming
+{'noroot': 68, 'rollover': 6, 'noaki': 64, 'samename': 12, 'container': 8}
+
+== The oracle
+repos/named/der: 282 certificates, 94 leaves, {'breaks': 39, 'ok': 53, 'depends': 2}
+repos/neutral/der: 282 certificates, 94 leaves, {'ok': 53, 'breaks': 39, 'depends': 2}
+negative tests: 80/80 refused
+check-oracle: ok
+
+== Tools
+named-pem done
+named-der done
+named-bundle done
+named-p12 done
+neutral-pem done
+neutral-der done
+neutral-bundle done
+neutral-p12 done
+stress-noroot done
+stress-rollover done
+stress-noaki done
+stress-samename done
+stress-container done
+
+== Grid: one line per tool, naming and format
+release	named	pem {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	named	der {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	named	bundle {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	named	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+master	named	pem {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	named	der {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	named	bundle {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	named	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+theia	named	pem {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	named	der {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	named	bundle {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 16, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	named	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+release	neutral	pem {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	neutral	der {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	neutral	bundle {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 88, "name": 100}
+release	neutral	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+master	neutral	pem {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	neutral	der {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	neutral	bundle {"certs": 282, "explicit:right": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 94, "leaf-explicit-right": 94, "name+bytes:right": 94, "name+fields:right": 94} {"field": 188}
+master	neutral	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+theia	neutral	pem {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	neutral	der {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 94, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	neutral	bundle {"certs": 282, "explicit:unknown": 94, "found": 282, "leaf-byname-right": 16, "leaf-explicit": 0, "leaf-explicit-right": 0, "name+bytes:right": 94, "name+fields:right": 25, "name+fields:unknown": 69} {"bytes": 100, "field": 88}
+theia	neutral	p12 {"certs": 282, "explicit:missing": 94, "found": 0, "name+bytes:missing": 94, "name+fields:missing": 94} {}
+
+== Stress
+issuer key read from the signature: 68/68 right
+oracle vs generator, noroot: verdict 68/68, path 68/68
+oracle vs generator, rollover: verdict 6/6, path 6/6
+oracle vs generator, noaki: verdict 64/64, path 64/64
+oracle vs generator, samename: verdict 12/12, path 12/12
+oracle vs generator, container: verdict 8/8, path 8/8
+noroot release {"ambiguous": 0, "certs": 136, "explicit:breaks->unknown": 12, "explicit:ok->unknown": 39, "explicit:right": 17, "found": 136, "name+bytes:breaks->unknown": 12, "name+bytes:ok->unknown": 39, "name+bytes:right": 17, "name+fields:breaks->unknown": 12, "name+fields:ok->unknown": 39, "name+fields:right": 17}
+noroot master {"ambiguous": 0, "certs": 136, "explicit:breaks->unknown": 12, "explicit:ok->unknown": 39, "explicit:right": 17, "found": 136, "name+bytes:breaks->unknown": 12, "name+bytes:ok->unknown": 39, "name+bytes:right": 17, "name+fields:breaks->unknown": 12, "name+fields:ok->unknown": 39, "name+fields:right": 17}
+noroot theia {"ambiguous": 0, "certs": 136, "explicit:breaks->unknown": 29, "explicit:ok->unknown": 39, "found": 136, "name+bytes:breaks->unknown": 12, "name+bytes:ok->unknown": 39, "name+bytes:right": 17, "name+fields:breaks->unknown": 29, "name+fields:ok->unknown": 39}
+rollover release {"ambiguous": 0, "certs": 12, "explicit:right": 6, "found": 12, "link-to-true-root": 6, "name+bytes:right": 6, "name+fields:right": 6}
+rollover master {"ambiguous": 0, "certs": 12, "explicit:right": 6, "found": 12, "link-to-true-root": 6, "name+bytes:right": 6, "name+fields:right": 6}
+rollover theia {"ambiguous": 0, "certs": 12, "explicit:breaks->unknown": 3, "explicit:ok->unknown": 3, "found": 12, "link-to-true-root": 0, "name+bytes:breaks->depends": 3, "name+bytes:ok->depends": 3, "name+fields:breaks->unknown": 3, "name+fields:ok->unknown": 3}
+noaki release {"ambiguous": 0, "certs": 192, "explicit:right": 64, "found": 192, "name+bytes:right": 64, "name+fields:right": 64}
+noaki master {"ambiguous": 0, "certs": 192, "explicit:right": 64, "found": 192, "name+bytes:right": 64, "name+fields:right": 64}
+noaki theia {"ambiguous": 0, "certs": 192, "explicit:breaks->unknown": 28, "explicit:ok->unknown": 36, "found": 192, "name+bytes:right": 64, "name+fields:breaks->unknown": 28, "name+fields:ok->unknown": 20, "name+fields:right": 16}
+samename release {"ambiguous": 0, "certs": 24, "explicit:right": 12, "found": 24, "link-to-true-root": 12, "name+bytes:right": 12, "name+fields:right": 12}
+samename master {"ambiguous": 0, "certs": 24, "explicit:right": 12, "found": 24, "link-to-true-root": 12, "name+bytes:right": 12, "name+fields:right": 12}
+samename theia {"ambiguous": 0, "certs": 24, "explicit:breaks->unknown": 4, "explicit:ok->unknown": 8, "found": 24, "link-to-true-root": 0, "name+bytes:breaks->depends": 2, "name+bytes:ok->depends": 2, "name+bytes:right": 8, "name+fields:breaks->unknown": 4, "name+fields:ok->unknown": 6, "name+fields:right": 2}
+container release {"ambiguous": 0, "certs": 24, "explicit:right": 8, "found": 24, "name+bytes:right": 8, "name+fields:right": 8}
+container master {"ambiguous": 0, "certs": 24, "explicit:right": 8, "found": 24, "name+bytes:right": 8, "name+fields:right": 8}
+container theia {"ambiguous": 0, "certs": 24, "explicit:breaks->unknown": 4, "explicit:ok->unknown": 4, "found": 24, "name+bytes:right": 8, "name+fields:breaks->unknown": 4, "name+fields:ok->unknown": 2, "name+fields:right": 2}
+container release certificate components by file type: {'.jks': 16, '.p7b': 24, '.pem': 8} (8 files of each type)
+container master certificate components by file type: {'.jks': 16, '.p7b': 24, '.pem': 8} (8 files of each type)
+container theia certificate components by file type: {'(none)': 8, '.p7b': 24, '.pem': 8, '.txt': 8} (8 files of each type)
