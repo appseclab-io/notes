@@ -1,0 +1,18 @@
+time="2026-12-07T17:34:47Z" level=info msg="Since no BOM is provided as input the java security check is automatically disabled."
+time="2026-12-07T17:34:47Z" level=warning msg="No BOM provided or provided BOM does not have any components, this scan will only add components"
+time="2026-12-07T17:34:47Z" level=info msg="=> Running Certificate File Plugin"
+time="2026-12-07T17:34:47Z" level=warning msg="Skipping PEM certificate block" error="x509: unsupported elliptic curve" path=k3.crt
+time="2026-12-07T17:34:47Z" level=info msg="Certificate searching done" numberOfDetectedCertificates=4
+time="2026-12-07T17:34:47Z" level=info msg="=> Running Secret Detection Plugin"
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k1.pub"
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k2.pub"
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k3.pub"
+time="2026-12-07T17:34:47Z" level=warning msg="Found public key PEM block but could not parse its key material; recording as generic secret" error="x509: unsupported elliptic curve" path=k3.pub
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k4.pub"
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k5.pub"
+time="2026-12-07T17:34:47Z" level=info msg="Found 1 public key(s) in k6.pub"
+time="2026-12-07T17:34:47Z" level=warning msg="Found public key PEM block but could not parse its key material; recording as generic secret" error="x509: unknown public key algorithm" path=k6.pub
+time="2026-12-07T17:34:47Z" level=info msg="=> Running OpenSSL Config Plugin"
+time="2026-12-07T17:34:47Z" level=info msg="No OpenSSL configuration files found."
+time="2026-12-07T17:34:47Z" level=info msg="=> Running Problematic CA Detection Plugin"
+time="2026-12-07T17:34:47Z" level=info msg="Problematic CA detection completed" checked=0 flagged=0

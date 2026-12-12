@@ -1,0 +1,9 @@
+const crypto = require('node:crypto');
+
+const CURVES = ['prime256v1', 'secp384r1', 'secp521r1', 'secp256k1'];
+
+function run() {
+  return crypto.createECDH(CURVES[3]);
+}
+
+module.exports = { run };

@@ -1,0 +1,5315 @@
+{
+  "curves": {
+    "P-256": {
+      "curve": "P-256",
+      "bits": 256,
+      "small": true
+    },
+    "P-384": {
+      "curve": "P-384",
+      "bits": 384,
+      "small": false
+    },
+    "P-521": {
+      "curve": "P-521",
+      "bits": 521,
+      "small": false
+    },
+    "secp256k1": {
+      "curve": "secp256k1",
+      "bits": 256,
+      "small": true
+    },
+    "X25519": {
+      "curve": "X25519",
+      "bits": 255,
+      "small": true
+    },
+    "X448": {
+      "curve": "X448",
+      "bits": 448,
+      "small": false
+    },
+    "Ed25519": {
+      "curve": "Ed25519",
+      "bits": 255,
+      "small": true
+    },
+    "Ed448": {
+      "curve": "Ed448",
+      "bits": 448,
+      "small": false
+    }
+  },
+  "files": {
+    "P-256": "f1",
+    "P-384": "f2",
+    "P-521": "f3",
+    "secp256k1": "f4",
+    "X25519": "f5",
+    "X448": "f6",
+    "Ed25519": "f7",
+    "Ed448": "f8"
+  },
+  "cases": [
+    {
+      "file": "grid/ec-key-pair/curve-a/literal/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/constant/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/variable/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/environment/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "prime256v1"
+        },
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/template-number/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/joined/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/lookup-object/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/one-of-two/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/parameter-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/function-return/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/json-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/other-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/class-field/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/list-index/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-a/string-method/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/literal/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/constant/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/variable/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/environment/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "secp384r1"
+        },
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/template-number/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/joined/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/lookup-object/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/one-of-two/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/parameter-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/function-return/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/json-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/other-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/class-field/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/list-index/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-b/string-method/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/literal/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/constant/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/variable/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/environment/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "secp521r1"
+        },
+        "alsoNames": [
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/template-number/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/joined/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/lookup-object/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/one-of-two/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/parameter-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/function-return/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/json-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/other-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/class-field/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/list-index/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-c/string-method/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/literal/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/constant/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/variable/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/environment/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "secp256k1"
+        },
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/template-number/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/joined/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/lookup-object/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/one-of-two/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/parameter-default/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/function-return/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/json-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/other-file/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/class-field/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/list-index/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ec-key-pair/curve-d/string-method/case.js",
+      "group": "grid",
+      "use": "ec-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/literal/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/constant/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/variable/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/environment/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "prime256v1"
+        },
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/template-number/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/joined/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/lookup-object/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/one-of-two/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/parameter-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/function-return/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/json-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/other-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/class-field/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/list-index/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-a/string-method/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/literal/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/constant/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/variable/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/environment/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "secp384r1"
+        },
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/template-number/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/joined/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/lookup-object/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/one-of-two/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/parameter-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/function-return/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/json-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/other-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/class-field/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/list-index/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-b/string-method/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/literal/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/constant/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/variable/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/environment/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "secp521r1"
+        },
+        "alsoNames": [
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/template-number/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/joined/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/lookup-object/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/one-of-two/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/parameter-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/function-return/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/json-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/other-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/class-field/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/list-index/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-c/string-method/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/literal/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/constant/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/variable/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/environment/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/environment-other-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "secp256k1"
+        },
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/template-number/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/joined/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/lookup-object/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/one-of-two/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/parameter-default/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/function-return/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/json-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/other-file/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/class-field/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/list-index/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-256",
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/ecdh/curve-d/string-method/case.js",
+      "group": "grid",
+      "use": "ecdh",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "secp256k1",
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/literal/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/constant/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/variable/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/environment/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/environment-other-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "x25519"
+        },
+        "alsoNames": [
+          "X448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/template-number/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/joined/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/lookup-object/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/one-of-two/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/parameter-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/function-return/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/json-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/other-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/class-field/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/list-index/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-a/string-method/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "x25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/literal/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/constant/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/variable/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/environment/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/environment-other-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "x448"
+        },
+        "alsoNames": [
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/template-number/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/joined/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/lookup-object/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/one-of-two/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/parameter-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/function-return/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/json-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/other-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/class-field/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/list-index/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-b/string-method/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "x448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/literal/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/constant/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/variable/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/environment/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/environment-other-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "ed25519"
+        },
+        "alsoNames": [
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/template-number/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/joined/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/lookup-object/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/one-of-two/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/parameter-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/function-return/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/json-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/other-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/class-field/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/list-index/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-c/string-method/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/literal/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/constant/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/variable/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/environment/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/environment-other-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "ed448"
+        },
+        "alsoNames": [
+          "X25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/template-number/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/joined/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/lookup-object/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/one-of-two/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/parameter-default/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/function-return/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/json-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/other-file/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/class-field/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/list-index/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/okp-key-pair/curve-d/string-method/case.js",
+      "group": "grid",
+      "use": "okp-key-pair",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "P-256"
+        },
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": [
+          "P-384",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-a/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "P-384"
+        },
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-521"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-b/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "P-521"
+        },
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": [
+          "P-256",
+          "P-384"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-ec/curve-c/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-ec",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "X25519"
+        },
+        "alsoNames": [
+          "X448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X448",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-a/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "X25519",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "X448"
+        },
+        "alsoNames": [
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "Ed25519",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-b/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "X448",
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "env": {
+          "CURVE_NAME": "Ed25519"
+        },
+        "alsoNames": [
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-c/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "Ed25519",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/literal/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "literal",
+      "how": "The control: the name written in the call",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/constant/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "constant",
+      "how": "The name in a constant of the file",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/variable/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "variable",
+      "how": "The name in a variable set on another line",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/environment/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment",
+      "how": "The name from an environment variable the run does not set, with the same name as the default",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/environment-other-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "environment-other-default",
+      "how": "The name from an environment variable the run sets. The default in the code is another curve",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "env": {
+          "CURVE_NAME": "Ed448"
+        },
+        "alsoNames": [
+          "X25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/template-number/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "template-number",
+      "how": "The name in a template literal, with the size as a number",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/joined/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "joined",
+      "how": "The name as two strings joined with +",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/lookup-object/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "lookup-object",
+      "how": "The name looked up in an object of the file, by its position",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/one-of-two/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "one-of-two",
+      "how": "One of two names, by a flag the run leaves unset",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/parameter-default/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "parameter-default",
+      "how": "The name in a parameter with a default value",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/function-return/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "function-return",
+      "how": "The name returned by a function of the file",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/json-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "json-file",
+      "how": "The name from a JSON file of the project",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/other-file/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "other-file",
+      "how": "The name from another module of the project",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/class-field/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "class-field",
+      "how": "The name in a field of a class",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/list-index/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "list-index",
+      "how": "The name as an item of a list of the file, by its index",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": [
+          "X25519",
+          "X448",
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "grid/webcrypto-okp/curve-d/string-method/case.js",
+      "group": "grid",
+      "use": "webcrypto-okp",
+      "way": "string-method",
+      "how": "The name with a string method called on it",
+      "written": "Ed448",
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/a-1/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "prime256v1",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/a-2/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "P-256",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/b-1/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "secp384r1",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/b-2/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "P-384",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/c-1/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "secp521r1",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "spelling/ec-key-pair/c-2/case.js",
+      "group": "spelling",
+      "use": "ec-key-pair",
+      "way": "literal",
+      "written": "P-521",
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/webcrypto/key-1/case.js",
+      "group": "access",
+      "use": "webcrypto",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/webcrypto/key-2/case.js",
+      "group": "access",
+      "use": "webcrypto",
+      "way": "literal",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/webcrypto/key-3/case.js",
+      "group": "access",
+      "use": "webcrypto",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/webcrypto/key-4/case.js",
+      "group": "access",
+      "use": "webcrypto",
+      "way": "literal",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/webcrypto/key-5/case.js",
+      "group": "access",
+      "use": "webcrypto",
+      "way": "literal",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/module-subtle/key-1/case.js",
+      "group": "access",
+      "use": "module-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/module-subtle/key-2/case.js",
+      "group": "access",
+      "use": "module-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/module-subtle/key-3/case.js",
+      "group": "access",
+      "use": "module-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/module-subtle/key-4/case.js",
+      "group": "access",
+      "use": "module-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/module-subtle/key-5/case.js",
+      "group": "access",
+      "use": "module-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/global-subtle/key-1/case.js",
+      "group": "access",
+      "use": "global-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/global-subtle/key-2/case.js",
+      "group": "access",
+      "use": "global-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/global-subtle/key-3/case.js",
+      "group": "access",
+      "use": "global-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/global-subtle/key-4/case.js",
+      "group": "access",
+      "use": "global-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "access/global-subtle/key-5/case.js",
+      "group": "access",
+      "use": "global-subtle",
+      "way": "literal",
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f1/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f1.key"
+      ],
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f2/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f2.key"
+      ],
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f3/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f3.key"
+      ],
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f4/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f4.key"
+      ],
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f7/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f7.key"
+      ],
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/sign-with-key-file/f8/case.js",
+      "group": "unnamed",
+      "use": "sign-with-key-file",
+      "way": "sign-with-key-file",
+      "how": "Sign with a private key read from a PEM file",
+      "needs": [
+        "f8.key"
+      ],
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f1/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f1.crt"
+      ],
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f2/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f2.crt"
+      ],
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f3/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f3.crt"
+      ],
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f4/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f4.crt"
+      ],
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f7/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f7.crt"
+      ],
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/verify-with-certificate/f8/case.js",
+      "group": "unnamed",
+      "use": "verify-with-certificate",
+      "way": "verify-with-certificate",
+      "how": "Verify with the public key of a certificate",
+      "needs": [
+        "f8.crt"
+      ],
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f1/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f1.jwk.json"
+      ],
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f2/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f2.jwk.json"
+      ],
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f3/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f3.jwk.json"
+      ],
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f4/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f4.jwk.json"
+      ],
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f5/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f5.jwk.json"
+      ],
+      "expect": {
+        "curve": "X25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f6/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f6.jwk.json"
+      ],
+      "expect": {
+        "curve": "X448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f7/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f7.jwk.json"
+      ],
+      "expect": {
+        "curve": "Ed25519",
+        "bits": 255,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/jwk-file/f8/case.js",
+      "group": "unnamed",
+      "use": "jwk-file",
+      "way": "jwk-file",
+      "how": "Import a public key from a JWK file",
+      "needs": [
+        "f8.jwk.json"
+      ],
+      "expect": {
+        "curve": "Ed448",
+        "bits": 448,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/ecdh-generic-curve/f1/case.js",
+      "group": "unnamed",
+      "use": "ecdh-generic-curve",
+      "way": "ecdh-generic-curve",
+      "how": "ECDH with a curve name the caller passes",
+      "needs": [],
+      "input": {
+        "curve": "prime256v1"
+      },
+      "expect": {
+        "curve": "P-256",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/ecdh-generic-curve/f2/case.js",
+      "group": "unnamed",
+      "use": "ecdh-generic-curve",
+      "way": "ecdh-generic-curve",
+      "how": "ECDH with a curve name the caller passes",
+      "needs": [],
+      "input": {
+        "curve": "secp384r1"
+      },
+      "expect": {
+        "curve": "P-384",
+        "bits": 384,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/ecdh-generic-curve/f3/case.js",
+      "group": "unnamed",
+      "use": "ecdh-generic-curve",
+      "way": "ecdh-generic-curve",
+      "how": "ECDH with a curve name the caller passes",
+      "needs": [],
+      "input": {
+        "curve": "secp521r1"
+      },
+      "expect": {
+        "curve": "P-521",
+        "bits": 521,
+        "small": false,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "unnamed/ecdh-generic-curve/f4/case.js",
+      "group": "unnamed",
+      "use": "ecdh-generic-curve",
+      "way": "ecdh-generic-curve",
+      "how": "ECDH with a curve name the caller passes",
+      "needs": [],
+      "input": {
+        "curve": "secp256k1"
+      },
+      "expect": {
+        "curve": "secp256k1",
+        "bits": 256,
+        "small": true,
+        "alsoNames": []
+      }
+    },
+    {
+      "file": "negative/log-line/case.js",
+      "group": "negative",
+      "use": "log-line",
+      "way": "log-line",
+      "expect": {
+        "negative": true,
+        "names": [
+          "P-256",
+          "P-384",
+          "X25519"
+        ]
+      }
+    },
+    {
+      "file": "negative/supported-list/case.js",
+      "group": "negative",
+      "use": "supported-list",
+      "way": "supported-list",
+      "expect": {
+        "negative": true,
+        "names": [
+          "P-256",
+          "P-384",
+          "P-521",
+          "Ed25519"
+        ]
+      }
+    },
+    {
+      "file": "negative/get-curves/case.js",
+      "group": "negative",
+      "use": "get-curves",
+      "way": "get-curves",
+      "expect": {
+        "negative": true,
+        "names": [
+          "P-256"
+        ]
+      }
+    },
+    {
+      "file": "negative/error-message/case.js",
+      "group": "negative",
+      "use": "error-message",
+      "way": "error-message",
+      "expect": {
+        "negative": true,
+        "names": [
+          "secp256k1"
+        ]
+      }
+    },
+    {
+      "file": "negative/object-key/case.js",
+      "group": "negative",
+      "use": "object-key",
+      "way": "object-key",
+      "expect": {
+        "negative": true,
+        "names": [
+          "P-256",
+          "Ed448"
+        ]
+      }
+    },
+    {
+      "file": "negative/comparison/case.js",
+      "group": "negative",
+      "use": "comparison",
+      "way": "comparison",
+      "expect": {
+        "negative": true,
+        "names": [
+          "P-521"
+        ]
+      }
+    }
+  ]
+}

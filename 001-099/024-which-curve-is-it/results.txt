@@ -1,0 +1,175 @@
+
+== Versions
+Run on 12 Dec 2026, 15:29 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+cdxgen source: commit cdb9f7ae7 of 04 Dec 2026, Merge pull request #4976 from cdxgen/feat/golem-memory-safety
+CBOMkit-theia ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981, revision bf314b9f4f9c7fe67132da33a80f86fd8be7593a, created 2026-12-06T18:30:47.029Z
+cases/: 355 code files: access 15, grid 304, negative 6, spelling 6, unnamed 24
+files/: 30 files (key, public key and JWK for 8 curves, a certificate for the 6 that sign)
+
+== 1. Every case, run once; the curve read from the key it made
+using prime256v1 and secp384r1 and x25519
+grid: 304 pass, 0 fail
+spelling: 6 pass, 0 fail
+access: 15 pass, 0 fail
+unnamed: 24 pass, 0 fail
+negative: 6 pass, 0 fail
+files: 30 checked
+every case and file made the curve the manifest says
+
+== 2. The oracle with every expected curve swapped: it must catch them all
+mutated: 349 of 349 swapped curves caught
+
+== 3. Scans
+cases-13.9.0.json: 36 cryptographic entries
+cases-cdb9f7ae7.json: 449 cryptographic entries
+files-13.9.0.json: 30 cryptographic entries
+files-cdb9f7ae7.json: 31 cryptographic entries
+files-theia.json: 42 cryptographic entries
+
+== 4. Code: what each CBOM says of the curve each case ran
+
+cases-13.9.0
+  256-bit curve (P-256, secp256k1, X25519, Ed25519)?
+                                right    wrong  unnamed     none    total
+  true                             42        6       38       84      170
+  false                            42        6       38       93      179
+
+  by curve
+                                right    wrong  unnamed     none    total
+  P-256                            16        2       19       23       60
+  P-384                            15        2       19       21       57
+  P-521                            14        2       19       19       54
+  secp256k1                        12        2       19        3       36
+  X25519                            7        1        0       28       36
+  X448                              6        1        0       26       33
+  Ed25519                           7        1        0       30       38
+  Ed448                             7        1        0       27       35
+
+  grid, by way
+                                right    wrong  unnamed     none    total
+  literal                          12        0        0        7       19
+  constant                         13        0        0        6       19
+  variable                         12        0        0        7       19
+  environment                      12        0        0        7       19
+  environment-other-default         0       12        0        7       19
+  template-number                   0        0        8       11       19
+  joined                            0        0        8       11       19
+  lookup-object                    12        0        0        7       19
+  one-of-two                        0        0        8       11       19
+  parameter-default                 0        0        8       11       19
+  function-return                   0        0        8       11       19
+  json-file                         0        0        8       11       19
+  other-file                        0        0        8       11       19
+  class-field                       0        0        8       11       19
+  list-index                        0        0        8       11       19
+  string-method                    12        0        0        7       19
+
+  by use
+                                right    wrong  unnamed     none    total
+  ec-key-pair                      30        4       36        0       70
+  ecdh                             24        4       36        0       64
+  okp-key-pair                     24        4        0       36       64
+  webcrypto-ec                      0        0        0       48       48
+  webcrypto-okp                     1        0        0       63       64
+  webcrypto                         0        0        0        5        5
+  module-subtle                     5        0        0        0        5
+  global-subtle                     0        0        0        5        5
+  sign-with-key-file                0        0        0        6        6
+  verify-with-certificate           0        0        0        6        6
+  jwk-file                          0        0        0        8        8
+  ecdh-generic-curve                0        0        4        0        4
+  negatives: 6 clean of 6
+  key entries linking to an algorithm not in the CBOM: 0 links, in 0 cases
+
+cases-cdb9f7ae7
+  256-bit curve (P-256, secp256k1, X25519, Ed25519)?
+                                right    wrong  unnamed     none    total
+  true                             77        9       42       42      170
+  false                            77       10       50       42      179
+
+  by curve
+                                right    wrong  unnamed     none    total
+  P-256                            29        3       25        3       60
+  P-384                            26        3       25        3       57
+  P-521                            23        3       25        3       54
+  secp256k1                        14        2       17        3       36
+  X25519                           17        2        0       17       36
+  X448                             14        2        0       17       33
+  Ed25519                          17        2        0       19       38
+  Ed448                            14        2        0       19       35
+
+  grid, by way
+                                right    wrong  unnamed     none    total
+  literal                          19        0        0        0       19
+  constant                         19        0        0        0       19
+  variable                         19        0        0        0       19
+  environment                      19        0        0        0       19
+  environment-other-default         0       19        0        0       19
+  template-number                   0        0       11        8       19
+  joined                           19        0        0        0       19
+  lookup-object                    19        0        0        0       19
+  one-of-two                        0        0       11        8       19
+  parameter-default                 0        0       11        8       19
+  function-return                   0        0       11        8       19
+  json-file                         0        0       11        8       19
+  other-file                        0        0       11        8       19
+  class-field                       0        0       11        8       19
+  list-index                        0        0       11        8       19
+  string-method                    19        0        0        0       19
+
+  by use
+                                right    wrong  unnamed     none    total
+  ec-key-pair                      34        4       32        0       70
+  ecdh                             28        4       32        0       64
+  okp-key-pair                     28        4        0       32       64
+  webcrypto-ec                     21        3       24        0       48
+  webcrypto-okp                    28        4        0       32       64
+  webcrypto                         5        0        0        0        5
+  module-subtle                     5        0        0        0        5
+  global-subtle                     5        0        0        0        5
+  sign-with-key-file                0        0        0        6        6
+  verify-with-certificate           0        0        0        6        6
+  jwk-file                          0        0        0        8        8
+  ecdh-generic-curve                0        0        4        0        4
+  negatives: 6 clean of 6
+  key entries linking to an algorithm not in the CBOM: 0 links, in 0 cases
+
+== 5. Files: what each CBOM says of the curve of each key, public key, certificate and JWK
+
+files-13.9.0
+  curve                 key           pub           crt      jwk.json
+  P-256        no-algorithm  no-algorithm         right          none
+  P-384        no-algorithm  no-algorithm         right          none
+  P-521        no-algorithm  no-algorithm         right          none
+  secp256k1    no-algorithm  no-algorithm          none          none
+  X25519       no-algorithm  no-algorithm             -          none
+  X448         no-algorithm  no-algorithm             -          none
+  Ed25519      no-algorithm  no-algorithm         right          none
+  Ed448        no-algorithm  no-algorithm         right          none
+  30 files: right 5, none 9, no-algorithm 16
+
+files-cdb9f7ae7
+  curve                 key           pub           crt      jwk.json
+  P-256        no-algorithm         right         right          none
+  P-384        no-algorithm         right         right          none
+  P-521        no-algorithm         right         right          none
+  secp256k1    no-algorithm         right         right          none
+  X25519       no-algorithm         right             -          none
+  X448         no-algorithm         right             -          none
+  Ed25519      no-algorithm         right         right          none
+  Ed448        no-algorithm         right         right          none
+  30 files: right 14, none 8, no-algorithm 8
+
+files-theia
+  curve                 key           pub           crt      jwk.json
+  P-256             unnamed       unnamed       unnamed          none
+  P-384             unnamed       unnamed       unnamed          none
+  P-521             unnamed       unnamed       unnamed          none
+  secp256k1    no-algorithm  no-algorithm          none          none
+  X25519            unnamed       unnamed             -          none
+  X448         no-algorithm  no-algorithm             -          none
+  Ed25519             right         right         right          none
+  Ed448        no-algorithm  no-algorithm         right          none
+  30 files: unnamed 11, none 9, no-algorithm 6, right 4

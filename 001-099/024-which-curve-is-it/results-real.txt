@@ -1,0 +1,32 @@
+Run on 07 Dec 2026, 13:11 to 14:34 UTC (the scans of Vault take about 40 minutes each)
+openssh-portable: commit 0b7ebf7 of 06 Dec 2026
+vault: commit 1dbd3f2 of 04 Dec 2026
+certbot: commit 2054463 of 30 Nov 2026
+
+certbot-13.9.0: 88 cryptographic entries
+  elliptic-curve entries: 7 of 12 unnamed (58%); places: 7 of 14 unnamed (50%); from code 0, from key and certificate files 12
+  named places by curve: P-256 6, P-384 1; 256-bit 6 of 7
+openssh-portable-13.9.0: 0 cryptographic entries
+  elliptic-curve entries: none; places: none; from code 0, from key and certificate files 0
+  named places by curve: none
+vault-13.9.0: 55 cryptographic entries
+  elliptic-curve entries: 3 of 4 unnamed (75%); places: 3 of 4 unnamed (75%); from code 0, from key and certificate files 4
+  named places by curve: P-384 1; 256-bit 0 of 1
+certbot-cdb9f7ae7: 95 cryptographic entries
+  elliptic-curve entries: 6 of 11 unnamed (55%); places: 6 of 21 unnamed (29%); from code 0, from key and certificate files 11
+  named places by curve: P-256 14, P-384 1; 256-bit 14 of 15
+openssh-portable-cdb9f7ae7: 53 cryptographic entries
+  elliptic-curve entries: 0 of 37 unnamed (0%); places: 0 of 57 unnamed (0%); from code 0, from key and certificate files 37
+  named places by curve: Ed25519 26, P-256 21, P-384 4, P-521 6; 256-bit 47 of 57
+vault-cdb9f7ae7: 58 cryptographic entries
+  elliptic-curve entries: 2 of 4 unnamed (50%); places: 2 of 4 unnamed (50%); from code 0, from key and certificate files 4
+  named places by curve: P-384 2; 256-bit 0 of 2
+certbot-theia: 414 cryptographic entries
+  elliptic-curve entries: 32 of 32 unnamed (100%); places: 32 of 32 unnamed (100%); from code 0, from key and certificate files 32
+  named places by curve: none
+openssh-portable-theia: 523 cryptographic entries
+  elliptic-curve entries: 13 of 15 unnamed (87%); places: 13 of 15 unnamed (87%); from code 0, from key and certificate files 15
+  named places by curve: Ed25519 2; 256-bit 2 of 2
+vault-theia: 923 cryptographic entries
+  elliptic-curve entries: 135 of 136 unnamed (99%); places: 135 of 136 unnamed (99%); from code 14, from key and certificate files 122
+  named places by curve: Ed25519 1; 256-bit 1 of 1

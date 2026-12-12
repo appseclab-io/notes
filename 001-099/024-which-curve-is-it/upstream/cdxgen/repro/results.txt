@@ -1,0 +1,10 @@
+== 13.9.0
+ecPublicKey	no ellipticCurve	from-setting.js:6:0
+ecPublicKey	x962/prime256v1	literal.js:4:0
+ed25519	no ellipticCurve	literal.js:3:0
+x25519	no ellipticCurve	literal.js:2:0
+== master
+ECDSA	no ellipticCurve	from-setting.js:6:0
+ECDSA-P256	nist/P-256	literal.js:4:0
+Ed25519	no ellipticCurve	literal.js:3:0
+x25519	no ellipticCurve	literal.js:2:0
