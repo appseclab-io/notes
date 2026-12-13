@@ -1,0 +1,9 @@
+[package]
+name = "controls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# No dependencies on purpose: this crate is never built. It is only scanned, to see
+# what a scanner reports when the code calls crates it knows (see controls/README.md).
+[dependencies]

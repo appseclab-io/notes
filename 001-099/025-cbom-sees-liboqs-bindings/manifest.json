@@ -1,0 +1,2324 @@
+{
+ "sets": [
+  "ML-KEM-512",
+  "ML-KEM-768",
+  "ML-KEM-1024",
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87"
+ ],
+ "rustWays": [
+  {
+   "way": "enum",
+   "how": "`Kem::new(Algorithm::MlKem768)`, the variant written in place, as in the crate docs"
+  },
+  {
+   "way": "path",
+   "how": "`oqs::kem::Kem::new(oqs::kem::Algorithm::MlKem768)`, no `use`"
+  },
+  {
+   "way": "variant",
+   "how": "`use oqs::kem::Algorithm::MlKem768;` then `Kem::new(MlKem768)`"
+  },
+  {
+   "way": "alias",
+   "how": "`use oqs::kem::{Algorithm as Scheme, Kem as Mechanism}`, then `Mechanism::new(Scheme::MlKem768)`"
+  },
+  {
+   "way": "const",
+   "how": "`const ALGORITHM: Algorithm = Algorithm::MlKem768;`"
+  },
+  {
+   "way": "parameter",
+   "how": "a function that takes the `Algorithm`, called with `Algorithm::MlKem768`"
+  },
+  {
+   "way": "try-from",
+   "how": "`Kem::try_from(Algorithm::MlKem768)`"
+  },
+  {
+   "way": "field",
+   "how": "a struct field set to `Algorithm::MlKem768`"
+  },
+  {
+   "way": "string",
+   "how": "the name `\"ML-KEM-768\"`, turned into the variant by a `match` that lists the three sets"
+  },
+  {
+   "way": "env-same",
+   "how": "the name from an environment variable whose default in the code is the set it runs (the run does not set it)"
+  },
+  {
+   "way": "env-other",
+   "how": "the same, with another set as the default in the code; the run sets the variable to the set"
+  },
+  {
+   "way": "search",
+   "how": "the variant found in a list of the three by the name liboqs gives it"
+  },
+  {
+   "way": "ffi-name",
+   "how": "`oqs_sys`: `OQS_KEM_new(c\"ML-KEM-768\".as_ptr())`"
+  },
+  {
+   "way": "ffi-const",
+   "how": "`oqs_sys`: `OQS_KEM_new(OQS_KEM_alg_ml_kem_768.as_ptr().cast())`, liboqs's own constant"
+  },
+  {
+   "way": "ffi-env",
+   "how": "`oqs_sys`: `OQS_KEM_new` with a name from an environment variable whose default is the set it runs"
+  },
+  {
+   "way": "ffi-function",
+   "how": "`oqs_sys`: the set's own functions, `OQS_KEM_ml_kem_768_keypair` and the rest; no name string at all"
+  }
+ ],
+ "rustNegatives": [
+  {
+   "way": "comment",
+   "how": "the call in a comment"
+  },
+  {
+   "way": "string",
+   "how": "the name in a string that is printed"
+  },
+  {
+   "way": "enabled",
+   "how": "asks liboqs whether the set is enabled (`Algorithm::MlKem768.is_enabled()`), and makes nothing"
+  },
+  {
+   "way": "beside",
+   "how": "names the set in a constant and runs the set below it (ML-KEM-512, ML-DSA-44)"
+  }
+ ],
+ "pythonWays": [
+  {
+   "way": "literal",
+   "how": "`oqs.KeyEncapsulation(\"ML-KEM-768\")`, in a `with`"
+  },
+  {
+   "way": "from-import",
+   "how": "`from oqs import KeyEncapsulation`, then `KeyEncapsulation(\"ML-KEM-768\")`"
+  },
+  {
+   "way": "alias",
+   "how": "`from oqs import KeyEncapsulation as Mechanism`"
+  },
+  {
+   "way": "constant",
+   "how": "`ALGORITHM = \"ML-KEM-768\"`"
+  },
+  {
+   "way": "parameter",
+   "how": "a function that takes the name, called with `\"ML-KEM-768\"`"
+  },
+  {
+   "way": "env-same",
+   "how": "an environment variable whose default in the code is the set it runs (the run does not set it)"
+  },
+  {
+   "way": "env-other",
+   "how": "the same, with another set as the default; the run sets the variable to the set"
+  },
+  {
+   "way": "parts",
+   "how": "`\"ML-KEM-\" + str(768)`"
+  },
+  {
+   "way": "dict",
+   "how": "a settings dictionary, `SETTINGS[\"kem\"]`"
+  },
+  {
+   "way": "search",
+   "how": "the enabled mechanism whose name starts with the family and ends with the level"
+  },
+  {
+   "way": "no-with",
+   "how": "the object made without `with` and freed by hand"
+  }
+ ],
+ "pythonNegatives": [
+  {
+   "way": "comment",
+   "how": "the call in a comment"
+  },
+  {
+   "way": "string",
+   "how": "the name in a string that is printed"
+  },
+  {
+   "way": "enabled",
+   "how": "asks liboqs whether the set is enabled (`oqs.is_kem_enabled(\"ML-KEM-768\")`), and makes nothing"
+  },
+  {
+   "way": "beside",
+   "how": "names the set in a constant and runs the set below it"
+  }
+ ],
+ "negativeSets": [
+  "ML-KEM-768",
+  "ML-DSA-65"
+ ],
+ "cases": [
+  {
+   "id": "r001",
+   "lang": "rust",
+   "file": "rust/src/bin/r001.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r002",
+   "lang": "rust",
+   "file": "rust/src/bin/r002.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r003",
+   "lang": "rust",
+   "file": "rust/src/bin/r003.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r004",
+   "lang": "rust",
+   "file": "rust/src/bin/r004.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r005",
+   "lang": "rust",
+   "file": "rust/src/bin/r005.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r006",
+   "lang": "rust",
+   "file": "rust/src/bin/r006.rs",
+   "kind": "use",
+   "way": "enum",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r007",
+   "lang": "rust",
+   "file": "rust/src/bin/r007.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r008",
+   "lang": "rust",
+   "file": "rust/src/bin/r008.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r009",
+   "lang": "rust",
+   "file": "rust/src/bin/r009.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r010",
+   "lang": "rust",
+   "file": "rust/src/bin/r010.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r011",
+   "lang": "rust",
+   "file": "rust/src/bin/r011.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r012",
+   "lang": "rust",
+   "file": "rust/src/bin/r012.rs",
+   "kind": "use",
+   "way": "path",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r013",
+   "lang": "rust",
+   "file": "rust/src/bin/r013.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r014",
+   "lang": "rust",
+   "file": "rust/src/bin/r014.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r015",
+   "lang": "rust",
+   "file": "rust/src/bin/r015.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r016",
+   "lang": "rust",
+   "file": "rust/src/bin/r016.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r017",
+   "lang": "rust",
+   "file": "rust/src/bin/r017.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r018",
+   "lang": "rust",
+   "file": "rust/src/bin/r018.rs",
+   "kind": "use",
+   "way": "variant",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r019",
+   "lang": "rust",
+   "file": "rust/src/bin/r019.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r020",
+   "lang": "rust",
+   "file": "rust/src/bin/r020.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r021",
+   "lang": "rust",
+   "file": "rust/src/bin/r021.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r022",
+   "lang": "rust",
+   "file": "rust/src/bin/r022.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r023",
+   "lang": "rust",
+   "file": "rust/src/bin/r023.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r024",
+   "lang": "rust",
+   "file": "rust/src/bin/r024.rs",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r025",
+   "lang": "rust",
+   "file": "rust/src/bin/r025.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r026",
+   "lang": "rust",
+   "file": "rust/src/bin/r026.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r027",
+   "lang": "rust",
+   "file": "rust/src/bin/r027.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r028",
+   "lang": "rust",
+   "file": "rust/src/bin/r028.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r029",
+   "lang": "rust",
+   "file": "rust/src/bin/r029.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r030",
+   "lang": "rust",
+   "file": "rust/src/bin/r030.rs",
+   "kind": "use",
+   "way": "const",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r031",
+   "lang": "rust",
+   "file": "rust/src/bin/r031.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r032",
+   "lang": "rust",
+   "file": "rust/src/bin/r032.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r033",
+   "lang": "rust",
+   "file": "rust/src/bin/r033.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r034",
+   "lang": "rust",
+   "file": "rust/src/bin/r034.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r035",
+   "lang": "rust",
+   "file": "rust/src/bin/r035.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r036",
+   "lang": "rust",
+   "file": "rust/src/bin/r036.rs",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r037",
+   "lang": "rust",
+   "file": "rust/src/bin/r037.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r038",
+   "lang": "rust",
+   "file": "rust/src/bin/r038.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r039",
+   "lang": "rust",
+   "file": "rust/src/bin/r039.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r040",
+   "lang": "rust",
+   "file": "rust/src/bin/r040.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r041",
+   "lang": "rust",
+   "file": "rust/src/bin/r041.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r042",
+   "lang": "rust",
+   "file": "rust/src/bin/r042.rs",
+   "kind": "use",
+   "way": "try-from",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r043",
+   "lang": "rust",
+   "file": "rust/src/bin/r043.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r044",
+   "lang": "rust",
+   "file": "rust/src/bin/r044.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r045",
+   "lang": "rust",
+   "file": "rust/src/bin/r045.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r046",
+   "lang": "rust",
+   "file": "rust/src/bin/r046.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r047",
+   "lang": "rust",
+   "file": "rust/src/bin/r047.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r048",
+   "lang": "rust",
+   "file": "rust/src/bin/r048.rs",
+   "kind": "use",
+   "way": "field",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r049",
+   "lang": "rust",
+   "file": "rust/src/bin/r049.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r050",
+   "lang": "rust",
+   "file": "rust/src/bin/r050.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r051",
+   "lang": "rust",
+   "file": "rust/src/bin/r051.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r052",
+   "lang": "rust",
+   "file": "rust/src/bin/r052.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r053",
+   "lang": "rust",
+   "file": "rust/src/bin/r053.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r054",
+   "lang": "rust",
+   "file": "rust/src/bin/r054.rs",
+   "kind": "use",
+   "way": "string",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r055",
+   "lang": "rust",
+   "file": "rust/src/bin/r055.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r056",
+   "lang": "rust",
+   "file": "rust/src/bin/r056.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r057",
+   "lang": "rust",
+   "file": "rust/src/bin/r057.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r058",
+   "lang": "rust",
+   "file": "rust/src/bin/r058.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r059",
+   "lang": "rust",
+   "file": "rust/src/bin/r059.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r060",
+   "lang": "rust",
+   "file": "rust/src/bin/r060.rs",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r061",
+   "lang": "rust",
+   "file": "rust/src/bin/r061.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": "ML-KEM-1024",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-512"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r062",
+   "lang": "rust",
+   "file": "rust/src/bin/r062.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": "ML-KEM-512",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-768"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r063",
+   "lang": "rust",
+   "file": "rust/src/bin/r063.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": "ML-KEM-768",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-1024"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r064",
+   "lang": "rust",
+   "file": "rust/src/bin/r064.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": "ML-DSA-87",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-44"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r065",
+   "lang": "rust",
+   "file": "rust/src/bin/r065.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": "ML-DSA-44",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-65"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r066",
+   "lang": "rust",
+   "file": "rust/src/bin/r066.rs",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": "ML-DSA-65",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-87"
+   },
+   "api": "oqs"
+  },
+  {
+   "id": "r067",
+   "lang": "rust",
+   "file": "rust/src/bin/r067.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r068",
+   "lang": "rust",
+   "file": "rust/src/bin/r068.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r069",
+   "lang": "rust",
+   "file": "rust/src/bin/r069.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r070",
+   "lang": "rust",
+   "file": "rust/src/bin/r070.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r071",
+   "lang": "rust",
+   "file": "rust/src/bin/r071.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r072",
+   "lang": "rust",
+   "file": "rust/src/bin/r072.rs",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r073",
+   "lang": "rust",
+   "file": "rust/src/bin/r073.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r074",
+   "lang": "rust",
+   "file": "rust/src/bin/r074.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r075",
+   "lang": "rust",
+   "file": "rust/src/bin/r075.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r076",
+   "lang": "rust",
+   "file": "rust/src/bin/r076.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r077",
+   "lang": "rust",
+   "file": "rust/src/bin/r077.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r078",
+   "lang": "rust",
+   "file": "rust/src/bin/r078.rs",
+   "kind": "use",
+   "way": "ffi-name",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r079",
+   "lang": "rust",
+   "file": "rust/src/bin/r079.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r080",
+   "lang": "rust",
+   "file": "rust/src/bin/r080.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r081",
+   "lang": "rust",
+   "file": "rust/src/bin/r081.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r082",
+   "lang": "rust",
+   "file": "rust/src/bin/r082.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r083",
+   "lang": "rust",
+   "file": "rust/src/bin/r083.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r084",
+   "lang": "rust",
+   "file": "rust/src/bin/r084.rs",
+   "kind": "use",
+   "way": "ffi-const",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r085",
+   "lang": "rust",
+   "file": "rust/src/bin/r085.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r086",
+   "lang": "rust",
+   "file": "rust/src/bin/r086.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r087",
+   "lang": "rust",
+   "file": "rust/src/bin/r087.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r088",
+   "lang": "rust",
+   "file": "rust/src/bin/r088.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r089",
+   "lang": "rust",
+   "file": "rust/src/bin/r089.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r090",
+   "lang": "rust",
+   "file": "rust/src/bin/r090.rs",
+   "kind": "use",
+   "way": "ffi-env",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r091",
+   "lang": "rust",
+   "file": "rust/src/bin/r091.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r092",
+   "lang": "rust",
+   "file": "rust/src/bin/r092.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r093",
+   "lang": "rust",
+   "file": "rust/src/bin/r093.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r094",
+   "lang": "rust",
+   "file": "rust/src/bin/r094.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r095",
+   "lang": "rust",
+   "file": "rust/src/bin/r095.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r096",
+   "lang": "rust",
+   "file": "rust/src/bin/r096.rs",
+   "kind": "use",
+   "way": "ffi-function",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "oqs-sys"
+  },
+  {
+   "id": "r097",
+   "lang": "rust",
+   "file": "rust/src/bin/r097.rs",
+   "kind": "negative",
+   "way": "comment",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r098",
+   "lang": "rust",
+   "file": "rust/src/bin/r098.rs",
+   "kind": "negative",
+   "way": "comment",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r099",
+   "lang": "rust",
+   "file": "rust/src/bin/r099.rs",
+   "kind": "negative",
+   "way": "string",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r100",
+   "lang": "rust",
+   "file": "rust/src/bin/r100.rs",
+   "kind": "negative",
+   "way": "string",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r101",
+   "lang": "rust",
+   "file": "rust/src/bin/r101.rs",
+   "kind": "negative",
+   "way": "enabled",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r102",
+   "lang": "rust",
+   "file": "rust/src/bin/r102.rs",
+   "kind": "negative",
+   "way": "enabled",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r103",
+   "lang": "rust",
+   "file": "rust/src/bin/r103.rs",
+   "kind": "negative",
+   "way": "beside",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "r104",
+   "lang": "rust",
+   "file": "rust/src/bin/r104.rs",
+   "kind": "negative",
+   "way": "beside",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "oqs"
+  },
+  {
+   "id": "p001",
+   "lang": "python",
+   "file": "python/p001.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p002",
+   "lang": "python",
+   "file": "python/p002.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p003",
+   "lang": "python",
+   "file": "python/p003.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p004",
+   "lang": "python",
+   "file": "python/p004.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p005",
+   "lang": "python",
+   "file": "python/p005.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p006",
+   "lang": "python",
+   "file": "python/p006.py",
+   "kind": "use",
+   "way": "literal",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p007",
+   "lang": "python",
+   "file": "python/p007.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p008",
+   "lang": "python",
+   "file": "python/p008.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p009",
+   "lang": "python",
+   "file": "python/p009.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p010",
+   "lang": "python",
+   "file": "python/p010.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p011",
+   "lang": "python",
+   "file": "python/p011.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p012",
+   "lang": "python",
+   "file": "python/p012.py",
+   "kind": "use",
+   "way": "from-import",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p013",
+   "lang": "python",
+   "file": "python/p013.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p014",
+   "lang": "python",
+   "file": "python/p014.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p015",
+   "lang": "python",
+   "file": "python/p015.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p016",
+   "lang": "python",
+   "file": "python/p016.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p017",
+   "lang": "python",
+   "file": "python/p017.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p018",
+   "lang": "python",
+   "file": "python/p018.py",
+   "kind": "use",
+   "way": "alias",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p019",
+   "lang": "python",
+   "file": "python/p019.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p020",
+   "lang": "python",
+   "file": "python/p020.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p021",
+   "lang": "python",
+   "file": "python/p021.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p022",
+   "lang": "python",
+   "file": "python/p022.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p023",
+   "lang": "python",
+   "file": "python/p023.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p024",
+   "lang": "python",
+   "file": "python/p024.py",
+   "kind": "use",
+   "way": "constant",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p025",
+   "lang": "python",
+   "file": "python/p025.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p026",
+   "lang": "python",
+   "file": "python/p026.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p027",
+   "lang": "python",
+   "file": "python/p027.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p028",
+   "lang": "python",
+   "file": "python/p028.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p029",
+   "lang": "python",
+   "file": "python/p029.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p030",
+   "lang": "python",
+   "file": "python/p030.py",
+   "kind": "use",
+   "way": "parameter",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p031",
+   "lang": "python",
+   "file": "python/p031.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p032",
+   "lang": "python",
+   "file": "python/p032.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p033",
+   "lang": "python",
+   "file": "python/p033.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p034",
+   "lang": "python",
+   "file": "python/p034.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p035",
+   "lang": "python",
+   "file": "python/p035.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p036",
+   "lang": "python",
+   "file": "python/p036.py",
+   "kind": "use",
+   "way": "env-same",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p037",
+   "lang": "python",
+   "file": "python/p037.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": "ML-KEM-1024",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-512"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p038",
+   "lang": "python",
+   "file": "python/p038.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": "ML-KEM-512",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-768"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p039",
+   "lang": "python",
+   "file": "python/p039.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": "ML-KEM-768",
+   "env": {
+    "KEM_ALGORITHM": "ML-KEM-1024"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p040",
+   "lang": "python",
+   "file": "python/p040.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": "ML-DSA-87",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-44"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p041",
+   "lang": "python",
+   "file": "python/p041.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": "ML-DSA-44",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-65"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p042",
+   "lang": "python",
+   "file": "python/p042.py",
+   "kind": "use",
+   "way": "env-other",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": "ML-DSA-65",
+   "env": {
+    "SIG_ALGORITHM": "ML-DSA-87"
+   },
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p043",
+   "lang": "python",
+   "file": "python/p043.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p044",
+   "lang": "python",
+   "file": "python/p044.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p045",
+   "lang": "python",
+   "file": "python/p045.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p046",
+   "lang": "python",
+   "file": "python/p046.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p047",
+   "lang": "python",
+   "file": "python/p047.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p048",
+   "lang": "python",
+   "file": "python/p048.py",
+   "kind": "use",
+   "way": "parts",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p049",
+   "lang": "python",
+   "file": "python/p049.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p050",
+   "lang": "python",
+   "file": "python/p050.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p051",
+   "lang": "python",
+   "file": "python/p051.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p052",
+   "lang": "python",
+   "file": "python/p052.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p053",
+   "lang": "python",
+   "file": "python/p053.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p054",
+   "lang": "python",
+   "file": "python/p054.py",
+   "kind": "use",
+   "way": "dict",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p055",
+   "lang": "python",
+   "file": "python/p055.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p056",
+   "lang": "python",
+   "file": "python/p056.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p057",
+   "lang": "python",
+   "file": "python/p057.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p058",
+   "lang": "python",
+   "file": "python/p058.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p059",
+   "lang": "python",
+   "file": "python/p059.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p060",
+   "lang": "python",
+   "file": "python/p060.py",
+   "kind": "use",
+   "way": "search",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p061",
+   "lang": "python",
+   "file": "python/p061.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-KEM-512",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p062",
+   "lang": "python",
+   "file": "python/p062.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-768",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p063",
+   "lang": "python",
+   "file": "python/p063.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-KEM-1024",
+   "expect": "ML-KEM-1024",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p064",
+   "lang": "python",
+   "file": "python/p064.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-DSA-44",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p065",
+   "lang": "python",
+   "file": "python/p065.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-65",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p066",
+   "lang": "python",
+   "file": "python/p066.py",
+   "kind": "use",
+   "way": "no-with",
+   "set": "ML-DSA-87",
+   "expect": "ML-DSA-87",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p067",
+   "lang": "python",
+   "file": "python/p067.py",
+   "kind": "negative",
+   "way": "comment",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p068",
+   "lang": "python",
+   "file": "python/p068.py",
+   "kind": "negative",
+   "way": "comment",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p069",
+   "lang": "python",
+   "file": "python/p069.py",
+   "kind": "negative",
+   "way": "string",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p070",
+   "lang": "python",
+   "file": "python/p070.py",
+   "kind": "negative",
+   "way": "string",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p071",
+   "lang": "python",
+   "file": "python/p071.py",
+   "kind": "negative",
+   "way": "enabled",
+   "set": "ML-KEM-768",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p072",
+   "lang": "python",
+   "file": "python/p072.py",
+   "kind": "negative",
+   "way": "enabled",
+   "set": "ML-DSA-65",
+   "expect": null,
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p073",
+   "lang": "python",
+   "file": "python/p073.py",
+   "kind": "negative",
+   "way": "beside",
+   "set": "ML-KEM-768",
+   "expect": "ML-KEM-512",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  },
+  {
+   "id": "p074",
+   "lang": "python",
+   "file": "python/p074.py",
+   "kind": "negative",
+   "way": "beside",
+   "set": "ML-DSA-65",
+   "expect": "ML-DSA-44",
+   "default": null,
+   "env": null,
+   "api": "liboqs-python"
+  }
+ ]
+}

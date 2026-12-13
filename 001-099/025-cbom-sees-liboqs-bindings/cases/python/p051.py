@@ -1,0 +1,10 @@
+import oqs
+
+import report
+
+SETTINGS = {"kem": "ML-KEM-1024"}
+
+with oqs.KeyEncapsulation(SETTINGS["kem"]) as kem:
+    public_key = kem.generate_keypair()
+    ciphertext, shared_secret = kem.encap_secret(public_key)
+    report.kem_line(kem, public_key, kem.export_secret_key(), ciphertext, shared_secret, kem.decap_secret(ciphertext))

@@ -1,0 +1,301 @@
+run of 2026-12-10T03:40Z
+
+== The tools
+cdxgen image: ghcr.io/cdxgen/cdxgen:v13.9.0-arm64, sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+CBOMkit-theia image: ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981
+cdxgen master: cdb9f7ae7, 2026-12-04T22:53:05Z; its plugins: @cdxgen/cdxgen-plugins-bin-linux-arm64 4.4.0
+AlmaLinux 10.3 (Mauve Lion), aarch64
+CycloneDX Generator 13.9.0
+rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-5.el10_3.alma.1)
+Python 3.12.16
+Node.js v26.12.1
+clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git 903b9faaae5c43ecc9b7e33f8db9c94c7429374a)
+gcc (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)
+pkgconf 2.1.0
+openssl-libs-3.5.9-1.el10_3.alma.1.aarch64
+From TOOLS028: cmake version 4.5.1, Ninja 1.13.2.git.kitware.jobserver-pipe-1
+
+== Write the cases (generate.mjs)
+rust: 96 programs that use a set, 8 that do not; python: 66 and 8
+cases/ and controls/: bc1489d8af2b46d19cf1b0ebc796156cacf1c0bdd200d3c66e0128b5c391b4d7
+
+== The system liboqs: 0.13.0, 0.13.0 with two sets, 0.16.0 with two sets (build-liboqs.sh)
+set(OQS_VERSION_TEXT "${OQS_VERSION_MAJOR}.${OQS_VERSION_MINOR}.${OQS_VERSION_PATCH}${OQS_VERSION_PRE_RELEASE}")
+liboqs-0.13.0: cmake liboqs.so liboqs.so.0.13.0 liboqs.so.7 pkgconfig 
+  pkg-config: 0.13.0
+  soname: liboqs.so.7
+  ML-KEM symbols: 3, ML-DSA: 3
+liboqs-0.13.0-min: cmake liboqs.so liboqs.so.0.13.0 liboqs.so.7 pkgconfig 
+  pkg-config: 0.13.0
+  soname: liboqs.so.7
+  ML-KEM symbols: 1, ML-DSA: 1
+0.16.0
+liboqs-0.16.0-min: cmake liboqs.so liboqs.so.0.16.0 liboqs.so.9 pkgconfig 
+  pkg-config: 0.16.0
+  soname: liboqs.so.9
+  ML-KEM symbols: 1, ML-DSA: 1
+
+== Build the Rust programs six ways (build.sh)
+build A: features [default], PKG_CONFIG_PATH [], LIBOQS_NO_VENDOR []
+  exit 0, pkg-config: none, programs: 104, link: cargo:rustc-link-lib=crypto cargo:rustc-link-lib=static=oqs
+build B: features [default], PKG_CONFIG_PATH [/tools/liboqs-0.13.0/lib64/pkgconfig], LIBOQS_NO_VENDOR []
+  exit 0, pkg-config: 0.13.0, programs: 104, link: cargo:rustc-link-lib=oqs
+build C: features [--features oqs/vendored], PKG_CONFIG_PATH [], LIBOQS_NO_VENDOR []
+  exit 0, pkg-config: none, programs: 104, link: cargo:rustc-link-lib=crypto cargo:rustc-link-lib=static=oqs
+build D: features [--features oqs/vendored], PKG_CONFIG_PATH [/tools/liboqs-0.13.0/lib64/pkgconfig], LIBOQS_NO_VENDOR []
+  exit 0, pkg-config: 0.13.0, programs: 104, link: cargo:rustc-link-lib=crypto cargo:rustc-link-lib=static=oqs
+build E: features [default], PKG_CONFIG_PATH [/tools028/liboqs/lib64/pkgconfig], LIBOQS_NO_VENDOR []
+  exit 0, pkg-config: 0.16.0, programs: 104, link: cargo:rustc-link-lib=crypto cargo:rustc-link-lib=static=oqs
+build F: features [default], PKG_CONFIG_PATH [/tools028/liboqs/lib64/pkgconfig], LIBOQS_NO_VENDOR [1]
+  exit 101, pkg-config: 0.16.0, programs: 0, link: 
+
+== Run every case in every variant (run-cases.sh)
+A: 104 cases run
+B: 104 cases run
+C: 104 cases run
+D: 104 cases run
+E: 104 cases run
+B-min: 104 cases run
+P1: 74 cases run
+	liboqs.so.7 (libc6,AArch64) => /tools/liboqs-0.13.0/lib64/liboqs.so.7
+	liboqs.so (libc6,AArch64) => /tools/liboqs-0.13.0/lib64/liboqs.so
+P2: 74 cases run
+P3: 1 cases run
+	liboqs.so.9 (libc6,AArch64) => /tools/liboqs-0.16.0-min/lib64/liboqs.so.9
+	liboqs.so (libc6,AArch64) => /tools/liboqs-0.16.0-min/lib64/liboqs.so
+P4: 74 cases run
+
+== Check every build and every run (oracle.mjs)
+Builds (build.sh): what pkg-config offered, what build.rs linked, what the programs carry
+  A  default features, no system liboqs: pkg-config none; linked static=oqs; 104 programs, 0 need liboqs.so.7, 104 carry OQS_version
+  B  default features, system liboqs 0.13.0: pkg-config 0.13.0; linked oqs; 104 programs, 104 need liboqs.so.7, 0 carry OQS_version
+  C  feature vendored, no system liboqs: pkg-config none; linked static=oqs; 104 programs, 0 need liboqs.so.7, 104 carry OQS_version
+  D  feature vendored, system liboqs 0.13.0: pkg-config 0.13.0; linked static=oqs; 104 programs, 0 need liboqs.so.7, 104 carry OQS_version
+  E  default features, system liboqs 0.16.0: pkg-config 0.16.0; linked static=oqs; 104 programs, 0 need liboqs.so.7, 104 carry OQS_version
+  F  default features, system liboqs 0.16.0, LIBOQS_NO_VENDOR=1: pkg-config 0.16.0; linked -; the build failed (panic in build.rs)
+
+Runs (run-cases.sh): the liboqs each program ran on and what it did
+  A  build A: 104 cases, liboqs 0.13.0 inside the program
+      ran ML-KEM-512 17, ran ML-KEM-768 16, ran ML-KEM-1024 16, ran ML-DSA-44 17, ran ML-DSA-65 16, ran ML-DSA-87 16, made nothing 6
+  B  build B, run with the system liboqs 0.13.0: 104 cases, liboqs 0.13.0 from /tools/liboqs-0.13.0/lib64/liboqs.so.0.13.0
+      ran ML-KEM-512 17, ran ML-KEM-768 16, ran ML-KEM-1024 16, ran ML-DSA-44 17, ran ML-DSA-65 16, ran ML-DSA-87 16, made nothing 6
+  C  build C: 104 cases, liboqs 0.13.0 inside the program
+      ran ML-KEM-512 17, ran ML-KEM-768 16, ran ML-KEM-1024 16, ran ML-DSA-44 17, ran ML-DSA-65 16, ran ML-DSA-87 16, made nothing 6
+  D  build D: 104 cases, liboqs 0.13.0 inside the program
+      ran ML-KEM-512 17, ran ML-KEM-768 16, ran ML-KEM-1024 16, ran ML-DSA-44 17, ran ML-DSA-65 16, ran ML-DSA-87 16, made nothing 6
+  E  build E: 104 cases, liboqs 0.13.0 inside the program
+      ran ML-KEM-512 17, ran ML-KEM-768 16, ran ML-KEM-1024 16, ran ML-DSA-44 17, ran ML-DSA-65 16, ran ML-DSA-87 16, made nothing 6
+  B-min  build B, run with a liboqs 0.13.0 that has only ML-KEM-768 and ML-DSA-65: 104 cases, liboqs 0.13.0 from /tools/liboqs-0.13.0-min/lib64/liboqs.so.0.13.0
+      ran ML-KEM-768 16, ran ML-DSA-65 16, failed: AlgorithmDisabled 50, failed: NULL 12, failed: symbol missing 4, made nothing 6
+  P1  OQS_INSTALL_PATH at liboqs 0.16.0: 74 cases, liboqs 0.16.0 from /tools028/liboqs/lib64/liboqs.so.0.16.0
+      ran ML-KEM-512 12, ran ML-KEM-768 11, ran ML-KEM-1024 11, ran ML-DSA-44 12, ran ML-DSA-65 11, ran ML-DSA-87 11, made nothing 6
+  P2  OQS_INSTALL_PATH at liboqs 0.16.0, liboqs 0.13.0 in the system: 74 cases, no liboqs loaded
+      import oqs failed 74
+  P3  no liboqs anywhere: 1 cases, no liboqs loaded
+      tried to install liboqs from GitHub 1
+  P4  OQS_INSTALL_PATH at liboqs 0.16.0, a liboqs 0.16.0 with only ML-KEM-768 and ML-DSA-65 in the system: 74 cases, liboqs 0.16.0 from /tools/liboqs-0.16.0-min/lib64/liboqs.so.0.16.0
+      ran ML-KEM-768 11, ran ML-DSA-65 11, failed: MechanismNotEnabledError 42, failed: StopIteration 4, made nothing 6
+
+No problems: every build and every run did what the oracle expects.
+
+== Check the oracle: mistakes planted on purpose must fail it (mutants.sh, mutants.mjs)
+M1, M5: cargo exit 0, compiled: 35 crates
+A: 2 cases run
+A: 1 cases run
+P1: 2 cases run
+P1: 1 cases run
+Mutants: each must be caught, and the same case unmutated must pass
+  M1  caught  r026 (const, ML-KEM-768) builds MlKem512
+      public key of 800 bytes, which is ML-KEM-512, not ML-KEM-768
+  M2  caught  r066 (env-other, ML-DSA-87) runs without SIG_ALGORITHM
+      public key of 1952 bytes, which is ML-DSA-65, not ML-DSA-87
+  M3  caught  r095 (ffi-function, ML-DSA-65) reports a signature one byte short
+      signature of 3308 bytes, not 3309
+  M4  caught  r075 (ffi-name, ML-KEM-1024) reports that the two sides disagree
+      the two sides do not agree
+  M5  caught  r103 (beside, ML-KEM-512) builds MlKem768
+      public key of 1184 bytes, which is ML-KEM-768, not ML-KEM-512
+  M8  caught  p044 (parts, ML-KEM-768) joins str(1024)
+      public key of 1568 bytes, which is ML-KEM-1024, not ML-KEM-768
+  M9  caught  p072 (enabled, ML-DSA-65) signs instead of asking
+      made a sig (ML-DSA-65)
+  M10 caught  p001 (literal, ML-KEM-512) runs with OQS_INSTALL_PATH at liboqs 0.13.0
+      warns: /tools028/pyoqs/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.13.0 differs from liboqs-python version 0.16.0.2
+  M11 caught  r026 (const, ML-KEM-768) prints no name for the set
+      liboqs calls it null
+  M12 caught  p002 (literal, ML-KEM-768) in P4: liboqs-python warns that its liboqs has another version
+      warns: /tools028/pyoqs/oqs/oqs.py: UserWarning: liboqs version (major, minor) 0.13.0 differs from liboqs-python version 0.16.0.2
+  M6  caught  build A's record (vendored, static) checked as build B (system liboqs)
+      pkg-config offered none, not 0.13.0
+  M7  caught  B-min checked as B: a liboqs 0.13.0 at the same path, without four of the six sets
+      66 of 104 cases flagged, the 66 whose set is gone
+
+All 12 mutants caught.
+
+== Scan: cdxgen 13.9.0, cdxgen master cdb9f7a, CBOMkit-theia (scan.sh)
+cboms/bin-A-13.9.0.json 4 components
+cboms/bin-A-cdb9f7ae7.json 4 components
+cboms/bin-B-13.9.0.json 4 components
+cboms/bin-B-cdb9f7ae7.json 4 components
+cboms/bin-C-13.9.0.json 4 components
+cboms/bin-C-cdb9f7ae7.json 4 components
+cboms/bin-D-13.9.0.json 4 components
+cboms/bin-D-cdb9f7ae7.json 4 components
+cboms/bin-E-13.9.0.json 4 components
+cboms/bin-E-cdb9f7ae7.json 4 components
+cboms/cases-13.9.0.json 41 components
+cboms/cases-cdb9f7ae7.json 41 components
+cboms/cases-theia.json 0 components
+cboms/controls-python-cbom-13.9.0.json 3 components
+cboms/controls-python-cbom-cdb9f7ae7.json 3 components
+cboms/controls-rust-cbom-13.9.0.json 3 components
+cboms/controls-rust-cbom-cdb9f7ae7.json 3 components
+cboms/python-cbom-13.9.0.json 2 components
+cboms/python-cbom-cdb9f7ae7.json 2 components
+cboms/python-sonar.json 2 components
+cboms/rust-cbom-13.9.0.json 13 components
+cboms/rust-cbom-cdb9f7ae7.json 13 components
+cboms/rust-vendored-cbom-13.9.0.json 13 components
+cboms/rust-vendored-cbom-cdb9f7ae7.json 13 components
+
+== Read the CBOMs (read-matrix.mjs)
+== 0. The scans: exit codes, and why a scan failed
+  rust-cbom-13.9.0: exit 1, the CBOM is written but fails the schema at /formulation/0/components/7/components: must NOT have duplicate items
+    there: the source files of clang-sys@1.9.1, 11 items, 3 of them twice (common.rs, dynamic.rs, macros.rs)
+  rust-vendored-cbom-13.9.0: exit 1, the CBOM is written but fails the schema at /formulation/0/components/7/components: must NOT have duplicate items
+    there: the source files of clang-sys@1.9.1, 11 items, 3 of them twice (common.rs, dynamic.rs, macros.rs)
+  rust-cbom-cdb9f7ae7: exit 1, the CBOM is written but fails the schema at /formulation/0/components/7/components: must NOT have duplicate items
+    there: the source files of clang-sys@1.9.1, 11 items, 3 of them twice (common.rs, dynamic.rs, macros.rs)
+  rust-vendored-cbom-cdb9f7ae7: exit 1, the CBOM is written but fails the schema at /formulation/0/components/7/components: must NOT have duplicate items
+    there: the source files of clang-sys@1.9.1, 11 items, 3 of them twice (common.rs, dynamic.rs, macros.rs)
+  the other 18 scans: exit 0
+  controls-rust-cbom-13.9.0: cargo failed during the scan: error[E0432]: unresolved import `sha2`
+  controls-rust-cbom-cdb9f7ae7: cargo failed during the scan: error[E0432]: unresolved import `sha2`
+  python-sonar (sonar-scan.sh): Communicating with SonarQube Community Build 26.4.0.121862; Sonar Cryptography initialized in context (SONARQUBE); Quality profile for py: Sonar way + CBOM; 76 source files to be analyzed; 76/76 source files have been analyzed
+
+== 1. The programs: what each scan says of the set each one runs
+  rust   cdxgen 13.9.0 --include-crypto, cases/       96 that run a set: material only 6, none 90
+                                                      8 that run none of the named set: none 8
+  rust   cdxgen master --include-crypto, cases/       96 that run a set: material only 6, none 90
+                                                      8 that run none of the named set: none 8
+  rust   cdxgen 13.9.0 cbom -t rust                   96 that run a set: material only 6, none 90
+                                                      8 that run none of the named set: none 8
+  rust   cdxgen master cbom -t rust                   96 that run a set: material only 6, none 90
+                                                      8 that run none of the named set: none 8
+  rust   CBOMkit-theia dir, cases/                    96 that run a set: none 96
+                                                      8 that run none of the named set: none 8
+  python cdxgen 13.9.0 --include-crypto, cases/       66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  python cdxgen master --include-crypto, cases/       66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  python cdxgen 13.9.0 cbom -t python                 66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  python cdxgen master cbom -t python                 66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  python CBOMkit-theia dir, cases/                    66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  python sonar-cryptography 1.7.0 (SonarQube 26.4)    66 that run a set: none 66
+                                                      8 that run none of the named set: none 8
+  right = an algorithm entry names the set the program runs; family = ML-KEM or ML-DSA without the set; material only = a key or secret entry, no algorithm
+
+== 2. Every cryptographic entry of the scans of code, and where it points
+  cdxgen 13.9.0 --include-crypto, cases/: 3 entries
+    public_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    secret_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    shared_secret (related-crypto-material): 3 programs (rust ffi-function); also rust/src/lib.rs
+  cdxgen master --include-crypto, cases/: 3 entries
+    public_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    secret_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    shared_secret (related-crypto-material): 3 programs (rust ffi-function); also rust/src/lib.rs
+  cdxgen 13.9.0 cbom -t rust: 3 entries
+    public_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    secret_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    shared_secret (related-crypto-material): 3 programs (rust ffi-function); also rust/src/lib.rs
+  cdxgen master cbom -t rust: 3 entries
+    public_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    secret_key (related-crypto-material): 6 programs (rust ffi-function); also rust/src/lib.rs
+    shared_secret (related-crypto-material): 3 programs (rust ffi-function); also rust/src/lib.rs
+  cdxgen 13.9.0 cbom -t python: no cryptographic entry
+  cdxgen master cbom -t python: no cryptographic entry
+  CBOMkit-theia dir, cases/: no cryptographic entry
+  sonar-cryptography 1.7.0 (SonarQube 26.4): 2 entries
+    private-key@3b976ff9-ed08-45d3-9c26-616bb4efb1b7 (related-crypto-material): 0 programs; also controls/python/c001.py
+    RSA-2048 (algorithm): 0 programs; also controls/python/c001.py
+
+== 3. The controls: RSA-2048 and SHA-256 through crates and modules the scanners know
+  controls/rust/src/main.rs  cdxgen 13.9.0 cbom -t rust     RSA (algorithm), private_key (related-crypto-material)
+  controls/rust/src/main.rs  cdxgen master cbom -t rust     RSA (algorithm), private_key (related-crypto-material)
+  controls/python/c001.py    cdxgen 13.9.0 cbom -t python   nothing
+  controls/python/c001.py    cdxgen master cbom -t python   nothing
+  controls/python/c001.py    sonar-cryptography 1.7.0       RSA-2048 (algorithm), private-key@3b976ff9-ed08-45d3-9c26-616bb4efb1b7 (related-crypto-material)
+
+== 4. What the SBOMs say of liboqs and its bindings
+  cdxgen 13.9.0 --include-crypto, cases/: 38 components that are not cryptographic assets; about liboqs:
+    liboqs-python@0.16.0.2, pkg:pypi/liboqs-python@0.16.0.2
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+  cdxgen master --include-crypto, cases/: 38 components that are not cryptographic assets; about liboqs:
+    liboqs-python@0.16.0.2, pkg:pypi/liboqs-python@0.16.0.2
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+  cdxgen 13.9.0 cbom -t rust: 10 components that are not cryptographic assets; about liboqs:
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+    clang, pkg:generic/clang, linkage dynamic, isExternal, provided by pkg:cargo/clang-sys@1.9.1
+    oqs@0.13.0, pkg:generic/oqs@0.13.0, linkage dynamic, isExternal, provided by pkg:cargo/oqs-sys@0.11.0+liboqs-0.13.0
+    prettyplease02, pkg:generic/prettyplease02, linkage dynamic, isExternal, provided by pkg:cargo/prettyplease@0.2.37
+  cdxgen master cbom -t rust: 10 components that are not cryptographic assets; about liboqs:
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+    clang, pkg:generic/clang, linkage dynamic, isExternal, provided by pkg:cargo/clang-sys@1.9.1
+    oqs@0.13.0, pkg:generic/oqs@0.13.0, linkage dynamic, isExternal, provided by pkg:cargo/oqs-sys@0.11.0+liboqs-0.13.0
+    prettyplease02, pkg:generic/prettyplease02, linkage dynamic, isExternal, provided by pkg:cargo/prettyplease@0.2.37
+  cdxgen 13.9.0 cbom -t rust, features = ["vendored"] in Cargo.toml: 10 components that are not cryptographic assets; about liboqs:
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+    clang, pkg:generic/clang, linkage dynamic, isExternal, provided by pkg:cargo/clang-sys@1.9.1
+    oqs@0.13.0, pkg:generic/oqs@0.13.0, linkage static (vendored), provided by pkg:cargo/oqs-sys@0.11.0+liboqs-0.13.0
+    prettyplease02, pkg:generic/prettyplease02, linkage dynamic, isExternal, provided by pkg:cargo/prettyplease@0.2.37
+  cdxgen master cbom -t rust, features = ["vendored"] in Cargo.toml: 10 components that are not cryptographic assets; about liboqs:
+    oqs@0.11.0, pkg:cargo/oqs@0.11.0
+    oqs-sys@0.11.0+liboqs-0.13.0, pkg:cargo/oqs-sys@0.11.0%2Bliboqs-0.13.0
+    clang, pkg:generic/clang, linkage dynamic, isExternal, provided by pkg:cargo/clang-sys@1.9.1
+    oqs@0.13.0, pkg:generic/oqs@0.13.0, linkage static (vendored), provided by pkg:cargo/oqs-sys@0.11.0+liboqs-0.13.0
+    prettyplease02, pkg:generic/prettyplease02, linkage dynamic, isExternal, provided by pkg:cargo/prettyplease@0.2.37
+  cdxgen 13.9.0 cbom -t python: 2 components that are not cryptographic assets; about liboqs:
+    liboqs-python@0.16.0.2, pkg:pypi/liboqs-python@0.16.0.2, scope optional
+    oqs@latest, pkg:pypi/oqs@latest, scope required
+  cdxgen master cbom -t python: 2 components that are not cryptographic assets; about liboqs:
+    liboqs-python@0.16.0.2, pkg:pypi/liboqs-python@0.16.0.2, scope optional
+    oqs@latest, pkg:pypi/oqs@latest, scope required
+  of the programs (cdxgen -t binary --include-crypto on r001 of each build):
+    build A, cdxgen 13.9.0: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build A, cdxgen master: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build B, cdxgen 13.9.0: ld-linux-aarch64.so.1, libc.so.6, libgcc_s.so.1, liboqs.so.7
+    build B, cdxgen master: ld-linux-aarch64.so.1, libc.so.6, libgcc_s.so.1, liboqs.so.7
+    build C, cdxgen 13.9.0: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build C, cdxgen master: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build D, cdxgen 13.9.0: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build D, cdxgen master: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build E, cdxgen 13.9.0: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+    build E, cdxgen master: ld-linux-aarch64.so.1, libc.so.6, libcrypto.so.3, libgcc_s.so.1
+
+== 5. The liboqs in the programs, beside what the SBOMs say
+  the SBOM of the source (cbom -t rust; one Cargo.toml and Cargo.lock for every build): pkg:generic/oqs@0.13.0, linkage dynamic, isExternal
+  the same, with features = ["vendored"] written in Cargo.toml: pkg:generic/oqs@0.13.0, linkage static
+  build A (default features, no system liboqs): linked static; run A: liboqs 0.13.0 inside the program
+    linkage in the SBOM of the source: dynamic, wrong; the SBOM of the program: no liboqs
+  build B (default features, system liboqs 0.13.0): linked dynamic; run B: liboqs 0.13.0 from /tools/liboqs-0.13.0/lib64/liboqs.so.0.13.0; run B-min: liboqs 0.13.0 from /tools/liboqs-0.13.0-min/lib64/liboqs.so.0.13.0 (only ML-KEM-768 and ML-DSA-65)
+    linkage in the SBOM of the source: dynamic, right; the SBOM of the program: pkg:file/liboqs.so.7
+  build C (feature vendored, no system liboqs): linked static; run C: liboqs 0.13.0 inside the program
+    linkage in the SBOM of the source: dynamic, wrong; with the feature written in Cargo.toml: static, right; the SBOM of the program: no liboqs
+  build D (feature vendored, system liboqs 0.13.0): linked static; run D: liboqs 0.13.0 inside the program
+    linkage in the SBOM of the source: dynamic, wrong; with the feature written in Cargo.toml: static, right; the SBOM of the program: no liboqs
+  build E (default features, system liboqs 0.16.0): linked static; run E: liboqs 0.13.0 inside the program
+    linkage in the SBOM of the source: dynamic, wrong; the SBOM of the program: no liboqs
+  build F (default features, system liboqs 0.16.0, LIBOQS_NO_VENDOR=1): failed in the build script of oqs-sys, no program
+  Python, the SBOM of the source (cbom -t python): liboqs-python@0.16.0.2, pkg:pypi/liboqs-python@0.16.0.2, scope optional; oqs@latest, pkg:pypi/oqs@latest, scope required
+    run P1 (OQS_INSTALL_PATH at liboqs 0.16.0): liboqs 0.16.0 from /tools028/liboqs/lib64/liboqs.so.0.16.0
+    run P2 (OQS_INSTALL_PATH at liboqs 0.16.0, liboqs 0.13.0 in the system): nothing: import oqs fails (/tools/liboqs-0.13.0/lib64/liboqs.so.7: undefined symbol: OQS_SIG_supports_ctx_str)
+    run P3 (no liboqs anywhere): nothing: liboqs-python tries to download and build liboqs
+    run P4 (OQS_INSTALL_PATH at liboqs 0.16.0, a liboqs 0.16.0 with only ML-KEM-768 and ML-DSA-65 in the system): liboqs 0.16.0 from /tools/liboqs-0.16.0-min/lib64/liboqs.so.0.16.0 (only ML-KEM-768 and ML-DSA-65)

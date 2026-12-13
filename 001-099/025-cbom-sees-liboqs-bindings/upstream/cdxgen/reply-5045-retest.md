@@ -1,0 +1,3 @@
+<!-- Posted 11/12/2026 at 22:20 UTC as https://github.com/cdxgen/cdxgen/issues/5045#issuecomment-7636780449: retest on master 5b46a1830. The run behind it (11/12/2026 19:09 UTC, network off, the crate of cases/rust) was not a clean master: master 5b46a1830's source with our fix for 5048, which does not touch formulation, and cdb9f7a's dependencies (cdxgen-plugins-bin 4.4.0, where 5b46a1830 asks for 4.5.0). It exited 1 on the schema check at /formulation/0/components/7/components (clang-sys 1.9.1, three files listed twice). Copied from GitHub on 12/12/2026, 00:37 UTC. -->
+
+Still reproduces on current master (5b46a1830): `cdxgen -t rust` in CBOM mode on the same crate still fails CycloneDX 1.7 schema validation on the `uniqueItems` check for `components`.

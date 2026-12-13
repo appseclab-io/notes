@@ -1,0 +1,8 @@
+<!-- Posted 12/12/2026 at 14:59 UTC as https://github.com/cdxgen/cdxgen/discussions/5049#discussioncomment-20343124, after the branch moved to 9b474b365. Its first correction repeats the edit of 14:52 UTC to our comment above, which by then already named CARGO-SEC-003. "The oqs result above is unchanged" was not re-run: no scan of the crate was made on 9b474b365. It has no AI-use line of its own; the comment above has one. Copied from GitHub on 12/12/2026, 15:05 UTC. -->
+
+Updated the branch after review (now 9b474b365). Two corrections to my comment above:
+
+- The rule that fires on `dynamic` is CARGO-SEC-003, not CARGO-SEC-002. A new rule, CARGO-SEC-006, flags `unknown`, so crates that used to be reported as `dynamic` don't drop out of the audit silently.
+- The build output now outranks the features. A vendoring feature can be overridden at build time (`OPENSSL_NO_VENDOR`). So if the requests named after `links` aren't static, or, with none named, the build asked only for dynamic libraries, the result is `unknown` rather than `static`. In that case no bundled version is claimed (neither the `-src` crate's nor the crate's own `+curl-8.9.0`).
+
+Also: output is read in both layouts (`build/<pkg>-<hash>/output` and Rust 1.100's `build/<pkg>/<hash>/output`) and under `build_directory` as well as `target_directory`. Without a vendoring feature, requests that aren't named after `links` decide only when they agree, and outputs that disagree give `unknown`. With a feature, so do disagreeing requests named after `links`. `framework=` and `raw-dylib=` count as dynamic, and the evidence keeps each request as written. The oqs result above is unchanged: `static`, with the oqs-sys output as evidence.
