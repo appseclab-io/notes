@@ -1,0 +1,196 @@
+== Versions
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+LibreSSL 3.3.6
+pyca/cryptography 51.0.1 (OpenSSL 4.1.1 1 Dec 2026), Python 3.15.2
+Node.js v22.23.4 (OpenSSL 3.5.9)
+Node.js v26.12.1 (OpenSSL 3.5.9), in the cdxgen 13.9.0 image
+openjdk version "27.0.1.1" 2026-11-17
+BouncyCastle bcprov-jdk18on-1.87.jar
+go version go1.27.4 darwin/arm64
+CBOMkit-theia ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981, revision bf314b9f4f9c7fe67132da33a80f86fd8be7593a
+
+== The oracle
+oracle self-test: True
+44 cases written to cases/
+88 files written to files/
+
+badkeys 0.0.23
+cdxgen master: commit cdb9f7ae7
+
+Legend: ok = as the oracle says for a sound key; R = refused when loading; E = loaded, refused when used;
+        Z = secret all zero; P! = secret computed on an invalid point, equal to the oracle (predictable);
+        F! = the forged signature verifies; K! = the ML-KEM shared key reads off the ciphertext alone;
+        X = differs from the oracle; - = not run
+
+== X25519: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+x01-control                              ok           ok            R           ok           ok           ok           ok           ok
+x02-u0                                    E            E            R            E            E            E            E            E
+x03-u1                                    E            E            R            E            E            E            E            E
+x04-order8a                               E            E            R            E            E            E            E            E
+x05-order8b                               E            E            R            E            E            E            E            E
+x06-p-1                                   E            E            R            E            E            E            E            E
+x07-p                                     E            E            R            E            E            E            E            E
+x08-p+1                                   E            E            R            E            E            E            E            E
+x09-twist                                ok           ok            R           ok           ok           ok           ok           ok
+x10-rfc7748-alice                        ok           ok            R           ok           ok           ok           ok           ok
+
+== Ed25519: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+e01-control                              ok           ok            R           ok           ok           ok           ok           ok
+e02-identity                             F!           F!            R           F!           ok           F!            R           F!
+e03-order2                               ok           ok            R           ok           ok           ok            R           ok
+e04-order4                               ok           ok            R           ok           ok           ok            R           ok
+e05-order8                               ok           ok            R           ok           ok           ok            R           ok
+e06-identity-y=p+1                       F!           F!            R           F!           ok            E            R           F!
+e07-off-curve                            ok           ok            R           ok           ok            E            R           ok
+e08-mixed                                ok           ok            R           ok           ok           ok           ok           ok
+e09-rfc8032-test1                        ok           ok            R           ok           ok           ok           ok           ok
+oracle (RFC 8032 5.1.7) for the forged signature, strict / cofactored / y reduced mod p:
+  e01-control                  False  False  False
+  e02-identity                  True   True   True
+  e03-order2                   False   True  False
+  e04-order4                   False   True  False
+  e05-order8                   False   True  False
+  e06-identity-y=p+1           False  False   True
+  e07-off-curve                False  False  False
+  e08-mixed                    False  False  False
+  e09-rfc8032-test1            False  False  False
+
+== P-256: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+p256-c01-control                         ok           ok           ok           ok           ok           ok           ok           ok
+p256-c02-off-curve                        R            R            R            R            R            E            R            R
+p256-c03-x-plus-p                         R            R            R            R            R            E            R            R
+p256-c04-invalid-curve-order2             R            R            R            R            R            E            R            R
+p256-c05-identity                         R            E            E            E            E            R            R            R
+p256-c06-compressed-bad-x                 R            R            R            R            R            R            R            R
+p256-c07-compressed-control              ok           ok           ok           ok           ok            R           ok            R
+
+== P-384: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+p384-c01-control                         ok           ok           ok           ok           ok           ok           ok           ok
+p384-c02-off-curve                        R            R            R            R            R            E            R            R
+p384-c03-x-plus-p                         R            R            R            R            R            E            R            R
+p384-c04-invalid-curve-order2             R            R            R            R            R            E            R            R
+p384-c05-identity                         R            E            E            E            E            R            R            R
+p384-c06-compressed-bad-x                 R            R            R            R            R            R            R            R
+p384-c07-compressed-control              ok           ok           ok           ok           ok            R           ok            R
+
+== ML-KEM-768: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+k01-control                              ok           ok            R            E           ok           ok           ok           ok
+k02-t-zero                               K!           K!            R            E           K!           K!           K!           K!
+k03-coefficient-4095                      R            R            R            R            R            E            R            R
+k04-short                                 R            R            R            R            R            E            R            R
+k05-long                                  R            R            R            R            R            E            R            R
+k06-all-zero                             K!           K!            R            E           K!           K!           K!           K!
+FIPS 203 7.2 input check (type and modulus) on each key:
+  k01-control                 passes
+  k02-t-zero                  passes
+  k03-coefficient-4095        fails
+  k04-short                   fails
+  k05-long                    fails
+  k06-all-zero                passes
+
+== ML-DSA-65: the libraries
+case                                   pyca  openssl-4.1     libressl      node-22      node-26       jdk-27 bouncycastle    go-1.27.4
+d01-control                              ok           ok            R           ok           ok           ok           ok           ok
+d02-t1-zero                              F!           F!            R           F!           F!           F!           F!           F!
+d03-short                                 R            R            R            R            R            E            R            R
+d04-long                                  R            R            R            R            R            E            R            R
+d05-all-zero                             F!           F!            R           F!           F!           F!           F!           F!
+
+== The CBOMs: is the key in the CBOM (its .pub.pem or its certificate), under what name, and is anything flagged?
+   name = the name of the public-key entry; cert = the certificate is listed; flag = what the CBOM says is wrong with the key (cdx:crypto:parseIssues, or a word of warning)
+case                          release: name / cert / flag                             master: name / cert / flag                              theia: name / cert / flag                               
+d01-control                   ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    
+d02-t1-zero                   ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    
+d03-short                     (no algorithm) / no / no                                ML-DSA-65 / yes / invalid-public-key                    (no algorithm) / no / no                                
+d04-long                      (no algorithm) / no / no                                ML-DSA-65 / yes / invalid-public-key                    (no algorithm) / no / no                                
+d05-all-zero                  ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    ML-DSA-65 / yes / no                                    
+e01-control                   Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e02-identity                  Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e03-order2                    Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e04-order4                    Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e05-order8                    Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e06-identity-y=p+1            Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e07-off-curve                 Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e08-mixed                     Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+e09-rfc8032-test1             Ed25519 / yes / no                                      Ed25519 / yes / no                                      ED25519 / yes / no                                      
+k01-control                   ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+k02-t-zero                    ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+k03-coefficient-4095          ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+k04-short                     ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+k05-long                      ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+k06-all-zero                  ML-KEM-768 / yes / no                                   ML-KEM-768 / yes / no                                   2.16.840.1.101.3.4.4.2 / yes / no                       
+p256-c01-control              ECDSA-P256 / yes / no                                   ECDSA-P256 / yes / no                                   ECDSA / yes / no                                        
+p256-c02-off-curve            (no algorithm) / no / no                                ECDSA-P256 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p256-c03-x-plus-p             (no algorithm) / no / no                                ECDSA-P256 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p256-c04-invalid-curve-order2 (no algorithm) / no / no                                ECDSA-P256 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p256-c05-identity             (no algorithm) / no / no                                ECDSA-P256 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p256-c06-compressed-bad-x     (no algorithm) / no / no                                ECDSA-P256 / yes / ec-compressed-point                  (no algorithm) / no / no                                
+p256-c07-compressed-control   (no algorithm) / no / no                                ECDSA-P256 / yes / ec-compressed-point                  (no algorithm) / no / no                                
+p384-c01-control              ECDSA-P384 / yes / no                                   ECDSA-P384 / yes / no                                   ECDSA / yes / no                                        
+p384-c02-off-curve            (no algorithm) / no / no                                ECDSA-P384 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p384-c03-x-plus-p             (no algorithm) / no / no                                ECDSA-P384 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p384-c04-invalid-curve-order2 (no algorithm) / no / no                                ECDSA-P384 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p384-c05-identity             (no algorithm) / no / no                                ECDSA-P384 / yes / ec-invalid-point                     (no algorithm) / no / no                                
+p384-c06-compressed-bad-x     (no algorithm) / no / no                                ECDSA-P384 / yes / ec-compressed-point                  (no algorithm) / no / no                                
+p384-c07-compressed-control   (no algorithm) / no / no                                ECDSA-P384 / yes / ec-compressed-point                  (no algorithm) / no / no                                
+x01-control                   1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x02-u0                        1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x03-u1                        1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x04-order8a                   1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x05-order8b                   1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x06-p-1                       1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x07-p                         1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x08-p+1                       1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x09-twist                     1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+x10-rfc7748-alice             1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  1.3.101.110 / yes / no                                  
+
+== badkeys
+d01-control                   crash: when serializing dict item 'pub'
+d02-t1-zero                   crash: when serializing dict item 'pub'
+d03-short                     unparseable: Invalid key
+d04-long                      unparseable: Invalid key
+d05-all-zero                  crash: when serializing dict item 'pub'
+e01-control                   reads (ec): nothing found
+e02-identity                  reads (ec): nothing found
+e03-order2                    reads (ec): nothing found
+e04-order4                    reads (ec): nothing found
+e05-order8                    reads (ec): nothing found
+e06-identity-y=p+1            reads (ec): nothing found
+e07-off-curve                 reads (ec): nothing found
+e08-mixed                     reads (ec): nothing found
+e09-rfc8032-test1             reads (ec): blocklist
+k01-control                   crash: when serializing dict item 'pub'
+k02-t-zero                    crash: when serializing dict item 'pub'
+k03-coefficient-4095          unparseable: Invalid key
+k04-short                     unparseable: Invalid key
+k05-long                      unparseable: Invalid key
+k06-all-zero                  crash: when serializing dict item 'pub'
+p256-c01-control              reads (ec): nothing found
+p256-c02-off-curve            unparseable: Invalid key
+p256-c03-x-plus-p             unparseable: Invalid key
+p256-c04-invalid-curve-order2 unparseable: Invalid key
+p256-c05-identity             unparseable: Cannot load an EC public key where the point is at infinity
+p256-c06-compressed-bad-x     unparseable: Invalid key
+p256-c07-compressed-control   reads (ec): nothing found
+p384-c01-control              reads (ec): nothing found
+p384-c02-off-curve            unparseable: Invalid key
+p384-c03-x-plus-p             unparseable: Invalid key
+p384-c04-invalid-curve-order2 unparseable: Invalid key
+p384-c05-identity             unparseable: Cannot load an EC public key where the point is at infinity
+p384-c06-compressed-bad-x     unparseable: Invalid key
+p384-c07-compressed-control   reads (ec): nothing found
+x01-control                   reads (ec): nothing found
+x02-u0                        reads (ec): nothing found
+x03-u1                        reads (ec): nothing found
+x04-order8a                   reads (ec): nothing found
+x05-order8b                   reads (ec): nothing found
+x06-p-1                       reads (ec): nothing found
+x07-p                         reads (ec): nothing found
+x08-p+1                       reads (ec): nothing found
+x09-twist                     reads (ec): nothing found
+x10-rfc7748-alice             reads (ec): blocklist
