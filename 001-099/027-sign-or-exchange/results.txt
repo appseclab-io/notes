@@ -1,0 +1,310 @@
+
+== Versions
+Run on 25 Dec 2026, 01:33 UTC
+image ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+cdxgen source: commit cdb9f7ae7 of 04 Dec 2026, Merge pull request #4976 from cdxgen/feat/golem-memory-safety
+image ghcr.io/cdxgen/cdxgen@sha256:f2a984185d3e30f769c9171bef2e65b7956e47fa8283ed7cd94cfc173418e40d
+cdxgen 13.12.0
+CBOMkit 3.0.0-beta.3: cbomkit-linux-arm64.tar.gz, SHA-256 8a26da70d584123c30b195f038575310cc3e9f02ef7c917f21ac367519ef105e (checked by this script)
+CBOMkit-theia ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981, revision bf314b9f4f9c7fe67132da33a80f86fd8be7593a
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+cases/: 50 code files: control 4, grid 33, mixed 4, negative 4, tls 5
+files/: 14 keys, certificates, SSH keys and JWKs, and an sshd_config
+
+== 1. Every case, run once: curve and role read from what it made
+grid: 33 pass, 0 fail
+tls: 5 pass, 0 fail
+mixed: 4 pass, 0 fail
+control: 4 pass, 0 fail
+negative: 4 pass, 0 fail
+files: 14 checked
+every case and file used the curve and role the manifest says
+
+== 2. The oracle with one role of every case swapped: it must catch them all
+mutated: 46 of 46 cases with swapped roles caught; 12 of 12 files with a stated use caught
+
+== 3. Scans (the whole of cases/, files/, and every case alone)
+cases-13.12.0.json: 170 cryptographic entries
+cases-13.9.0.json: 41 cryptographic entries
+cases-cbomkit3.json: 34 cryptographic entries
+cases-cdb9f7ae7.json: 169 cryptographic entries
+cases-theia.json: 50 cryptographic entries
+files-13.12.0.json: 40 cryptographic entries
+files-13.9.0.json: 27 cryptographic entries
+files-cbomkit3.json: 38 cryptographic entries
+files-cdb9f7ae7.json: 34 cryptographic entries
+files-theia.json: 50 cryptographic entries
+cboms/one/: 178 CBOMs, one per case and scanner
+
+== 4. One entry for two files: a file that signs beside a file that runs ECDH (cdxgen cdb9f7ae7)
+  a1 signs (P-256)            : ECDSA-P256, primitive null, keygen, at a1/case.js
+  a1 runs ECDH (P-256)        : ECDH-P256, primitive key-agree, keygen+keyderive, at a1/case.js
+  a1 signs, a2 runs ECDH      : ECDH-P256, primitive key-agree, keygen+keyderive, at a1/case.js a2/case.js
+  a1 runs ECDH, a2 signs      : ECDH-P256, primitive key-agree, keygen+keyderive, at a1/case.js a2/case.js
+  a1 signs (secp256k1)        : ECDSA-secp256k1, primitive null, keygen, at a1/case.js
+  a1 runs ECDH (secp256k1)    : ECDH-secp256k1, primitive key-agree, keygen+keyderive, at a1/case.js
+  a1 signs, a2 runs ECDH      : ECDH-secp256k1, primitive key-agree, keygen+keyderive, at a1/case.js a2/case.js
+  a1 runs ECDH, a2 signs      : ECDH-secp256k1, primitive key-agree, keygen+keyderive, at a1/case.js a2/case.js
+
+== 5. Verdicts
+
+Code, by curve and role (one CBOM per case)
+  13.9.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  4        0        0        0        3        0        0        0        1        8
+  P-256 auth                    3        0        0        1        0        0        5        0        1       10
+  P-256 kex                     1        0        0        0        1        0        4        0        1        7
+  P-384 auth                    1        0        0        1        0        0        3        0        1        6
+  P-384 kex                     1        0        0        0        1        0        2        0        0        4
+  X25519 kex                    0        0        0        0        5        0        0        0        2        7
+  secp256k1 auth                0        0        0        0        0        0        4        0        2        6
+  secp256k1 kex                 1        0        0        0        0        0        2        0        0        3
+  cdb9f7ae7
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  7        0        0        0        0        0        0        0        1        8
+  P-256 auth                    4        0        5        0        0        0        0        0        1       10
+  P-256 kex                     7        0        0        0        0        0        0        0        0        7
+  P-384 auth                    2        0        3        0        0        0        0        0        1        6
+  P-384 kex                     4        0        0        0        0        0        0        0        0        4
+  X25519 kex                    7        0        0        0        0        0        0        0        0        7
+  secp256k1 auth                0        0        4        1        0        0        0        0        1        6
+  secp256k1 kex                 3        0        0        0        0        0        0        0        0        3
+  13.12.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  7        0        0        0        1        0        0        0        0        8
+  P-256 auth                    4        0        5        0        1        0        0        0        0       10
+  P-256 kex                     7        0        0        0        0        0        0        0        0        7
+  P-384 auth                    2        0        3        0        1        0        0        0        0        6
+  P-384 kex                     4        0        0        0        0        0        0        0        0        4
+  X25519 kex                    7        0        0        0        0        0        0        0        0        7
+  secp256k1 auth                1        0        4        0        1        0        0        0        0        6
+  secp256k1 kex                 3        0        0        0        0        0        0        0        0        3
+  theia
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  3        0        0        0        1        0        0        0        0        4
+  P-256 auth                    0        0        0        0        0        0        0        4        0        4
+  P-256 kex                     0        0        0        0        0        0        0        0        3        3
+  P-384 auth                    0        0        0        0        0        0        0        2        0        2
+  P-384 kex                     0        0        0        0        0        0        0        0        1        1
+  X25519 kex                    0        0        0        0        0        0        0        1        2        3
+  secp256k1 auth                0        0        0        0        0        0        0        0        2        2
+  cbomkit3
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  4        0        0        0        0        0        0        0        0        4
+  P-256 auth                    3        0        0        0        0        0        1        0        0        4
+  P-256 kex                     0        0        0        0        0        0        2        0        1        3
+  P-384 auth                    1        0        0        0        0        0        1        0        0        2
+  P-384 kex                     0        0        0        0        0        0        1        0        0        1
+  X25519 kex                    1        0        0        0        0        0        0        0        2        3
+  secp256k1 auth                1        0        0        0        0        0        1        0        0        2
+
+Code, by curve and role (one CBOM of the whole tree, as a user gets it)
+  13.9.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  3        0        0        0        4        0        0        0        1        8
+  P-256 auth                    3        0        0        1        0        0        5        0        1       10
+  P-256 kex                     1        0        0        0        1        0        4        0        1        7
+  P-384 auth                    1        0        0        1        0        0        3        0        1        6
+  P-384 kex                     1        0        0        0        1        0        2        0        0        4
+  X25519 kex                    0        0        0        0        5        0        0        0        2        7
+  secp256k1 auth                0        0        0        0        0        0        4        0        2        6
+  secp256k1 kex                 1        0        0        0        0        0        2        0        0        3
+  cdb9f7ae7
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  7        0        0        0        0        0        0        0        1        8
+  P-256 auth                    5        4        0        0        0        0        0        0        1       10
+  P-256 kex                     5        2        0        0        0        0        0        0        0        7
+  P-384 auth                    2        3        0        0        0        0        0        0        1        6
+  P-384 kex                     3        1        0        0        0        0        0        0        0        4
+  X25519 kex                    7        0        0        0        0        0        0        0        0        7
+  secp256k1 auth                0        0        4        0        0        1        0        0        1        6
+  secp256k1 kex                 3        0        0        0        0        0        0        0        0        3
+  13.12.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  8        0        0        0        0        0        0        0        0        8
+  P-256 auth                    4        1        5        0        0        0        0        0        0       10
+  P-256 kex                     7        0        0        0        0        0        0        0        0        7
+  P-384 auth                    2        1        3        0        0        0        0        0        0        6
+  P-384 kex                     4        0        0        0        0        0        0        0        0        4
+  X25519 kex                    7        0        0        0        0        0        0        0        0        7
+  secp256k1 auth                1        0        4        0        0        1        0        0        0        6
+  secp256k1 kex                 3        0        0        0        0        0        0        0        0        3
+  theia
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  3        0        0        0        1        0        0        0        0        4
+  P-256 auth                    0        0        0        0        0        0        0        4        0        4
+  P-256 kex                     0        0        0        0        0        0        0        0        3        3
+  P-384 auth                    0        0        0        0        0        0        0        2        0        2
+  P-384 kex                     0        0        0        0        0        0        0        0        1        1
+  X25519 kex                    0        0        0        0        0        0        0        1        2        3
+  secp256k1 auth                0        0        0        0        0        0        0        0        2        2
+  cbomkit3
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  4        0        0        0        0        0        0        0        0        4
+  P-256 auth                    3        0        0        0        0        0        1        0        0        4
+  P-256 kex                     0        0        0        0        0        0        2        0        1        3
+  P-384 auth                    1        0        0        0        0        0        1        0        0        2
+  P-384 kex                     0        0        0        0        0        0        1        0        0        1
+  X25519 kex                    1        0        0        0        0        0        0        0        2        3
+  secp256k1 auth                1        0        0        0        0        0        1        0        0        2
+
+Code, by call (one CBOM per case)
+  13.9.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  createECDH kex                3        0        0        0        0        0        0        0        0        3
+  createSign auth               0        0        0        0        0        0        3        0        0        3
+  crypto.sign auth              0        0        0        0        1        0        3        0        0        4
+  diffieHellman kex             0        0        0        0        1        0        3        0        0        4
+  ecies-key-file kex            0        0        0        0        1        0        1        0        0        2
+  jwt auth                      0        0        0        0        1        0        3        0        0        4
+  mixed auth                    0        0        0        0        1        0        3        0        0        4
+  mixed kex                     0        0        0        0        2        0        2        0        0        4
+  sign-key-file auth            0        0        0        0        0        0        0        0        4        4
+  subtle.deriveBits kex         0        0        0        0        3        0        0        0        0        3
+  subtle.sign auth              1        0        0        2        0        0        0        0        0        3
+  tls auth                      5        0        0        0        0        0        0        0        0        5
+  tls kex                       0        0        0        0        0        0        2        0        3        5
+  verify-cert-file auth         2        0        0        0        0        0        0        0        1        3
+  cdb9f7ae7
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  createECDH kex                3        0        0        0        0        0        0        0        0        3
+  createSign auth               0        0        3        0        0        0        0        0        0        3
+  crypto.sign auth              1        0        3        0        0        0        0        0        0        4
+  diffieHellman kex             4        0        0        0        0        0        0        0        0        4
+  ecies-key-file kex            2        0        0        0        0        0        0        0        0        2
+  jwt auth                      1        0        3        0        0        0        0        0        0        4
+  mixed auth                    1        0        3        0        0        0        0        0        0        4
+  mixed kex                     4        0        0        0        0        0        0        0        0        4
+  sign-key-file auth            0        0        0        0        0        0        0        0        4        4
+  subtle.deriveBits kex         3        0        0        0        0        0        0        0        0        3
+  subtle.sign auth              3        0        0        0        0        0        0        0        0        3
+  tls auth                      5        0        0        0        0        0        0        0        0        5
+  tls kex                       5        0        0        0        0        0        0        0        0        5
+  verify-cert-file auth         2        0        0        1        0        0        0        0        0        3
+  13.12.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  createECDH kex                3        0        0        0        0        0        0        0        0        3
+  createSign auth               0        0        3        0        0        0        0        0        0        3
+  crypto.sign auth              1        0        3        0        0        0        0        0        0        4
+  diffieHellman kex             4        0        0        0        0        0        0        0        0        4
+  ecies-key-file kex            2        0        0        0        0        0        0        0        0        2
+  jwt auth                      1        0        3        0        0        0        0        0        0        4
+  mixed auth                    1        0        3        0        0        0        0        0        0        4
+  mixed kex                     4        0        0        0        0        0        0        0        0        4
+  sign-key-file auth            0        0        0        0        4        0        0        0        0        4
+  subtle.deriveBits kex         3        0        0        0        0        0        0        0        0        3
+  subtle.sign auth              3        0        0        0        0        0        0        0        0        3
+  tls auth                      5        0        0        0        0        0        0        0        0        5
+  tls kex                       5        0        0        0        0        0        0        0        0        5
+  verify-cert-file auth         3        0        0        0        0        0        0        0        0        3
+  theia
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  ecies-key-file kex            0        0        0        0        0        0        0        1        1        2
+  sign-key-file auth            0        0        0        0        1        0        0        2        1        4
+  tls auth                      2        0        0        0        0        0        0        3        0        5
+  tls kex                       0        0        0        0        0        0        0        0        5        5
+  verify-cert-file auth         1        0        0        0        0        0        0        1        1        3
+  cbomkit3
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  ecies-key-file kex            1        0        0        0        0        0        1        0        0        2
+  sign-key-file auth            1        0        0        0        0        0        3        0        0        4
+  tls auth                      5        0        0        0        0        0        0        0        0        5
+  tls kex                       0        0        0        0        0        0        2        0        3        5
+  verify-cert-file auth         3        0        0        0        0        0        0        0        0        3
+
+Code, curve in the code or in a file beside it (one CBOM per case)
+  13.9.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  code auth                     1        0        0        2        3        0       12        0        0       18
+  code kex                      3        0        0        0        6        0        7        0        3       19
+  file auth                     7        0        0        0        0        0        0        0        5       12
+  file kex                      0        0        0        0        1        0        1        0        0        2
+  cdb9f7ae7
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  code auth                     6        0       12        0        0        0        0        0        0       18
+  code kex                     19        0        0        0        0        0        0        0        0       19
+  file auth                     7        0        0        1        0        0        0        0        4       12
+  file kex                      2        0        0        0        0        0        0        0        0        2
+  13.12.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  code auth                     6        0       12        0        0        0        0        0        0       18
+  code kex                     19        0        0        0        0        0        0        0        0       19
+  file auth                     8        0        0        0        4        0        0        0        0       12
+  file kex                      2        0        0        0        0        0        0        0        0        2
+  theia
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  code kex                      0        0        0        0        0        0        0        0        5        5
+  file auth                     3        0        0        0        1        0        0        6        2       12
+  file kex                      0        0        0        0        0        0        0        1        1        2
+  cbomkit3
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  code kex                      0        0        0        0        0        0        2        0        3        5
+  file auth                     9        0        0        0        0        0        3        0        0       12
+  file kex                      1        0        0        0        0        0        1        0        0        2
+
+Files, by curve and role
+  13.9.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  1        0        0        0        0        0        0        0        3        4
+  P-256 auth                    3        0        0        0        0        0        0        0        3        6
+  P-256 kex                     1        0        0        0        0        0        0        0        2        3
+  P-384 auth                    1        0        0        0        0        0        0        0        0        1
+  X25519 kex                    1        0        0        0        0        0        0        0        2        3
+  secp256k1 auth                0        0        0        0        0        0        0        0        1        1
+  cdb9f7ae7
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  1        0        0        0        1        0        0        0        2        4
+  P-256 auth                    3        0        0        0        1        0        0        0        2        6
+  P-256 kex                     1        0        0        0        0        0        0        0        2        3
+  P-384 auth                    1        0        0        0        0        0        0        0        0        1
+  X25519 kex                    1        0        0        0        0        0        0        0        2        3
+  secp256k1 auth                0        0        0        1        0        0        0        0        0        1
+  13.12.0
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  4        0        0        0        0        0        0        0        0        4
+  P-256 auth                    4        0        0        0        2        0        0        0        0        6
+  P-256 kex                     3        0        0        0        0        0        0        0        0        3
+  P-384 auth                    1        0        0        0        0        0        0        0        0        1
+  X25519 kex                    3        0        0        0        0        0        0        0        0        3
+  secp256k1 auth                1        0        0        0        0        0        0        0        0        1
+  theia
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  1        0        0        0        0        0        0        0        3        4
+  P-256 auth                    0        0        0        0        0        0        0        4        2        6
+  P-256 kex                     0        0        0        0        0        0        0        0        3        3
+  P-384 auth                    0        0        0        0        0        0        0        1        0        1
+  X25519 kex                    0        0        0        0        1        0        0        0        2        3
+  secp256k1 auth                0        0        0        0        0        0        0        0        1        1
+  cbomkit3
+                            right     both   linked    split     name    wrong  no-role no-curve     none    total
+  Ed25519 auth                  2        0        0        0        0        0        0        0        2        4
+  P-256 auth                    3        0        0        0        0        0        1        0        2        6
+  P-256 kex                     1        0        0        0        0        0        0        0        2        3
+  P-384 auth                    1        0        0        0        0        0        0        0        0        1
+  X25519 kex                    1        0        0        0        0        0        0        0        2        3
+  secp256k1 auth                1        0        0        0        0        0        0        0        0        1
+
+Files, one line each
+  13.9.0: f1=right f2=right f3=right f4=right f5=right f6=none f7=right f8=none f9=none f10=right f11=none f12=none f13=none f14=none sshd_config(X25519/kex)=none sshd_config(P-256/kex)=none sshd_config(Ed25519/auth)=none sshd_config(P-256/auth)=none
+  cdb9f7ae7: f1=right f2=right f3=right f4=right f5=right f6=split f7=right f8=name f9=name f10=right f11=none f12=none f13=none f14=none sshd_config(X25519/kex)=none sshd_config(P-256/kex)=none sshd_config(Ed25519/auth)=none sshd_config(P-256/auth)=none
+  13.12.0: f1=right f2=right f3=right f4=right f5=right f6=right f7=right f8=name f9=right f10=right f11=name f12=right f13=right f14=right sshd_config(X25519/kex)=right sshd_config(P-256/kex)=right sshd_config(Ed25519/auth)=right sshd_config(P-256/auth)=right
+  theia: f1=no-curve f2=no-curve f3=none f4=right f5=name f6=none f7=no-curve f8=no-curve f9=none f10=no-curve f11=none f12=none f13=none f14=none sshd_config(X25519/kex)=none sshd_config(P-256/kex)=none sshd_config(Ed25519/auth)=none sshd_config(P-256/auth)=none
+  cbomkit3: f1=right f2=right f3=right f4=right f5=right f6=right f7=right f8=no-role f9=right f10=right f11=none f12=none f13=none f14=none sshd_config(X25519/kex)=none sshd_config(P-256/kex)=none sshd_config(Ed25519/auth)=none sshd_config(P-256/auth)=none
+
+One CBOM of the whole of cases/: entries that name a curve and claim, by field, both roles
+  13.9.0: none
+  cdb9f7ae7: ECDSA-P256 (signature, keygen+keyderive+sign+verify; 12 files); ECDSA-P384 (signature, keygen+keyderive+sign+verify; 6 files)
+  13.12.0: ECDSA-P256 (signature, keygen+keyderive+sign+verify; 14 files); ECDSA-P384 (signature, keygen+keyderive+sign+verify; 8 files)
+  theia: none
+  cbomkit3: none
+
+Controls: a key made and never used. What each CBOM says of its role
+  13.9.0: P-256 says no-role; secp256k1 says no-role; X25519 says name:kex; Ed25519 says name:auth
+  cdb9f7ae7: P-256 says name:auth; secp256k1 says name:auth; X25519 says kex+name:kex; Ed25519 says auth+name:auth
+  13.12.0: P-256 says name:auth; secp256k1 says name:auth; X25519 says kex+name:kex; Ed25519 says auth+name:auth
+
+Negatives (names in strings, no key)
+  13.9.0: clean clean clean clean
+  cdb9f7ae7: clean clean clean clean
+  13.12.0: clean clean clean clean

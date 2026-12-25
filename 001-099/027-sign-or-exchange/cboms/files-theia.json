@@ -1,0 +1,1178 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0a140bde-d090-4193-aeda-c6abdc4636d4",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-25T01:34:01Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "67cfb0e6-781d-450a-9dd8-18efde848883",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "b585a2dd-aa36-4727-b6f7-bd3e501f6498",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "88a54698-b198-4448-8803-a2f994baf225",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "4f0572af-7406-4c69-81ed-ddc971775d42",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "a6b97732-dcec-476b-b6dc-1c62e03a8780",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "17591de8-e0b8-4c4f-9128-ce728d84e493",
+      "type": "cryptographic-asset",
+      "name": "ECDH",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f5.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "private-key",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f6.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      }
+    },
+    {
+      "bom-ref": "4e44e459-313a-45c1-931a-b587b865f5ba",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-384;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "074b3cc7-b82b-4d17-9c03-412e55b0267a",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f8.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "public-key-file",
+      "description": "Public key file present",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f8.pub",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "private-key",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f9.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "public-key-file",
+      "description": "Public key file present",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f9.pub",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "bom-ref": "7ba4966b-aa79-4e32-a768-0ff6f7f61df1",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "0f63ca4f-ed64-4d8d-b188-c2468cce3542",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "7a027c97-ce6e-485b-a26f-6e217d86f4a1",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "bom-ref": "6c2f0267-9d28-419a-ba79-e174b5715f41",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "cd0c6d57-c689-4993-a07d-53221af6b092",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "6c2f0267-9d28-419a-ba79-e174b5715f41",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMneDIMeGFc1hm++pfQub4TTUIVBsg4pN2fFJ1aPXVFd7m6PLXgJwarWEL051a43YBIPdXCOgch//FbSOWKxXIw==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "985e1f2d-d169-414e-88d6-f1323a763849",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f1.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:39Z",
+          "notValidAfter": "2036-12-22T01:33:39Z",
+          "signatureAlgorithmRef": "7a027c97-ce6e-485b-a26f-6e217d86f4a1",
+          "subjectPublicKeyRef": "cd0c6d57-c689-4993-a07d-53221af6b092",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "3a7dfd2c-0e1c-4d0a-bfcf-bfecaca8cc80",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "0fdbca6e-883f-44d4-bdb7-33a08dea0612",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "0748b4fc-5557-4ea4-8d5c-2f31443186df",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "bom-ref": "7911a7f1-3b1c-4369-bc1a-c8f16fbe66f2",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "82bec656-22cb-4c2c-9f7b-db448d016425",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "7911a7f1-3b1c-4369-bc1a-c8f16fbe66f2",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsOmWth1VnG8Gb7pHTdpYU83o0GiRrEAU1d4Gy3i2HiqCQbpaYZK8UP17VTs/Ff7khQEvfXBqBUfe8JhEgwTeXw==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "af17fe04-0795-4abf-8ca7-9dd2f0f6c2f2",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f10.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:40Z",
+          "notValidAfter": "2036-12-22T01:33:40Z",
+          "signatureAlgorithmRef": "0748b4fc-5557-4ea4-8d5c-2f31443186df",
+          "subjectPublicKeyRef": "82bec656-22cb-4c2c-9f7b-db448d016425",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "a2747c91-2158-4f8d-b377-f2e7e08d5a48",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "c82e0dde-01c6-4a19-8893-c314bc3d3729",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "d0cba2fc-d792-4a90-b042-6c38c2e9c873",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "bom-ref": "fa31b5ff-c449-472e-a8b9-49f7ceb22ebb",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "96a75c0a-2890-427e-ab42-6b142dd08edb",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "fa31b5ff-c449-472e-a8b9-49f7ceb22ebb",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBpuSWbMNhzLIWHkcPZ5RezD6Dn8lafbpECLTDxQgmFgRD4RqIKM4QQuvo2Yw3IqsICd/Dhp8kZ7IOVopRrVFuQ==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "2e9eb029-41ff-49b7-a00d-078dd86cff72",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f2.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:39Z",
+          "notValidAfter": "2036-12-22T01:33:39Z",
+          "signatureAlgorithmRef": "d0cba2fc-d792-4a90-b042-6c38c2e9c873",
+          "subjectPublicKeyRef": "96a75c0a-2890-427e-ab42-6b142dd08edb",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "bcd53d2e-8ceb-4bfe-9226-9333949c434d",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "fe3c9b75-7dac-45c4-b35c-406f3027f5f0",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "1b693ead-54bd-4e54-b597-b8ca92b00b30",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "bom-ref": "0d71508d-fa35-41d2-816c-16f1961772c1",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "9da887d7-9fe3-4090-bc16-60e01b7d1740",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "0d71508d-fa35-41d2-816c-16f1961772c1",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEO3yo/560BzukGp2FwvX3rsOkliE/1JQzfZlypuVZEal1koiWMbRMVR9z/HsrLkMNS4f0KeifhHlNHL72kEmVIw==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "6ba69204-e9a4-4d82-9794-85b8ec3140b3",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f3.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:39Z",
+          "notValidAfter": "2036-12-22T01:33:39Z",
+          "signatureAlgorithmRef": "1b693ead-54bd-4e54-b597-b8ca92b00b30",
+          "subjectPublicKeyRef": "9da887d7-9fe3-4090-bc16-60e01b7d1740",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "04232dd9-deb6-4ed5-93fd-bf76d13b5367",
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "bom-ref": "79e22615-0c19-4573-bc96-477ffe3e7922",
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "bom-ref": "305fad77-c9bc-41e6-b420-87a559d1e264",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "79e22615-0c19-4573-bc96-477ffe3e7922",
+          "value": "MCowBQYDK2VwAyEAXsTYNh40sd/mts8MAw0b0ApKMaoTZTEl944NxUiFm4I=",
+          "size": 256,
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "2792aa73-d708-43a3-a4cb-aa993e362784",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:39Z",
+          "notValidAfter": "2036-12-22T01:33:39Z",
+          "signatureAlgorithmRef": "04232dd9-deb6-4ed5-93fd-bf76d13b5367",
+          "subjectPublicKeyRef": "305fad77-c9bc-41e6-b420-87a559d1e264",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "e5dfde0f-3f58-42d8-92da-8146e9d78e85",
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f5.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "bom-ref": "5ce1d929-702f-4513-916e-1c498a5ba0e0",
+      "type": "cryptographic-asset",
+      "name": "1.3.101.110",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f5.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {},
+        "oid": "1.3.101.110"
+      }
+    },
+    {
+      "bom-ref": "ab18c3e9-2f59-45ad-b0a7-5b20542c7c31",
+      "type": "cryptographic-asset",
+      "name": "1.3.101.110",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f5.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "5ce1d929-702f-4513-916e-1c498a5ba0e0",
+          "value": "MCowBQYDK2VuAyEAaRGYLEsYy1Ykc6HhjhUabC8ieSpwF2y/OT/LS8RFdT4=",
+          "format": "DER"
+        },
+        "oid": "1.3.101.110"
+      }
+    },
+    {
+      "bom-ref": "73328a44-e24f-4cfe-9075-38852c1df388",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f5.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:39Z",
+          "notValidAfter": "2036-12-22T01:33:39Z",
+          "signatureAlgorithmRef": "e5dfde0f-3f58-42d8-92da-8146e9d78e85",
+          "subjectPublicKeyRef": "ab18c3e9-2f59-45ad-b0a7-5b20542c7c31",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "e57cae3a-942c-45c1-b737-a2faa8e3cadf",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "acbe0859-d1d6-4e9f-aaea-f1b0464fbdf8",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "76bfb4cd-9a71-43a4-824b-d81ac63ebb97",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "bom-ref": "151bd038-bd9c-488d-95c5-e8468510a2de",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "3d324143-4937-46fc-bb1e-657f3ac54ba7",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "151bd038-bd9c-488d-95c5-e8468510a2de",
+          "value": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEG+Eyo2D4JgU9eDgFYq0LwtjQphqENwua0u4P0AJmMWOdXxqFcrZnDqSxrH1dpx7ewp7O8KoCaG5UznyD8Ng6PB638LIGdvjZk40aQRxuBJ2ftrt5N8E6Ywb/UNUUvQNr",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "16232e7c-118a-43b8-bf03-24b09bc15077",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f7.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-25T01:33:40Z",
+          "notValidAfter": "2036-12-22T01:33:40Z",
+          "signatureAlgorithmRef": "76bfb4cd-9a71-43a4-824b-d81ac63ebb97",
+          "subjectPublicKeyRef": "3d324143-4937-46fc-bb1e-657f3ac54ba7",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "7a027c97-ce6e-485b-a26f-6e217d86f4a1",
+      "dependsOn": [
+        "7ba4966b-aa79-4e32-a768-0ff6f7f61df1",
+        "0f63ca4f-ed64-4d8d-b188-c2468cce3542"
+      ]
+    },
+    {
+      "ref": "0748b4fc-5557-4ea4-8d5c-2f31443186df",
+      "dependsOn": [
+        "3a7dfd2c-0e1c-4d0a-bfcf-bfecaca8cc80",
+        "0fdbca6e-883f-44d4-bdb7-33a08dea0612"
+      ]
+    },
+    {
+      "ref": "d0cba2fc-d792-4a90-b042-6c38c2e9c873",
+      "dependsOn": [
+        "a2747c91-2158-4f8d-b377-f2e7e08d5a48",
+        "c82e0dde-01c6-4a19-8893-c314bc3d3729"
+      ]
+    },
+    {
+      "ref": "1b693ead-54bd-4e54-b597-b8ca92b00b30",
+      "dependsOn": [
+        "bcd53d2e-8ceb-4bfe-9226-9333949c434d",
+        "fe3c9b75-7dac-45c4-b35c-406f3027f5f0"
+      ]
+    },
+    {
+      "ref": "76bfb4cd-9a71-43a4-824b-d81ac63ebb97",
+      "dependsOn": [
+        "e57cae3a-942c-45c1-b737-a2faa8e3cadf",
+        "acbe0859-d1d6-4e9f-aaea-f1b0464fbdf8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:75cbf7f4-4277-4285-96ef-29421812fe47",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-25T01:36:22Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "84c3d2a1-ddf0-40cd-88f6-108f00092a46",
+      "name" : "private-key@84c3d2a1-ddf0-40cd-88f6-108f00092a46",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f3.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "algorithmRef" : "70990c7e-387e-4b99-8d8f-8694ab97a963",
+          "format" : "PEM",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "algorithm",
+              "ref" : "70990c7e-387e-4b99-8d8f-8694ab97a963"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "70990c7e-387e-4b99-8d8f-8694ab97a963",
+      "name" : "EC-secp256r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f3.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "curve" : "secp256r1",
+          "ellipticCurve" : "nist/P-256"
+        },
+        "oid" : "1.2.840.10045.2.1"
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "84c3d2a1-ddf0-40cd-88f6-108f00092a46",
+      "dependsOn" : [
+        "70990c7e-387e-4b99-8d8f-8694ab97a963"
+      ]
+    }
+  ]
+}

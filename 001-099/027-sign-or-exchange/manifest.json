@@ -1,0 +1,855 @@
+{
+  "cases": [
+    {
+      "file": "c01/case.js",
+      "api": "crypto.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c02/case.js",
+      "api": "crypto.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c03/case.js",
+      "api": "crypto.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c04/case.js",
+      "api": "crypto.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c05/case.js",
+      "api": "createSign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c06/case.js",
+      "api": "createSign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c07/case.js",
+      "api": "createSign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c08/case.js",
+      "api": "subtle.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c09/case.js",
+      "api": "subtle.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c10/case.js",
+      "api": "subtle.sign",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c11/case.js",
+      "api": "jwt",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c12/case.js",
+      "api": "jwt",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c13/case.js",
+      "api": "jwt",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c14/case.js",
+      "api": "jwt",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c15/case.js",
+      "api": "sign-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f1.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c16/case.js",
+      "api": "sign-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f6.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c17/case.js",
+      "api": "sign-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f7.key"
+      ],
+      "small": false
+    },
+    {
+      "file": "c18/case.js",
+      "api": "sign-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f4.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c19/case.js",
+      "api": "verify-cert-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f1.crt",
+        "f1.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c20/case.js",
+      "api": "verify-cert-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f6.crt",
+        "f6.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c21/case.js",
+      "api": "verify-cert-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f4.crt",
+        "f4.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c22/case.js",
+      "api": "createECDH",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c23/case.js",
+      "api": "createECDH",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c24/case.js",
+      "api": "createECDH",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c25/case.js",
+      "api": "diffieHellman",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c26/case.js",
+      "api": "diffieHellman",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c27/case.js",
+      "api": "diffieHellman",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c28/case.js",
+      "api": "diffieHellman",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c29/case.js",
+      "api": "subtle.deriveBits",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c30/case.js",
+      "api": "subtle.deriveBits",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c31/case.js",
+      "api": "subtle.deriveBits",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c32/case.js",
+      "api": "ecies-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f3.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c33/case.js",
+      "api": "ecies-key-file",
+      "group": "grid",
+      "roles": [
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "file"
+        }
+      ],
+      "needs": [
+        "f5.key"
+      ],
+      "small": true
+    },
+    {
+      "file": "c34/case.js",
+      "api": "tls",
+      "group": "tls",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "file"
+        },
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [
+        "f2.key",
+        "f2.crt"
+      ],
+      "small": true
+    },
+    {
+      "file": "c35/case.js",
+      "api": "tls",
+      "group": "tls",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "file"
+        },
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [
+        "f2.key",
+        "f2.crt"
+      ],
+      "small": true
+    },
+    {
+      "file": "c36/case.js",
+      "api": "tls",
+      "group": "tls",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "file"
+        },
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [
+        "f4.key",
+        "f4.crt"
+      ],
+      "small": true
+    },
+    {
+      "file": "c37/case.js",
+      "api": "tls",
+      "group": "tls",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "file"
+        },
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [
+        "f4.key",
+        "f4.crt"
+      ],
+      "small": true
+    },
+    {
+      "file": "c38/case.js",
+      "api": "tls",
+      "group": "tls",
+      "roles": [
+        {
+          "curve": "P-384",
+          "role": "auth",
+          "from": "file"
+        },
+        {
+          "curve": "P-384",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [
+        "f7.key",
+        "f7.crt"
+      ],
+      "small": false
+    },
+    {
+      "file": "c39/case.js",
+      "api": "mixed",
+      "group": "mixed",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "auth",
+          "from": "code"
+        },
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c40/case.js",
+      "api": "mixed",
+      "group": "mixed",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        },
+        {
+          "curve": "P-256",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c41/case.js",
+      "api": "mixed",
+      "group": "mixed",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "auth",
+          "from": "code"
+        },
+        {
+          "curve": "secp256k1",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c42/case.js",
+      "api": "mixed",
+      "group": "mixed",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "auth",
+          "from": "code"
+        },
+        {
+          "curve": "X25519",
+          "role": "kex",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c43/case.js",
+      "api": "keygen-only",
+      "group": "control",
+      "roles": [
+        {
+          "curve": "P-256",
+          "role": "none",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c44/case.js",
+      "api": "keygen-only",
+      "group": "control",
+      "roles": [
+        {
+          "curve": "secp256k1",
+          "role": "none",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c45/case.js",
+      "api": "keygen-only",
+      "group": "control",
+      "roles": [
+        {
+          "curve": "X25519",
+          "role": "none",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c46/case.js",
+      "api": "keygen-only",
+      "group": "control",
+      "roles": [
+        {
+          "curve": "Ed25519",
+          "role": "none",
+          "from": "code"
+        }
+      ],
+      "needs": [],
+      "small": true
+    },
+    {
+      "file": "c47/case.js",
+      "api": "negative",
+      "group": "negative",
+      "roles": [],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c48/case.js",
+      "api": "negative",
+      "group": "negative",
+      "roles": [],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c49/case.js",
+      "api": "negative",
+      "group": "negative",
+      "roles": [],
+      "needs": [],
+      "small": false
+    },
+    {
+      "file": "c50/case.js",
+      "api": "negative",
+      "group": "negative",
+      "roles": [],
+      "needs": [],
+      "small": false
+    }
+  ],
+  "files": {
+    "f1": {
+      "curve": "P-256",
+      "role": "auth",
+      "what": "CA certificate (CA:TRUE, keyCertSign) and its key"
+    },
+    "f2": {
+      "curve": "P-256",
+      "role": "auth",
+      "what": "server certificate signed by f1 (digitalSignature, serverAuth) and its key"
+    },
+    "f3": {
+      "curve": "P-256",
+      "role": "kex",
+      "what": "certificate signed by f1 with keyAgreement only (static ECDH) and its key"
+    },
+    "f4": {
+      "curve": "Ed25519",
+      "role": "auth",
+      "what": "CA certificate (CA:TRUE) and its key"
+    },
+    "f5": {
+      "curve": "X25519",
+      "role": "kex",
+      "what": "X25519 certificate signed by f4 (keyAgreement) and its key"
+    },
+    "f6": {
+      "curve": "secp256k1",
+      "role": "auth",
+      "what": "code-signing certificate (codeSigning) and its key"
+    },
+    "f7": {
+      "curve": "P-384",
+      "role": "auth",
+      "what": "CA certificate (control) and its key"
+    },
+    "f8": {
+      "curve": "P-256",
+      "role": "auth",
+      "what": "SSH host key, ecdsa-sha2-nistp256 (OpenSSH format) and .pub"
+    },
+    "f9": {
+      "curve": "Ed25519",
+      "role": "auth",
+      "what": "SSH host key, ssh-ed25519 (OpenSSH format) and .pub"
+    },
+    "f10": {
+      "curve": "P-256",
+      "role": "auth",
+      "what": "code-signing certificate (codeSigning), made as f6 (control)"
+    },
+    "f11": {
+      "curve": "P-256",
+      "role": "auth",
+      "what": "JWK, \"use\": \"sig\", \"alg\": \"ES256\""
+    },
+    "f12": {
+      "curve": "P-256",
+      "role": "kex",
+      "what": "JWK, \"use\": \"enc\", \"alg\": \"ECDH-ES\""
+    },
+    "f13": {
+      "curve": "X25519",
+      "role": "kex",
+      "what": "JWK, \"use\": \"enc\", \"alg\": \"ECDH-ES\""
+    },
+    "f14": {
+      "curve": "Ed25519",
+      "role": "auth",
+      "what": "JWK, \"use\": \"sig\", \"alg\": \"EdDSA\""
+    }
+  },
+  "sshd": [
+    {
+      "curve": "X25519",
+      "role": "kex",
+      "line": "KexAlgorithms curve25519-sha256"
+    },
+    {
+      "curve": "P-256",
+      "role": "kex",
+      "line": "KexAlgorithms ecdh-sha2-nistp256"
+    },
+    {
+      "curve": "Ed25519",
+      "role": "auth",
+      "line": "HostKeyAlgorithms ssh-ed25519"
+    },
+    {
+      "curve": "P-256",
+      "role": "auth",
+      "line": "HostKeyAlgorithms ecdsa-sha2-nistp256"
+    }
+  ]
+}

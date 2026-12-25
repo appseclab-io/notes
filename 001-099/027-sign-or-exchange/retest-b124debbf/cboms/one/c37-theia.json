@@ -1,0 +1,151 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:e348e162-143d-424d-971e-f5a3320285c3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T00:14:28Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "ba775320-10df-4e69-8ed2-a7fe56ea09b6",
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "bom-ref": "049b3a69-3088-4e7f-81b2-592394502ff1",
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.3.101.112"
+      }
+    },
+    {
+      "bom-ref": "2200127c-f07f-4c05-b669-6536147ea8df",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "049b3a69-3088-4e7f-81b2-592394502ff1",
+          "value": "MCowBQYDK2VwAyEA/RNpvYSSqiMSO8mjwST/NEf/qn5APZ33nDtlwRFo1ng=",
+          "size": 256,
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "5c8560da-8422-45f4-9942-c3ff7304502e",
+      "type": "cryptographic-asset",
+      "name": "lab",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "lab",
+          "issuerName": "lab",
+          "notValidBefore": "2026-12-10T00:12:43Z",
+          "notValidAfter": "2036-12-07T00:12:43Z",
+          "signatureAlgorithmRef": "ba775320-10df-4e69-8ed2-a7fe56ea09b6",
+          "subjectPublicKeyRef": "2200127c-f07f-4c05-b669-6536147ea8df",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "1f19e8b0-de12-4e3d-b106-6bb8217eddd1",
+      "type": "cryptographic-asset",
+      "name": "ED25519",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "f4.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    }
+  ]
+}

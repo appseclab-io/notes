@@ -1,0 +1,42 @@
+157,164c157,164
+< master,c15,sign-key-file,grid,P-256,auth,file,none
+< master,c15,sign-key-file,tree,P-256,auth,file,none
+< master,c16,sign-key-file,grid,secp256k1,auth,file,none
+< master,c16,sign-key-file,tree,secp256k1,auth,file,none
+< master,c17,sign-key-file,grid,P-384,auth,file,none
+< master,c17,sign-key-file,tree,P-384,auth,file,none
+< master,c18,sign-key-file,grid,Ed25519,auth,file,none
+< master,c18,sign-key-file,tree,Ed25519,auth,file,none
+---
+> master,c15,sign-key-file,grid,P-256,auth,file,name
+> master,c15,sign-key-file,tree,P-256,auth,file,both
+> master,c16,sign-key-file,grid,secp256k1,auth,file,name
+> master,c16,sign-key-file,tree,secp256k1,auth,file,wrong
+> master,c17,sign-key-file,grid,P-384,auth,file,name
+> master,c17,sign-key-file,tree,P-384,auth,file,both
+> master,c18,sign-key-file,grid,Ed25519,auth,file,name
+> master,c18,sign-key-file,tree,Ed25519,auth,file,right
+167,168c167,168
+< master,c20,verify-cert-file,grid,secp256k1,auth,file,split
+< master,c20,verify-cert-file,tree,secp256k1,auth,file,wrong
+---
+> master,c20,verify-cert-file,grid,secp256k1,auth,file,right
+> master,c20,verify-cert-file,tree,secp256k1,auth,file,right
+241,244c241,244
+< master,f11,JWK,file,P-256,auth,file,none
+< master,f12,JWK,file,P-256,kex,file,none
+< master,f13,JWK,file,X25519,kex,file,none
+< master,f14,JWK,file,Ed25519,auth,file,none
+---
+> master,f11,JWK,file,P-256,auth,file,name
+> master,f12,JWK,file,P-256,kex,file,right
+> master,f13,JWK,file,X25519,kex,file,right
+> master,f14,JWK,file,Ed25519,auth,file,right
+249c249
+< master,f6,code-signing certificate,file,secp256k1,auth,file,split
+---
+> master,f6,code-signing certificate,file,secp256k1,auth,file,right
+252c252
+< master,f9,SSH host key,file,Ed25519,auth,file,name
+---
+> master,f9,SSH host key,file,Ed25519,auth,file,right

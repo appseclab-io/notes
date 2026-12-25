@@ -1,0 +1,497 @@
+scanner,item,api,group,curve,role,from,verdict,over
+13.9.0,c01,crypto.sign,grid,P-256,auth,code,no-role,0
+cdb9f7ae7,c01,crypto.sign,grid,P-256,auth,code,linked,0
+13.12.0,c01,crypto.sign,grid,P-256,auth,code,linked,0
+13.9.0,c02,crypto.sign,grid,secp256k1,auth,code,no-role,0
+cdb9f7ae7,c02,crypto.sign,grid,secp256k1,auth,code,linked,0
+13.12.0,c02,crypto.sign,grid,secp256k1,auth,code,linked,0
+13.9.0,c03,crypto.sign,grid,P-384,auth,code,no-role,0
+cdb9f7ae7,c03,crypto.sign,grid,P-384,auth,code,linked,0
+13.12.0,c03,crypto.sign,grid,P-384,auth,code,linked,0
+13.9.0,c04,crypto.sign,grid,Ed25519,auth,code,name,0
+cdb9f7ae7,c04,crypto.sign,grid,Ed25519,auth,code,right,0
+13.12.0,c04,crypto.sign,grid,Ed25519,auth,code,right,0
+13.9.0,c05,createSign,grid,P-256,auth,code,no-role,0
+cdb9f7ae7,c05,createSign,grid,P-256,auth,code,linked,0
+13.12.0,c05,createSign,grid,P-256,auth,code,linked,0
+13.9.0,c06,createSign,grid,secp256k1,auth,code,no-role,0
+cdb9f7ae7,c06,createSign,grid,secp256k1,auth,code,linked,0
+13.12.0,c06,createSign,grid,secp256k1,auth,code,linked,0
+13.9.0,c07,createSign,grid,P-384,auth,code,no-role,0
+cdb9f7ae7,c07,createSign,grid,P-384,auth,code,linked,0
+13.12.0,c07,createSign,grid,P-384,auth,code,linked,0
+13.9.0,c08,subtle.sign,grid,P-256,auth,code,split,0
+cdb9f7ae7,c08,subtle.sign,grid,P-256,auth,code,right,0
+13.12.0,c08,subtle.sign,grid,P-256,auth,code,right,0
+13.9.0,c09,subtle.sign,grid,P-384,auth,code,split,0
+cdb9f7ae7,c09,subtle.sign,grid,P-384,auth,code,right,0
+13.12.0,c09,subtle.sign,grid,P-384,auth,code,right,0
+13.9.0,c10,subtle.sign,grid,Ed25519,auth,code,right,0
+cdb9f7ae7,c10,subtle.sign,grid,Ed25519,auth,code,right,0
+13.12.0,c10,subtle.sign,grid,Ed25519,auth,code,right,0
+13.9.0,c11,jwt,grid,P-256,auth,code,no-role,0
+cdb9f7ae7,c11,jwt,grid,P-256,auth,code,linked,0
+13.12.0,c11,jwt,grid,P-256,auth,code,linked,0
+13.9.0,c12,jwt,grid,secp256k1,auth,code,no-role,0
+cdb9f7ae7,c12,jwt,grid,secp256k1,auth,code,linked,0
+13.12.0,c12,jwt,grid,secp256k1,auth,code,linked,0
+13.9.0,c13,jwt,grid,P-384,auth,code,no-role,0
+cdb9f7ae7,c13,jwt,grid,P-384,auth,code,linked,0
+13.12.0,c13,jwt,grid,P-384,auth,code,linked,0
+13.9.0,c14,jwt,grid,Ed25519,auth,code,name,0
+cdb9f7ae7,c14,jwt,grid,Ed25519,auth,code,right,0
+13.12.0,c14,jwt,grid,Ed25519,auth,code,right,0
+13.9.0,c15,sign-key-file,grid,P-256,auth,file,none,0
+cdb9f7ae7,c15,sign-key-file,grid,P-256,auth,file,none,0
+13.12.0,c15,sign-key-file,grid,P-256,auth,file,name,0
+theia,c15,sign-key-file,grid,P-256,auth,file,no-curve,0
+cbomkit3,c15,sign-key-file,grid,P-256,auth,file,no-role,0
+13.9.0,c16,sign-key-file,grid,secp256k1,auth,file,none,0
+cdb9f7ae7,c16,sign-key-file,grid,secp256k1,auth,file,none,0
+13.12.0,c16,sign-key-file,grid,secp256k1,auth,file,name,0
+theia,c16,sign-key-file,grid,secp256k1,auth,file,none,0
+cbomkit3,c16,sign-key-file,grid,secp256k1,auth,file,no-role,0
+13.9.0,c17,sign-key-file,grid,P-384,auth,file,none,0
+cdb9f7ae7,c17,sign-key-file,grid,P-384,auth,file,none,0
+13.12.0,c17,sign-key-file,grid,P-384,auth,file,name,0
+theia,c17,sign-key-file,grid,P-384,auth,file,no-curve,0
+cbomkit3,c17,sign-key-file,grid,P-384,auth,file,no-role,0
+13.9.0,c18,sign-key-file,grid,Ed25519,auth,file,none,0
+cdb9f7ae7,c18,sign-key-file,grid,Ed25519,auth,file,none,0
+13.12.0,c18,sign-key-file,grid,Ed25519,auth,file,name,0
+theia,c18,sign-key-file,grid,Ed25519,auth,file,name,0
+cbomkit3,c18,sign-key-file,grid,Ed25519,auth,file,right,0
+13.9.0,c19,verify-cert-file,grid,P-256,auth,file,right,0
+cdb9f7ae7,c19,verify-cert-file,grid,P-256,auth,file,right,0
+13.12.0,c19,verify-cert-file,grid,P-256,auth,file,right,0
+theia,c19,verify-cert-file,grid,P-256,auth,file,no-curve,0
+cbomkit3,c19,verify-cert-file,grid,P-256,auth,file,right,0
+13.9.0,c20,verify-cert-file,grid,secp256k1,auth,file,none,0
+cdb9f7ae7,c20,verify-cert-file,grid,secp256k1,auth,file,split,0
+13.12.0,c20,verify-cert-file,grid,secp256k1,auth,file,right,0
+theia,c20,verify-cert-file,grid,secp256k1,auth,file,none,0
+cbomkit3,c20,verify-cert-file,grid,secp256k1,auth,file,right,0
+13.9.0,c21,verify-cert-file,grid,Ed25519,auth,file,right,0
+cdb9f7ae7,c21,verify-cert-file,grid,Ed25519,auth,file,right,0
+13.12.0,c21,verify-cert-file,grid,Ed25519,auth,file,right,0
+theia,c21,verify-cert-file,grid,Ed25519,auth,file,right,0
+cbomkit3,c21,verify-cert-file,grid,Ed25519,auth,file,right,0
+13.9.0,c22,createECDH,grid,P-256,kex,code,right,0
+cdb9f7ae7,c22,createECDH,grid,P-256,kex,code,right,0
+13.12.0,c22,createECDH,grid,P-256,kex,code,right,0
+13.9.0,c23,createECDH,grid,secp256k1,kex,code,right,0
+cdb9f7ae7,c23,createECDH,grid,secp256k1,kex,code,right,0
+13.12.0,c23,createECDH,grid,secp256k1,kex,code,right,0
+13.9.0,c24,createECDH,grid,P-384,kex,code,right,0
+cdb9f7ae7,c24,createECDH,grid,P-384,kex,code,right,0
+13.12.0,c24,createECDH,grid,P-384,kex,code,right,0
+13.9.0,c25,diffieHellman,grid,P-256,kex,code,no-role,0
+cdb9f7ae7,c25,diffieHellman,grid,P-256,kex,code,right,0
+13.12.0,c25,diffieHellman,grid,P-256,kex,code,right,0
+13.9.0,c26,diffieHellman,grid,secp256k1,kex,code,no-role,0
+cdb9f7ae7,c26,diffieHellman,grid,secp256k1,kex,code,right,0
+13.12.0,c26,diffieHellman,grid,secp256k1,kex,code,right,0
+13.9.0,c27,diffieHellman,grid,P-384,kex,code,no-role,0
+cdb9f7ae7,c27,diffieHellman,grid,P-384,kex,code,right,0
+13.12.0,c27,diffieHellman,grid,P-384,kex,code,right,0
+13.9.0,c28,diffieHellman,grid,X25519,kex,code,name,0
+cdb9f7ae7,c28,diffieHellman,grid,X25519,kex,code,right,0
+13.12.0,c28,diffieHellman,grid,X25519,kex,code,right,0
+13.9.0,c29,subtle.deriveBits,grid,P-256,kex,code,name,0
+cdb9f7ae7,c29,subtle.deriveBits,grid,P-256,kex,code,right,0
+13.12.0,c29,subtle.deriveBits,grid,P-256,kex,code,right,0
+13.9.0,c30,subtle.deriveBits,grid,P-384,kex,code,name,0
+cdb9f7ae7,c30,subtle.deriveBits,grid,P-384,kex,code,right,0
+13.12.0,c30,subtle.deriveBits,grid,P-384,kex,code,right,0
+13.9.0,c31,subtle.deriveBits,grid,X25519,kex,code,name,0
+cdb9f7ae7,c31,subtle.deriveBits,grid,X25519,kex,code,right,0
+13.12.0,c31,subtle.deriveBits,grid,X25519,kex,code,right,0
+13.9.0,c32,ecies-key-file,grid,P-256,kex,file,no-role,0
+cdb9f7ae7,c32,ecies-key-file,grid,P-256,kex,file,right,0
+13.12.0,c32,ecies-key-file,grid,P-256,kex,file,right,0
+theia,c32,ecies-key-file,grid,P-256,kex,file,none,0
+cbomkit3,c32,ecies-key-file,grid,P-256,kex,file,no-role,0
+13.9.0,c33,ecies-key-file,grid,X25519,kex,file,name,0
+cdb9f7ae7,c33,ecies-key-file,grid,X25519,kex,file,right,0
+13.12.0,c33,ecies-key-file,grid,X25519,kex,file,right,0
+theia,c33,ecies-key-file,grid,X25519,kex,file,no-curve,0
+cbomkit3,c33,ecies-key-file,grid,X25519,kex,file,right,0
+13.9.0,c34,tls,tls,P-256,auth,file,right,0
+13.9.0,c34,tls,tls,X25519,kex,code,none,0
+cdb9f7ae7,c34,tls,tls,P-256,auth,file,right,0
+cdb9f7ae7,c34,tls,tls,X25519,kex,code,right,0
+13.12.0,c34,tls,tls,P-256,auth,file,right,0
+13.12.0,c34,tls,tls,X25519,kex,code,right,0
+theia,c34,tls,tls,P-256,auth,file,no-curve,0
+theia,c34,tls,tls,X25519,kex,code,none,0
+cbomkit3,c34,tls,tls,P-256,auth,file,right,0
+cbomkit3,c34,tls,tls,X25519,kex,code,none,0
+13.9.0,c35,tls,tls,P-256,auth,file,right,0
+13.9.0,c35,tls,tls,P-256,kex,code,no-role,0
+cdb9f7ae7,c35,tls,tls,P-256,auth,file,right,0
+cdb9f7ae7,c35,tls,tls,P-256,kex,code,right,0
+13.12.0,c35,tls,tls,P-256,auth,file,right,0
+13.12.0,c35,tls,tls,P-256,kex,code,right,0
+theia,c35,tls,tls,P-256,auth,file,no-curve,0
+theia,c35,tls,tls,P-256,kex,code,none,0
+cbomkit3,c35,tls,tls,P-256,auth,file,right,0
+cbomkit3,c35,tls,tls,P-256,kex,code,no-role,0
+13.9.0,c36,tls,tls,Ed25519,auth,file,right,0
+13.9.0,c36,tls,tls,P-256,kex,code,none,0
+cdb9f7ae7,c36,tls,tls,Ed25519,auth,file,right,0
+cdb9f7ae7,c36,tls,tls,P-256,kex,code,right,0
+13.12.0,c36,tls,tls,Ed25519,auth,file,right,0
+13.12.0,c36,tls,tls,P-256,kex,code,right,0
+theia,c36,tls,tls,Ed25519,auth,file,right,0
+theia,c36,tls,tls,P-256,kex,code,none,0
+cbomkit3,c36,tls,tls,Ed25519,auth,file,right,0
+cbomkit3,c36,tls,tls,P-256,kex,code,none,0
+13.9.0,c37,tls,tls,Ed25519,auth,file,right,0
+13.9.0,c37,tls,tls,X25519,kex,code,none,0
+cdb9f7ae7,c37,tls,tls,Ed25519,auth,file,right,0
+cdb9f7ae7,c37,tls,tls,X25519,kex,code,right,0
+13.12.0,c37,tls,tls,Ed25519,auth,file,right,0
+13.12.0,c37,tls,tls,X25519,kex,code,right,0
+theia,c37,tls,tls,Ed25519,auth,file,right,0
+theia,c37,tls,tls,X25519,kex,code,none,0
+cbomkit3,c37,tls,tls,Ed25519,auth,file,right,0
+cbomkit3,c37,tls,tls,X25519,kex,code,none,0
+13.9.0,c38,tls,tls,P-384,auth,file,right,0
+13.9.0,c38,tls,tls,P-384,kex,code,no-role,0
+cdb9f7ae7,c38,tls,tls,P-384,auth,file,right,0
+cdb9f7ae7,c38,tls,tls,P-384,kex,code,right,0
+13.12.0,c38,tls,tls,P-384,auth,file,right,0
+13.12.0,c38,tls,tls,P-384,kex,code,right,0
+theia,c38,tls,tls,P-384,auth,file,no-curve,0
+theia,c38,tls,tls,P-384,kex,code,none,0
+cbomkit3,c38,tls,tls,P-384,auth,file,right,0
+cbomkit3,c38,tls,tls,P-384,kex,code,no-role,0
+13.9.0,c39,mixed,mixed,Ed25519,auth,code,name,0
+13.9.0,c39,mixed,mixed,X25519,kex,code,name,0
+cdb9f7ae7,c39,mixed,mixed,Ed25519,auth,code,right,0
+cdb9f7ae7,c39,mixed,mixed,X25519,kex,code,right,0
+13.12.0,c39,mixed,mixed,Ed25519,auth,code,right,0
+13.12.0,c39,mixed,mixed,X25519,kex,code,right,0
+13.9.0,c40,mixed,mixed,P-256,auth,code,no-role,0
+13.9.0,c40,mixed,mixed,P-256,kex,code,no-role,0
+cdb9f7ae7,c40,mixed,mixed,P-256,auth,code,linked,0
+cdb9f7ae7,c40,mixed,mixed,P-256,kex,code,right,0
+13.12.0,c40,mixed,mixed,P-256,auth,code,linked,0
+13.12.0,c40,mixed,mixed,P-256,kex,code,right,0
+13.9.0,c41,mixed,mixed,secp256k1,auth,code,no-role,0
+13.9.0,c41,mixed,mixed,secp256k1,kex,code,no-role,0
+cdb9f7ae7,c41,mixed,mixed,secp256k1,auth,code,linked,0
+cdb9f7ae7,c41,mixed,mixed,secp256k1,kex,code,right,0
+13.12.0,c41,mixed,mixed,secp256k1,auth,code,linked,0
+13.12.0,c41,mixed,mixed,secp256k1,kex,code,right,0
+13.9.0,c42,mixed,mixed,P-256,auth,code,no-role,0
+13.9.0,c42,mixed,mixed,X25519,kex,code,name,0
+cdb9f7ae7,c42,mixed,mixed,P-256,auth,code,linked,0
+cdb9f7ae7,c42,mixed,mixed,X25519,kex,code,right,0
+13.12.0,c42,mixed,mixed,P-256,auth,code,linked,0
+13.12.0,c42,mixed,mixed,X25519,kex,code,right,0
+13.9.0,c43,keygen-only,control,P-256,none,code,says no-role,0
+cdb9f7ae7,c43,keygen-only,control,P-256,none,code,says name:auth,0
+13.12.0,c43,keygen-only,control,P-256,none,code,says name:auth,0
+13.9.0,c44,keygen-only,control,secp256k1,none,code,says no-role,0
+cdb9f7ae7,c44,keygen-only,control,secp256k1,none,code,says name:auth,0
+13.12.0,c44,keygen-only,control,secp256k1,none,code,says name:auth,0
+13.9.0,c45,keygen-only,control,X25519,none,code,says name:kex,0
+cdb9f7ae7,c45,keygen-only,control,X25519,none,code,says kex+name:kex,0
+13.12.0,c45,keygen-only,control,X25519,none,code,says kex+name:kex,0
+13.9.0,c46,keygen-only,control,Ed25519,none,code,says name:auth,0
+cdb9f7ae7,c46,keygen-only,control,Ed25519,none,code,says auth+name:auth,0
+13.12.0,c46,keygen-only,control,Ed25519,none,code,says auth+name:auth,0
+13.9.0,c47,negative,negative,,,,clean,0
+cdb9f7ae7,c47,negative,negative,,,,clean,0
+13.12.0,c47,negative,negative,,,,clean,0
+13.9.0,c48,negative,negative,,,,clean,0
+cdb9f7ae7,c48,negative,negative,,,,clean,0
+13.12.0,c48,negative,negative,,,,clean,0
+13.9.0,c49,negative,negative,,,,clean,0
+cdb9f7ae7,c49,negative,negative,,,,clean,0
+13.12.0,c49,negative,negative,,,,clean,0
+13.9.0,c50,negative,negative,,,,clean,0
+cdb9f7ae7,c50,negative,negative,,,,clean,0
+13.12.0,c50,negative,negative,,,,clean,0
+13.9.0,c01,crypto.sign,tree,P-256,auth,code,no-role,0
+13.9.0,c02,crypto.sign,tree,secp256k1,auth,code,no-role,0
+13.9.0,c03,crypto.sign,tree,P-384,auth,code,no-role,0
+13.9.0,c04,crypto.sign,tree,Ed25519,auth,code,name,0
+13.9.0,c05,createSign,tree,P-256,auth,code,no-role,0
+13.9.0,c06,createSign,tree,secp256k1,auth,code,no-role,0
+13.9.0,c07,createSign,tree,P-384,auth,code,no-role,0
+13.9.0,c08,subtle.sign,tree,P-256,auth,code,split,0
+13.9.0,c09,subtle.sign,tree,P-384,auth,code,split,0
+13.9.0,c10,subtle.sign,tree,Ed25519,auth,code,name,0
+13.9.0,c11,jwt,tree,P-256,auth,code,no-role,0
+13.9.0,c12,jwt,tree,secp256k1,auth,code,no-role,0
+13.9.0,c13,jwt,tree,P-384,auth,code,no-role,0
+13.9.0,c14,jwt,tree,Ed25519,auth,code,name,0
+13.9.0,c15,sign-key-file,tree,P-256,auth,file,none,0
+13.9.0,c16,sign-key-file,tree,secp256k1,auth,file,none,0
+13.9.0,c17,sign-key-file,tree,P-384,auth,file,none,0
+13.9.0,c18,sign-key-file,tree,Ed25519,auth,file,none,0
+13.9.0,c19,verify-cert-file,tree,P-256,auth,file,right,0
+13.9.0,c20,verify-cert-file,tree,secp256k1,auth,file,none,0
+13.9.0,c21,verify-cert-file,tree,Ed25519,auth,file,right,0
+13.9.0,c22,createECDH,tree,P-256,kex,code,right,0
+13.9.0,c23,createECDH,tree,secp256k1,kex,code,right,0
+13.9.0,c24,createECDH,tree,P-384,kex,code,right,0
+13.9.0,c25,diffieHellman,tree,P-256,kex,code,no-role,0
+13.9.0,c26,diffieHellman,tree,secp256k1,kex,code,no-role,0
+13.9.0,c27,diffieHellman,tree,P-384,kex,code,no-role,0
+13.9.0,c28,diffieHellman,tree,X25519,kex,code,name,0
+13.9.0,c29,subtle.deriveBits,tree,P-256,kex,code,name,0
+13.9.0,c30,subtle.deriveBits,tree,P-384,kex,code,name,0
+13.9.0,c31,subtle.deriveBits,tree,X25519,kex,code,name,0
+13.9.0,c32,ecies-key-file,tree,P-256,kex,file,no-role,0
+13.9.0,c33,ecies-key-file,tree,X25519,kex,file,name,0
+13.9.0,c34,tls,tree,P-256,auth,file,right,0
+13.9.0,c34,tls,tree,X25519,kex,code,none,0
+13.9.0,c35,tls,tree,P-256,auth,file,right,0
+13.9.0,c35,tls,tree,P-256,kex,code,no-role,0
+13.9.0,c36,tls,tree,Ed25519,auth,file,right,0
+13.9.0,c36,tls,tree,P-256,kex,code,none,0
+13.9.0,c37,tls,tree,Ed25519,auth,file,right,0
+13.9.0,c37,tls,tree,X25519,kex,code,none,0
+13.9.0,c38,tls,tree,P-384,auth,file,right,0
+13.9.0,c38,tls,tree,P-384,kex,code,no-role,0
+13.9.0,c39,mixed,tree,Ed25519,auth,code,name,0
+13.9.0,c39,mixed,tree,X25519,kex,code,name,0
+13.9.0,c40,mixed,tree,P-256,auth,code,no-role,0
+13.9.0,c40,mixed,tree,P-256,kex,code,no-role,0
+13.9.0,c41,mixed,tree,secp256k1,auth,code,no-role,0
+13.9.0,c41,mixed,tree,secp256k1,kex,code,no-role,0
+13.9.0,c42,mixed,tree,P-256,auth,code,no-role,0
+13.9.0,c42,mixed,tree,X25519,kex,code,name,0
+cdb9f7ae7,c01,crypto.sign,tree,P-256,auth,code,both,1
+cdb9f7ae7,c02,crypto.sign,tree,secp256k1,auth,code,linked,1
+cdb9f7ae7,c03,crypto.sign,tree,P-384,auth,code,both,1
+cdb9f7ae7,c04,crypto.sign,tree,Ed25519,auth,code,right,0
+cdb9f7ae7,c05,createSign,tree,P-256,auth,code,both,1
+cdb9f7ae7,c06,createSign,tree,secp256k1,auth,code,linked,1
+cdb9f7ae7,c07,createSign,tree,P-384,auth,code,both,1
+cdb9f7ae7,c08,subtle.sign,tree,P-256,auth,code,right,0
+cdb9f7ae7,c09,subtle.sign,tree,P-384,auth,code,right,0
+cdb9f7ae7,c10,subtle.sign,tree,Ed25519,auth,code,right,0
+cdb9f7ae7,c11,jwt,tree,P-256,auth,code,both,1
+cdb9f7ae7,c12,jwt,tree,secp256k1,auth,code,linked,1
+cdb9f7ae7,c13,jwt,tree,P-384,auth,code,both,1
+cdb9f7ae7,c14,jwt,tree,Ed25519,auth,code,right,0
+cdb9f7ae7,c15,sign-key-file,tree,P-256,auth,file,none,0
+cdb9f7ae7,c16,sign-key-file,tree,secp256k1,auth,file,none,0
+cdb9f7ae7,c17,sign-key-file,tree,P-384,auth,file,none,0
+cdb9f7ae7,c18,sign-key-file,tree,Ed25519,auth,file,none,0
+cdb9f7ae7,c19,verify-cert-file,tree,P-256,auth,file,right,1
+cdb9f7ae7,c20,verify-cert-file,tree,secp256k1,auth,file,wrong,1
+cdb9f7ae7,c21,verify-cert-file,tree,Ed25519,auth,file,right,0
+cdb9f7ae7,c22,createECDH,tree,P-256,kex,code,right,0
+cdb9f7ae7,c23,createECDH,tree,secp256k1,kex,code,right,0
+cdb9f7ae7,c24,createECDH,tree,P-384,kex,code,right,0
+cdb9f7ae7,c25,diffieHellman,tree,P-256,kex,code,both,1
+cdb9f7ae7,c26,diffieHellman,tree,secp256k1,kex,code,right,0
+cdb9f7ae7,c27,diffieHellman,tree,P-384,kex,code,both,1
+cdb9f7ae7,c28,diffieHellman,tree,X25519,kex,code,right,0
+cdb9f7ae7,c29,subtle.deriveBits,tree,P-256,kex,code,right,0
+cdb9f7ae7,c30,subtle.deriveBits,tree,P-384,kex,code,right,0
+cdb9f7ae7,c31,subtle.deriveBits,tree,X25519,kex,code,right,0
+cdb9f7ae7,c32,ecies-key-file,tree,P-256,kex,file,both,1
+cdb9f7ae7,c33,ecies-key-file,tree,X25519,kex,file,right,0
+cdb9f7ae7,c34,tls,tree,P-256,auth,file,right,1
+cdb9f7ae7,c34,tls,tree,X25519,kex,code,right,0
+cdb9f7ae7,c35,tls,tree,P-256,auth,file,right,0
+cdb9f7ae7,c35,tls,tree,P-256,kex,code,right,0
+cdb9f7ae7,c36,tls,tree,Ed25519,auth,file,right,0
+cdb9f7ae7,c36,tls,tree,P-256,kex,code,right,0
+cdb9f7ae7,c37,tls,tree,Ed25519,auth,file,right,0
+cdb9f7ae7,c37,tls,tree,X25519,kex,code,right,0
+cdb9f7ae7,c38,tls,tree,P-384,auth,file,right,0
+cdb9f7ae7,c38,tls,tree,P-384,kex,code,right,0
+cdb9f7ae7,c39,mixed,tree,Ed25519,auth,code,right,0
+cdb9f7ae7,c39,mixed,tree,X25519,kex,code,right,0
+cdb9f7ae7,c40,mixed,tree,P-256,auth,code,right,0
+cdb9f7ae7,c40,mixed,tree,P-256,kex,code,right,0
+cdb9f7ae7,c41,mixed,tree,secp256k1,auth,code,linked,0
+cdb9f7ae7,c41,mixed,tree,secp256k1,kex,code,right,0
+cdb9f7ae7,c42,mixed,tree,P-256,auth,code,both,1
+cdb9f7ae7,c42,mixed,tree,X25519,kex,code,right,0
+13.12.0,c01,crypto.sign,tree,P-256,auth,code,linked,0
+13.12.0,c02,crypto.sign,tree,secp256k1,auth,code,linked,0
+13.12.0,c03,crypto.sign,tree,P-384,auth,code,linked,0
+13.12.0,c04,crypto.sign,tree,Ed25519,auth,code,right,0
+13.12.0,c05,createSign,tree,P-256,auth,code,linked,0
+13.12.0,c06,createSign,tree,secp256k1,auth,code,linked,0
+13.12.0,c07,createSign,tree,P-384,auth,code,linked,0
+13.12.0,c08,subtle.sign,tree,P-256,auth,code,right,0
+13.12.0,c09,subtle.sign,tree,P-384,auth,code,right,0
+13.12.0,c10,subtle.sign,tree,Ed25519,auth,code,right,0
+13.12.0,c11,jwt,tree,P-256,auth,code,linked,0
+13.12.0,c12,jwt,tree,secp256k1,auth,code,linked,0
+13.12.0,c13,jwt,tree,P-384,auth,code,linked,0
+13.12.0,c14,jwt,tree,Ed25519,auth,code,right,0
+13.12.0,c15,sign-key-file,tree,P-256,auth,file,both,1
+13.12.0,c16,sign-key-file,tree,secp256k1,auth,file,wrong,1
+13.12.0,c17,sign-key-file,tree,P-384,auth,file,both,1
+13.12.0,c18,sign-key-file,tree,Ed25519,auth,file,right,0
+13.12.0,c19,verify-cert-file,tree,P-256,auth,file,right,1
+13.12.0,c20,verify-cert-file,tree,secp256k1,auth,file,right,1
+13.12.0,c21,verify-cert-file,tree,Ed25519,auth,file,right,0
+13.12.0,c22,createECDH,tree,P-256,kex,code,right,0
+13.12.0,c23,createECDH,tree,secp256k1,kex,code,right,0
+13.12.0,c24,createECDH,tree,P-384,kex,code,right,0
+13.12.0,c25,diffieHellman,tree,P-256,kex,code,right,0
+13.12.0,c26,diffieHellman,tree,secp256k1,kex,code,right,0
+13.12.0,c27,diffieHellman,tree,P-384,kex,code,right,0
+13.12.0,c28,diffieHellman,tree,X25519,kex,code,right,0
+13.12.0,c29,subtle.deriveBits,tree,P-256,kex,code,right,1
+13.12.0,c30,subtle.deriveBits,tree,P-384,kex,code,right,1
+13.12.0,c31,subtle.deriveBits,tree,X25519,kex,code,right,0
+13.12.0,c32,ecies-key-file,tree,P-256,kex,file,right,0
+13.12.0,c33,ecies-key-file,tree,X25519,kex,file,right,0
+13.12.0,c34,tls,tree,P-256,auth,file,right,1
+13.12.0,c34,tls,tree,X25519,kex,code,right,0
+13.12.0,c35,tls,tree,P-256,auth,file,right,0
+13.12.0,c35,tls,tree,P-256,kex,code,right,0
+13.12.0,c36,tls,tree,Ed25519,auth,file,right,0
+13.12.0,c36,tls,tree,P-256,kex,code,right,0
+13.12.0,c37,tls,tree,Ed25519,auth,file,right,0
+13.12.0,c37,tls,tree,X25519,kex,code,right,0
+13.12.0,c38,tls,tree,P-384,auth,file,right,0
+13.12.0,c38,tls,tree,P-384,kex,code,right,0
+13.12.0,c39,mixed,tree,Ed25519,auth,code,right,0
+13.12.0,c39,mixed,tree,X25519,kex,code,right,0
+13.12.0,c40,mixed,tree,P-256,auth,code,linked,0
+13.12.0,c40,mixed,tree,P-256,kex,code,right,0
+13.12.0,c41,mixed,tree,secp256k1,auth,code,linked,0
+13.12.0,c41,mixed,tree,secp256k1,kex,code,right,0
+13.12.0,c42,mixed,tree,P-256,auth,code,linked,0
+13.12.0,c42,mixed,tree,X25519,kex,code,right,0
+theia,c15,sign-key-file,tree,P-256,auth,file,no-curve,0
+theia,c16,sign-key-file,tree,secp256k1,auth,file,none,0
+theia,c17,sign-key-file,tree,P-384,auth,file,no-curve,0
+theia,c18,sign-key-file,tree,Ed25519,auth,file,name,0
+theia,c19,verify-cert-file,tree,P-256,auth,file,no-curve,0
+theia,c20,verify-cert-file,tree,secp256k1,auth,file,none,0
+theia,c21,verify-cert-file,tree,Ed25519,auth,file,right,0
+theia,c32,ecies-key-file,tree,P-256,kex,file,none,0
+theia,c33,ecies-key-file,tree,X25519,kex,file,no-curve,0
+theia,c34,tls,tree,P-256,auth,file,no-curve,0
+theia,c34,tls,tree,X25519,kex,code,none,0
+theia,c35,tls,tree,P-256,auth,file,no-curve,0
+theia,c35,tls,tree,P-256,kex,code,none,0
+theia,c36,tls,tree,Ed25519,auth,file,right,0
+theia,c36,tls,tree,P-256,kex,code,none,0
+theia,c37,tls,tree,Ed25519,auth,file,right,0
+theia,c37,tls,tree,X25519,kex,code,none,0
+theia,c38,tls,tree,P-384,auth,file,no-curve,0
+theia,c38,tls,tree,P-384,kex,code,none,0
+cbomkit3,c15,sign-key-file,tree,P-256,auth,file,no-role,0
+cbomkit3,c16,sign-key-file,tree,secp256k1,auth,file,no-role,0
+cbomkit3,c17,sign-key-file,tree,P-384,auth,file,no-role,0
+cbomkit3,c18,sign-key-file,tree,Ed25519,auth,file,right,0
+cbomkit3,c19,verify-cert-file,tree,P-256,auth,file,right,0
+cbomkit3,c20,verify-cert-file,tree,secp256k1,auth,file,right,0
+cbomkit3,c21,verify-cert-file,tree,Ed25519,auth,file,right,0
+cbomkit3,c32,ecies-key-file,tree,P-256,kex,file,no-role,0
+cbomkit3,c33,ecies-key-file,tree,X25519,kex,file,right,0
+cbomkit3,c34,tls,tree,P-256,auth,file,right,0
+cbomkit3,c34,tls,tree,X25519,kex,code,none,0
+cbomkit3,c35,tls,tree,P-256,auth,file,right,0
+cbomkit3,c35,tls,tree,P-256,kex,code,no-role,0
+cbomkit3,c36,tls,tree,Ed25519,auth,file,right,0
+cbomkit3,c36,tls,tree,P-256,kex,code,none,0
+cbomkit3,c37,tls,tree,Ed25519,auth,file,right,0
+cbomkit3,c37,tls,tree,X25519,kex,code,none,0
+cbomkit3,c38,tls,tree,P-384,auth,file,right,0
+cbomkit3,c38,tls,tree,P-384,kex,code,no-role,0
+13.9.0,f1,CA certificate,file,P-256,auth,file,right,0
+13.9.0,f2,server certificate signed by f1,file,P-256,auth,file,right,0
+13.9.0,f3,certificate signed by f1 with keyAgreement only,file,P-256,kex,file,right,0
+13.9.0,f4,CA certificate,file,Ed25519,auth,file,right,0
+13.9.0,f5,X25519 certificate signed by f4,file,X25519,kex,file,right,0
+13.9.0,f6,code-signing certificate,file,secp256k1,auth,file,none,0
+13.9.0,f7,CA certificate,file,P-384,auth,file,right,0
+13.9.0,f8,SSH host key,file,P-256,auth,file,none,0
+13.9.0,f9,SSH host key,file,Ed25519,auth,file,none,0
+13.9.0,f10,code-signing certificate,file,P-256,auth,file,right,0
+13.9.0,f11,JWK,file,P-256,auth,file,none,0
+13.9.0,f12,JWK,file,P-256,kex,file,none,0
+13.9.0,f13,JWK,file,X25519,kex,file,none,0
+13.9.0,f14,JWK,file,Ed25519,auth,file,none,0
+13.9.0,sshd_config,KexAlgorithms curve25519-sha256,file,X25519,kex,file,none,0
+13.9.0,sshd_config,KexAlgorithms ecdh-sha2-nistp256,file,P-256,kex,file,none,0
+13.9.0,sshd_config,HostKeyAlgorithms ssh-ed25519,file,Ed25519,auth,file,none,0
+13.9.0,sshd_config,HostKeyAlgorithms ecdsa-sha2-nistp256,file,P-256,auth,file,none,0
+cdb9f7ae7,f1,CA certificate,file,P-256,auth,file,right,0
+cdb9f7ae7,f2,server certificate signed by f1,file,P-256,auth,file,right,0
+cdb9f7ae7,f3,certificate signed by f1 with keyAgreement only,file,P-256,kex,file,right,0
+cdb9f7ae7,f4,CA certificate,file,Ed25519,auth,file,right,0
+cdb9f7ae7,f5,X25519 certificate signed by f4,file,X25519,kex,file,right,0
+cdb9f7ae7,f6,code-signing certificate,file,secp256k1,auth,file,split,0
+cdb9f7ae7,f7,CA certificate,file,P-384,auth,file,right,0
+cdb9f7ae7,f8,SSH host key,file,P-256,auth,file,name,0
+cdb9f7ae7,f9,SSH host key,file,Ed25519,auth,file,name,0
+cdb9f7ae7,f10,code-signing certificate,file,P-256,auth,file,right,0
+cdb9f7ae7,f11,JWK,file,P-256,auth,file,none,0
+cdb9f7ae7,f12,JWK,file,P-256,kex,file,none,0
+cdb9f7ae7,f13,JWK,file,X25519,kex,file,none,0
+cdb9f7ae7,f14,JWK,file,Ed25519,auth,file,none,0
+cdb9f7ae7,sshd_config,KexAlgorithms curve25519-sha256,file,X25519,kex,file,none,0
+cdb9f7ae7,sshd_config,KexAlgorithms ecdh-sha2-nistp256,file,P-256,kex,file,none,0
+cdb9f7ae7,sshd_config,HostKeyAlgorithms ssh-ed25519,file,Ed25519,auth,file,none,0
+cdb9f7ae7,sshd_config,HostKeyAlgorithms ecdsa-sha2-nistp256,file,P-256,auth,file,none,0
+13.12.0,f1,CA certificate,file,P-256,auth,file,right,0
+13.12.0,f2,server certificate signed by f1,file,P-256,auth,file,right,0
+13.12.0,f3,certificate signed by f1 with keyAgreement only,file,P-256,kex,file,right,0
+13.12.0,f4,CA certificate,file,Ed25519,auth,file,right,0
+13.12.0,f5,X25519 certificate signed by f4,file,X25519,kex,file,right,0
+13.12.0,f6,code-signing certificate,file,secp256k1,auth,file,right,0
+13.12.0,f7,CA certificate,file,P-384,auth,file,right,0
+13.12.0,f8,SSH host key,file,P-256,auth,file,name,0
+13.12.0,f9,SSH host key,file,Ed25519,auth,file,right,0
+13.12.0,f10,code-signing certificate,file,P-256,auth,file,right,0
+13.12.0,f11,JWK,file,P-256,auth,file,name,0
+13.12.0,f12,JWK,file,P-256,kex,file,right,0
+13.12.0,f13,JWK,file,X25519,kex,file,right,0
+13.12.0,f14,JWK,file,Ed25519,auth,file,right,0
+13.12.0,sshd_config,KexAlgorithms curve25519-sha256,file,X25519,kex,file,right,0
+13.12.0,sshd_config,KexAlgorithms ecdh-sha2-nistp256,file,P-256,kex,file,right,0
+13.12.0,sshd_config,HostKeyAlgorithms ssh-ed25519,file,Ed25519,auth,file,right,0
+13.12.0,sshd_config,HostKeyAlgorithms ecdsa-sha2-nistp256,file,P-256,auth,file,right,0
+theia,f1,CA certificate,file,P-256,auth,file,no-curve,0
+theia,f2,server certificate signed by f1,file,P-256,auth,file,no-curve,0
+theia,f3,certificate signed by f1 with keyAgreement only,file,P-256,kex,file,none,0
+theia,f4,CA certificate,file,Ed25519,auth,file,right,0
+theia,f5,X25519 certificate signed by f4,file,X25519,kex,file,name,0
+theia,f6,code-signing certificate,file,secp256k1,auth,file,none,0
+theia,f7,CA certificate,file,P-384,auth,file,no-curve,0
+theia,f8,SSH host key,file,P-256,auth,file,no-curve,0
+theia,f9,SSH host key,file,Ed25519,auth,file,none,0
+theia,f10,code-signing certificate,file,P-256,auth,file,no-curve,0
+theia,f11,JWK,file,P-256,auth,file,none,0
+theia,f12,JWK,file,P-256,kex,file,none,0
+theia,f13,JWK,file,X25519,kex,file,none,0
+theia,f14,JWK,file,Ed25519,auth,file,none,0
+theia,sshd_config,KexAlgorithms curve25519-sha256,file,X25519,kex,file,none,0
+theia,sshd_config,KexAlgorithms ecdh-sha2-nistp256,file,P-256,kex,file,none,0
+theia,sshd_config,HostKeyAlgorithms ssh-ed25519,file,Ed25519,auth,file,none,0
+theia,sshd_config,HostKeyAlgorithms ecdsa-sha2-nistp256,file,P-256,auth,file,none,0
+cbomkit3,f1,CA certificate,file,P-256,auth,file,right,0
+cbomkit3,f2,server certificate signed by f1,file,P-256,auth,file,right,0
+cbomkit3,f3,certificate signed by f1 with keyAgreement only,file,P-256,kex,file,right,1
+cbomkit3,f4,CA certificate,file,Ed25519,auth,file,right,0
+cbomkit3,f5,X25519 certificate signed by f4,file,X25519,kex,file,right,0
+cbomkit3,f6,code-signing certificate,file,secp256k1,auth,file,right,0
+cbomkit3,f7,CA certificate,file,P-384,auth,file,right,0
+cbomkit3,f8,SSH host key,file,P-256,auth,file,no-role,0
+cbomkit3,f9,SSH host key,file,Ed25519,auth,file,right,0
+cbomkit3,f10,code-signing certificate,file,P-256,auth,file,right,0
+cbomkit3,f11,JWK,file,P-256,auth,file,none,0
+cbomkit3,f12,JWK,file,P-256,kex,file,none,0
+cbomkit3,f13,JWK,file,X25519,kex,file,none,0
+cbomkit3,f14,JWK,file,Ed25519,auth,file,none,0
+cbomkit3,sshd_config,KexAlgorithms curve25519-sha256,file,X25519,kex,file,none,0
+cbomkit3,sshd_config,KexAlgorithms ecdh-sha2-nistp256,file,P-256,kex,file,none,0
+cbomkit3,sshd_config,HostKeyAlgorithms ssh-ed25519,file,Ed25519,auth,file,none,0
+cbomkit3,sshd_config,HostKeyAlgorithms ecdsa-sha2-nistp256,file,P-256,auth,file,none,0

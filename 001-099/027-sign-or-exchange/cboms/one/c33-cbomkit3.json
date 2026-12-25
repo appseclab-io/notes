@@ -1,0 +1,81 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:5790aa87-f8b3-41b1-a96e-7d55a520b8ee",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-25T01:36:23Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5814a7e8-1c94-4051-bf72-fb40ca6d7ca4",
+      "name" : "private-key@5814a7e8-1c94-4051-bf72-fb40ca6d7ca4",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f5.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "algorithmRef" : "fcb2df63-8225-47c0-a0fe-8719a966da91",
+          "format" : "PEM",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "algorithm",
+              "ref" : "fcb2df63-8225-47c0-a0fe-8719a966da91"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "fcb2df63-8225-47c0-a0fe-8719a966da91",
+      "name" : "x25519",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f5.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "key-agree",
+          "algorithmFamily" : "ECDH",
+          "curve" : "Curve25519",
+          "ellipticCurve" : "other/Curve25519"
+        },
+        "oid" : "1.3.101.110"
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "5814a7e8-1c94-4051-bf72-fb40ca6d7ca4",
+      "dependsOn" : [
+        "fcb2df63-8225-47c0-a0fe-8719a966da91"
+      ]
+    }
+  ]
+}

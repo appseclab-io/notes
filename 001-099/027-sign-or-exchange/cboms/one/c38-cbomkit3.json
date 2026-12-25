@@ -1,0 +1,245 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:ca3cee37-493b-480c-9e10-12fec816a06f",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-25T01:36:32Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    },
+    "properties" : [
+      {
+        "name" : "cbomkit:ccadbDate",
+        "value" : "2026-12-17"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "918fdeb0-c835-473a-b84e-7b081bb2ad94",
+      "name" : "private-key@918fdeb0-c835-473a-b84e-7b081bb2ad94",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "algorithmRef" : "772714fe-0dc1-4e68-9140-300c7bb3e3b5",
+          "format" : "PEM",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "algorithm",
+              "ref" : "772714fe-0dc1-4e68-9140-300c7bb3e3b5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "772714fe-0dc1-4e68-9140-300c7bb3e3b5",
+      "name" : "EC-secp384r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.key",
+            "line" : 1,
+            "offset" : 0
+          },
+          {
+            "location" : "f7.crt",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "curve" : "secp384r1",
+          "ellipticCurve" : "nist/P-384"
+        },
+        "oid" : "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "fabae9b4-685c-49d4-9132-bef6a912e144",
+      "name" : "certificate@id:363fe11d0132afe44c3012382f95dcd4f260bcc43783a0a5f48ff6b3e328ed2f",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.crt",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "certificate",
+        "certificateProperties" : {
+          "subjectName" : "CN=lab",
+          "issuerName" : "CN=lab",
+          "notValidBefore" : "2026-12-25T01:33:40Z",
+          "notValidAfter" : "2036-12-22T01:33:40Z",
+          "signatureAlgorithmRef" : "0b6a8954-d09d-424c-82d1-1352e33e00a7",
+          "subjectPublicKeyRef" : "a6b805ec-2fa9-4251-a1f8-8784adb9a9ca",
+          "certificateFormat" : "PEM",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "publicKey",
+              "ref" : "a6b805ec-2fa9-4251-a1f8-8784adb9a9ca"
+            },
+            {
+              "type" : "algorithm",
+              "ref" : "0b6a8954-d09d-424c-82d1-1352e33e00a7"
+            }
+          ],
+          "serialNumber" : "61E4B9C3A1A78E84B07C6BD52FED3EDD6442F90D",
+          "fingerprint" : {
+            "alg" : "SHA-256",
+            "content" : "8774bbdf553b553532126440f46daac357e2c228434d67174b3176ecebdec629"
+          },
+          "certificateFileExtension" : "crt",
+          "certificateExtensions" : [
+            {
+              "commonExtensionName" : "basicConstraints",
+              "commonExtensionValue" : "CA:TRUE"
+            },
+            {
+              "commonExtensionName" : "keyUsage",
+              "commonExtensionValue" : "keyCertSign, cRLSign"
+            },
+            {
+              "commonExtensionName" : "subjectKeyIdentifier",
+              "commonExtensionValue" : "B6861AC76058ECF6844C4A1AD422F81DE92601F0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0b6a8954-d09d-424c-82d1-1352e33e00a7",
+      "name" : "ECDSA-secp384r1-SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.crt",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "algorithmFamily" : "ECDSA",
+          "curve" : "secp384r1",
+          "ellipticCurve" : "nist/P-384"
+        },
+        "oid" : "1.2.840.10045.4.3.2"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0fdf87fa-352b-4298-a3e3-f5705ae9404d",
+      "name" : "SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.crt",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "algorithmFamily" : "SHA-2",
+          "parameterSetIdentifier" : "256"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a6b805ec-2fa9-4251-a1f8-8784adb9a9ca",
+      "name" : "public-key@a6b805ec-2fa9-4251-a1f8-8784adb9a9ca",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f7.crt",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "public-key",
+          "algorithmRef" : "772714fe-0dc1-4e68-9140-300c7bb3e3b5",
+          "value" : "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEG+Eyo2D4JgU9eDgFYq0LwtjQphqENwua0u4P0AJmMWOdXxqFcrZnDqSxrH1dpx7ewp7O8KoCaG5UznyD8Ng6PB638LIGdvjZk40aQRxuBJ2ftrt5N8E6Ywb/UNUUvQNr",
+          "format" : "DER",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "algorithm",
+              "ref" : "772714fe-0dc1-4e68-9140-300c7bb3e3b5"
+            }
+          ],
+          "fingerprint" : {
+            "alg" : "SHA-256",
+            "content" : "33eaa8125e4a7d103e5124d600a85d300d69a7c8f1d7ebaf380a5cfe57109d9f"
+          }
+        }
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "918fdeb0-c835-473a-b84e-7b081bb2ad94",
+      "dependsOn" : [
+        "772714fe-0dc1-4e68-9140-300c7bb3e3b5"
+      ]
+    },
+    {
+      "ref" : "fabae9b4-685c-49d4-9132-bef6a912e144",
+      "dependsOn" : [
+        "0b6a8954-d09d-424c-82d1-1352e33e00a7",
+        "a6b805ec-2fa9-4251-a1f8-8784adb9a9ca"
+      ]
+    },
+    {
+      "ref" : "0b6a8954-d09d-424c-82d1-1352e33e00a7",
+      "dependsOn" : [
+        "0fdf87fa-352b-4298-a3e3-f5705ae9404d"
+      ]
+    },
+    {
+      "ref" : "a6b805ec-2fa9-4251-a1f8-8784adb9a9ca",
+      "dependsOn" : [
+        "772714fe-0dc1-4e68-9140-300c7bb3e3b5"
+      ]
+    }
+  ]
+}

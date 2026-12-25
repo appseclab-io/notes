@@ -1,0 +1,109 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:555dc8ad-7d57-4a1d-b3e2-86f3f258dbcc",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-25T01:36:15Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0f89799e-33f9-4fa0-8a21-63b08724139b",
+      "name" : "private-key@0f89799e-33f9-4fa0-8a21-63b08724139b",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f4.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "algorithmRef" : "5c53ab78-39ca-49ed-978e-8d2e29c149c5",
+          "format" : "PEM",
+          "relatedCryptographicAssets" : [
+            {
+              "type" : "algorithm",
+              "ref" : "5c53ab78-39ca-49ed-978e-8d2e29c149c5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5c53ab78-39ca-49ed-978e-8d2e29c149c5",
+      "name" : "Ed25519",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f4.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "algorithmFamily" : "EdDSA",
+          "curve" : "Edwards25519",
+          "ellipticCurve" : "other/Ed25519"
+        },
+        "oid" : "1.3.101.112"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "2fd89dbe-7f12-4f9a-95ab-9c3f43264102",
+      "name" : "SHA-512",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "f4.key",
+            "line" : 1,
+            "offset" : 0
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "algorithmFamily" : "SHA-2",
+          "parameterSetIdentifier" : "512"
+        }
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "0f89799e-33f9-4fa0-8a21-63b08724139b",
+      "dependsOn" : [
+        "5c53ab78-39ca-49ed-978e-8d2e29c149c5"
+      ]
+    },
+    {
+      "ref" : "5c53ab78-39ca-49ed-978e-8d2e29c149c5",
+      "dependsOn" : [
+        "2fd89dbe-7f12-4f9a-95ab-9c3f43264102"
+      ]
+    }
+  ]
+}
