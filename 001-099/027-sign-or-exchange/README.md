@@ -117,8 +117,8 @@ sh run.sh /path/to/cdxgen /path/to/cbomkit-linux-arm64.tar.gz > results.txt 2>&1
 
 ## Credits
 
-- Prabhu, maintainer of cdxgen, who showed in discussion 5017 that the key entry links the curve and the signature, which corrected this lab's scorer.
-- Puneet Singh: the question of signing keys against key-exchange keys, in a public comment of 7 December 2026 on a post by Marin Ivezic.
-- [cdxgen](https://github.com/cdxgen/cdxgen) (Apache-2.0), by AppThreat and its contributors.
+- Prabhu, maintainer of cdxgen, who showed in [discussion 5017](https://github.com/cdxgen/cdxgen/discussions/5017) that the key entry links the curve and the signature, which corrected this lab's scorer; doaibu0000000, for the first explanation there.
+- Puneet Singh: the question of signing keys against key-exchange keys, in a public comment of 7 December 2026 on a [post by Marin Ivezic](https://www.linkedin.com/posts/marinivezic_256-bit-elliptic-curves-broken-what-to-do-activity-7535487442200596480-2Nhn).
+- [cdxgen](https://github.com/cdxgen/cdxgen) (Apache-2.0), an OWASP Foundation project, by its contributors.
 - [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) and [CBOMkit](https://github.com/cbomkit/cbomkit) (Apache-2.0), projects of the Post-Quantum Cryptography Alliance.
 - The [CycloneDX cryptography registry](https://github.com/CycloneDX/specification) (Apache-2.0), for the curve names and their aliases.
