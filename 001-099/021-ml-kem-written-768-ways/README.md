@@ -36,6 +36,7 @@ Around the grid there are 166 more code files that use ML-KEM or ML-DSA, 21 that
 | `run.sh`, `results.txt` | Every step below, and our run |
 | `verdicts.csv` | One line per code file: what it runs, its two ways, what each scan of the code alone says, and where the level is |
 | `cboms/` | Six CBOMs: `cases/` alone, `files/` alone and both together, each by cdxgen 13.9.0 and by the source at `bf8361d` |
+| `retest-13.12.0/` | The same cases on cdxgen 13.11.0 and 13.12.0, on 25 December 2026: 411 of 768 right with 13.12.0, with the level in its fields |
 | `upstream/cdxgen/` | The smallest files that show what the lab found in cdxgen, their run with 13.9.0 and with its `master` at `2547b2e`, and the report written for the project, posted on 1 December 2026 as [cdxgen issue 4930](https://github.com/cdxgen/cdxgen/issues/4930) |
 
 No private key is in the folder. `make-files.mjs` and `oracle.mjs` make the key pairs they need in memory and write none to disk. The certificates of `files/` are signed with keys that no longer exist.

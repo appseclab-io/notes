@@ -1,0 +1,142 @@
+== Versions
+Run on 25 Dec 2026, 16:03 UTC
+ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+  cdxgen 13.9.0, Node.js v26.12.1, OpenSSL 3.5.9
+ghcr.io/cdxgen/cdxgen@sha256:42bc881be6f06eea70a545b95bff9d6ec68da01421bd6a06c0000707404228f4
+  cdxgen 13.11.0, Node.js v26.15.1, OpenSSL 3.5.10
+ghcr.io/cdxgen/cdxgen@sha256:f2a984185d3e30f769c9171bef2e65b7956e47fa8283ed7cd94cfc173418e40d
+  cdxgen 13.12.0, Node.js v26.15.1, OpenSSL 3.5.10
+
+== 1. Every case run and checked, on the Node.js of the 13.12.0 image
+Node.js v26.15.1, OpenSSL 3.5.10
+grid       768 of 768 ran and did what the case says
+ml-dsa     51 of 51 ran and did what the case says
+webcrypto  48 of 48 ran and did what the case says
+more       33 of 33 ran and did what the case says
+tls        30 of 30 ran and did what the case says
+unwritten  4 of 4 ran and did what the case says
+negative   21 of 21 ran and did what the case says
+files      12 of 12 ran and did what the case says
+all 967 cases passed
+
+== 2. The check itself, given thirteen cases changed on purpose
+failed by the oracle  grid/ml-kem-768/control--literal.js: another level in the call
+failed by the oracle  grid/ml-kem-1024/esm-default--constant.mjs: another level in the constant
+failed by the oracle  grid/ml-kem-512/kept--environment-other-default.js: the variable the run sets is not read
+failed by the oracle  grid/ml-kem-768/ts-default--environment.ts: another level as the default, with the variable not set
+failed by the oracle  ml-dsa/ml-dsa-87/control--list-index.js: another item of the list
+failed by the oracle  webcrypto/ml-kem-512/global.js: another level through WebCrypto
+failed by the oracle  tls/x25519mlkem768--server-option.js: another group of the same level
+failed by the oracle  tls/mlkem768--https-server.js: the server also accepts a group with no ML-KEM
+failed by the oracle  tls/mlkem1024--client-option.js: the client also offers a group with no ML-KEM
+failed by the oracle  unwritten/u03-tls-server--no-group-named.js: the server that names no group names X25519
+failed by the oracle  negative/n03-refused-list.js: the file makes a level it says it refuses
+failed by the oracle  negative/n16-tls-comment.js: the server accepts the group it names only in a comment
+failed by the oracle  files/ml-kem-768.pub: a key of another set under the name of this file
+13 of 967 cases FAILED
+the oracle failed 13 of the 13 cases changed on purpose, and 0 of the cases left alone
+
+== 3. The scans: cdxgen --include-crypto --spec-version 1.7 -o <output> <folder>
+cboms/code-13.9.0.json  Validating BOM  valid (js)  0.0s
+cboms/together-13.9.0.json  Validating BOM  valid (js)  0.0s
+cboms/code-13.11.0.json  Validating BOM  valid (js)  0.1s
+cboms/together-13.11.0.json  Validating BOM  valid (js)  0.1s
+cboms/code-13.12.0.json  Validating BOM  valid (js)  0.1s
+cboms/together-13.12.0.json  Validating BOM  valid (js)  0.1s
+
+== 4. The CBOMs against the cases
+$ node tables.mjs cboms verdicts.csv 13.9.0 13.11.0 13.12.0
+
+-- The grid, the code scanned alone
+version  files  right  more  wrong  no level  none
+13.9.0   768    150    0     30     0         588
+13.11.0  768    378    33    33     0         324
+13.12.0  768    411    33    33     0         291
+
+-- The grid, by level: right / more / wrong / none
+level        13.9.0             13.11.0              13.12.0
+ML-KEM-512   50 / 0 / 10 / 196  126 / 11 / 11 / 108  137 / 11 / 11 / 97
+ML-KEM-768   50 / 0 / 10 / 196  126 / 11 / 11 / 108  137 / 11 / 11 / 97
+ML-KEM-1024  50 / 0 / 10 / 196  126 / 11 / 11 / 108  137 / 11 / 11 / 97
+
+-- The grid, by way to write the name: right / more / wrong / none, of 48
+way to write the name      13.9.0           13.11.0          13.12.0
+literal                    30 / 0 / 0 / 18  33 / 0 / 0 / 15  33 / 0 / 0 / 15
+constant                   30 / 0 / 0 / 18  33 / 0 / 0 / 15  33 / 0 / 0 / 15
+variable                   30 / 0 / 0 / 18  33 / 0 / 0 / 15  33 / 0 / 0 / 15
+environment                30 / 0 / 0 / 18  33 / 0 / 0 / 15  33 / 0 / 0 / 15
+environment-other-default  0 / 0 / 30 / 18  0 / 0 / 33 / 15  0 / 0 / 33 / 15
+template-number            0 / 0 / 0 / 48   33 / 0 / 0 / 15  33 / 0 / 0 / 15
+joined                     0 / 0 / 0 / 48   33 / 0 / 0 / 15  33 / 0 / 0 / 15
+lookup-object              0 / 0 / 0 / 48   0 / 0 / 0 / 48   33 / 0 / 0 / 15
+one-of-two                 0 / 0 / 0 / 48   0 / 33 / 0 / 15  0 / 33 / 0 / 15
+parameter-default          0 / 0 / 0 / 48   30 / 0 / 0 / 18  30 / 0 / 0 / 18
+function-return            0 / 0 / 0 / 48   33 / 0 / 0 / 15  33 / 0 / 0 / 15
+json-file                  0 / 0 / 0 / 48   33 / 0 / 0 / 15  33 / 0 / 0 / 15
+other-file                 0 / 0 / 0 / 48   18 / 0 / 0 / 30  18 / 0 / 0 / 30
+class-field                0 / 0 / 0 / 48   0 / 0 / 0 / 48   0 / 0 / 0 / 48
+list-index                 0 / 0 / 0 / 48   33 / 0 / 0 / 15  33 / 0 / 0 / 15
+standard-spelling          30 / 0 / 0 / 18  33 / 0 / 0 / 15  33 / 0 / 0 / 15
+
+-- The grid, by way to reach the function: right / more / wrong / none, of 48
+way to reach the function  13.9.0           13.11.0         13.12.0
+control                    15 / 0 / 3 / 30  36 / 3 / 3 / 6  39 / 3 / 3 / 3
+no-prefix                  15 / 0 / 3 / 30  36 / 3 / 3 / 6  39 / 3 / 3 / 3
+by-name                    15 / 0 / 3 / 30  36 / 3 / 3 / 6  39 / 3 / 3 / 3
+by-name-later              0 / 0 / 0 / 48   0 / 0 / 0 / 48  0 / 0 / 0 / 48
+require-property           0 / 0 / 0 / 48   0 / 0 / 0 / 48  0 / 0 / 0 / 48
+kept                       0 / 0 / 0 / 48   0 / 0 / 0 / 48  0 / 0 / 0 / 48
+in-place                   0 / 0 / 0 / 48   36 / 3 / 3 / 6  39 / 3 / 3 / 3
+inside                     15 / 0 / 3 / 30  36 / 3 / 3 / 6  39 / 3 / 3 / 3
+class                      15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+re-exported                0 / 0 / 0 / 48   0 / 0 / 0 / 48  0 / 0 / 0 / 48
+esm-default                15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+esm-by-name                15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+esm-namespace              15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+esm-dynamic                0 / 0 / 0 / 48   0 / 0 / 0 / 48  0 / 0 / 0 / 48
+ts-by-name                 15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+ts-default                 15 / 0 / 3 / 30  33 / 3 / 3 / 9  36 / 3 / 3 / 6
+
+-- Around the grid, TLS aside: right / more / wrong / none
+group      files  13.9.0           13.11.0         13.12.0
+ml-dsa     51     18 / 0 / 3 / 30  39 / 3 / 3 / 6  42 / 3 / 3 / 3
+webcrypto  48     33 / 0 / 0 / 15  45 / 0 / 0 / 3  45 / 0 / 0 / 3
+more       33     27 / 0 / 0 / 6   27 / 0 / 0 / 6  30 / 0 / 0 / 3
+unwritten  4      0 / 0 / 0 / 4    0 / 0 / 0 / 4   0 / 0 / 0 / 4
+
+files that name a level and do not use it, with no entry for a level they do not run, of 21: 13.9.0 21, 13.11.0 21, 13.12.0 21
+
+-- Where the level is, in the files whose entries say the level they run (right or more), TLS aside
+version  files  name  object identifier  parameterSetIdentifier  nistQuantumSecurityLevel
+13.9.0   228    228   228                0                       0
+13.11.0  525    525   525                525                     525
+13.12.0  564    564   564                564                     564
+
+-- A default from an environment variable: files with an entry, and those whose every place is marked nameSource=default with the variable
+files                               version  files  with an entry  marked
+the default is another level        13.9.0   51     33             0
+the default is another level        13.11.0  51     36             36
+the default is another level        13.12.0  51     36             36
+the default is the level that runs  13.9.0   51     33             0
+the default is the level that runs  13.11.0  51     36             36
+the default is the level that runs  13.12.0  51     36             36
+
+-- TLS: the 30 files that name a group with ML-KEM, each checked on the wire
+version  protocol entry  its group property is the group  links to an algorithm entry in the CBOM  that entry names the group or its set  the set is reached with parameterSetIdentifier
+13.9.0   0               0                                0                                        0                                      0
+13.11.0  30              30                               0                                        0                                      0
+13.12.0  30              30                               30                                       30                                     30
+
+-- "Is anything below the highest level?", asked of the 904 files that are not TLS and use ML-KEM or ML-DSA; 604 run a lower level
+version  asked by                                    below, flagged  below, not flagged  at the highest, flagged
+13.9.0   the name                                    163             441                 11
+13.9.0   algorithmFamily and parameterSetIdentifier  0               604                 0
+13.11.0  the name                                    362             242                 24
+13.11.0  algorithmFamily and parameterSetIdentifier  362             242                 24
+13.12.0  the name                                    388             216                 24
+13.12.0  algorithmFamily and parameterSetIdentifier  388             216                 24
+
+-- The code scanned with the six certificates beside it
+13.9.0: verdicts that change: 0; the entries of the parameter sets have the same name and fields as in the code alone: no; key entries of calls that link to an entry not in the CBOM: 0 of 0
+13.11.0: verdicts that change: 0; the entries of the parameter sets have the same name and fields as in the code alone: yes; key entries of calls that link to an entry not in the CBOM: 0 of 1308
+13.12.0: verdicts that change: 0; the entries of the parameter sets have the same name and fields as in the code alone: yes; key entries of calls that link to an entry not in the CBOM: 0 of 1314
