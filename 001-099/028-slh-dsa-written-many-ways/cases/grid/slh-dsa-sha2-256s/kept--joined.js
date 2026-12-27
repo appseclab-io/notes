@@ -1,0 +1,10 @@
+const crypto = require('node:crypto');
+
+const makeKeys = crypto.generateKeyPairSync;
+
+// Make an SLH-DSA key pair. The function kept in a variable. The name as two strings joined with +.
+function run() {
+  return makeKeys('slh-dsa-sha2-' + '256s');
+}
+
+module.exports = { run };

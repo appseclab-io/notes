@@ -1,0 +1,2914 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "747333e3-b2e3-4bf7-a665-7acd245bfdef",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.21"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "06aa15f0-2714-46af-aab3-1eb57168d5b8",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.36"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.36",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ccc993b4-8259-4b10-834a-acdd0597e8f9",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.36",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "06aa15f0-2714-46af-aab3-1eb57168d5b8",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMkAyEAlWY0PZ0nirAcA4KAHPWwlpJDDqnPUdjT5EJCX2yPsl4="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.36",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "59de536d-0fea-42b1-8ce0-344ddf24bcba",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-128f",
+          "notValidAfter": "2027-12-07T20:15:07Z",
+          "notValidBefore": "2026-12-07T19:15:07Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "747333e3-b2e3-4bf7-a665-7acd245bfdef",
+              "type": "algorithm"
+            },
+            {
+              "ref": "ccc993b4-8259-4b10-834a-acdd0597e8f9",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-128f with sha256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-128f with sha256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0e13a0ce-b90e-4f58-961d-8796a0589317",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.21"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5d4cc73b-bf46-41b3-8a0d-412295e773ac",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.21"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "1e43cc7b-c34e-4333-858b-f7af8d4c9024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.21",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "5d4cc73b-bf46-41b3-8a0d-412295e773ac",
+              "type": "algorithm"
+            }
+          ],
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMVAyEAak9XjLrg/J4VpYYTRQ1g5sS5P7j7LU52HTDUh0QrcbE="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e578f4d2-bff1-418d-bdcb-8dfbda9e12a1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-128f",
+          "notValidAfter": "2027-12-07T20:15:03Z",
+          "notValidBefore": "2026-12-07T20:15:03Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "0e13a0ce-b90e-4f58-961d-8796a0589317",
+              "type": "algorithm"
+            },
+            {
+              "ref": "1e43cc7b-c34e-4333-858b-f7af8d4c9024",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-128f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2df55287-5dfd-4f63-89b6-95cd9b811d95",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.20"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "13faebfa-94d7-4053-a008-d579b781f197",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.35"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.35",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "15d1ea28-4741-41de-a6fc-cf8e7a3be68b",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.35",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "13faebfa-94d7-4053-a008-d579b781f197",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMjAyEAHB+8kbJpBqf5Wl+Du7s3DTRQhuobUu+Zdduve80Jeio="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.35",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ad61bee3-912c-470c-a44c-c3c07addfe87",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-128s",
+          "notValidAfter": "2027-12-07T20:15:07Z",
+          "notValidBefore": "2026-12-07T19:15:07Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "2df55287-5dfd-4f63-89b6-95cd9b811d95",
+              "type": "algorithm"
+            },
+            {
+              "ref": "15d1ea28-4741-41de-a6fc-cf8e7a3be68b",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-128s with sha256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-128s with sha256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c5739432-c4d2-4f5a-b8bd-3a42584b42eb",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.20"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "3e7a82aa-c66c-4beb-b078-7b2492a35231",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.20"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a2996373-9d74-4a67-b4a6-ad36cdafeab4",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.20",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "3e7a82aa-c66c-4beb-b078-7b2492a35231",
+              "type": "algorithm"
+            }
+          ],
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMUAyEAWMz5vvnGl8Pc+7+pwTQ865WvsKzzSmF9nEGzRSEtZqE="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "43e29f2b-8a49-42a1-b931-3705836b26a7",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-128s",
+          "notValidAfter": "2027-12-07T20:15:03Z",
+          "notValidBefore": "2026-12-07T20:15:03Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "c5739432-c4d2-4f5a-b8bd-3a42584b42eb",
+              "type": "algorithm"
+            },
+            {
+              "ref": "a2996373-9d74-4a67-b4a6-ad36cdafeab4",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-128s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-128s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fb0b7100-0ef3-4532-919a-68020ca73e76",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.23"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9937f457-e24f-446f-9faa-7657011c7587",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.38"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.38",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "05e2f309-4045-4358-8e87-1ef4cb8a8d7d",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.38",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9937f457-e24f-446f-9faa-7657011c7587",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMmAzEAJzFJMVNDwSkyDar/L854Ldib4pKoaVoHR9A9UjlwknGbsMT5osq58hxVttl4bV3P"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.38",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f9dec960-aa19-465a-903b-813ba7064ac1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-192f",
+          "notValidAfter": "2027-12-07T20:15:08Z",
+          "notValidBefore": "2026-12-07T19:15:08Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "fb0b7100-0ef3-4532-919a-68020ca73e76",
+              "type": "algorithm"
+            },
+            {
+              "ref": "05e2f309-4045-4358-8e87-1ef4cb8a8d7d",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-192f with sha512"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-192f with sha512",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "82a4d3bd-8afe-49b1-aece-9eb6951d963c",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.23"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fa544bcd-43aa-4ba4-a4a3-e385dab494f2",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.23"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "20a89ac5-1342-4cf9-8fea-aa2c84c813f7",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.23",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "fa544bcd-43aa-4ba4-a4a3-e385dab494f2",
+              "type": "algorithm"
+            }
+          ],
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMXAzEARwWBhb0yxYOulyGTCNFBaT19aOsjFmnsn71aa/QGQ6iHj8Vszr+YSW8OpmCFX7js"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "bef37a69-6c90-47e2-91f7-153a876878f6",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-192f",
+          "notValidAfter": "2027-12-07T20:15:04Z",
+          "notValidBefore": "2026-12-07T20:15:04Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "82a4d3bd-8afe-49b1-aece-9eb6951d963c",
+              "type": "algorithm"
+            },
+            {
+              "ref": "20a89ac5-1342-4cf9-8fea-aa2c84c813f7",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-192f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "fcc9ef85-c5c2-435a-86f2-922b926194e1",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.22"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "20dd4eaa-f8d7-4610-b644-f095c3044879",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.37"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.37",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "dee8fcef-1c9d-4499-b59e-0d7a0ff929e0",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.37",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "20dd4eaa-f8d7-4610-b644-f095c3044879",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMlAzEAOKIX30xO/kSoLVhmJXXAQdyPox0HTjWeFrk0KJVSiJoWo/ZK/kM9gNz4Mo4VqFrV"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.37",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a6d171fc-0b5f-416c-a9a4-0f0cd9e1c39a",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-192s",
+          "notValidAfter": "2027-12-07T20:15:07Z",
+          "notValidBefore": "2026-12-07T19:15:07Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "fcc9ef85-c5c2-435a-86f2-922b926194e1",
+              "type": "algorithm"
+            },
+            {
+              "ref": "dee8fcef-1c9d-4499-b59e-0d7a0ff929e0",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-192s with sha512"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-192s with sha512",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "67889e7f-41f4-4927-b672-8c5c9f0b404f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.22"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9d308831-9b08-4db0-b135-2228cb9f2a07",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.22"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "41c62351-10f2-43e6-91c1-b6d4c45acded",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.22",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9d308831-9b08-4db0-b135-2228cb9f2a07",
+              "type": "algorithm"
+            }
+          ],
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMWAzEA1BfB1QKxtzhF/9Id4EffGh07kRJFy/cQztSjhmg/BfqbyaNWRv6VlIVAAHjlrJCz"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6612f130-0775-48f6-b9c6-a41b3a4697b4",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-192s",
+          "notValidAfter": "2027-12-07T20:15:04Z",
+          "notValidBefore": "2026-12-07T20:15:04Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "67889e7f-41f4-4927-b672-8c5c9f0b404f",
+              "type": "algorithm"
+            },
+            {
+              "ref": "41c62351-10f2-43e6-91c1-b6d4c45acded",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-192s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-192s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "654b32ea-9e48-4bcd-bb9d-1a1b8a2e325b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.25"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a551885a-27a0-44e0-918f-ae9e1d4eb5c4",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.40"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.40",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "3841b4ab-6be8-4529-a49d-d8d1e36897b3",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.40",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "a551885a-27a0-44e0-918f-ae9e1d4eb5c4",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMoA0EAATKlWm4GRLtApZ+X9pV0gwnf1mlhMoGwqmpiwqjp4i4OpH/mKpCerhjLJEAjhLvQjuhvoIRN5uSZf/Qs4Hk5sQ=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.40",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "387d77dd-45db-4a2b-b8f1-757cde136f70",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-256f",
+          "notValidAfter": "2027-12-07T20:15:09Z",
+          "notValidBefore": "2026-12-07T19:15:09Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "654b32ea-9e48-4bcd-bb9d-1a1b8a2e325b",
+              "type": "algorithm"
+            },
+            {
+              "ref": "3841b4ab-6be8-4529-a49d-d8d1e36897b3",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-256f with sha512"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-256f with sha512",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2f07a718-469f-48b9-a739-200b96ca6923",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.25"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "941555bd-1874-4eb6-941c-3302cdfdbb1b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.25"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "bed9a27c-071f-4fbc-bcba-5e78c4c07251",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.25",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "941555bd-1874-4eb6-941c-3302cdfdbb1b",
+              "type": "algorithm"
+            }
+          ],
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMZA0EA0MlEM2pkb9npU37euVVi1dZZ7pZAQ79xr4Vl2EuLjl2EyBepE94Gr2xL3EXLsya1xDS2O6CiyMhfK9WJ2IPXrA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9052632b-3075-49cb-aca3-5964cdad2c6a",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-256f",
+          "notValidAfter": "2027-12-07T20:15:04Z",
+          "notValidBefore": "2026-12-07T20:15:04Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "2f07a718-469f-48b9-a739-200b96ca6923",
+              "type": "algorithm"
+            },
+            {
+              "ref": "bed9a27c-071f-4fbc-bcba-5e78c4c07251",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-256f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a0f17aaf-a4b0-4f6c-83e6-1ecce205902d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.24"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "31fbb89f-28b5-4259-b9bd-411629391411",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.39"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.39",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "daf17f4d-f02c-4aaf-b7ce-47be779a7b5e",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.39",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "31fbb89f-28b5-4259-b9bd-411629391411",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMnA0EATGnkJhK+oz/U+dUAa2KKIsS+bFxjqwN/cxFKYtH1JTM0N4t+OLLacyCNVax18qEURCmjm8LN13m4Wca4GVseEg=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.39",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ed9a25b0-de9a-426a-94df-1c9463889004",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-sha2-256s",
+          "notValidAfter": "2027-12-07T20:15:08Z",
+          "notValidBefore": "2026-12-07T19:15:08Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "a0f17aaf-a4b0-4f6c-83e6-1ecce205902d",
+              "type": "algorithm"
+            },
+            {
+              "ref": "daf17f4d-f02c-4aaf-b7ce-47be779a7b5e",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-256s with sha512"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-256s with sha512",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5142972d-0155-4f03-8079-a8e2ac47d1dc",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.24"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "4a9b8e89-d3ba-413d-9a60-25a4670dc847",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.24"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5871ccc8-21f8-47ba-8d10-25476c0b07fc",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.24",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "4a9b8e89-d3ba-413d-9a60-25a4670dc847",
+              "type": "algorithm"
+            }
+          ],
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMYA0EAmA2qIQ2YlDVUmJjf7Lo7NLAAUzSHqcQl8+H002/WCI/bXgpAgJSPysj8r7Q90yhZT5s5YtTuIa+utubuzrYavQ=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "ba93151f-e95a-4839-93ae-321c9cd3c607",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-sha2-256s",
+          "notValidAfter": "2027-12-07T20:15:04Z",
+          "notValidBefore": "2026-12-07T20:15:04Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "5142972d-0155-4f03-8079-a8e2ac47d1dc",
+              "type": "algorithm"
+            },
+            {
+              "ref": "5871ccc8-21f8-47ba-8d10-25476c0b07fc",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-sha2-256s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-sha2-256s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-sha2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "097ef6b9-8be2-4a2a-9f7f-d92cdd1f1e61",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.27"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9826ee95-b51e-473b-9724-9ef0c3934a31",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.42"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.42",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9e07dec2-21f9-4f73-b135-5500883d2e26",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.42",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9826ee95-b51e-473b-9724-9ef0c3934a31",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMqAyEAhjEPrWmziQtneRftWHQjEedbEXb1UTosClC2kaonmrM="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.42",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0ba5dc52-4b8b-4b87-ad5e-53db7576dbe2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-128f",
+          "notValidAfter": "2027-12-07T20:15:09Z",
+          "notValidBefore": "2026-12-07T19:15:09Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "097ef6b9-8be2-4a2a-9f7f-d92cdd1f1e61",
+              "type": "algorithm"
+            },
+            {
+              "ref": "9e07dec2-21f9-4f73-b135-5500883d2e26",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-128f with shake128"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-128f with shake128",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5a2903e1-583e-4798-b9f3-f9fa25638072",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.27"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "d4dc66ef-b01e-4c57-b3be-95543c7b8b8c",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.27"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "68645150-088e-4b10-b604-c1396a0f9a25",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.27",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "d4dc66ef-b01e-4c57-b3be-95543c7b8b8c",
+              "type": "algorithm"
+            }
+          ],
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMbAyEAYMSp9LkZOUkyH6mLnYueshywqj4DlNBlEjIQ+2Zh6tM="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "814a9857-36b5-4db7-ac56-521bc289cb99",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-128f",
+          "notValidAfter": "2027-12-07T20:15:05Z",
+          "notValidBefore": "2026-12-07T20:15:05Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "5a2903e1-583e-4798-b9f3-f9fa25638072",
+              "type": "algorithm"
+            },
+            {
+              "ref": "68645150-088e-4b10-b604-c1396a0f9a25",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-128f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "272f3ea7-5f27-4a29-b8c4-60a05a55ac40",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e50f6b16-61d6-439d-8657-df3e3d6f44e4",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.41"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.41",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e85e8888-031b-4f75-b7c7-f403299007a4",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.41",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "e50f6b16-61d6-439d-8657-df3e3d6f44e4",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMpAyEAIhjC9P6U8dRGYnid5dSN/ep00A09siHqVly30HqZ/rw="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.41",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "d113c17c-787f-48a2-bb01-30bc6d5d096c",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-128s",
+          "notValidAfter": "2027-12-07T20:15:09Z",
+          "notValidBefore": "2026-12-07T19:15:09Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "272f3ea7-5f27-4a29-b8c4-60a05a55ac40",
+              "type": "algorithm"
+            },
+            {
+              "ref": "e85e8888-031b-4f75-b7c7-f403299007a4",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-128s with shake128"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-128s with shake128",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a93b56c3-3cb6-4e18-afab-2f9097e50f89",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8fc83949-982f-4a09-8fd2-a6a28b772bcd",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "128s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "3e396b43-030a-4d89-95ee-f2c6c340aa02",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.26",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "8fc83949-982f-4a09-8fd2-a6a28b772bcd",
+              "type": "algorithm"
+            }
+          ],
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMaAyEA3Jh+h1bXOWBWzRDDRRpHYwM49XR/60D0Dna8SxK2vh4="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "91746cb8-0729-4f0c-83e7-7c7a86324a6a",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-128s",
+          "notValidAfter": "2027-12-07T20:15:04Z",
+          "notValidBefore": "2026-12-07T20:15:04Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "a93b56c3-3cb6-4e18-afab-2f9097e50f89",
+              "type": "algorithm"
+            },
+            {
+              "ref": "3e396b43-030a-4d89-95ee-f2c6c340aa02",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-128s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-128s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "bef0b20d-571f-4bf2-83e4-37d57ceddbef",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.29"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "902f0d28-828a-4dc8-8020-7aeec68e5f91",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.44"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.44",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "489b2738-19c0-49d2-bf0a-cd980694d308",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.44",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "902f0d28-828a-4dc8-8020-7aeec68e5f91",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMsAzEAJxswnXmcayIKhiUdIgQuUMd8md4UUfLdpfGlW19wuuef5t7BdelW+OIkKqBpWphd"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.44",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "407e6366-e7b8-4f90-a16e-6c148bccf2e2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-192f",
+          "notValidAfter": "2027-12-07T20:15:11Z",
+          "notValidBefore": "2026-12-07T19:15:11Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "bef0b20d-571f-4bf2-83e4-37d57ceddbef",
+              "type": "algorithm"
+            },
+            {
+              "ref": "489b2738-19c0-49d2-bf0a-cd980694d308",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-192f with shake256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-192f with shake256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "608c4f21-89b2-408c-88ab-2b58adab9a7f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.29"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "1c0ec14f-26e1-4294-a917-cbe0056604e6",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.29"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "acb06baf-428a-45e9-a6d3-0b1a4a29c1b7",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.29",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "1c0ec14f-26e1-4294-a917-cbe0056604e6",
+              "type": "algorithm"
+            }
+          ],
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMdAzEAmqcPcgn1kHGAmOi0tVISUugXV8p82K0rHV3JhUacqM9MHNSAAcdeGFihEg8tkYOi"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "5a132fc5-475d-4eae-830c-0cda8f9fea5c",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-192f",
+          "notValidAfter": "2027-12-07T20:15:06Z",
+          "notValidBefore": "2026-12-07T20:15:06Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "608c4f21-89b2-408c-88ab-2b58adab9a7f",
+              "type": "algorithm"
+            },
+            {
+              "ref": "acb06baf-428a-45e9-a6d3-0b1a4a29c1b7",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-192f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "1eac2f2f-817e-48fb-88bc-31b7f5479c6d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.28"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "8680576a-360d-4d53-994e-536bb445d306",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.43"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.43",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "19f32d8f-5c90-4d1b-99c5-9b32c61eb7cd",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.43",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "8680576a-360d-4d53-994e-536bb445d306",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMrAzEA4cTyW6Mc/EnSTRTODjNIxLx+LuT0PawcBvQfOwE8U7RZbuppkOlxfmMb2qL0MGwM"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.43",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "75ee2607-9fa0-47f6-931f-58ae1f35d436",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-192s",
+          "notValidAfter": "2027-12-07T20:15:10Z",
+          "notValidBefore": "2026-12-07T19:15:10Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "1eac2f2f-817e-48fb-88bc-31b7f5479c6d",
+              "type": "algorithm"
+            },
+            {
+              "ref": "19f32d8f-5c90-4d1b-99c5-9b32c61eb7cd",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-192s with shake256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-192s with shake256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a87d5e82-aef9-4f56-9fcd-d422abbc984d",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.28"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f5e02fe8-3803-4150-9e60-e92789023e7f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "192s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.28"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2ed69f9d-8b2f-4f3e-bd5f-ad0d917f30c4",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.28",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "f5e02fe8-3803-4150-9e60-e92789023e7f",
+              "type": "algorithm"
+            }
+          ],
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMcAzEAXOYPhMgBX5ea8aMOXMPQZbYzDnLCQQgCM12lr1IvXFWVHDDzOZwifJ4XmHRrOXYp"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e093a619-8d62-461d-a9de-c07eb669efe2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-192s",
+          "notValidAfter": "2027-12-07T20:15:05Z",
+          "notValidBefore": "2026-12-07T20:15:05Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "a87d5e82-aef9-4f56-9fcd-d422abbc984d",
+              "type": "algorithm"
+            },
+            {
+              "ref": "2ed69f9d-8b2f-4f3e-bd5f-ad0d917f30c4",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-192s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-192s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2e81b0ec-6fa5-4d7a-9a0a-d135f3ef9b48",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.31"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "2e5dc493-1372-4908-9dc6-f07f291fb7a7",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.46"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.46",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "aaf8fdb5-370b-4d9b-9626-25673ec6cd99",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.46",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "2e5dc493-1372-4908-9dc6-f07f291fb7a7",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMuA0EAY2mbhAVx6jSPUwnct4H/5J1LK/JwSUcKH95p6rk7oQeje7UhpM6a7Z8+shajf6/tI1GSW4GNo4mpC7az6WFuoQ=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.46",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "493f8ee8-4fb0-45dc-b6c6-6c458f7f270d",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-256f",
+          "notValidAfter": "2027-12-07T20:15:12Z",
+          "notValidBefore": "2026-12-07T19:15:12Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "2e81b0ec-6fa5-4d7a-9a0a-d135f3ef9b48",
+              "type": "algorithm"
+            },
+            {
+              "ref": "aaf8fdb5-370b-4d9b-9626-25673ec6cd99",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-256f with shake256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-256f with shake256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9804563c-ea62-4be7-bb55-0cfb73b059cd",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.31"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "59d3d5d7-0742-4938-b0fc-da65e2014390",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256f",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.31"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "b399fe5c-f2aa-45e5-8190-489a657f1455",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.31",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "59d3d5d7-0742-4938-b0fc-da65e2014390",
+              "type": "algorithm"
+            }
+          ],
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMfA0EA7leJ10IkJaeTS5NyHcrvogONOVYjLJGwV9s3guSzhHJzKB29fOM6hGsTRI9aa1UzoQDUiMzhcAZJsXq5dpoKvA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "45abb7b9-141f-4080-b579-2b620b969171",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-256f",
+          "notValidAfter": "2027-12-07T20:15:07Z",
+          "notValidBefore": "2026-12-07T20:15:07Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9804563c-ea62-4be7-bb55-0cfb73b059cd",
+              "type": "algorithm"
+            },
+            {
+              "ref": "b399fe5c-f2aa-45e5-8190-489a657f1455",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-256f"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256f.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9a335082-fa08-4863-a1b6-990d7e5e451f",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.30"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f12cdafa-6822-4066-861a-0e8a3d46dffb",
+      "cryptoProperties": {
+        "algorithmProperties": {},
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.45"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.45",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "e1674ac8-a49a-424b-a96c-e7181cc78507",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.45",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "f12cdafa-6822-4066-861a-0e8a3d46dffb",
+              "type": "algorithm"
+            }
+          ],
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMtA0EAV7D5qSWjaOE4hoiGU9Al59zl0XebrlSjmbs/4vWl6kfQOnA/Zm2AfutTpTeDz3S+BhrRaIrisw9EdN2Ex63wUg=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "2.16.840.1.101.3.4.3.45",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "530d1874-8894-4f36-a221-b91bf82e78eb",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release CA slh-dsa-shake-256s",
+          "notValidAfter": "2027-12-07T20:15:11Z",
+          "notValidBefore": "2026-12-07T19:15:11Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "9a335082-fa08-4863-a1b6-990d7e5e451f",
+              "type": "algorithm"
+            },
+            {
+              "ref": "e1674ac8-a49a-424b-a96c-e7181cc78507",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-256s with shake256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s-prehash.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-256s with shake256",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c4f259bf-302b-401a-980a-9842b539675b",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.30"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "00669db3-6b2c-413e-b887-f77b79385d9c",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "256s",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.30"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "b4c07e09-1d83-43c4-911b-5d54fb350fce",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.30",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "00669db3-6b2c-413e-b887-f77b79385d9c",
+              "type": "algorithm"
+            }
+          ],
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMeA0EA/YivoanaWGtOmPFWZ0VTZrr3JRXFU+JVzOczok62MlmBMFUeqc1+InumD/veBrh2FAM/juEIgu6GFE8DEA1aEA=="
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s.crt"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "c4d598fe-9c08-4661-a30f-caa63cc7728f",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateFileExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "release signing slh-dsa-shake-256s",
+          "notValidAfter": "2027-12-07T20:15:06Z",
+          "notValidBefore": "2026-12-07T20:15:06Z",
+          "relatedCryptographicAssets": [
+            {
+              "ref": "c4f259bf-302b-401a-980a-9842b539675b",
+              "type": "algorithm"
+            },
+            {
+              "ref": "b4c07e09-1d83-43c4-911b-5d54fb350fce",
+              "type": "publicKey"
+            }
+          ],
+          "subjectName": "release signing slh-dsa-shake-256s"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "slh-dsa-shake-256s.crt"
+          }
+        ]
+      },
+      "name": "release signing slh-dsa-shake-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "84d1b5b1-a1d7-4c41-88ad-cac68c27e6f5",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.21",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMVAyEAak9XjLrg/J4VpYYTRQ1g5sS5P7j7LU52HTDUh0QrcbE="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-128f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0a37fdff-c635-4b4e-803b-a525f3a5c430",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.20",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMUAyEAWMz5vvnGl8Pc+7+pwTQ865WvsKzzSmF9nEGzRSEtZqE="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-128s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "0ed39f4d-d7e9-4e67-a2c3-cee402cb3f49",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.23",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMXAzEARwWBhb0yxYOulyGTCNFBaT19aOsjFmnsn71aa/QGQ6iHj8Vszr+YSW8OpmCFX7js"
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-192f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f5daa77e-fcfb-45f8-b802-9b27bb239f59",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.22",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMWAzEA1BfB1QKxtzhF/9Id4EffGh07kRJFy/cQztSjhmg/BfqbyaNWRv6VlIVAAHjlrJCz"
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-192s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "23684bc0-159b-42d0-98ea-ec876784f7a3",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.25",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMZA0EA0MlEM2pkb9npU37euVVi1dZZ7pZAQ79xr4Vl2EuLjl2EyBepE94Gr2xL3EXLsya1xDS2O6CiyMhfK9WJ2IPXrA=="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-256f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "9fd8bdc8-732b-4d37-92f3-e8233504eaa3",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.24",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMYA0EAmA2qIQ2YlDVUmJjf7Lo7NLAAUzSHqcQl8+H002/WCI/bXgpAgJSPysj8r7Q90yhZT5s5YtTuIa+utubuzrYavQ=="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-sha2-256s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHA2-256s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "f253be35-af87-463d-81b1-71aa2076748f",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.27",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMbAyEAYMSp9LkZOUkyH6mLnYueshywqj4DlNBlEjIQ+2Zh6tM="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-128f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6f9bbaf1-dca2-4f3b-b9b4-e697b99520bf",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.26",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 256,
+          "type": "public-key",
+          "value": "MDAwCwYJYIZIAWUDBAMaAyEA3Jh+h1bXOWBWzRDDRRpHYwM49XR/60D0Dna8SxK2vh4="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-128s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-128s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "a589e777-8d48-4621-9417-8d9c76822e27",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.29",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMdAzEAmqcPcgn1kHGAmOi0tVISUugXV8p82K0rHV3JhUacqM9MHNSAAcdeGFihEg8tkYOi"
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-192f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "491def40-f7f9-4e3a-b6d4-47de68fbd539",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.28",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 384,
+          "type": "public-key",
+          "value": "MEAwCwYJYIZIAWUDBAMcAzEAXOYPhMgBX5ea8aMOXMPQZbYzDnLCQQgCM12lr1IvXFWVHDDzOZwifJ4XmHRrOXYp"
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-192s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-192s",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "6165952a-30a5-45bb-a2a3-9b4b11787a68",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.31",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMfA0EA7leJ10IkJaeTS5NyHcrvogONOVYjLJGwV9s3guSzhHJzKB29fOM6hGsTRI9aa1UzoQDUiMzhcAZJsXq5dpoKvA=="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-256f.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256f",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "d8a42681-8c31-471d-a470-fa733c7c7833",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "2.16.840.1.101.3.4.3.30",
+        "relatedCryptoMaterialProperties": {
+          "format": "DER",
+          "size": 512,
+          "type": "public-key",
+          "value": "MFAwCwYJYIZIAWUDBAMeA0EA/YivoanaWGtOmPFWZ0VTZrr3JRXFU+JVzOczok62MlmBMFUeqc1+InumD/veBrh2FAM/juEIgu6GFE8DEA1aEA=="
+        }
+      },
+      "description": "Identified a PEM-encoded public key.",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 0,
+            "location": "slh-dsa-shake-256s.pub.pem"
+          }
+        ]
+      },
+      "name": "SLH-DSA-SHAKE-256s",
+      "type": "cryptographic-asset"
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-12-27T08:03:57Z",
+    "tools": {
+      "services": [
+        {
+          "name": "cbomkit-theia",
+          "provider": {
+            "name": "PQCA"
+          },
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            }
+          ],
+          "version": "edge"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:25b3c5d5-34e5-4494-b590-3119ebaf5e0f",
+  "specVersion": "1.7",
+  "version": 1
+}

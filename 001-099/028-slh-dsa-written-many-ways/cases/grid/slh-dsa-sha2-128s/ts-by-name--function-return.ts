@@ -1,0 +1,10 @@
+import { generateKeyPairSync } from 'node:crypto';
+
+// Make an SLH-DSA key pair. TypeScript, the function imported by name. The name returned by a function of the file.
+function signatureName() {
+  return 'slh-dsa-sha2-128s';
+}
+
+export function run() {
+  return generateKeyPairSync(signatureName());
+}

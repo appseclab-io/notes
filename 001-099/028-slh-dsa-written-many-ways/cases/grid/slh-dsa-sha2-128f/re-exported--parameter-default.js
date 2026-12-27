@@ -1,0 +1,8 @@
+const crypto = require('./lib/crypto.js');
+
+// Make an SLH-DSA key pair. The module re-exported by a file of the project. The name in a parameter with a default value.
+function run(_input, type = 'slh-dsa-sha2-128f') {
+  return crypto.generateKeyPairSync(type);
+}
+
+module.exports = { run };

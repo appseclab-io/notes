@@ -1,0 +1,2436 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:ad027677-6308-453b-86f6-b63f4bdbf0a4",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-08T16:36:55Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "IBM"
+          },
+          "name" : "Sonar Cryptography Plugin",
+          "version" : "1.7.0"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "4e27045a-c2d5-44ad-86d3-3582109fedd7",
+      "name" : "key@4e27045a-c2d5-44ad-86d3-3582109fedd7",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "c8c302df-805d-422a-9146-adaf5020f566",
+      "name" : "key@c8c302df-805d-422a-9146-adaf5020f566",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "259632ea-aa21-4007-9b7e-cff6575fc7ae",
+      "name" : "SLH-DSA-SHAKE-256S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "cab73008-feec-4d8d-b589-6bf1b6507090",
+      "name" : "key@cab73008-feec-4d8d-b589-6bf1b6507090",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "194583f0-6a1b-43ca-95ab-b161619b4960",
+      "name" : "key@194583f0-6a1b-43ca-95ab-b161619b4960",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "3366f5b8-4aa2-4532-ac80-6b7728f62007",
+      "name" : "key@3366f5b8-4aa2-4532-ac80-6b7728f62007",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "84c0ad88-2250-481f-8d71-91c88daf718d",
+      "name" : "SLH-DSA-SHAKE-128F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "296cc85b-c600-426b-b955-fecf1650073d",
+      "name" : "key@296cc85b-c600-426b-b955-fecf1650073d",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ab71e616-a8a9-4a14-9cd3-f787b7492410",
+      "name" : "key@ab71e616-a8a9-4a14-9cd3-f787b7492410",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0ad0f1ca-a485-445c-aae5-fcd956c90276",
+      "name" : "key@0ad0f1ca-a485-445c-aae5-fcd956c90276",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e6f81135-6cf1-4f0f-826a-96528bd7d085",
+      "name" : "key@e6f81135-6cf1-4f0f-826a-96528bd7d085",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "1bea102a-34b1-4374-9b9b-4f021d244691",
+      "name" : "key@1bea102a-34b1-4374-9b9b-4f021d244691",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f8cc24f5-7cef-4b42-9ecf-06f64be5fe86",
+      "name" : "key@f8cc24f5-7cef-4b42-9ecf-06f64be5fe86",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ee2c0020-3506-4e44-bbdb-2e5d578c2d67",
+      "name" : "HASH-SLH-DSA",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "28c524d4-84d1-40f5-bbc6-6a560cb692da",
+      "name" : "key@28c524d4-84d1-40f5-bbc6-6a560cb692da",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "72cc667c-b772-42eb-9e69-b6ddef7113b1",
+      "name" : "key@72cc667c-b772-42eb-9e69-b6ddef7113b1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "75c1688c-ea47-416c-8100-9dd076c66d9b",
+      "name" : "key@75c1688c-ea47-416c-8100-9dd076c66d9b",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "18a2dd72-ce8d-4712-b384-294403560314",
+      "name" : "SLH-DSA-SHAKE-128S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "cabf963a-35e5-4d9c-99eb-aaabc391c1dd",
+      "name" : "SLH-DSA-SHAKE-192F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "c1b347bd-c540-4236-9b61-147023553f59",
+      "name" : "key@c1b347bd-c540-4236-9b61-147023553f59",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "73df060a-71e8-43f7-a585-5607027ddbd0",
+      "name" : "key@73df060a-71e8-43f7-a585-5607027ddbd0",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "6da2410c-ac09-469b-be93-105270e3cd3c",
+      "name" : "key@6da2410c-ac09-469b-be93-105270e3cd3c",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "87ba7440-b453-48a4-b21d-d5bf150ea18b",
+      "name" : "key@87ba7440-b453-48a4-b21d-d5bf150ea18b",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "62dfdffa-ba85-41f3-906e-32fcb5871a9f",
+      "name" : "key@62dfdffa-ba85-41f3-906e-32fcb5871a9f",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "b0fe1cac-5bb5-4c68-8db3-d9d9efdf2493",
+      "name" : "key@b0fe1cac-5bb5-4c68-8db3-d9d9efdf2493",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "8b537449-bdfd-4d44-bca9-c9113440b093",
+      "name" : "SLH-DSA-SHAKE-192S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "08e46e80-848d-47a8-80c6-d5b11b704b3c",
+      "name" : "key@08e46e80-848d-47a8-80c6-d5b11b704b3c",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a5af320d-277a-464c-9cc5-e9cdcdcd7dc9",
+      "name" : "key@a5af320d-277a-464c-9cc5-e9cdcdcd7dc9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "bf0f2f21-ed11-4558-ad88-7f7e0b673c71",
+      "name" : "key@bf0f2f21-ed11-4558-ad88-7f7e0b673c71",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "803f1796-d5c9-464b-8ab3-11dafcc5b133",
+      "name" : "SLH-DSA-SHA2-128F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "76866433-a182-43d0-80b0-0c349fc1f879",
+      "name" : "SLH-DSA-SHA2-256F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "4dc9cf34-ea1c-4b4f-92c8-3fa20fb4304b",
+      "name" : "key@4dc9cf34-ea1c-4b4f-92c8-3fa20fb4304b",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a2101272-d532-47d1-86c6-8c6ca0d7cdd6",
+      "name" : "SLH-DSA",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_128s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_192s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256s.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256s.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256f.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_256f.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192f.java",
+            "line" : 20,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192f.java",
+            "line" : 24,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128s.java",
+            "line" : 21,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128s.java",
+            "line" : 25,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "62a6ebfa-e7a6-4bf0-b1a8-cdbcc4a5b4f9",
+      "name" : "key@62a6ebfa-e7a6-4bf0-b1a8-cdbcc4a5b4f9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f5885b60-da9b-4bae-ba8d-7b139e05a9ab",
+      "name" : "SLH-DSA-SHA2-256S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0f683285-baaf-4ff7-9044-b2949bce1ee9",
+      "name" : "key@0f683285-baaf-4ff7-9044-b2949bce1ee9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "18ca7abd-e5b0-4ab0-82b3-eec0ee951361",
+      "name" : "key@18ca7abd-e5b0-4ab0-82b3-eec0ee951361",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "88409822-4109-4b58-8494-9d5faa7d19d8",
+      "name" : "key@88409822-4109-4b58-8494-9d5faa7d19d8",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f3a4e7a6-dd9a-4ab8-b817-62954497f94c",
+      "name" : "SLH-DSA-SHA2-192S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "89e2f7c9-67e8-4a89-b654-7bb5d64a7b82",
+      "name" : "key@89e2f7c9-67e8-4a89-b654-7bb5d64a7b82",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "eb14f953-03b7-4af5-bdeb-23f8fb432baa",
+      "name" : "key@eb14f953-03b7-4af5-bdeb-23f8fb432baa",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_256f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "1a4c3e7b-1145-48bb-a453-ae765466b4a0",
+      "name" : "key@1a4c3e7b-1145-48bb-a453-ae765466b4a0",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f4da6886-58a6-4b4d-820d-e70da48a47a8",
+      "name" : "key@f4da6886-58a6-4b4d-820d-e70da48a47a8",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "90b96538-6325-4fdb-be95-07c75c40f365",
+      "name" : "key@90b96538-6325-4fdb-be95-07c75c40f365",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "6a07fbcf-7aca-4c80-907d-5108d6dab590",
+      "name" : "key@6a07fbcf-7aca-4c80-907d-5108d6dab590",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5b9cb70b-cdbc-4775-a75b-84d5be4d7748",
+      "name" : "SLH-DSA-SHA2-128S",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128s.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_128s.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "918ee2cf-5dad-4952-b1c3-0f2c3ce2b586",
+      "name" : "SLH-DSA-SHA2-192F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "d550a698-41f6-4175-88c1-7b3a5867acc9",
+      "name" : "key@d550a698-41f6-4175-88c1-7b3a5867acc9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "b0c472e7-e829-4b9a-8d8a-45cd17f091a5",
+      "name" : "key@b0c472e7-e829-4b9a-8d8a-45cd17f091a5",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_192s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "441d0f73-3177-4a95-8777-dc066df1feb9",
+      "name" : "key@441d0f73-3177-4a95-8777-dc066df1feb9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "42e3f1f7-daa4-497c-9efb-0dae52be8156",
+      "name" : "key@42e3f1f7-daa4-497c-9efb-0dae52be8156",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "82993bff-0212-4760-9b41-486be2d20789",
+      "name" : "key@82993bff-0212-4760-9b41-486be2d20789",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHA2_128s.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f88fc257-c6a5-49b2-8832-e44abc0d6eb9",
+      "name" : "key@f88fc257-c6a5-49b2-8832-e44abc0d6eb9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "7f94a4bb-e99c-4ff4-80ab-4b96ab903cf6",
+      "name" : "key@7f94a4bb-e99c-4ff4-80ab-4b96ab903cf6",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaFromName_SHAKE_128f.java",
+            "line" : 18,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "55349fd8-389d-4281-b66f-52bbe252d532",
+      "name" : "key@55349fd8-389d-4281-b66f-52bbe252d532",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "1d31905f-6ac6-4191-a424-b5eeb130ee68",
+      "name" : "key@1d31905f-6ac6-4191-a424-b5eeb130ee68",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/Jca_SHAKE_192s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e978b16c-1ca9-4a3c-aa4c-beec2ecf1013",
+      "name" : "SLH-DSA-SHAKE-256F",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256f.java",
+            "line" : 19,
+            "offset" : 27,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256f.java",
+            "line" : 23,
+            "offset" : 29,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "c6f6a8fc-a689-4efa-9992-42198691bccc",
+      "name" : "key@c6f6a8fc-a689-4efa-9992-42198691bccc",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHAKE_192f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "49aed702-8a3b-4de7-8241-c686ef79355d",
+      "name" : "key@49aed702-8a3b-4de7-8241-c686ef79355d",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_128f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "96d885db-2a0c-46be-8d06-5f649fcd6460",
+      "name" : "key@96d885db-2a0c-46be-8d06-5f649fcd6460",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "857348e2-07ac-4753-8ed1-19c0184b45c1",
+      "name" : "key@857348e2-07ac-4753-8ed1-19c0184b45c1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaName_SHAKE_256f.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "25f6d2c9-be22-4191-8839-080b62eeedfb",
+      "name" : "key@25f6d2c9-be22-4191-8839-080b62eeedfb",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/lab/JcaHash_SHA2_256s.java",
+            "line" : 17,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "441d0f73-3177-4a95-8777-dc066df1feb9",
+      "dependsOn" : [
+        "cabf963a-35e5-4d9c-99eb-aaabc391c1dd"
+      ]
+    },
+    {
+      "ref" : "c1b347bd-c540-4236-9b61-147023553f59",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "82993bff-0212-4760-9b41-486be2d20789",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "bf0f2f21-ed11-4558-ad88-7f7e0b673c71",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "42e3f1f7-daa4-497c-9efb-0dae52be8156",
+      "dependsOn" : [
+        "76866433-a182-43d0-80b0-0c349fc1f879"
+      ]
+    },
+    {
+      "ref" : "4dc9cf34-ea1c-4b4f-92c8-3fa20fb4304b",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "e6f81135-6cf1-4f0f-826a-96528bd7d085",
+      "dependsOn" : [
+        "5b9cb70b-cdbc-4775-a75b-84d5be4d7748"
+      ]
+    },
+    {
+      "ref" : "73df060a-71e8-43f7-a585-5607027ddbd0",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "62dfdffa-ba85-41f3-906e-32fcb5871a9f",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "b0fe1cac-5bb5-4c68-8db3-d9d9efdf2493",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "a5af320d-277a-464c-9cc5-e9cdcdcd7dc9",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "90b96538-6325-4fdb-be95-07c75c40f365",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "25f6d2c9-be22-4191-8839-080b62eeedfb",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "f4da6886-58a6-4b4d-820d-e70da48a47a8",
+      "dependsOn" : [
+        "918ee2cf-5dad-4952-b1c3-0f2c3ce2b586"
+      ]
+    },
+    {
+      "ref" : "857348e2-07ac-4753-8ed1-19c0184b45c1",
+      "dependsOn" : [
+        "e978b16c-1ca9-4a3c-aa4c-beec2ecf1013"
+      ]
+    },
+    {
+      "ref" : "62a6ebfa-e7a6-4bf0-b1a8-cdbcc4a5b4f9",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "55349fd8-389d-4281-b66f-52bbe252d532",
+      "dependsOn" : [
+        "259632ea-aa21-4007-9b7e-cff6575fc7ae"
+      ]
+    },
+    {
+      "ref" : "96d885db-2a0c-46be-8d06-5f649fcd6460",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "f88fc257-c6a5-49b2-8832-e44abc0d6eb9",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "b0c472e7-e829-4b9a-8d8a-45cd17f091a5",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "c8c302df-805d-422a-9146-adaf5020f566",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "194583f0-6a1b-43ca-95ab-b161619b4960",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "7f94a4bb-e99c-4ff4-80ab-4b96ab903cf6",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "1d31905f-6ac6-4191-a424-b5eeb130ee68",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "49aed702-8a3b-4de7-8241-c686ef79355d",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "75c1688c-ea47-416c-8100-9dd076c66d9b",
+      "dependsOn" : [
+        "18a2dd72-ce8d-4712-b384-294403560314"
+      ]
+    },
+    {
+      "ref" : "ab71e616-a8a9-4a14-9cd3-f787b7492410",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "18ca7abd-e5b0-4ab0-82b3-eec0ee951361",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "296cc85b-c600-426b-b955-fecf1650073d",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "1a4c3e7b-1145-48bb-a453-ae765466b4a0",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "4e27045a-c2d5-44ad-86d3-3582109fedd7",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "3366f5b8-4aa2-4532-ac80-6b7728f62007",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "eb14f953-03b7-4af5-bdeb-23f8fb432baa",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "f8cc24f5-7cef-4b42-9ecf-06f64be5fe86",
+      "dependsOn" : [
+        "8b537449-bdfd-4d44-bca9-c9113440b093"
+      ]
+    },
+    {
+      "ref" : "c6f6a8fc-a689-4efa-9992-42198691bccc",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "cab73008-feec-4d8d-b589-6bf1b6507090",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "0f683285-baaf-4ff7-9044-b2949bce1ee9",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "1bea102a-34b1-4374-9b9b-4f021d244691",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "89e2f7c9-67e8-4a89-b654-7bb5d64a7b82",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "d550a698-41f6-4175-88c1-7b3a5867acc9",
+      "dependsOn" : [
+        "f3a4e7a6-dd9a-4ab8-b817-62954497f94c"
+      ]
+    },
+    {
+      "ref" : "08e46e80-848d-47a8-80c6-d5b11b704b3c",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "0ad0f1ca-a485-445c-aae5-fcd956c90276",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "28c524d4-84d1-40f5-bbc6-6a560cb692da",
+      "dependsOn" : [
+        "803f1796-d5c9-464b-8ab3-11dafcc5b133"
+      ]
+    },
+    {
+      "ref" : "6da2410c-ac09-469b-be93-105270e3cd3c",
+      "dependsOn" : [
+        "f5885b60-da9b-4bae-ba8d-7b139e05a9ab"
+      ]
+    },
+    {
+      "ref" : "72cc667c-b772-42eb-9e69-b6ddef7113b1",
+      "dependsOn" : [
+        "ee2c0020-3506-4e44-bbdb-2e5d578c2d67"
+      ]
+    },
+    {
+      "ref" : "6a07fbcf-7aca-4c80-907d-5108d6dab590",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "87ba7440-b453-48a4-b21d-d5bf150ea18b",
+      "dependsOn" : [
+        "a2101272-d532-47d1-86c6-8c6ca0d7cdd6"
+      ]
+    },
+    {
+      "ref" : "88409822-4109-4b58-8494-9d5faa7d19d8",
+      "dependsOn" : [
+        "84c0ad88-2250-481f-8d71-91c88daf718d"
+      ]
+    }
+  ]
+}

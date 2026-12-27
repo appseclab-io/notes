@@ -1,0 +1,10 @@
+const crypto = require('node:crypto');
+
+// Make an SLH-DSA key pair. Inside a method of a class. One of two names, by a flag the run leaves unset.
+class KeyMaker {
+  run(_input, fallback) {
+    return crypto.generateKeyPairSync(fallback ? 'slh-dsa-sha2-256f' : 'slh-dsa-sha2-128f');
+  }
+}
+
+module.exports = { run: (...args) => new KeyMaker().run(...args) };

@@ -1,0 +1,8 @@
+const { generateKeyPairSync } = require('node:crypto');
+
+// Make an SLH-DSA key pair. The function taken by name from the module. The name from an environment variable the run sets. The default in the code is another level.
+function run() {
+  return generateKeyPairSync(process.env.SIGNATURE_ALGORITHM || 'slh-dsa-sha2-128f');
+}
+
+module.exports = { run };

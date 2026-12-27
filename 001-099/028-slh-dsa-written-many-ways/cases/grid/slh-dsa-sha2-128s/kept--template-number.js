@@ -1,0 +1,11 @@
+const crypto = require('node:crypto');
+
+const makeKeys = crypto.generateKeyPairSync;
+
+// Make an SLH-DSA key pair. The function kept in a variable. The name in a template literal, with the level as a number.
+function run() {
+  const level = 128;
+  return makeKeys(`slh-dsa-sha2-${level}s`);
+}
+
+module.exports = { run };

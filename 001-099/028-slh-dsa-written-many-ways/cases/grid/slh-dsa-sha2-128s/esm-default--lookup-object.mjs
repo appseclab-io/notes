@@ -1,0 +1,8 @@
+import crypto from 'node:crypto';
+
+// Make an SLH-DSA key pair. ES module, default import. The name looked up in an object of the file, by its NIST category.
+const SIGNATURE_BY_CATEGORY = { 1: 'slh-dsa-sha2-128s', 3: 'slh-dsa-sha2-192s', 5: 'slh-dsa-sha2-256s' };
+
+export function run() {
+  return crypto.generateKeyPairSync(SIGNATURE_BY_CATEGORY[1]);
+}

@@ -1,0 +1,6 @@
+// Make an SLH-DSA key pair. No name for the module: the require call used in place. The name as the standard writes it, turned to lower case in the call.
+function run() {
+  return require('node:crypto').generateKeyPairSync('SLH-DSA-SHA2-192s'.toLowerCase());
+}
+
+module.exports = { run };
