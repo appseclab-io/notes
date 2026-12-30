@@ -1,0 +1,33 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [],
+  "metadata": {
+    "timestamp": "2026-12-30T13:37:53Z",
+    "tools": {
+      "services": [
+        {
+          "name": "cbomkit-theia",
+          "provider": {
+            "name": "PQCA"
+          },
+          "services": [
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Certificate File Plugin"
+            }
+          ],
+          "version": "edge"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:d6921e24-142d-435b-82d0-9d6383dc5dc4",
+  "specVersion": "1.7",
+  "version": 1
+}

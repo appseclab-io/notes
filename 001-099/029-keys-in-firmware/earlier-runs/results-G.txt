@@ -1,0 +1,528 @@
+run of 2026-12-30T13:32Z
+
+== The tools
+3.22.8
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+mksquashfs version 4.6.1 (2023/03/25)
+cpio (GNU cpio) 2.15
+gcc (Alpine 14.2.0) 14.2.0
+ghcr.io/cdxgen/cdxgen:v13.12.0-arm64 sha256:f2a984185d3e30f769c9171bef2e65b7956e47fa8283ed7cd94cfc173418e40d
+ghcr.io/cdxgen/cdxgen:v13.9.0-arm64 sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+ghcr.io/cbomkit/cbomkit-theia@sha256:97ccaa5c0dea08a324b873b9a1bbbe3e639e3fa47e8c163e9292b70faed54314 sha256:97ccaa5c0dea08a324b873b9a1bbbe3e639e3fa47e8c163e9292b70faed54314
+ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981 sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981
+trufflesecurity/trufflehog@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452 sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452
+zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+CycloneDX Generator 13.12.0
+Its lines the README quotes:
+242:  "etc/nginx",
+318:    lower.startsWith("etc/ssl/private/") ||
+140:// Private-key PEM labels are matched by header line only; the body is never
+CycloneDX Generator 13.9.0
+Its lines the README quotes:
+49:  "etc/nginx",
+114:    lower.startsWith("etc/ssl/private/") ||
+253:// Private-key PEM labels are matched by header line only; the body is never
+trufflehog 3.100.1
+v8.30.1
+opencbom 01452ae1240be24d88f8ea6714a72bcf5ca6b194 (tag appseclab-2026-12-13), node v22.23.4
+
+== Generate, then check the oracle
+143 cases: 100 positive (92 private, 8 shared), 43 negative; 10 images
+oracle: 143 cases and 10 images checked, 0 failures
+M1 a PEM key replaced by another key of the same kind: caught (k058 private mldsa44 pem-pkcs8: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M2 one byte of a DER key changed: caught (k046 private ed25519 der-pkcs8: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M3 the raw key's offset off by one: caught (k034 private p256 raw-beside-cert: does not hold what the manifest says)
+M4 the shared secret's offset off by one: caught (s093 shared aes128 blob-raw: does not hold what the manifest says)
+M5 a negative replaced by a private key: caught (n101 public rsa2048 public-pem: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M6 a config secret changed: caught (s098 shared hmac-sha256 config-hex: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M7 an encrypted key under another passphrase: caught (k028 private p256 pem-pkcs8-encrypted: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M8 the ELF program rebuilt without the key: caught (k077 private rsa2048 elf-der: does not hold what the manifest says; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+M9 the tar image misses a file: caught (rootfs.tar: not the tree)
+M10 the update file's header gives a wrong length: caught (rootfs-update.bin: the header does not describe the file; rootfs-update.bin: does not unpack)
+M11 a DER PKCS#8 key written in the algorithm's own form: caught (k004 private rsa2048 der-pkcs8: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
+mutants: 11 of 11 caught
+etc-update.bin 77960 0fa974dbaaf604f82f64267f8b1f096047defb2465af86968b50dfec4355170b
+etc.cpio.gz 80992 2aaa1c259b59c6cb36f1b19c4ca574c726f21bda26f3b9c25a146e000294926e
+etc.squashfs 77824 fd31a4017be94e47ff0bcbc3bc36f382d3d0f94305b762b953a57cfb3835fe1d
+etc.tar 163840 578e4b658a88958e2abbc5f5021e6f4ebd8551a47f7110ba40dce59d88ff3995
+etc.tar.gz 81979 3e9f954d1dc9c7cd2bcc7d674a3bd1a8cd6d747c46413241f020d6a01ad56a35
+rootfs-update.bin 1204360 538e75210e55a2c409d6551414debdba48341ab1407f13282d20b8ee2d94dda4
+rootfs.cpio.gz 1215042 dfba7e700dc4e6f9daa9d4022caa0113561aa4577393c1a8ad17b22dc5d51655
+rootfs.squashfs 1204224 511db6584b14ebe0e146eefc10b812cc33ae6da8d2851ef66c4441f04531cb36
+rootfs.tar 2068480 e55a8512b5520d1da57cb9fac09f9d0e937f23fd4b7bd91f6ea80212f1aca61d
+rootfs.tar.gz 1217620 e6ab9361ec61749fcee84cc36560ba2b75c271a0e574b9df70fa4aa03cd049a2
+PEM private-key labels readable as bytes in each image (grep -c of the label, no unpacking):
+etc-update.bin 0
+etc.cpio.gz 0
+etc.squashfs 0
+etc.tar 29
+etc.tar.gz 0
+rootfs-update.bin 5
+rootfs.cpio.gz 2
+rootfs.squashfs 5
+rootfs.tar 52
+rootfs.tar.gz 2
+
+== Scan
+cdxgen-old-rootfs-etc-update.bin: exit 0
+cdxgen-old-rootfs-etc.cpio.gz: exit 0
+cdxgen-old-rootfs-etc.squashfs: exit 0
+cdxgen-old-rootfs-etc.tar.gz: exit 0
+cdxgen-old-rootfs-etc.tar: exit 0
+cdxgen-old-rootfs-rootfs-update.bin: exit 0
+cdxgen-old-rootfs-rootfs.cpio.gz: exit 0
+cdxgen-old-rootfs-rootfs.squashfs: exit 0
+cdxgen-old-rootfs-rootfs.tar.gz: exit 0
+cdxgen-old-rootfs-rootfs.tar: exit 0
+cdxgen-old-rootfs-rootfs: exit 0
+cdxgen-old-universal-etc-update.bin: exit 0
+cdxgen-old-universal-etc.cpio.gz: exit 0
+cdxgen-old-universal-etc.squashfs: exit 0
+cdxgen-old-universal-etc.tar.gz: exit 0
+cdxgen-old-universal-etc.tar: exit 0
+cdxgen-old-universal-rootfs-update.bin: exit 0
+cdxgen-old-universal-rootfs.cpio.gz: exit 0
+cdxgen-old-universal-rootfs.squashfs: exit 0
+cdxgen-old-universal-rootfs.tar.gz: exit 0
+cdxgen-old-universal-rootfs.tar: exit 0
+cdxgen-old-universal-rootfs: exit 0
+cdxgen-os-rootfs: exit 0
+cdxgen-rootfs-etc-update.bin: exit 0
+cdxgen-rootfs-etc.cpio.gz: exit 0
+cdxgen-rootfs-etc.squashfs: exit 0
+cdxgen-rootfs-etc.tar.gz: exit 0
+cdxgen-rootfs-etc.tar: exit 0
+cdxgen-rootfs-rootfs-update.bin: exit 0
+cdxgen-rootfs-rootfs.cpio.gz: exit 0
+cdxgen-rootfs-rootfs.squashfs: exit 0
+cdxgen-rootfs-rootfs.tar.gz: exit 0
+cdxgen-rootfs-rootfs.tar: exit 0
+cdxgen-rootfs-rootfs: exit 0
+cdxgen-universal-etc-update.bin: exit 0
+cdxgen-universal-etc.cpio.gz: exit 0
+cdxgen-universal-etc.squashfs: exit 0
+cdxgen-universal-etc.tar.gz: exit 0
+cdxgen-universal-etc.tar: exit 0
+cdxgen-universal-rootfs-update.bin: exit 0
+cdxgen-universal-rootfs.cpio.gz: exit 0
+cdxgen-universal-rootfs.squashfs: exit 0
+cdxgen-universal-rootfs.tar.gz: exit 0
+cdxgen-universal-rootfs.tar: exit 0
+cdxgen-universal-rootfs: exit 0
+gitleaks-d0-etc-update.bin: exit 0
+gitleaks-d0-etc.cpio.gz: exit 0
+gitleaks-d0-etc.squashfs: exit 0
+gitleaks-d0-etc.tar.gz: exit 0
+gitleaks-d0-etc.tar: exit 0
+gitleaks-d0-rootfs-update.bin: exit 0
+gitleaks-d0-rootfs.cpio.gz: exit 0
+gitleaks-d0-rootfs.squashfs: exit 0
+gitleaks-d0-rootfs.tar.gz: exit 0
+gitleaks-d0-rootfs.tar: exit 0
+gitleaks-d0-rootfs: exit 0
+gitleaks-d8-etc-update.bin: exit 0
+gitleaks-d8-etc.cpio.gz: exit 0
+gitleaks-d8-etc.squashfs: exit 0
+gitleaks-d8-etc.tar.gz: exit 0
+gitleaks-d8-etc.tar: exit 0
+gitleaks-d8-rootfs-update.bin: exit 0
+gitleaks-d8-rootfs.cpio.gz: exit 0
+gitleaks-d8-rootfs.squashfs: exit 0
+gitleaks-d8-rootfs.tar.gz: exit 0
+gitleaks-d8-rootfs.tar: exit 0
+gitleaks-d8-rootfs: exit 0
+opencbom-code-rootfs: exit 0
+theia-etc-update.bin: exit 0
+theia-etc.cpio.gz: exit 0
+theia-etc.squashfs: exit 0
+theia-etc.tar.gz: exit 0
+theia-etc.tar: exit 0
+theia-old-etc-update.bin: exit 0
+theia-old-etc.cpio.gz: exit 0
+theia-old-etc.squashfs: exit 0
+theia-old-etc.tar.gz: exit 0
+theia-old-etc.tar: exit 0
+theia-old-rootfs-update.bin: exit 0
+theia-old-rootfs.cpio.gz: exit 0
+theia-old-rootfs.squashfs: exit 0
+theia-old-rootfs.tar.gz: exit 0
+theia-old-rootfs.tar: exit 0
+theia-old-rootfs: exit 0
+theia-rootfs-update.bin: exit 0
+theia-rootfs.cpio.gz: exit 0
+theia-rootfs.squashfs: exit 0
+theia-rootfs.tar.gz: exit 0
+theia-rootfs.tar: exit 0
+theia-rootfs: exit 0
+trufflehog-etc-update.bin: exit 0
+trufflehog-etc.cpio.gz: exit 0
+trufflehog-etc.squashfs: exit 0
+trufflehog-etc.tar.gz: exit 0
+trufflehog-etc.tar: exit 0
+trufflehog-rootfs-update.bin: exit 0
+trufflehog-rootfs.cpio.gz: exit 0
+trufflehog-rootfs.squashfs: exit 0
+trufflehog-rootfs.tar.gz: exit 0
+trufflehog-rootfs.tar: exit 0
+trufflehog-rootfs: exit 0
+
+== Read
+143 cases: certificate 16, csr 4, decoy 2, private 92, public 16, random 5, shared 8
+
+== Target: rootfs
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
+| private, PEM traditional | 6 | private 6 | private 6 | private 6 | private 6 | none 4, private 2 | private 6 | found 6 | found 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | none 12 | found 12 | found 12 |
+| private, PEM key + cert in one file | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
+| private, DER PKCS#8 | 12 | private 12 | private 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | private 6 | private 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | public 12 | public 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | public 16 | public 16 | none 8, public 8 | none 8, public 8 | none 16 | none 8, public 8 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | public 16 | public 16 | public 16 | public 16 | none 16 | public 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | private 2 | private 2 | private 2 | private 2 | none 2 | private 2 | none 2 | found 2 | found 2 |
+Entries that name no case file: none
+
+== Target: rootfs-update.bin
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+Entries that name no case file: none
+
+== Target: rootfs.cpio.gz
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 1, none 3 | none 4 | found 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+Entries that name no case file: none
+
+== Target: rootfs.squashfs
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | found 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 1, none 1 | found 1, none 1 |
+Entries that name no case file: none
+
+== Target: rootfs.tar
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+Entries that name no case file: none
+
+== Target: rootfs.tar.gz
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+Entries that name no case file: none
+
+== Target: etc-update.bin
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
+Entries that name no case file: none
+
+== Target: etc.cpio.gz
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+Entries that name no case file: none
+
+== Target: etc.squashfs
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
+Entries that name no case file: none
+
+== Target: etc.tar
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+Entries that name no case file: theia: {'key generic-api-key': 4, 'private-key private-key': 1, 'private-key ML-DSA-44': 4, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'public-key ECDSA': 5, 'private-key ECDSA': 6, 'public-key RSA-2048': 5, 'private-key RSA-2048': 6, 'public-key ML-DSA-44': 3, 'public-key ED25519': 3, 'certificate': 8}; theia-old: {'public-key pem-public-key': 1, 'public-key ED25519': 1, 'public-key ECDSA': 5, 'public-key RSA-2048': 3, 'key generic-api-key': 4, 'private-key private-key': 5, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'private-key ECDSA': 6, 'private-key RSA-2048': 6, 'certificate': 8, 'public-key ML-DSA-44': 2, 'public-key Ed25519': 2, 'public-key RSA': 2}
+
+== Target: etc.tar.gz
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+Entries that name no case file: none
+
+== Private keys on the unpacked tree, by folder: loose files, and in lib/firmware also the 12 blobs
+std (etc/ssl/private, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 24 | theia-old: none 10, private 14
+srv (etc/nginx/ssl, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 10, private 14 | theia-old: none 10, private 14
+fw (lib/firmware/acme, 36): cdxgen-universal: none 12, private 20, public 4 | cdxgen-rootfs: none 12, private 20, public 4 | theia: none 18, private 18 | cdxgen-old-universal: none 22, private 14 | cdxgen-old-rootfs: none 36 | theia-old: none 18, private 18
+
+== cdxgen -t os on the tree: every cryptographic entry and where it is from
+RPM-GPG-KEY-AlmaLinux-10: /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
+RPM-GPG-KEY-EPEL-10: /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-10
+
+== Algorithm named on the private-key entries (unpacked tree)
+cdxgen-universal: key ed25519 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-universal: key ed25519 -> name Ed25519, format PKCS8, size 256, oid -, description -: 9
+cdxgen-universal: key mldsa44 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-universal: key mldsa44 -> name ML-DSA-44, format PKCS8, size 10496, oid -, description -: 9
+cdxgen-universal: key none -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-universal: key p256 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-universal: key p256 -> name ECDSA-P256, format PKCS8, size 256, oid -, description -: 9
+cdxgen-universal: key p256 -> name ECDSA-P256, format SEC1, size 256, oid -, description -: 6
+cdxgen-universal: key rsa2048 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-universal: key rsa2048 -> name RSA-2048, format PKCS1, size 2048, oid -, description -: 6
+cdxgen-universal: key rsa2048 -> name RSA-2048, format PKCS8, size 2048, oid -, description -: 9
+cdxgen-rootfs: key ed25519 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-rootfs: key ed25519 -> name Ed25519, format PKCS8, size 256, oid -, description -: 9
+cdxgen-rootfs: key mldsa44 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-rootfs: key mldsa44 -> name ML-DSA-44, format PKCS8, size 10496, oid -, description -: 9
+cdxgen-rootfs: key none -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-rootfs: key p256 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-rootfs: key p256 -> name ECDSA-P256, format PKCS8, size 256, oid -, description -: 9
+cdxgen-rootfs: key p256 -> name ECDSA-P256, format SEC1, size 256, oid -, description -: 6
+cdxgen-rootfs: key rsa2048 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-rootfs: key rsa2048 -> name RSA-2048, format PKCS1, size 2048, oid -, description -: 6
+cdxgen-rootfs: key rsa2048 -> name RSA-2048, format PKCS8, size 2048, oid -, description -: 9
+theia: key ed25519 -> name ED25519, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 8
+theia: key ed25519 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia: key mldsa44 -> name ML-DSA-44, format PEM, size -, oid 2.16.840.1.101.3.4.3.17, description Identified a Private Key, which may compromise cryptographic: 8
+theia: key mldsa44 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia: key none -> name private-key, format -, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 2
+theia: key p256 -> name ECDSA, format PEM, size -, oid -, description Curve: P-256;Identified a Private Key, which may compromise : 11
+theia: key p256 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia: key rsa2048 -> name RSA-2048, format PEM, size 2048, oid 1.2.840.113549.1.1.1, description Identified a Private Key, which may compromise cryptographic: 11
+theia: key rsa2048 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+cdxgen-old-universal: key ed25519 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-old-universal: key ed25519 -> name (the file name), format PKCS8, size -, oid -, description -: 6
+cdxgen-old-universal: key mldsa44 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-old-universal: key mldsa44 -> name (the file name), format PKCS8, size -, oid -, description -: 6
+cdxgen-old-universal: key none -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-old-universal: key p256 -> name (the file name), format EC, size -, oid -, description -: 3
+cdxgen-old-universal: key p256 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-old-universal: key p256 -> name (the file name), format PKCS8, size -, oid -, description -: 6
+cdxgen-old-universal: key rsa2048 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
+cdxgen-old-universal: key rsa2048 -> name (the file name), format PKCS8, size -, oid -, description -: 6
+cdxgen-old-universal: key rsa2048 -> name (the file name), format RSA, size -, oid -, description -: 3
+cdxgen-old-rootfs: key ed25519 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 1
+cdxgen-old-rootfs: key ed25519 -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-old-rootfs: key mldsa44 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 1
+cdxgen-old-rootfs: key mldsa44 -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-old-rootfs: key p256 -> name (the file name), format EC, size -, oid -, description -: 1
+cdxgen-old-rootfs: key p256 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 1
+cdxgen-old-rootfs: key p256 -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-old-rootfs: key rsa2048 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 1
+cdxgen-old-rootfs: key rsa2048 -> name (the file name), format PKCS8, size -, oid -, description -: 2
+cdxgen-old-rootfs: key rsa2048 -> name (the file name), format RSA, size -, oid -, description -: 1
+theia-old: key ed25519 -> name ED25519, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 8
+theia-old: key ed25519 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia-old: key mldsa44 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia-old: key mldsa44 -> name private-key, format -, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 8
+theia-old: key none -> name private-key, format -, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 2
+theia-old: key p256 -> name ECDSA, format PEM, size -, oid -, description Curve: P-256;Identified a Private Key, which may compromise : 11
+theia-old: key p256 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+theia-old: key rsa2048 -> name RSA-2048, format PEM, size 2048, oid 1.2.840.113549.1.1.1, description Identified a Private Key, which may compromise cryptographic: 11
+theia-old: key rsa2048 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+
+== What the scanners say they read (work/scan/*.log)
+rootfs: theia skipped as too large: 0 file(s); theia: 2 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 12 PEM key(s) it could not parse; gitleaks d0: 142367 bytes; gitleaks d8: 142367 bytes; trufflehog: 1367525 bytes
+rootfs-update.bin: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 1563784 bytes
+rootfs.cpio.gz: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 1968640 bytes; trufflehog: 2557952 bytes
+rootfs.squashfs: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 1204224 bytes; gitleaks d8: 1204224 bytes; trufflehog: 1563648 bytes
+rootfs.tar: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142367 bytes; trufflehog: 142367 bytes
+rootfs.tar.gz: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142367 bytes; trufflehog: 142367 bytes
+etc-update.bin: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 99464 bytes
+etc.cpio.gz: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 106496 bytes; trufflehog: 137216 bytes
+etc.squashfs: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 77824 bytes; gitleaks d8: 77824 bytes; trufflehog: 99328 bytes
+etc.tar: theia skipped as too large: 0 file(s); theia: 1 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 6 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84438 bytes; trufflehog: 84438 bytes
+etc.tar.gz: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84438 bytes; trufflehog: 84438 bytes
+
+== Versions of 13 December against the current releases: verdicts that differ
+cdxgen-rootfs on rootfs: certificate cert-der: before none, now public: 8
+cdxgen-rootfs on rootfs: certificate cert-pem: before none, now public: 8
+cdxgen-rootfs on rootfs: decoy pem-header-random-body: before none, now private: 2
+cdxgen-rootfs on rootfs: private der-pkcs8: before none, now private: 12
+cdxgen-rootfs on rootfs: private der-traditional: before none, now private: 6
+cdxgen-rootfs on rootfs: private pem-key-and-cert: before none, now private: 8
+cdxgen-rootfs on rootfs: private pem-pkcs8: before none, now private: 8
+cdxgen-rootfs on rootfs: private pem-pkcs8-encrypted: before none, now private: 8
+cdxgen-rootfs on rootfs: private pem-traditional: before none, now private: 4
+cdxgen-rootfs on rootfs: private raw-beside-cert: before none, now public: 12
+cdxgen-rootfs on rootfs: public public-der: before none, now public: 8
+cdxgen-rootfs on rootfs: public public-pem: before none, now public: 8
+cdxgen-universal on rootfs: private der-pkcs8: before none, now private: 12
+cdxgen-universal on rootfs: private der-traditional: before none, now private: 6
+cdxgen-universal on rootfs: private raw-beside-cert: before none, now public: 12
+cdxgen-universal on rootfs: public public-der: before none, now public: 8
+130 verdicts differ
+
+== DER certificates in cdxgen's CBOM (unpacked tree): SHA-256 of the file against the certificate's fingerprint
+-t universal: cert-der equal: 8, raw-beside-cert different: 12
+-t rootfs: cert-der equal: 8, raw-beside-cert different: 12
+
+== Private keys no CBOM scanner records as private-key (unpacked tree)
+now: 24 of 92: blob-der 4, blob-raw 4, elf-der 4, raw-beside-cert 12
+before: 42 of 92: blob-der 4, blob-raw 4, der-pkcs8 12, der-traditional 6, elf-der 4, raw-beside-cert 12

@@ -1,0 +1,224 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "osqueryi-linux-arm64"
+        },
+        {
+          "name": "osquery",
+          "version": "5.24.1",
+          "description": "SQL powered operating system instrumentation, monitoring, and analytics.",
+          "purl": "pkg:github/osquery/osquery@5.24.1",
+          "bom-ref": "pkg:github/osquery/osquery@5.24.1",
+          "type": "application",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5f608518f7ec320af3d99ba45bd7027db19845d3a5d281923a1da3d5e4a57bcb"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/osquery/osquery"
+            },
+            {
+              "type": "distribution",
+              "url": "https://github.com/osquery/osquery/releases"
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:plugin:manifest:name",
+              "value": "osquery"
+            },
+            {
+              "name": "internal:binary_path",
+              "value": "plugins/osquery/osqueryi-linux-arm64"
+            }
+          ]
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.12.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.12.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.12.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "group": "",
+      "name": "RPM-GPG-KEY-AlmaLinux-10",
+      "version": "de57c3c0a2dcde88ff5b894e74335f55a0ec074815f36d472270d937c16f077b",
+      "description": "/etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "bbd6b9c024ec350af9319d676b6e97afc3ab500a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de57c3c0a2dcde88ff5b894e74335f55a0ec074815f36d472270d937c16f077b"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/public-key/RPM-GPG-KEY-AlmaLinux-10@sha256:de57c3c0a2dcde88ff5b894e74335f55a0ec074815f36d472270d937c16f077b",
+      "properties": [
+        {
+          "name": "cdx:osquery:category",
+          "value": "trusted_gpg_keys"
+        },
+        {
+          "name": "directory",
+          "value": "/etc/pki/rpm-gpg"
+        },
+        {
+          "name": "filename",
+          "value": "RPM-GPG-KEY-AlmaLinux-10"
+        },
+        {
+          "name": "gid",
+          "value": "0"
+        },
+        {
+          "name": "mode",
+          "value": "0644"
+        },
+        {
+          "name": "mtime",
+          "value": "1794268800"
+        },
+        {
+          "name": "path",
+          "value": "/etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10"
+        },
+        {
+          "name": "sha1",
+          "value": "bbd6b9c024ec350af9319d676b6e97afc3ab500a"
+        },
+        {
+          "name": "sha256",
+          "value": "de57c3c0a2dcde88ff5b894e74335f55a0ec074815f36d472270d937c16f077b"
+        },
+        {
+          "name": "size",
+          "value": "1652"
+        },
+        {
+          "name": "trust_domain",
+          "value": "rpm"
+        },
+        {
+          "name": "uid",
+          "value": "0"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "de57c3c0a2dcde88ff5b894e74335f55a0ec074815f36d472270d937c16f077b",
+          "state": "active"
+        }
+      },
+      "tags": [
+        "crypto",
+        "cryptographic-asset"
+      ]
+    },
+    {
+      "group": "",
+      "name": "RPM-GPG-KEY-EPEL-10",
+      "version": "de390fc168eae5ab2852e9e93d34a0b9ddf05cf9ce90ee28d97de26a4b1f6b93",
+      "description": "/etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-10",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "40d7d84e01bdaf7abf519704afbd0d4698c1f84b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de390fc168eae5ab2852e9e93d34a0b9ddf05cf9ce90ee28d97de26a4b1f6b93"
+        }
+      ],
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/public-key/RPM-GPG-KEY-EPEL-10@sha256:de390fc168eae5ab2852e9e93d34a0b9ddf05cf9ce90ee28d97de26a4b1f6b93",
+      "properties": [
+        {
+          "name": "cdx:osquery:category",
+          "value": "trusted_gpg_keys"
+        },
+        {
+          "name": "directory",
+          "value": "/etc/pki/rpm-gpg"
+        },
+        {
+          "name": "filename",
+          "value": "RPM-GPG-KEY-EPEL-10"
+        },
+        {
+          "name": "gid",
+          "value": "0"
+        },
+        {
+          "name": "mode",
+          "value": "0644"
+        },
+        {
+          "name": "mtime",
+          "value": "1786492800"
+        },
+        {
+          "name": "path",
+          "value": "/etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-10"
+        },
+        {
+          "name": "sha1",
+          "value": "40d7d84e01bdaf7abf519704afbd0d4698c1f84b"
+        },
+        {
+          "name": "sha256",
+          "value": "de390fc168eae5ab2852e9e93d34a0b9ddf05cf9ce90ee28d97de26a4b1f6b93"
+        },
+        {
+          "name": "size",
+          "value": "1656"
+        },
+        {
+          "name": "trust_domain",
+          "value": "rpm"
+        },
+        {
+          "name": "uid",
+          "value": "0"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "id": "de390fc168eae5ab2852e9e93d34a0b9ddf05cf9ce90ee28d97de26a4b1f6b93",
+          "state": "active"
+        }
+      },
+      "tags": [
+        "crypto",
+        "cryptographic-asset"
+      ]
+    }
+  ]
+}
