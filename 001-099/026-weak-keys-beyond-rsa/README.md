@@ -100,6 +100,7 @@ BADKEYS=/path/to/venv/bin/badkeys sh run.sh /path/to/cdxgen > results.txt 2>&1
 | `badkeys-run.py` | badkeys on the 44 keys, verdicts only. |
 | `read-results.py` | Checks every verdict against the oracles, reads the CBOMs, prints the tables, writes `verdicts.csv`. |
 | `cboms/` | The three CBOMs of the run. |
+| `retest-13.12.0/` | The same 44 cases on cdxgen 13.10.1, 13.11.0 and 13.12.0, on 30 December 2026: 44 of 44 certificates listed, 14 cases with an issue. |
 
 ## Credits
 

@@ -1,0 +1,212 @@
+== Versions
+Run on 30 Dec 2026, 13:55 UTC
+ghcr.io/cdxgen/cdxgen@sha256:bb9084e7bd8d8a046a40c4b4b0dc534d704b12924da52aa2aaab3f5da1871f92
+ghcr.io/cdxgen/cdxgen@sha256:67a0997e74651e01d209685adc812258a341cc9b80c7a40f66570a64c82c449b
+ghcr.io/cdxgen/cdxgen@sha256:42bc881be6f06eea70a545b95bff9d6ec68da01421bd6a06c0000707404228f4
+ghcr.io/cdxgen/cdxgen@sha256:f2a984185d3e30f769c9171bef2e65b7956e47fa8283ed7cd94cfc173418e40d
+
+== 1. The oracle checks itself, and the 44 keys are written again, as 88 files
+oracle self-test: True
+44 cases written to cases/
+88 files written to files/
+
+== 2. The scans: cdxgen --include-crypto --spec-version 1.7 -o <output> <folder>
+cboms/cbom-13.9.0.json
+cboms/cbom-13.10.1.json
+cboms/cbom-13.11.0.json
+cboms/cbom-13.12.0.json
+
+== 3. The CBOMs against the cases
+release   certificates listed   cases with an issue   on the key   on the certificate
+13.9.0       30 of 44                   0                 0                 0
+13.10.1      44 of 44                  14                14                14
+13.11.0      44 of 44                  14                14                14
+13.12.0      44 of 44                  14                14                14
+
+13.9.0
+case                           name of the key   certificate  issue on the key        issue on the certificate
+d01-control                    ML-DSA-65         listed       -                       -
+d02-t1-zero                    ML-DSA-65         listed       -                       -
+d03-short                      (none)            missing      -                       -
+d04-long                       (none)            missing      -                       -
+d05-all-zero                   ML-DSA-65         listed       -                       -
+e01-control                    Ed25519           listed       -                       -
+e02-identity                   Ed25519           listed       -                       -
+e03-order2                     Ed25519           listed       -                       -
+e04-order4                     Ed25519           listed       -                       -
+e05-order8                     Ed25519           listed       -                       -
+e06-identity-y=p+1             Ed25519           listed       -                       -
+e07-off-curve                  Ed25519           listed       -                       -
+e08-mixed                      Ed25519           listed       -                       -
+e09-rfc8032-test1              Ed25519           listed       -                       -
+k01-control                    ML-KEM-768        listed       -                       -
+k02-t-zero                     ML-KEM-768        listed       -                       -
+k03-coefficient-4095           ML-KEM-768        listed       -                       -
+k04-short                      ML-KEM-768        listed       -                       -
+k05-long                       ML-KEM-768        listed       -                       -
+k06-all-zero                   ML-KEM-768        listed       -                       -
+p256-c01-control               ECDSA-P256        listed       -                       -
+p256-c02-off-curve             (none)            missing      -                       -
+p256-c03-x-plus-p              (none)            missing      -                       -
+p256-c04-invalid-curve-order2  (none)            missing      -                       -
+p256-c05-identity              (none)            missing      -                       -
+p256-c06-compressed-bad-x      (none)            missing      -                       -
+p256-c07-compressed-control    (none)            missing      -                       -
+p384-c01-control               ECDSA-P384        listed       -                       -
+p384-c02-off-curve             (none)            missing      -                       -
+p384-c03-x-plus-p              (none)            missing      -                       -
+p384-c04-invalid-curve-order2  (none)            missing      -                       -
+p384-c05-identity              (none)            missing      -                       -
+p384-c06-compressed-bad-x      (none)            missing      -                       -
+p384-c07-compressed-control    (none)            missing      -                       -
+x01-control                    1.3.101.110       listed       -                       -
+x02-u0                         1.3.101.110       listed       -                       -
+x03-u1                         1.3.101.110       listed       -                       -
+x04-order8a                    1.3.101.110       listed       -                       -
+x05-order8b                    1.3.101.110       listed       -                       -
+x06-p-1                        1.3.101.110       listed       -                       -
+x07-p                          1.3.101.110       listed       -                       -
+x08-p+1                        1.3.101.110       listed       -                       -
+x09-twist                      1.3.101.110       listed       -                       -
+x10-rfc7748-alice              1.3.101.110       listed       -                       -
+
+13.10.1
+case                           name of the key   certificate  issue on the key        issue on the certificate
+d01-control                    ML-DSA-65         listed       -                       -
+d02-t1-zero                    ML-DSA-65         listed       -                       -
+d03-short                      ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d04-long                       ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d05-all-zero                   ML-DSA-65         listed       -                       -
+e01-control                    Ed25519           listed       -                       -
+e02-identity                   Ed25519           listed       -                       -
+e03-order2                     Ed25519           listed       -                       -
+e04-order4                     Ed25519           listed       -                       -
+e05-order8                     Ed25519           listed       -                       -
+e06-identity-y=p+1             Ed25519           listed       -                       -
+e07-off-curve                  Ed25519           listed       -                       -
+e08-mixed                      Ed25519           listed       -                       -
+e09-rfc8032-test1              Ed25519           listed       -                       -
+k01-control                    ML-KEM-768        listed       -                       -
+k02-t-zero                     ML-KEM-768        listed       -                       -
+k03-coefficient-4095           ML-KEM-768        listed       -                       -
+k04-short                      ML-KEM-768        listed       -                       -
+k05-long                       ML-KEM-768        listed       -                       -
+k06-all-zero                   ML-KEM-768        listed       -                       -
+p256-c01-control               ECDSA-P256        listed       -                       -
+p256-c02-off-curve             ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c03-x-plus-p              ECDSA-P256        listed       ec-invalid-point        rejected
+p256-c04-invalid-curve-order2  ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c05-identity              ECDSA-P256        listed       ec-invalid-point        ec-compressed-point
+p256-c06-compressed-bad-x      ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p256-c07-compressed-control    ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p384-c01-control               ECDSA-P384        listed       -                       -
+p384-c02-off-curve             ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c03-x-plus-p              ECDSA-P384        listed       ec-invalid-point        rejected
+p384-c04-invalid-curve-order2  ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c05-identity              ECDSA-P384        listed       ec-invalid-point        ec-compressed-point
+p384-c06-compressed-bad-x      ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+p384-c07-compressed-control    ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+x01-control                    X25519            listed       -                       -
+x02-u0                         X25519            listed       -                       -
+x03-u1                         X25519            listed       -                       -
+x04-order8a                    X25519            listed       -                       -
+x05-order8b                    X25519            listed       -                       -
+x06-p-1                        X25519            listed       -                       -
+x07-p                          X25519            listed       -                       -
+x08-p+1                        X25519            listed       -                       -
+x09-twist                      X25519            listed       -                       -
+x10-rfc7748-alice              X25519            listed       -                       -
+
+13.11.0
+case                           name of the key   certificate  issue on the key        issue on the certificate
+d01-control                    ML-DSA-65         listed       -                       -
+d02-t1-zero                    ML-DSA-65         listed       -                       -
+d03-short                      ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d04-long                       ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d05-all-zero                   ML-DSA-65         listed       -                       -
+e01-control                    Ed25519           listed       -                       -
+e02-identity                   Ed25519           listed       -                       -
+e03-order2                     Ed25519           listed       -                       -
+e04-order4                     Ed25519           listed       -                       -
+e05-order8                     Ed25519           listed       -                       -
+e06-identity-y=p+1             Ed25519           listed       -                       -
+e07-off-curve                  Ed25519           listed       -                       -
+e08-mixed                      Ed25519           listed       -                       -
+e09-rfc8032-test1              Ed25519           listed       -                       -
+k01-control                    ML-KEM-768        listed       -                       -
+k02-t-zero                     ML-KEM-768        listed       -                       -
+k03-coefficient-4095           ML-KEM-768        listed       -                       -
+k04-short                      ML-KEM-768        listed       -                       -
+k05-long                       ML-KEM-768        listed       -                       -
+k06-all-zero                   ML-KEM-768        listed       -                       -
+p256-c01-control               ECDSA-P256        listed       -                       -
+p256-c02-off-curve             ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c03-x-plus-p              ECDSA-P256        listed       ec-invalid-point        rejected
+p256-c04-invalid-curve-order2  ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c05-identity              ECDSA-P256        listed       ec-invalid-point        ec-compressed-point
+p256-c06-compressed-bad-x      ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p256-c07-compressed-control    ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p384-c01-control               ECDSA-P384        listed       -                       -
+p384-c02-off-curve             ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c03-x-plus-p              ECDSA-P384        listed       ec-invalid-point        rejected
+p384-c04-invalid-curve-order2  ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c05-identity              ECDSA-P384        listed       ec-invalid-point        ec-compressed-point
+p384-c06-compressed-bad-x      ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+p384-c07-compressed-control    ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+x01-control                    X25519            listed       -                       -
+x02-u0                         X25519            listed       -                       -
+x03-u1                         X25519            listed       -                       -
+x04-order8a                    X25519            listed       -                       -
+x05-order8b                    X25519            listed       -                       -
+x06-p-1                        X25519            listed       -                       -
+x07-p                          X25519            listed       -                       -
+x08-p+1                        X25519            listed       -                       -
+x09-twist                      X25519            listed       -                       -
+x10-rfc7748-alice              X25519            listed       -                       -
+
+13.12.0
+case                           name of the key   certificate  issue on the key        issue on the certificate
+d01-control                    ML-DSA-65         listed       -                       -
+d02-t1-zero                    ML-DSA-65         listed       -                       -
+d03-short                      ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d04-long                       ML-DSA-65         listed       invalid-public-key      invalid-public-key
+d05-all-zero                   ML-DSA-65         listed       -                       -
+e01-control                    Ed25519           listed       -                       -
+e02-identity                   Ed25519           listed       -                       -
+e03-order2                     Ed25519           listed       -                       -
+e04-order4                     Ed25519           listed       -                       -
+e05-order8                     Ed25519           listed       -                       -
+e06-identity-y=p+1             Ed25519           listed       -                       -
+e07-off-curve                  Ed25519           listed       -                       -
+e08-mixed                      Ed25519           listed       -                       -
+e09-rfc8032-test1              Ed25519           listed       -                       -
+k01-control                    ML-KEM-768        listed       -                       -
+k02-t-zero                     ML-KEM-768        listed       -                       -
+k03-coefficient-4095           ML-KEM-768        listed       -                       -
+k04-short                      ML-KEM-768        listed       -                       -
+k05-long                       ML-KEM-768        listed       -                       -
+k06-all-zero                   ML-KEM-768        listed       -                       -
+p256-c01-control               ECDSA-P256        listed       -                       -
+p256-c02-off-curve             ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c03-x-plus-p              ECDSA-P256        listed       ec-invalid-point        rejected
+p256-c04-invalid-curve-order2  ECDSA-P256        listed       ec-invalid-point        ec-invalid-point
+p256-c05-identity              ECDSA-P256        listed       ec-invalid-point        ec-compressed-point
+p256-c06-compressed-bad-x      ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p256-c07-compressed-control    ECDSA-P256        listed       ec-compressed-point     ec-compressed-point
+p384-c01-control               ECDSA-P384        listed       -                       -
+p384-c02-off-curve             ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c03-x-plus-p              ECDSA-P384        listed       ec-invalid-point        rejected
+p384-c04-invalid-curve-order2  ECDSA-P384        listed       ec-invalid-point        ec-invalid-point
+p384-c05-identity              ECDSA-P384        listed       ec-invalid-point        ec-compressed-point
+p384-c06-compressed-bad-x      ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+p384-c07-compressed-control    ECDSA-P384        listed       ec-compressed-point     ec-compressed-point
+x01-control                    X25519            listed       -                       -
+x02-u0                         X25519            listed       -                       -
+x03-u1                         X25519            listed       -                       -
+x04-order8a                    X25519            listed       -                       -
+x05-order8b                    X25519            listed       -                       -
+x06-p-1                        X25519            listed       -                       -
+x07-p                          X25519            listed       -                       -
+x08-p+1                        X25519            listed       -                       -
+x09-twist                      X25519            listed       -                       -
+x10-rfc7748-alice              X25519            listed       -                       -
