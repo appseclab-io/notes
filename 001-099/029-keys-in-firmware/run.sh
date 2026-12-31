@@ -1,14 +1,19 @@
 #!/bin/sh
 # Every step of the lab, in order. Writes results.txt's content to stdout:
-#   sh run.sh > results.txt 2>&1
+#   sh run.sh /path/to/cbomkit-linux-arm64.tar.gz > results.txt 2>&1
+# The argument is the bundle of the CBOMkit 3.0.0 release (github.com/cbomkit/cbomkit).
 # Needs Docker and the images named in scan.sh; builds appseclab/fw-tools from Dockerfile.tools.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); cd "$HERE"
+CK3_SHA256=81c4ba9bd7079fdc089c30cb35e6c6a9441f5d4833c3c53977521022ab25e9cb
+[ "$(shasum -a 256 "${1:-}" 2>/dev/null | cut -d' ' -f1)" = "$CK3_SHA256" ] || { echo "give the CBOMkit 3.0.0 bundle (SHA-256 $CK3_SHA256)"; exit 1; }
+TARBALL=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 echo "run of $(date -u +%Y-%m-%dT%H:%MZ)"
 echo; echo "== The tools"
 docker image inspect appseclab/fw-tools:1 >/dev/null 2>&1 || docker build -q -t appseclab/fw-tools:1 -f Dockerfile.tools . >/dev/null
 docker run --rm --network none appseclab/fw-tools:1 sh -c 'cat /etc/alpine-release; openssl version; mksquashfs -version | head -1; cpio --version | head -1; gcc --version | head -1'
 for i in $(grep -E '^(CDXGEN|CDXGEN_OLD|THEIA|THEIA_OLD|TRUFFLEHOG|GITLEAKS)=' scan.sh | cut -d= -f2); do echo "$i $(docker image inspect --format '{{.Id}}' "$i")"; done
+echo "CBOMkit 3.0.0: cbomkit-linux-arm64.tar.gz, SHA-256 $CK3_SHA256 (checked by this script), in $(grep '^CK3_BASE=' scan.sh | cut -d= -f2 | cut -d' ' -f1)"
 for i in $(grep -E '^CDXGEN(_OLD)?=' scan.sh | cut -d= -f2); do
   docker run --rm --network none "$i" --version 2>&1 | head -1 | LC_ALL=C sed "s/$(printf '\033')\[[0-9;]*m//g"
   echo "Its lines the README quotes:"
@@ -24,6 +29,7 @@ jq -r '.images | to_entries[] | "\(.key) \(.value.size) \(.value.sha256)"' work/
 echo "PEM private-key labels readable as bytes in each image (grep -c of the label, no unpacking):"
 for f in work/images/*; do echo "$(basename "$f") $(LC_ALL=C grep -ao -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' "$f" | wc -l | tr -d ' ')"; done
 echo; echo "== Scan"
+mkdir -p work/ck3 && tar xzf "$TARBALL" -C work/ck3
 sh scan.sh | sort
 echo; echo "== Read"
 python3 -I score.py

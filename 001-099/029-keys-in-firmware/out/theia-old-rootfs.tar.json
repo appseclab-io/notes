@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:74148bd3-871e-4d63-b51f-7f8c6f0948c7",
+  "serialNumber": "urn:uuid:52e1f253-6352-4199-86bc-e99a34ca1cc7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-30T13:38:11Z",
+    "timestamp": "2026-12-31T23:12:35Z",
     "tools": {
       "services": [
         {
@@ -16,13 +16,13 @@
           "version": "edge",
           "services": [
             {
+              "name": "Secret Detection Plugin"
+            },
+            {
               "name": "OpenSSL Config Plugin"
             },
             {
               "name": "Certificate File Plugin"
-            },
-            {
-              "name": "Secret Detection Plugin"
             },
             {
               "name": "Problematic CA Detection Plugin"

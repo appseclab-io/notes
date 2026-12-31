@@ -1,0 +1,20 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:c8e0c811-a4e4-474d-b6dc-b3c4fab3ea9e",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-31T23:12:37Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    }
+  },
+  "dependencies" : [ ]
+}

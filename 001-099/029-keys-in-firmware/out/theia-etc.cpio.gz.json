@@ -3,7 +3,7 @@
   "bomFormat": "CycloneDX",
   "components": [],
   "metadata": {
-    "timestamp": "2026-12-30T13:36:59Z",
+    "timestamp": "2026-12-31T23:11:52Z",
     "tools": {
       "services": [
         {
@@ -13,13 +13,13 @@
           },
           "services": [
             {
-              "name": "Certificate File Plugin"
-            },
-            {
               "name": "Secret Detection Plugin"
             },
             {
               "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Certificate File Plugin"
             }
           ],
           "version": "edge"
@@ -27,7 +27,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:0d304782-5852-4016-8f71-16799fabe821",
+  "serialNumber": "urn:uuid:9f9574f3-d460-422f-8cd7-3b0658ae079f",
   "specVersion": "1.7",
   "version": 1
 }

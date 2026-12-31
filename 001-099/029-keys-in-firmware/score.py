@@ -8,6 +8,7 @@ unique and say nothing about what is inside. Verdicts for a CBOM entry set:
   private    a related-crypto-material entry of type private-key
   secret     type secret-key or shared-secret (the schema's two words for a symmetric secret)
   key        type key, unknown or other
+  credential type credential (CBOMkit 3's word for what its secret rules match)
   public     only public-key or certificate entries
   none       nothing
 For a secret scanner: found (any finding on the file) or none. On a packed image a
@@ -79,6 +80,8 @@ def verdict(rows):
         return "secret"
     if types & {"key", "unknown", "other"}:
         return "key"
+    if "credential" in types:
+        return "credential"
     if types & {"public-key", "certificate"}:
         return "public"
     return "none"
@@ -153,7 +156,7 @@ def in_target(c, t):
     return t.startswith("rootfs") or c["path"].startswith("etc/")
 # cdxgen -t os is scanned but not read: it inventories the system it runs on (the
 # AlmaLinux of its image), not the folder; see results.txt for its two entries.
-CBOM_SCANS = ["cdxgen-universal", "cdxgen-rootfs", "theia", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"]
+CBOM_SCANS = ["cdxgen-universal", "cdxgen-rootfs", "theia", "cbomkit3", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"]
 SECRET_SCANS = ["trufflehog", "gitleaks-d0", "gitleaks-d8"]
 OUT = os.path.join(HERE, "out")
 verdicts = {}
@@ -204,7 +207,7 @@ print("\n== Private keys on the unpacked tree, by folder: loose files, and in li
 for place in ("std", "srv", "fw"):
     cs = [c for c in CASES if c["kind"] == "private" and c["note"] == place]
     row = []
-    for s in ("cdxgen-universal", "cdxgen-rootfs", "theia", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"):
+    for s in ("cdxgen-universal", "cdxgen-rootfs", "theia", "cbomkit3", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"):
         row.append(f"{s}: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(verdicts.get((c['id'], s, 'rootfs')) for c in cs).items())))
     print(f"{place} ({cs[0]['path'].rsplit('/',1)[0]}, {len(cs)}): " + " | ".join(row))
 
@@ -216,7 +219,7 @@ for _c in _b.get("components") or []:
         print(f"{_c.get('name')}: {_c.get('description')}")
 
 print("\n== Algorithm named on the private-key entries (unpacked tree)")
-for s in ("cdxgen-universal", "cdxgen-rootfs", "theia", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"):
+for s in ("cdxgen-universal", "cdxgen-rootfs", "theia", "cbomkit3", "cdxgen-old-universal", "cdxgen-old-rootfs", "theia-old"):
     r = cbom_entries(os.path.join(OUT, f"{s}-rootfs.json"))
     if not r:
         continue
@@ -281,6 +284,24 @@ for mode in ("universal", "rootfs"):
 
 # The number the note's title gives: private keys no current CBOM scanner records as a private key.
 print("\n== Private keys no CBOM scanner records as private-key (unpacked tree)")
-for label, scans in (("now", ["cdxgen-universal", "cdxgen-rootfs", "theia"]), ("before", list(PAIRS))):
+for label, scans in (("note 029 (cdxgen 13.12.0, theia 1.3.0)", ["cdxgen-universal", "cdxgen-rootfs", "theia"]), ("cdxgen 13.12.0 alone", ["cdxgen-universal", "cdxgen-rootfs"]), ("CBOMkit 3.0.0 alone", ["cbomkit3"]), ("cdxgen 13.12.0 and CBOMkit 3.0.0", ["cdxgen-universal", "cdxgen-rootfs", "cbomkit3"]), ("all three", ["cdxgen-universal", "cdxgen-rootfs", "theia", "cbomkit3"]), ("before", list(PAIRS))):
     miss = Counter(c["form"] for c in CASES if c["kind"] == "private" and not any(verdicts[(c["id"], s, "rootfs")] == "private" for s in scans))
     print(f"{label}: {sum(miss.values())} of {sum(c['kind'] == 'private' for c in CASES)}: " + ", ".join(f"{k} {v}" for k, v in sorted(miss.items())))
+
+r = cbom_entries(os.path.join(OUT, "cbomkit3-low-rootfs.json"))
+print("\n== CBOMkit 3.0.0 with --confidence=low (unpacked tree): verdicts that differ from its default")
+dl = Counter()
+for c in CASES:
+    v, w = verdicts[(c["id"], "cbomkit3", "rootfs")], verdict(r[0].get(c["id"], []))
+    if v != w:
+        dl[(c["kind"], c["form"], v, w)] += 1
+for k, v in sorted(dl.items()):
+    print(f"{k[0]} {k[1]}: default {k[2]}, low {k[3]}: {v}")
+
+print("\n== CBOMkit 3.0.0 against CBOMkit-theia 1.3.0: verdicts that differ")
+d3 = Counter()
+for (cid, s_, t), v in verdicts.items():
+    if s_ == "theia" and verdicts[(cid, "cbomkit3", t)] != v:
+        d3[(t, BY_ID[cid]["kind"], BY_ID[cid]["form"], v, verdicts[(cid, "cbomkit3", t)])] += 1
+for k, v in sorted(d3.items()):
+    print(f"{k[0]}: {k[1]} {k[2]}: theia {k[3]}, cbomkit3 {k[4]}: {v}")

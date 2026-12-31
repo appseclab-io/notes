@@ -17,10 +17,10 @@ Nothing here comes from HDCP or from any vendor's firmware. Every key, secret, c
 | `scan.sh` | Runs the scanners on the tree and on each image, every one in a container with the network off (opencbom under `sandbox-exec` with the network denied) |
 | `hashfield.py` | Replaces what a secret scanner matched by its SHA-256 |
 | `score.py` | Reads every output against the manifest, and what each scanner's log says it read; prints the tables and writes `verdicts.csv` |
-| `run.sh`, `results.txt` | Every step, and our run (run H, 30 December 2026) |
+| `run.sh`, `results.txt` | Every step, and our run (run J, 31 December 2026) |
 | `verdicts.csv` | One line per case, with the verdict of each scanner on each target |
-| `out/` | What the scanners wrote in run H: CBOMs as they are, and the secret scanners' findings with the match replaced by its SHA-256 |
-| `earlier-runs/` | `results-` and `verdicts-` of runs A, C, D, F and G; `first-version/`, the `results.txt` of two runs of the first version of the grid (section "Runs") |
+| `out/` | What the scanners wrote in run J: CBOMs as they are, and the secret scanners' findings with the match replaced by its SHA-256 |
+| `earlier-runs/` | `results-` and `verdicts-` of runs A, C, D, F, G and H; `first-version/`, the `results.txt` of two runs of the first version of the grid (section "Runs") |
 
 ## The grid
 
@@ -65,6 +65,7 @@ In a file name (`k001.pem`, `s094.conf`, `n103.der`) the letter is our class (k 
 | secret | Type `secret-key` or `shared-secret` |
 | key | Type `key`, `unknown` or `other` |
 | public | Only `public-key` or `certificate` entries |
+| credential | Type `credential`: what CBOMkit 3 calls a match of its secret rules |
 | none | No entry |
 | found | (secret scanners) A finding on the case |
 
@@ -73,16 +74,16 @@ CycloneDX 1.7 defines `private-key` as "the confidential key of a key pair used 
 ## Run it
 
 ```bash
-sh run.sh > results.txt 2>&1
+sh run.sh /path/to/cbomkit-linux-arm64.tar.gz > results.txt 2>&1
 ```
 
-It needs Docker with the six scanner images `scan.sh` names (two cdxgen tags, the others by digest), `jq`, Node.js, and opencbom at tag `appseclab-2026-12-13` (commit `01452ae`) in `../../../tools/opencbom` (or `OPENCBOM=`). Each run makes new keys and secrets, so hashes change between runs; some cells can too (section "Runs").
+It needs Docker with the six scanner images `scan.sh` names (two cdxgen tags, the others by digest), `debian:trixie-slim`, the `cbomkit-linux-arm64.tar.gz` bundle of the [CBOMkit 3.0.0 release](https://github.com/cbomkit/cbomkit/releases/tag/3.0.0) (`run.sh` checks its SHA-256), `jq`, Node.js, and opencbom at tag `appseclab-2026-12-13` (commit `01452ae`) in `../../../tools/opencbom` (or `OPENCBOM=`). Each run makes new keys and secrets, so hashes change between runs; some cells can too (section "Runs").
 
 ## Reading the output
 
 All numbers are in `results.txt`.
 
-The tables are for the current releases: cdxgen 13.12.0 (24 December 2026) and CBOMkit-theia 1.3.0 (9 December 2026). The versions of our first scans are in section 3.
+The tables are for the current releases: cdxgen 13.12.0 (24 December 2026) and CBOMkit-theia 1.3.0 (9 December 2026). The versions of our first scans are in section 3, and CBOMkit 3.0.0, out after the note, in section 4. Sections 1 to 3 were written from run H; run J gives the same verdicts for every scanner in them, but for one cell of gitleaks on a packed image (section "Runs").
 
 ### 1. On the unpacked tree, 24 of the 92 private keys are in no CBOM as a private key
 
@@ -167,20 +168,46 @@ Our first scans, on 13 December 2026, used cdxgen 13.9.0, then the current relea
 
 Runs C and D also had cdxgen master of 13 December (commit `9a85f80`, between the two releases); their tables are in `earlier-runs/`.
 
+### 4. CBOMkit 3.0.0
+
+[CBOMkit 3.0.0](https://github.com/cbomkit/cbomkit/releases/tag/3.0.0) came out on 31 December 2026, the day after the note. CBOMkit-theia is in maintenance mode and new detection work happens in CBOMkit 3, as a maintainer wrote when closing [issue 270](https://github.com/cbomkit/cbomkit-theia/issues/270) on 23 December 2026. We ran `cbomkit scan dir` of the linux-arm64 bundle in a plain Debian container with the network off, beside the other scanners and on the same keys. The tool prints no version; `run.sh` checks the SHA-256 of the bundle.
+
+| On the unpacked tree | CBOMkit-theia 1.3.0 | CBOMkit 3.0.0 |
+| --- | --- | --- |
+| PEM loose files (42) | private 42 | private 42 |
+| DER files (18) | none | **private 18** |
+| Raw after a certificate, `.bin` files (12) | none | none |
+| PEM inside a blob (4) or an ELF program (4) | private 8 | **none** |
+| DER, or certificate and raw value, inside a blob or an ELF program (12) | none | none |
+| Shared secrets in a config line (4) | key 4 | none; `credential` 4 with `--confidence=low` |
+| Shared secrets in blobs and ELF programs (4) | none | none |
+| `PRIVATE KEY` label on random bytes (2) | private 2 | **credential 2** |
+| Public keys (16), CSRs (4) | public 8, none | public 16, public 4 (the requester's key) |
+| Certificates (16) | public 16 | public 16 |
+
+- **Alone it records 60 of the 92 keys, as many as cdxgen 13.12.0, and the same 60.** With those two, 32 keys are in no CBOM as a private key; with theia 1.3.0 beside them, 24, the note's number.
+- **It names the algorithm of 48 of its 60 private keys**; the 12 without one are the encrypted keys, which carry the encryption scheme instead.
+- **It is stricter with a file that is not a key.** The two decoys are `credential` (rule `credential@private-key`), not `private-key`.
+- **PEM inside binary data is not found.** In a side check, not part of `run.sh`, one PEM key was found alone in a `.bin` file and after a line of text. It was not found after a line with a NUL byte, after a line of bytes that are not UTF-8, or before a NUL byte. After text on the same line it was recorded as `credential` (`credential@private-key`), not as a private key. We have not read its code for the cause.
+- **A certificate with bytes after it gets no entry at all**, where cdxgen lists the certificate. The [documentation](https://github.com/cbomkit/cbomkit/blob/3.0.0/docs/reference/detection.md) says of binary DER keys that each file must contain one complete key; it does not say it of certificates.
+- **Images:** no cryptographic entry for any of the ten, `etc.tar` included, where theia finds keys. Its [limit](https://github.com/cbomkit/cbomkit/blob/3.0.0/docs/scanning.md) is 4 MiB, not theia's 1 MiB, and the largest image is 2,068,480 bytes; its log (`work/scan/`, after a run) says `Examined 1 file` for each.
+
 ## Runs
 
-`run.sh` ran eight times, runs A to H, each with new keys and secrets. A to D were on 13 December 2026 with cdxgen 13.9.0 and theia `a8ff14d` (C and D also with cdxgen master); E to H on 30 December, with the current releases beside them. Every run had 0 oracle failures, every mutant caught (10, and 11 in G and H) and every exit code 0. F to H give the same `verdicts.csv` (E did too; its output was not kept), and in them the older versions and the two secret scanners give the same verdict as in run D on every case and target. The outputs of B and E were not kept.
+`run.sh` ran ten times, runs A to J, each with new keys and secrets. A to D were on 13 December 2026 with cdxgen 13.9.0 and theia `a8ff14d` (C and D also with cdxgen master); E to H on 30 December, with the current releases beside them. Every run had 0 oracle failures, every mutant caught (10, and 11 since run G) and every exit code 0. F to H give the same `verdicts.csv` (E did too; its output was not kept), and in them the older versions and the two secret scanners give the same verdict as in run D on every case and target. The outputs of B and E were not kept.
+
+Runs I and J, on 31 December, added CBOMkit 3.0.0. In run I every scanner of run H gave the same verdict as there on every case and target. In run J all did but one cell: gitleaks `--max-archive-depth 8` did not tie a finding to one of the 12 encrypted PEM keys (RSA) in `rootfs.cpio.gz`, where run H did; no CBOM scanner changed. Since run I the targets are scanned three at a time; gitleaks alone on that image gives the same 55 findings (56 in run H). In run I `score.py` read a `credential` entry as none; it reads it since run J. The output of run I was not kept.
 
 **A mistake of ours in runs A to F.** `openssl pkey -outform DER` writes PKCS#1 for an RSA key and SEC1 for a P-256 key, not PKCS#8, so 10 cases labelled PKCS#8 (6 loose files, 2 in blobs, 2 in ELF programs) were in the algorithm's own form. The oracle converted with the same command and did not see it. Since run G `generate.py` writes PKCS#8, the oracle reads the form from the bytes, and M11 plants that mistake. No verdict changed; in cdxgen's CBOM the `format` of those 6 files did, to `PKCS8`.
 
 Before them, the grid had a first version: no `etc/` images, and the images named `initramfs.cpio.gz` and `update.bin`. It ran three times; `earlier-runs/first-version/` keeps the last two, and the first run's figures below come from our notes. Its tables on the tree and the large images were the same as A and B's except two kinds of cell, which depend on the random values:
 
-- **The config secrets** for gitleaks and theia: 3 of the 4 each time, a different one missed. In A to H, 4 of 4. Their rule, `generic-api-key`, depends on the value.
+- **The config secrets** for gitleaks and theia: 3 of the 4 each time, a different one missed. In A to J, 4 of 4. Their rule, `generic-api-key`, depends on the value.
 - **trufflehog on PEM keys inside binary files:** in blobs on the tree, 1 in one run and 0 in the other two; in ELF programs inside the cpio, 1, 2 and 1. In one of those runs, trufflehog also gave one finding each on the cpio, the squashfs and the update file that `score.py` could not tie to any case. That run's scanner output was not kept, so we cannot say what they were.
 
 ## What we keep
 
-The CBOMs in `out/` are as written. We checked that none holds a private key or a secret of the run: the only key text in them is theia's `value` of public keys, and the public halves it derived. trufflehog and gitleaks print what they match, so `scan.sh` keeps of each finding the rule, the file, the line and the SHA-256 of the match.
+The CBOMs in `out/` are as written. We checked that none holds a private key or a secret of the run: the only key text in them is the `value` of public keys, written by theia (the public halves it derived included) and by CBOMkit 3. trufflehog and gitleaks print what they match, so `scan.sh` keeps of each finding the rule, the file, the line and the SHA-256 of the match.
 
 ## Not done yet
 
@@ -191,6 +218,6 @@ The CBOMs in `out/` are as written. We checked that none holds a private key or 
 
 ## Credits
 
-The question comes from Xusheng Li's post on the Binary Ninja blog, [Breaking HDCP 2.x, Part 1: Keys in the Firmware](https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html) (10 December 2026). Nothing of his work, or of HDCP, is used here. [cdxgen](https://github.com/cdxgen/cdxgen) is an OWASP Foundation project by Prabhu Subramanian and its contributors (Apache 2.0). [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) is part of CBOMkit, a PQCA project (Apache 2.0). [trufflehog](https://github.com/trufflesecurity/trufflehog) is by Truffle Security (AGPL 3.0). [gitleaks](https://github.com/gitleaks/gitleaks) is by Zachary Rice and its contributors (MIT). [opencbom](https://git.opencbom.com/opencbom/opencbom) is by Simon Pettersen Nguyen (Apache 2.0). [OpenSSL](https://www.openssl.org/) is by the OpenSSL Project (Apache 2.0); [squashfs-tools](https://github.com/plougher/squashfs-tools) by Phillip Lougher (GPL 2.0); [GNU cpio](https://www.gnu.org/software/cpio/), [GCC](https://gcc.gnu.org/) and GNU binutils by the Free Software Foundation (GPL 3.0); [musl](https://musl.libc.org/) by Rich Felker and contributors (MIT); [Alpine Linux](https://alpinelinux.org/) by its developers; [Python](https://www.python.org/) by the Python Software Foundation (PSF License); [jq](https://jqlang.org/) by Stephen Dolan and contributors (MIT); [Node.js](https://nodejs.org/) by the OpenJS Foundation (MIT); [Docker](https://www.docker.com/) by Docker, Inc. The CBOM format is part of [OWASP CycloneDX](https://cyclonedx.org/capabilities/cbom/), published as ECMA-424. None of them is ours. The cases, the scripts and the tables are.
+The question comes from Xusheng Li's post on the Binary Ninja blog, [Breaking HDCP 2.x, Part 1: Keys in the Firmware](https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html) (10 December 2026). Nothing of his work, or of HDCP, is used here. [cdxgen](https://github.com/cdxgen/cdxgen) is an OWASP Foundation project by Prabhu Subramanian and its contributors (Apache 2.0). [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) is part of CBOMkit, a PQCA project (Apache 2.0). [CBOMkit](https://github.com/cbomkit/cbomkit) 3 is the same project's standalone tool (Apache 2.0). [trufflehog](https://github.com/trufflesecurity/trufflehog) is by Truffle Security (AGPL 3.0). [gitleaks](https://github.com/gitleaks/gitleaks) is by Zachary Rice and its contributors (MIT). [opencbom](https://git.opencbom.com/opencbom/opencbom) is by Simon Pettersen Nguyen (Apache 2.0). [OpenSSL](https://www.openssl.org/) is by the OpenSSL Project (Apache 2.0); [squashfs-tools](https://github.com/plougher/squashfs-tools) by Phillip Lougher (GPL 2.0); [GNU cpio](https://www.gnu.org/software/cpio/), [GCC](https://gcc.gnu.org/) and GNU binutils by the Free Software Foundation (GPL 3.0); [musl](https://musl.libc.org/) by Rich Felker and contributors (MIT); [Alpine Linux](https://alpinelinux.org/) by its developers; [Python](https://www.python.org/) by the Python Software Foundation (PSF License); [jq](https://jqlang.org/) by Stephen Dolan and contributors (MIT); [Node.js](https://nodejs.org/) by the OpenJS Foundation (MIT); [Docker](https://www.docker.com/) by Docker, Inc. The CBOM format is part of [OWASP CycloneDX](https://cyclonedx.org/capabilities/cbom/), published as ECMA-424. None of them is ours. The cases, the scripts and the tables are.
 
 AI use: the scripts and the text of this lab were written with an AI assistant, Claude (Anthropic), and reviewed by a second Claude model; every number comes from the scripts here.

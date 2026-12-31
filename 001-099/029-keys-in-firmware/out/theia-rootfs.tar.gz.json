@@ -3,7 +3,7 @@
   "bomFormat": "CycloneDX",
   "components": [],
   "metadata": {
-    "timestamp": "2026-12-30T13:38:20Z",
+    "timestamp": "2026-12-31T23:12:35Z",
     "tools": {
       "services": [
         {
@@ -27,7 +27,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:e94d4c07-cab2-4522-ba24-98b1976bf228",
+  "serialNumber": "urn:uuid:e6501f7a-0f1a-44d5-a1f9-cce3bf90480a",
   "specVersion": "1.7",
   "version": 1
 }

@@ -1,4 +1,4 @@
-run of 2026-12-30T13:36Z
+run of 2026-12-31T23:10Z
 
 == The tools
 3.22.8
@@ -12,6 +12,7 @@ ghcr.io/cbomkit/cbomkit-theia@sha256:97ccaa5c0dea08a324b873b9a1bbbe3e639e3fa47e8
 ghcr.io/cbomkit/cbomkit-theia@sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981 sha256:a8ff14d704bee22b3b870555c9178ca82d2318320e5ed759ebfd8e30b6fa6981
 trufflesecurity/trufflehog@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452 sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452
 zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+CBOMkit 3.0.0: cbomkit-linux-arm64.tar.gz, SHA-256 81c4ba9bd7079fdc089c30cb35e6c6a9441f5d4833c3c53977521022ab25e9cb (checked by this script), in debian@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
 CycloneDX Generator 13.12.0
 Its lines the README quotes:
 242:  "etc/nginx",
@@ -41,16 +42,16 @@ M9 the tar image misses a file: caught (rootfs.tar: not the tree)
 M10 the update file's header gives a wrong length: caught (rootfs-update.bin: the header does not describe the file; rootfs-update.bin: does not unpack)
 M11 a DER PKCS#8 key written in the algorithm's own form: caught (k004 private rsa2048 der-pkcs8: does not hold what the manifest says; etc-update.bin: not the tree's etc/; etc.cpio.gz: not the tree's etc/; etc.squashfs: not the tree's etc/; etc.tar: not the tree's etc/; etc.tar.gz: not the tree's etc/; rootfs-update.bin: not the tree; rootfs.cpio.gz: not the tree; rootfs.squashfs: not the tree; rootfs.tar: not the tree; rootfs.tar.gz: not the tree)
 mutants: 11 of 11 caught
-etc-update.bin 77960 45ab182a44b56a3955f5a22e7033d33691e0aaa702c38d14d277c9b7a364454f
-etc.cpio.gz 81032 85443a704f3adcdfbcdf68191f9997321eb7fdbbe917b1b459f119b0fd159112
-etc.squashfs 77824 13665ae9bc3b03b346c3c07429a1de2c0e7d37ac889ca50a5166326fce0bd742
-etc.tar 163840 ff091b4d1b9b983ffde856dae2f78dd9d56e797b285e6fa10df459a459ed3c85
-etc.tar.gz 81994 2e58b2096de6b82f77bb93c334d813d8522a53290244bee3eb60b088bd472e98
-rootfs-update.bin 1204360 694dad9dd8637029528c29e0adccc24bcb5852d0ae473165c76dda13e3eb750e
-rootfs.cpio.gz 1215053 af14bf04e7f21723b14ad491dd18f00a2688dab8d45af933224846b3cc6f4a83
-rootfs.squashfs 1204224 af041e030ee27a5ce0382ba8fdd5dd8709120efcf6e34b537b54e8822cef85d4
-rootfs.tar 2068480 79ae68be0de22f0515cfdf4865948da6958f02df85af60c915238596f54dea91
-rootfs.tar.gz 1217694 a2d7d7c3567429058687bedc9e1fecae1348474214661a860c145a143e8357a8
+etc-update.bin 77960 b44d052908c582550c54d13ba75f34e1a9642f24b0f1dba7419d2d919b91e0c9
+etc.cpio.gz 80971 97eabac4cf67c47f301eea847998e6fe14e4c9035a2937e34ae613454378a290
+etc.squashfs 77824 f2bde50040838c34267bbc7967ae56c535ba57ec1b355245b0c97ac7712e9335
+etc.tar 163840 5c1b23896f299fafdf99d3c057d5ce0a1edfbecd787b347df43d3220c4b20b5b
+etc.tar.gz 81909 80bc63ec484ee1ec7927ac24e7d0af565a8f4d681fc1a15fa6a03df59fca1cf9
+rootfs-update.bin 1204360 ebf1eb2c5110347e0de72a9a2f30d27ebd992834f9a7515d29b13ff0e32ab981
+rootfs.cpio.gz 1214961 c5626e1be9dcc8629dd799e5238717a024d3695c7dd5bdf3b4b0266e06b3e478
+rootfs.squashfs 1204224 cf82fc6b63aed0efce8807fba553f115cfd94c37bd804eabb560053fb10e632f
+rootfs.tar 2068480 517f23ce4e82000dad2a2ec8175cf516b92549a12c678537743551c027d34575
+rootfs.tar.gz 1217558 c3d12a0020d27754cf00faaf18ba75a4e75b0067a1405d38c3072db42e64f0dc
 PEM private-key labels readable as bytes in each image (grep -c of the label, no unpacking):
 etc-update.bin 0
 etc.cpio.gz 0
@@ -64,6 +65,18 @@ rootfs.tar 52
 rootfs.tar.gz 2
 
 == Scan
+cbomkit3-etc-update.bin: exit 0
+cbomkit3-etc.cpio.gz: exit 0
+cbomkit3-etc.squashfs: exit 0
+cbomkit3-etc.tar.gz: exit 0
+cbomkit3-etc.tar: exit 0
+cbomkit3-low-rootfs: exit 0
+cbomkit3-rootfs-update.bin: exit 0
+cbomkit3-rootfs.cpio.gz: exit 0
+cbomkit3-rootfs.squashfs: exit 0
+cbomkit3-rootfs.tar.gz: exit 0
+cbomkit3-rootfs.tar: exit 0
+cbomkit3-rootfs: exit 0
 cdxgen-old-rootfs-etc-update.bin: exit 0
 cdxgen-old-rootfs-etc.cpio.gz: exit 0
 cdxgen-old-rootfs-etc.squashfs: exit 0
@@ -170,255 +183,255 @@ trufflehog-rootfs: exit 0
 143 cases: certificate 16, csr 4, decoy 2, private 92, public 16, random 5, shared 8
 
 == Target: rootfs
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
-| private, PEM traditional | 6 | private 6 | private 6 | private 6 | private 6 | none 4, private 2 | private 6 | found 6 | found 6 | found 6 |
-| private, PEM PKCS#8 encrypted | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | none 12 | found 12 | found 12 |
-| private, PEM key + cert in one file | 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
-| private, DER PKCS#8 | 12 | private 12 | private 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | private 6 | private 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | public 12 | public 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | public 16 | public 16 | none 8, public 8 | none 8, public 8 | none 16 | none 8, public 8 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | public 16 | public 16 | public 16 | public 16 | none 16 | public 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | private 2 | private 2 | private 2 | private 2 | none 2 | private 2 | none 2 | found 2 | found 2 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | private 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
+| private, PEM traditional | 6 | private 6 | private 6 | private 6 | private 6 | private 6 | none 4, private 2 | private 6 | found 6 | found 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | private 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | none 12 | found 12 | found 12 |
+| private, PEM key + cert in one file | 12 | private 12 | private 12 | private 12 | private 12 | private 12 | none 8, private 4 | private 12 | found 6, none 6 | found 12 | found 12 |
+| private, DER PKCS#8 | 12 | private 12 | private 12 | none 12 | private 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | private 6 | private 6 | none 6 | private 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | public 12 | public 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 | private 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | key 2 | none 2 | none 2 | none 2 | key 2 | none 2 | found 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | public 16 | public 16 | none 8, public 8 | public 16 | none 8, public 8 | none 16 | none 8, public 8 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | public 16 | public 16 | public 16 | public 16 | public 16 | none 16 | public 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | public 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | private 2 | private 2 | private 2 | credential 2 | private 2 | none 2 | private 2 | none 2 | found 2 | found 2 |
 Entries that name no case file: none
 
 == Target: rootfs-update.bin
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
 Entries that name no case file: none
 
 == Target: rootfs.cpio.gz
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
-| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
-| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 1, none 3 | none 4 | found 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 11, none 1 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 1, none 3 | none 4 | found 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
 Entries that name no case file: none
 
 == Target: rootfs.squashfs
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | found 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 1, none 1 | found 1, none 1 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | found 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 1, none 1 | found 1, none 1 |
 Entries that name no case file: none
 
 == Target: rootfs.tar
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
-| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
-| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
 Entries that name no case file: none
 
 == Target: rootfs.tar.gz
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
-| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
-| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
-| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
-| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
-| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
-| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
-| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, PEM traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | found 6 | none 6 | found 6 |
+| private, PEM PKCS#8 encrypted | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 12 |
+| private, PEM key + cert in one file | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | found 6, none 6 | none 12 | found 12 |
+| private, DER PKCS#8 | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, DER traditional | 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 | none 6 |
+| private, raw bytes after a DER cert | 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 | none 12 |
+| private, inside a blob (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, inside a blob (raw after cert) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (PEM) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, in an ELF (DER) | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| shared, raw in a blob | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, C array in an ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: certificate | 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 | none 16 |
+| neg: CSR | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| neg: random / nonce / plain ELF | 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 | none 5 |
+| neg: private-key label on random bytes | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
 Entries that name no case file: none
 
 == Target: etc-update.bin
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
 Entries that name no case file: none
 
 == Target: etc.cpio.gz
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
-| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
-| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
 Entries that name no case file: none
 
 == Target: etc.squashfs
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 |
 Entries that name no case file: none
 
 == Target: etc.tar
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
-| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
-| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
-Entries that name no case file: theia: {'certificate': 8, 'public-key ECDSA': 5, 'public-key RSA-2048': 5, 'public-key ML-DSA-44': 3, 'public-key ED25519': 3, 'private-key private-key': 1, 'private-key ML-DSA-44': 4, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'private-key ECDSA': 6, 'private-key RSA-2048': 6, 'key generic-api-key': 4}; theia-old: {'key generic-api-key': 4, 'public-key pem-public-key': 1, 'public-key ED25519': 1, 'public-key ECDSA': 5, 'public-key RSA-2048': 3, 'private-key private-key': 5, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'private-key ECDSA': 6, 'private-key RSA-2048': 6, 'certificate': 8, 'public-key Ed25519': 2, 'public-key RSA': 2, 'public-key ML-DSA-44': 2}
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+Entries that name no case file: theia: {'private-key private-key': 1, 'private-key ML-DSA-44': 4, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'public-key ECDSA': 5, 'private-key ECDSA': 6, 'public-key RSA-2048': 5, 'private-key RSA-2048': 6, 'public-key ML-DSA-44': 3, 'public-key ED25519': 3, 'key generic-api-key': 4, 'certificate': 8}; theia-old: {'public-key pem-public-key': 1, 'public-key ED25519': 1, 'public-key ECDSA': 5, 'public-key RSA-2048': 3, 'key generic-api-key': 4, 'private-key private-key': 5, 'private-key encrypted-private-key': 8, 'private-key ED25519': 4, 'private-key ECDSA': 6, 'private-key RSA-2048': 6, 'certificate': 8, 'public-key RSA': 2, 'public-key ML-DSA-44': 2, 'public-key Ed25519': 2}
 
 == Target: etc.tar.gz
-| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
-| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
-| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
-| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
-| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
-| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
-| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
-| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
+| Group | n | cdxgen-universal | cdxgen-rootfs | theia | cbomkit3 | cdxgen-old-universal | cdxgen-old-rootfs | theia-old | trufflehog | gitleaks-d0 | gitleaks-d8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| private, PEM PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, PEM traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | found 4 | none 4 | found 4 |
+| private, PEM PKCS#8 encrypted | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 8 |
+| private, PEM key + cert in one file | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | found 4, none 4 | none 8 | found 8 |
+| private, DER PKCS#8 | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| private, DER traditional | 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 | none 4 |
+| private, raw bytes after a DER cert | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| shared, hex in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| shared, base64 in a config | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | found 2 |
+| neg: public key | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: certificate | 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 | none 8 |
+| neg: random / nonce / plain ELF | 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 | none 2 |
+| neg: private-key label on random bytes | 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | none 1 | found 1 |
 Entries that name no case file: none
 
 == Private keys on the unpacked tree, by folder: loose files, and in lib/firmware also the 12 blobs
-std (etc/ssl/private, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 24 | theia-old: none 10, private 14
-srv (etc/nginx/ssl, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 10, private 14 | theia-old: none 10, private 14
-fw (lib/firmware/acme, 36): cdxgen-universal: none 12, private 20, public 4 | cdxgen-rootfs: none 12, private 20, public 4 | theia: none 18, private 18 | cdxgen-old-universal: none 22, private 14 | cdxgen-old-rootfs: none 36 | theia-old: none 18, private 18
+std (etc/ssl/private, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cbomkit3: none 4, private 20 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 24 | theia-old: none 10, private 14
+srv (etc/nginx/ssl, 24): cdxgen-universal: private 20, public 4 | cdxgen-rootfs: private 20, public 4 | theia: none 10, private 14 | cbomkit3: none 4, private 20 | cdxgen-old-universal: none 10, private 14 | cdxgen-old-rootfs: none 10, private 14 | theia-old: none 10, private 14
+fw (lib/firmware/acme, 36): cdxgen-universal: none 12, private 20, public 4 | cdxgen-rootfs: none 12, private 20, public 4 | theia: none 18, private 18 | cbomkit3: none 16, private 20 | cdxgen-old-universal: none 22, private 14 | cdxgen-old-rootfs: none 36 | theia-old: none 18, private 18
 
 == cdxgen -t os on the tree: every cryptographic entry and where it is from
 RPM-GPG-KEY-AlmaLinux-10: /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
@@ -456,6 +469,26 @@ theia: key p256 -> name ECDSA, format PEM, size -, oid -, description Curve: P-2
 theia: key p256 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
 theia: key rsa2048 -> name RSA-2048, format PEM, size 2048, oid 1.2.840.113549.1.1.1, description Identified a Private Key, which may compromise cryptographic: 11
 theia: key rsa2048 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
+cbomkit3: key ed25519 -> name Ed25519, format DER, size -, oid -, description -: 3
+cbomkit3: key ed25519 -> name Ed25519, format PEM, size -, oid -, description -: 6
+cbomkit3: key ed25519 -> name private-key@8c7e1e05-b064-4ee4-b611-7d774426be34, format PEM, size -, oid -, description -: 1
+cbomkit3: key ed25519 -> name private-key@9b2ba661-30fe-4e48-8f9e-974a90269788, format PEM, size -, oid -, description -: 1
+cbomkit3: key ed25519 -> name private-key@b6ade6ad-2380-48ce-b389-d948298f08ad, format PEM, size -, oid -, description -: 1
+cbomkit3: key mldsa44 -> name ML-DSA-44, format DER, size -, oid -, description -: 3
+cbomkit3: key mldsa44 -> name ML-DSA-44, format PEM, size -, oid -, description -: 6
+cbomkit3: key mldsa44 -> name private-key@997458b8-71e3-4843-b311-2e9806318d00, format PEM, size -, oid -, description -: 1
+cbomkit3: key mldsa44 -> name private-key@a8d7e974-3903-456e-b82e-c2b0d9b61d05, format PEM, size -, oid -, description -: 1
+cbomkit3: key mldsa44 -> name private-key@ad7bc82a-5131-4b9c-b458-c12d7f9f3823, format PEM, size -, oid -, description -: 1
+cbomkit3: key p256 -> name EC-secp256r1, format DER, size -, oid -, description -: 6
+cbomkit3: key p256 -> name EC-secp256r1, format PEM, size -, oid -, description -: 9
+cbomkit3: key p256 -> name private-key@0343e614-2824-434b-afdf-5b89bcf31e17, format PEM, size -, oid -, description -: 1
+cbomkit3: key p256 -> name private-key@36629d39-ab9a-4ab7-b264-912fb439f37c, format PEM, size -, oid -, description -: 1
+cbomkit3: key p256 -> name private-key@b792aa0f-cfc7-4f7c-b6aa-bef3baf565bb, format PEM, size -, oid -, description -: 1
+cbomkit3: key rsa2048 -> name RSA-2048, format DER, size 2048, oid -, description -: 6
+cbomkit3: key rsa2048 -> name RSA-2048, format PEM, size 2048, oid -, description -: 9
+cbomkit3: key rsa2048 -> name private-key@241be034-ff8f-444e-8a7b-93d144f69c8a, format PEM, size -, oid -, description -: 1
+cbomkit3: key rsa2048 -> name private-key@2c50a49f-05c4-4e64-85e3-1395de6eea54, format PEM, size -, oid -, description -: 1
+cbomkit3: key rsa2048 -> name private-key@bc5f12a3-2ac8-462d-a5f0-431ee393f910, format PEM, size -, oid -, description -: 1
 cdxgen-old-universal: key ed25519 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
 cdxgen-old-universal: key ed25519 -> name (the file name), format PKCS8, size -, oid -, description -: 6
 cdxgen-old-universal: key mldsa44 -> name (the file name), format ENCRYPTED-PKCS8, size -, oid -, description -: 3
@@ -488,17 +521,17 @@ theia-old: key rsa2048 -> name RSA-2048, format PEM, size 2048, oid 1.2.840.1135
 theia-old: key rsa2048 -> name encrypted-private-key, format PEM, size -, oid -, description Identified a Private Key, which may compromise cryptographic: 3
 
 == What the scanners say they read (work/scan/*.log)
-rootfs: theia skipped as too large: 0 file(s); theia: 2 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 12 PEM key(s) it could not parse; gitleaks d0: 142358 bytes; gitleaks d8: 142358 bytes; trufflehog: 1367515 bytes
-rootfs-update.bin: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 1563784 bytes
+rootfs: theia skipped as too large: 0 file(s); theia: 2 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 12 PEM key(s) it could not parse; gitleaks d0: 142355 bytes; gitleaks d8: 142355 bytes; trufflehog: 1367510 bytes
+rootfs-update.bin: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 505856 bytes
 rootfs.cpio.gz: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 1968640 bytes; trufflehog: 2557952 bytes
 rootfs.squashfs: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 1204224 bytes; gitleaks d8: 1204224 bytes; trufflehog: 1563648 bytes
-rootfs.tar: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142358 bytes; trufflehog: 142358 bytes
-rootfs.tar.gz: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142358 bytes; trufflehog: 142358 bytes
-etc-update.bin: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 99464 bytes
+rootfs.tar: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142355 bytes; trufflehog: 142355 bytes
+rootfs.tar.gz: theia skipped as too large: 1 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 1 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 142355 bytes; trufflehog: 142355 bytes
+etc-update.bin: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 0 bytes; trufflehog: 56318 bytes
 etc.cpio.gz: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 106496 bytes; trufflehog: 137216 bytes
 etc.squashfs: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 77824 bytes; gitleaks d8: 77824 bytes; trufflehog: 99328 bytes
-etc.tar: theia skipped as too large: 0 file(s); theia: 1 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 6 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84428 bytes; trufflehog: 84428 bytes
-etc.tar.gz: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84428 bytes; trufflehog: 84428 bytes
+etc.tar: theia skipped as too large: 0 file(s); theia: 1 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 6 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84425 bytes; trufflehog: 84425 bytes
+etc.tar.gz: theia skipped as too large: 0 file(s); theia: 0 PEM key(s) it could not parse; theia-old skipped as too large: 0 file(s); theia-old: 0 PEM key(s) it could not parse; gitleaks d0: 0 bytes; gitleaks d8: 84425 bytes; trufflehog: 84425 bytes
 
 == Versions of 13 December against the current releases: verdicts that differ
 cdxgen-rootfs on rootfs: certificate cert-der: before none, now public: 8
@@ -524,5 +557,24 @@ cdxgen-universal on rootfs: public public-der: before none, now public: 8
 -t rootfs: cert-der equal: 8, raw-beside-cert different: 12
 
 == Private keys no CBOM scanner records as private-key (unpacked tree)
-now: 24 of 92: blob-der 4, blob-raw 4, elf-der 4, raw-beside-cert 12
+note 029 (cdxgen 13.12.0, theia 1.3.0): 24 of 92: blob-der 4, blob-raw 4, elf-der 4, raw-beside-cert 12
+cdxgen 13.12.0 alone: 32 of 92: blob-der 4, blob-pem 4, blob-raw 4, elf-der 4, elf-pem 4, raw-beside-cert 12
+CBOMkit 3.0.0 alone: 32 of 92: blob-der 4, blob-pem 4, blob-raw 4, elf-der 4, elf-pem 4, raw-beside-cert 12
+cdxgen 13.12.0 and CBOMkit 3.0.0: 32 of 92: blob-der 4, blob-pem 4, blob-raw 4, elf-der 4, elf-pem 4, raw-beside-cert 12
+all three: 24 of 92: blob-der 4, blob-raw 4, elf-der 4, raw-beside-cert 12
 before: 42 of 92: blob-der 4, blob-raw 4, der-pkcs8 12, der-traditional 6, elf-der 4, raw-beside-cert 12
+
+== CBOMkit 3.0.0 with --confidence=low (unpacked tree): verdicts that differ from its default
+shared config-base64: default none, low credential: 2
+shared config-hex: default none, low credential: 2
+
+== CBOMkit 3.0.0 against CBOMkit-theia 1.3.0: verdicts that differ
+rootfs: csr csr-pem: theia none, cbomkit3 public: 4
+rootfs: decoy pem-header-random-body: theia private, cbomkit3 credential: 2
+rootfs: private blob-pem: theia private, cbomkit3 none: 4
+rootfs: private der-pkcs8: theia none, cbomkit3 private: 12
+rootfs: private der-traditional: theia none, cbomkit3 private: 6
+rootfs: private elf-pem: theia private, cbomkit3 none: 4
+rootfs: public public-der: theia none, cbomkit3 public: 8
+rootfs: shared config-base64: theia key, cbomkit3 none: 2
+rootfs: shared config-hex: theia key, cbomkit3 none: 2
